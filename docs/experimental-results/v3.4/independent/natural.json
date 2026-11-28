@@ -1,0 +1,121 @@
+{
+  "ablation": {
+    "canonical": {
+      "changedScalars": 0,
+      "correctZeros": 5137,
+      "pairs": 61598
+    },
+    "java-egglog": {
+      "changedScalars": 0,
+      "correctZeros": 820,
+      "pairs": 61598
+    },
+    "java-egglog-debruijn": {
+      "changedScalars": 0,
+      "correctZeros": 2160,
+      "pairs": 61598
+    },
+    "raw-egraph": {
+      "changedScalars": 0,
+      "correctZeros": 820,
+      "pairs": 61598
+    },
+    "raw-egraph-debruijn": {
+      "changedScalars": 0,
+      "correctZeros": 2160,
+      "pairs": 61598
+    },
+    "slotted-egraph": {
+      "changedScalars": 0,
+      "correctZeros": 2228,
+      "pairs": 61598
+    },
+    "typed-slotted-port-egraph": {
+      "changedScalars": 0,
+      "correctZeros": 5137,
+      "pairs": 61598
+    }
+  },
+  "allHistoricalPairedScalarsAndCommandDecisionsUnchanged": true,
+  "capability": {
+    "canonical": {
+      "changedScalars": 0,
+      "correctZeros": 5500,
+      "pairs": 5500
+    },
+    "java-egglog": {
+      "changedScalars": 0,
+      "correctZeros": 2585,
+      "pairs": 5500
+    },
+    "java-egglog-debruijn": {
+      "changedScalars": 0,
+      "correctZeros": 3628,
+      "pairs": 5500
+    },
+    "raw-egraph": {
+      "changedScalars": 0,
+      "correctZeros": 2585,
+      "pairs": 5500
+    },
+    "raw-egraph-debruijn": {
+      "changedScalars": 0,
+      "correctZeros": 3628,
+      "pairs": 5500
+    },
+    "slotted-egraph": {
+      "changedScalars": 0,
+      "correctZeros": 5500,
+      "pairs": 5500
+    },
+    "typed-slotted-port-egraph": {
+      "changedScalars": 0,
+      "correctZeros": 5500,
+      "pairs": 5500
+    }
+  },
+  "commit": "9fadcfbc974813d947cd1a4991b407d6d638116e",
+  "fixedCommandComponents": 1743,
+  "fixedCommandDirect": 1234,
+  "fixedCommandDirectOnly": 1107,
+  "fixedCommandImpliedPairs": 20629,
+  "historicalGateSha256": "9cb5a6762171c5445b28bc9e6e4c577213bb860dd4aa978ce572d5b29a057ad2",
+  "historicalPaidDirections": 938,
+  "jarSha256": "3a6d8a1c2bcb385d859acdc8dcc3ef293ddcb437032b823480561f4a5146ddec",
+  "naturalQuestionPools": 181,
+  "naturalSlottedTyping": {
+    "slotted-egraph": {
+      "changedScalars": 0,
+      "correctZeros": 2228,
+      "pairs": 61598
+    },
+    "slotted-egraph-typed": {
+      "changedScalars": 0,
+      "correctZeros": 2228,
+      "pairs": 61598
+    }
+  },
+  "pairedByStatus": {
+    "BOTH": 21715,
+    "CORRECT": 19212,
+    "OVERCONSTRAINED": 8095,
+    "UNDERCONSTRAINED": 12576
+  },
+  "pairedNativeMatched": 61598,
+  "preparedRewardPoolSizes": {
+    "100": 61598
+  },
+  "refPairs": 132032,
+  "referenceGainsOverSlotted": 10319,
+  "refs": 4496,
+  "semanticControlOutcomes": {
+    "SAT": 105,
+    "UNSAT": 1234
+  },
+  "slottedRefZeros": 8952,
+  "sourceRunId": "b9346c8a-e9f1-49b6-a752-4cf87d686533",
+  "status": "VERIFIED",
+  "structuralClasses": 1816,
+  "structuralImpliedPairs": 19271,
+  "structuralRefZeros": 19271
+}

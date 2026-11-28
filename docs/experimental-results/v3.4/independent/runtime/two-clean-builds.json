@@ -1,0 +1,52 @@
+{
+  "allUnchangedProductionClassesMatch": true,
+  "changedTestOnlyClasses": {
+    "is/fivefivefive/ACGN/learn/RewarderConcurrencyTest$1.class": [
+      "89d4903cc7dee79d9c2f9b050b54be60cad5474f411101382d6878843902ec97",
+      "9d6a246298a38e826696874da61562dc23158fa01bad3cb54cdf56d6f780506f"
+    ],
+    "is/fivefivefive/ACGN/learn/RewarderConcurrencyTest.class": [
+      "d4327cb86048a29c26dc66c707fe2c02d79ab68fd796a2bde60672733e2f1125",
+      "ac144009190567acff9c95eee7d11f6248b9dd108ef95b6ec69578e77eea036f"
+    ],
+    "is/fivefivefive/CanDis/core/FastLocalPaidScopeTest.class": [
+      "45b0213f0012ee12a6e84f4e00d8ff0976c055bb75e55902ea2f96b2dd48a4bc",
+      "c27d6271363f3320c2bc4516ff9cd31bda6106f8869fdb44a47de21a1bc44030"
+    ],
+    "is/fivefivefive/CanDis/core/RetainedPaidCompletionTest$1PriorFamily.class": [
+      null,
+      "4bb9034d35549b537375b3065abd79259882641d753a23f52520530afe578a5e"
+    ],
+    "is/fivefivefive/CanDis/core/RetainedPaidCompletionTest.class": [
+      "afc7184ba6f8eabff33699e5f9baff94b747b991bb3933bb3acea1fb4c28a822",
+      "d7283c6dd4cce41b13c4bdd1666463b902dc3bb3ce64a6d083c23db26f09abf4"
+    ]
+  },
+  "classInventorySha256": "e5fbc93d6050100131500e985990d4811ef3bc04312ca636fe64f8856555ec53",
+  "classes": 1583,
+  "cleanBuilds": 2,
+  "compiler": "javac 17.0.21.1",
+  "controlledGitDiff": [
+    "lib/README.md",
+    "src/is/fivefivefive/ACGN/learn/RewarderConcurrencyTest.java",
+    "src/is/fivefivefive/CanDis/core/FastLocalPaidScopeTest.java",
+    "src/is/fivefivefive/CanDis/core/RetainedPaidCompletionTest.java",
+    "src/kodkod/engine/fol2sat/NestedSet.java"
+  ],
+  "git": "9fadcfbc974813d947cd1a4991b407d6d638116e",
+  "priorClasses": 1581,
+  "priorMeasuredCommit": "177500afd23b74d3d3695b9c38fb6ad0c0709838",
+  "priorMeasuredJar": "79e63cd786f7da185185a078ffd7979c036b8034abd1643b5797ae8dd1613bdd",
+  "productionDifferences": {
+    "kodkod/engine/fol2sat/NestedSet.class": [
+      "5ee61064e68de010d49dcbea3141863f5b14bdfba9f84370d32f10a8ea51e239",
+      "28d94e78c44ebd2ae4061fb1a28359590d0c891e414c5fa38e6111f745fcd405"
+    ]
+  },
+  "runtimeLibraries": 8,
+  "runtimeLibrariesMatch": true,
+  "sourceFiles": 631,
+  "status": "VERIFIED",
+  "twoClassPayloadsSha256": "94e03b4d56c6d3fe33ddbb70374f3f3c0ac91660efb9bc579651922d16dc74a8",
+  "unchangedClasses": 1577
+}

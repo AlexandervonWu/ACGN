@@ -1,0 +1,10 @@
+{
+  "candidateReward": 0.63,
+  "distance": 21,
+  "groundTruthReward": 1.0,
+  "includedPartialRows": 0,
+  "originalCompletedRows": 69,
+  "originalRun": "a0a44ec5-a11f-478c-be66-367370e56ff4",
+  "resolvedIn": "b9346c8a-e9f1-49b6-a752-4cf87d686533",
+  "source": "classroom_fol/both/3qtcF2FkbdqcSor7M_inv11.als"
+}

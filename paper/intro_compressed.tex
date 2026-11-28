@@ -82,13 +82,4 @@ equality fails because the predicate is genuinely overconstrained, and
 \CanDis{} computes a positive structural edit distance over its normalized
 repair projection to locate nearby correct solutions.
 
-In a supervised run over 66,080 Alloy4Fun files, both \CanDis{} paths
-recognized 5,137 of 19,212 correct distinct-AST student--oracle
-pairs. They retained all 2,228 original Slotted zeros, recognized
-2,909 additional pairs, and assigned positive distances to all
-42,386 incorrect pairs. Across 181 invariant pools, the
-4,496 distinct correct reference ASTs reduced to 1,816 structural
-forms. Adding equalities verified under the exercise commands connected these
-forms into 1,743 components (Section~\ref{sec:scoped-pools}).
-For incorrect submissions, the mean distance to the nearest correct reference
-was 12.267 raw-AST edits or 11.478 edits under \CanDis{}.
+The v3.4 experiment covered 66,080 Alloy4Fun files. Both rewrite paths recognized 5,137 of 19,212 correct student--oracle pairs with distinct ASTs, including all 2,228 original Slotted zeros and 2,909 additional pairs. All 42,386 incorrect pairs had positive distance. Across 181 invariant pools, 4,496 correct reference ASTs yielded 1,816 structural forms and 1,743 fixed-command components. Mean distance to the nearest correct reference was 12.267 raw-AST edits and 11.478 edits under the rewrite metric.

@@ -1,0 +1,127 @@
+{
+  "entry": "is/fivefivefive/CanDis/ExhaustiveNativeReplay main([Ljava/lang/String;)V",
+  "classesRead": 4018,
+  "methodsRead": 39105,
+  "reachedMethods": 6800,
+  "typesActivated": 756,
+  "symbolicDirectStaticCallerClasses": [
+    "is/fivefivefive/ACGN/learn/RewarderConcurrencyTest",
+    "kodkod/engine/fol2sat/FOL2BoolTranslator"
+  ],
+  "solverMethodsReached": [],
+  "pathsToChangedClassOrFOLTranslator": {},
+  "reflectionOrServiceLoaderEdges": [
+    [
+      "edu/mit/csail/sdg/alloy4/Util append([Ljava/lang/Object;Ljava/lang/Object;)[Ljava/lang/Object;",
+      "java/lang/reflect/Array newInstance(Ljava/lang/Class;I)Ljava/lang/Object;"
+    ],
+    [
+      "org/json/JSONArray addAll(Ljava/lang/Object;ZILorg/json/JSONParserConfiguration;)V",
+      "java/lang/reflect/Array get(Ljava/lang/Object;I)Ljava/lang/Object;"
+    ],
+    [
+      "org/json/JSONArray addAll(Ljava/lang/Object;ZILorg/json/JSONParserConfiguration;)V",
+      "java/lang/reflect/Array getLength(Ljava/lang/Object;)I"
+    ],
+    [
+      "org/json/JSONObject getAnnotation(Ljava/lang/reflect/Method;Ljava/lang/Class;)Ljava/lang/annotation/Annotation;",
+      "java/lang/Class getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;"
+    ],
+    [
+      "org/json/JSONObject getAnnotation(Ljava/lang/reflect/Method;Ljava/lang/Class;)Ljava/lang/annotation/Annotation;",
+      "java/lang/reflect/Method getAnnotation(Ljava/lang/Class;)Ljava/lang/annotation/Annotation;"
+    ],
+    [
+      "org/json/JSONObject getAnnotation(Ljava/lang/reflect/Method;Ljava/lang/Class;)Ljava/lang/annotation/Annotation;",
+      "java/lang/reflect/Method getDeclaringClass()Ljava/lang/Class;"
+    ],
+    [
+      "org/json/JSONObject getAnnotation(Ljava/lang/reflect/Method;Ljava/lang/Class;)Ljava/lang/annotation/Annotation;",
+      "java/lang/reflect/Method getName()Ljava/lang/String;"
+    ],
+    [
+      "org/json/JSONObject getAnnotation(Ljava/lang/reflect/Method;Ljava/lang/Class;)Ljava/lang/annotation/Annotation;",
+      "java/lang/reflect/Method getParameterTypes()[Ljava/lang/Class;"
+    ],
+    [
+      "org/json/JSONObject getAnnotation(Ljava/lang/reflect/Method;Ljava/lang/Class;)Ljava/lang/annotation/Annotation;",
+      "java/lang/reflect/Method isAnnotationPresent(Ljava/lang/Class;)Z"
+    ],
+    [
+      "org/json/JSONObject getAnnotationDepth(Ljava/lang/reflect/Method;Ljava/lang/Class;)I",
+      "java/lang/Class getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;"
+    ],
+    [
+      "org/json/JSONObject getAnnotationDepth(Ljava/lang/reflect/Method;Ljava/lang/Class;)I",
+      "java/lang/reflect/Method getDeclaringClass()Ljava/lang/Class;"
+    ],
+    [
+      "org/json/JSONObject getAnnotationDepth(Ljava/lang/reflect/Method;Ljava/lang/Class;)I",
+      "java/lang/reflect/Method getName()Ljava/lang/String;"
+    ],
+    [
+      "org/json/JSONObject getAnnotationDepth(Ljava/lang/reflect/Method;Ljava/lang/Class;)I",
+      "java/lang/reflect/Method getParameterTypes()[Ljava/lang/Class;"
+    ],
+    [
+      "org/json/JSONObject getAnnotationDepth(Ljava/lang/reflect/Method;Ljava/lang/Class;)I",
+      "java/lang/reflect/Method isAnnotationPresent(Ljava/lang/Class;)Z"
+    ],
+    [
+      "org/json/JSONObject getKeyNameFromMethod(Ljava/lang/reflect/Method;Z)Ljava/lang/String;",
+      "java/lang/reflect/Method getName()Ljava/lang/String;"
+    ],
+    [
+      "org/json/JSONObject getMethods(Ljava/lang/Class;)[Ljava/lang/reflect/Method;",
+      "java/lang/Class getDeclaredMethods()[Ljava/lang/reflect/Method;"
+    ],
+    [
+      "org/json/JSONObject getMethods(Ljava/lang/Class;)[Ljava/lang/reflect/Method;",
+      "java/lang/Class getMethods()[Ljava/lang/reflect/Method;"
+    ],
+    [
+      "org/json/JSONObject isRecordStyleAccessor(Ljava/lang/String;Ljava/lang/reflect/Method;)Z",
+      "java/lang/reflect/Method getDeclaringClass()Ljava/lang/Class;"
+    ],
+    [
+      "org/json/JSONObject isRecordType(Ljava/lang/Class;)Z",
+      "java/lang/Class getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;"
+    ],
+    [
+      "org/json/JSONObject isRecordType(Ljava/lang/Class;)Z",
+      "java/lang/reflect/Method invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;"
+    ],
+    [
+      "org/json/JSONObject isValidMethod(Ljava/lang/reflect/Method;)Z",
+      "java/lang/reflect/Method getModifiers()I"
+    ],
+    [
+      "org/json/JSONObject isValidMethod(Ljava/lang/reflect/Method;)Z",
+      "java/lang/reflect/Method getName()Ljava/lang/String;"
+    ],
+    [
+      "org/json/JSONObject isValidMethod(Ljava/lang/reflect/Method;)Z",
+      "java/lang/reflect/Method getParameterTypes()[Ljava/lang/Class;"
+    ],
+    [
+      "org/json/JSONObject isValidMethod(Ljava/lang/reflect/Method;)Z",
+      "java/lang/reflect/Method getReturnType()Ljava/lang/Class;"
+    ],
+    [
+      "org/json/JSONObject isValidMethod(Ljava/lang/reflect/Method;)Z",
+      "java/lang/reflect/Method isBridge()Z"
+    ],
+    [
+      "org/json/JSONObject isValidMethod(Ljava/lang/reflect/Method;)Z",
+      "java/lang/reflect/Modifier isPublic(I)Z"
+    ],
+    [
+      "org/json/JSONObject isValidMethod(Ljava/lang/reflect/Method;)Z",
+      "java/lang/reflect/Modifier isStatic(I)Z"
+    ],
+    [
+      "org/json/JSONObject processMethod(Ljava/lang/Object;Ljava/util/Set;Lorg/json/JSONParserConfiguration;Ljava/lang/reflect/Method;Ljava/lang/String;)V",
+      "java/lang/reflect/Method invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;"
+    ]
+  ]
+}

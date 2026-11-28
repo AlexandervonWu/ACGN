@@ -35,7 +35,13 @@ CI replays all 2,228 original slotted zeros and a strict improvement witness.
 The full ablation checks the selected predicates on every measured file.
 [Slotted comparison and recovered pairs](docs/experimental-results/2026-11-26/README.md).
 
-### Latest results after v3.3
+## v3.4 headline results
+
+Fast Rewrite and Certificate-Integrated returned structural distance zero on **5,137 of 19,212** correct distinct-AST student–oracle pairs. Both retained all 2,228 original Slotted zeros and recognized 2,909 additional pairs. All 42,386 incorrect pairs had positive distance. Under the exercise commands, 259 further correct pairs matched a verified rule.
+
+The 4,496 correct reference ASTs across 181 pools yielded 1,816 structural forms and 1,743 fixed-command components. The two implementations agreed on all 1,894,168 fresh ranking distances. The arms also agreed on every native program from the frozen normalized inputs. The v3.4 slot-typing experiment ran all 1,080 scheduled trials. Typed slots finished 530/540 by the 300-second deadline, compared with 442/540 for untyped slots. [v3.4 results and reproduction](docs/experimental-results/v3.4/README.md) · [Paper](docs/experimental-results/v3.4/paper-v3.4.pdf) · [Editable paper sources](paper/)
+
+### Ordered native replay after v3.3
 
 Fast Rewrite and Certificate-Integrated matched on **all 1,894,168 ordered native replays**, including the ordered block effects on 26,673 temporal pairs. The previous engine agreed on every distance but chose different edits on 386 pairs. Five repairs resolved all 386 while preserving every ranking distance. The regression suite checks those pairs and the 83 earlier divergences in both directions, for 938 passing replays. [Full results](docs/experimental-results/exhaustive-ranking-replay/README.md) · [All 386 repairs by source pair and cause](docs/experimental-results/exhaustive-ranking-replay/repairs-by-pair.csv) · [Paper](docs/experimental-results/exhaustive-ranking-replay/paper-exhaustive-ranking-replay.pdf)
 
@@ -180,7 +186,7 @@ canonical distances or experiments. See the [v2.15 release record](docs/release-
 
 The v2.11 experiment JAR and manifest remain archived. Because the new checks
 found real certificate-generation/replay defects, all four experimental stages
-were rerun from a clean source commit for v2.15. The current figures below come
+were rerun from a clean source commit for v2.15. The historical v2.15 figures below come
 from that completed run, with no failures and no incorrect zero-distance
 merges. No full formal closure is claimed. The
 [v2.14 release record](docs/release-v2.14.md) and its
@@ -207,9 +213,11 @@ integration failures are documented. All 898 existing experimental JAR classes
 remain byte-identical; this proof/test-only release retains the empirical
 snapshot below and the separate v2.16 validation run.
 
-## Headline Results
+## Archived v3 headline results (November 2026)
 
-The latest [exhaustive ranking replay](docs/experimental-results/exhaustive-ranking-replay/README.md) checks the ordered programs and ranking distances from the [historical retention study](docs/experimental-results/historical-retention/README.md). The previous full study suite ran on November 15-16, 2026, using commit
+The [v3.4 headline results](#v34-headline-results) give the current measurements.
+
+The archived v3 full study suite ran on November 15-16, 2026, using commit
 `2d70f89ab67241cd071387ecedd3b2f432821921`. The
 [v3 report](docs/experimental-results/2026-11-16/README.md) includes the
 full paired corpus, full-reference Augmenter, seven ablation and capability
@@ -478,7 +486,7 @@ empty.
 
 ### Bounded semantic evidence
 
-The bounded semantic checker covers the current seven-arm union of 4,088
+The historical bounded semantic checker covered the seven-arm union of 4,088
 natural-corpus equivalence claims using each model's own Alloy
 `check correct` command:
 
@@ -511,7 +519,7 @@ Those post-release results are recorded separately from the frozen run. See
 ### Reward observations
 
 Rewarder results depend on finite sampled instance pools and should not be read
-as semantic equivalence proofs. Both current distance stages used pool size 100
+as semantic equivalence proofs. Both archived distance stages used pool size 100
 and recorded zero reward failures; these values are bound by the publication
 manifest.
 
@@ -1114,7 +1122,8 @@ asset candidate; its SHA-256 is
 - [Paired-distance summary](distance_results/summary.md)
 - [Publication-run provenance](publication_runs/db9f89bf-0965-4d74-8080-d9191d5f1aec/README.md)
 - [Augmented dataset summary](alloy4fun-augmented/summary.md)
-- [Current seven-arm ablation report](egraph_ablation/summary.md)
+- [v3.4 seven-arm natural ablation](docs/experimental-results/v3.4/seven-arm-run.md)
+- [Earlier seven-arm ablation](egraph_ablation/summary.md)
 - [Targeted capability benchmark](capability_benchmark/REPORT.md)
 - [Canonical memory attribution](canonical_memory/REPORT.md)
 - [Web explorer development, API, and IIS deployment guide](frontend/README.md)

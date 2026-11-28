@@ -1,0 +1,24 @@
+{
+  "controlHashes": {
+    "acgn-v34-native-admission-6429ed50.service": "fcebbf6cc63e64d2d33f1a1e2f6ea9dd66c53c12faa59bb810cd7f32fea3b516",
+    "bind_scores.py": "a2efc49c00a501ce71abb9b3f209a874f748462823d6d5b89ee703b6f34f031e",
+    "launch_after_measurements.py": "9cd1714f15459e73ff8619bc9f876e38514e7db59c615c218365faf7b74466bf"
+  },
+  "engineCommit": "9fadcfbc974813d947cd1a4991b407d6d638116e",
+  "engineJarSha256": "3a6d8a1c2bcb385d859acdc8dcc3ef293ddcb437032b823480561f4a5146ddec",
+  "executionPlanSha256": "7455a1437326f595d46008ea601583eb2eb10ed4fa4736bbc6ecf52aa6aec861",
+  "fiveStageRunId": "b9346c8a-e9f1-49b6-a752-4cf87d686533",
+  "originalCohortSha256": "074fbe5573ccf33de100f85cc14a7d0f33c297271b933401ee061d066da99ff5",
+  "originalDerivedInputSha256": "6818cebe040d27d080bd48e3bfdef66a87b8d825b65206e6bc048da88e8017c5",
+  "policy": "Require the final five-stage measurement completion and all registered inputs before starting the native supervisor. No prior native results are an input.",
+  "publicRunnerFiles": {
+    "ExhaustiveNativeReplay.java": "4e6c6fce1ef83b1dddedb96840b8683e14dba3a4a180f65180a37fe9a30ecc6e",
+    "launch.sh": "0f8e6263ceeeeae8eda0161f584c70f5a54ac9d217ead921a64b86dfdcdba851",
+    "plans.py": "f1480b571b3a3ddabcf042412f78c17445104d468ed586181ab47eded7c60c37",
+    "prepare.py": "01b03d97aef41a1915a03764f9a48d7a8b77d86519a0788141c324f8452a15df",
+    "supervise.py": "2bf77efdc39bfb4537ec9705b06c7514485dcc2de9dee208b68bb2423cd2f3cf"
+  },
+  "registeredAt": "2026-11-28T07:33:38.432801+00:00",
+  "runId": "6429ed50-05e8-488b-a460-413a204b237e",
+  "schema": "acgn-v34-native-registered-producer-v1"
+}

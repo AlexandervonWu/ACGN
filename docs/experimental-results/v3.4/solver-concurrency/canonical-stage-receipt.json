@@ -1,0 +1,19 @@
+{
+  "command": "java -Xmx8g -XX:+ExitOnOutOfMemoryError -cp '/home/augustus/.local/state/acgn-experiments/v3.4-five-stage-repaired-62tdbh4r/run/artifacts/build/acgn-experiments.jar:/home/augustus/.local/state/acgn-experiments/v3.4-five-stage-repaired-62tdbh4r/source/lib/*' is.fivefivefive.CanDis.CanonicalBatchTest /home/augustus/.local/state/acgn-experiments/v3.4-five-stage-repaired-62tdbh4r/source/classified-data /home/augustus/.local/state/acgn-experiments/v3.4-five-stage-repaired-62tdbh4r/run/artifacts/distance_results --threads 16 --reward-pool 100 --diagnostic-operations",
+  "commandSha256": "91a5653ba5f5bac3420c498594200e86911fe2d36f3c745e8325cf297eb28efe",
+  "name": "canonical-batch",
+  "outputs": [
+    {
+      "path": "diagnostic-operations-distances.json",
+      "sha256": "8fd02576303f5658f5e694241bc548bf6c5e8e9f951636aceea4d241224ba853",
+      "sizeBytes": 294589470
+    },
+    {
+      "path": "diagnostic-operations-summary.md",
+      "sha256": "ce91d53e42d04965dd8c3718f94e02900edb1dfaead6cfd24d4f5740b6766577",
+      "sizeBytes": 26739
+    }
+  ],
+  "recordedAt": "2026-11-28T07:45:19.436886Z",
+  "root": "/home/augustus/.local/state/acgn-experiments/v3.4-five-stage-repaired-62tdbh4r/run/artifacts/distance_results"
+}

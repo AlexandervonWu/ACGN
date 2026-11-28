@@ -8,3 +8,9 @@
 /docs/experimental-results/exhaustive-ranking-replay/stage-attribution/tables/*.csv whitespace=cr-at-eol
 /docs/experimental-results/exhaustive-ranking-replay/reference-pool-scores/pools.csv whitespace=cr-at-eol
 /docs/experimental-results/exhaustive-ranking-replay/reference-pool-scores/example.als -whitespace
+
+# Keep the v3.4 evidence and its SHA-256 inventory identical across checkouts.
+/docs/experimental-results/v3.4/** -text
+/docs/experimental-results/v3.4/correct-pools.csv whitespace=cr-at-eol
+/docs/experimental-results/v3.4/repair-coverage.csv whitespace=cr-at-eol
+/docs/experimental-results/v3.4/synthetic/plots/cells.csv whitespace=cr-at-eol

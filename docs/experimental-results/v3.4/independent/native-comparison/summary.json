@@ -1,0 +1,16 @@
+{
+  "differenceRowsSha256": "f7308784a16c3aa63947acd3c5bfbada5fb6e299ec9907c688496033f61780df",
+  "differencesByCategory": {
+    "temporal digest differs on historical local-occurrence selection": 196
+  },
+  "freshSummarySha256": "0ad52d05cea4b67861f93c8b977f01faf07225691219f5bbcee06a3f89417f8f",
+  "freshWithinRunMatched": 1894168,
+  "nativeRunId": "6429ed50-05e8-488b-a460-413a204b237e",
+  "priorProvenLocalOccurrenceSelections": 196,
+  "priorSummarySha256": "257e07ff3657328ad05a93410b0a6f921fc11cd4652a5d94ee955aa904d64b38",
+  "rawOrderedDifferent": 196,
+  "rawOrderedEqual": 1893972,
+  "rows": 1894168,
+  "scope": "Literal across-run program hashes are compared here. Explaining a difference requires its own native evidence.",
+  "status": "VERIFIED_SOURCE_BINDING"
+}

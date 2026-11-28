@@ -1,0 +1,15 @@
+{
+  "commit": "9fadcfbc974813d947cd1a4991b407d6d638116e",
+  "completionSha256": "da01e1bea2bd84d65300cd6b098311d3fc74e4153b76e9cb6989c21556bd3e68",
+  "evidence": {
+    "measured-builds.json": "e0b33f7ef20bd915e8848f33071a2a50622144fb56a5bf09fcdaa823a94289e1",
+    "natural.json": "94ca840cc3ebef28f64cdf938cbd0f8a94b294e188cc74700e7bced9639efe0b",
+    "ranking-scores.json": "d7aecdcb55a7a6404d034eaed019f0bb5d7587e35a77af9ea4122a1c5a1fa74c",
+    "synthetic.json": "e344eadbbfc9697053e315e8971bcc5fd9cbb8137fe7e608e635a0748aee51fb",
+    "two-clean-builds.json": "d3d8e6238fc5ade65d044282d9df87cb364b39e7a71f9963d33101e2328750ad"
+  },
+  "jarSha256": "3a6d8a1c2bcb385d859acdc8dcc3ef293ddcb437032b823480561f4a5146ddec",
+  "publicationManifestSha256": "e5998e4c20a83042d542918dc08ca487e84e97cf5363b9d4c7d26f2696c2a4e8",
+  "runId": "b9346c8a-e9f1-49b6-a752-4cf87d686533",
+  "status": "VERIFIED"
+}

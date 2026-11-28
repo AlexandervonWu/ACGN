@@ -1,0 +1,10 @@
+{
+  "at": "2026-11-28T09:35:37.596465+00:00",
+  "candidateRunId": "6429ed50-05e8-488b-a460-413a204b237e",
+  "identitySha256": "be1f0c5df0254074720b1bf90ec1de6fb26467149e7ee289ed46b2e953ab97b4",
+  "q2CompletionSha256": "da01e1bea2bd84d65300cd6b098311d3fc74e4153b76e9cb6989c21556bd3e68",
+  "q2RunId": "b9346c8a-e9f1-49b6-a752-4cf87d686533",
+  "registrationSha256": "99de458f04328719fc6500423e23a1479d28419e021afe54130577b4604fe70f",
+  "schema": "acgn-v34-native-launch-v1",
+  "unstartedPreparatoryUuid": "ccda1360-c91d-442c-8a1b-a759ca38b8bc"
+}

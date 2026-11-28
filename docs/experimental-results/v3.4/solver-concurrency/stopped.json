@@ -1,0 +1,9 @@
+{
+  "at": "2026-11-28T07:16:20.633656+00:00",
+  "commit": "01cf669ce60b062ae029d91792dc5e9b99bef39b",
+  "exitCode": 1,
+  "freezeSha256": "6b93c6d52d4ea65fabd207549509f37be380b30111f94a8ac154afb4a6d12bae",
+  "status": "STOPPED",
+  "statusFile": "run/live/status.json",
+  "tree": "488967d8c95c99f46a5295564ae132a6e7bf3142"
+}

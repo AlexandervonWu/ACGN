@@ -1,0 +1,25 @@
+{
+  "combinedInputsSha256": "6818cebe040d27d080bd48e3bfdef66a87b8d825b65206e6bc048da88e8017c5",
+  "commit": "9fadcfbc974813d947cd1a4991b407d6d638116e",
+  "completePublicationManifestSha256": "e5998e4c20a83042d542918dc08ca487e84e97cf5363b9d4c7d26f2696c2a4e8",
+  "executionPlanSha256": "7455a1437326f595d46008ea601583eb2eb10ed4fa4736bbc6ecf52aa6aec861",
+  "fiveStageCompletionSha256": "da01e1bea2bd84d65300cd6b098311d3fc74e4153b76e9cb6989c21556bd3e68",
+  "independentStage2InputsSha256": "d7aecdcb55a7a6404d034eaed019f0bb5d7587e35a77af9ea4122a1c5a1fa74c",
+  "inputManifestSha256": "074fbe5573ccf33de100f85cc14a7d0f33c297271b933401ee061d066da99ff5",
+  "jarSha256": "3a6d8a1c2bcb385d859acdc8dcc3ef293ddcb437032b823480561f4a5146ddec",
+  "nativeRunId": "6429ed50-05e8-488b-a460-413a204b237e",
+  "producerIdentitySha256": "be1f0c5df0254074720b1bf90ec1de6fb26467149e7ee289ed46b2e953ab97b4",
+  "rawAugmenterSha256": "c25b4e72f1db8ca5e8279a042ff755876a0976d26dbce76e5e51b9dcf5511c8f",
+  "schema": "independent-v3.4-native-registration-v1",
+  "scoreBindingSha256": "c2479730f41d9b6428b4828d819739686d7ee0a7836a1a1972e95335622386ea",
+  "sourceRunId": "b9346c8a-e9f1-49b6-a752-4cf87d686533",
+  "verifiers": {
+    "enroll.py": "b09e2405fd901076279c8c8d7daec328837f874a2228dcb8fc8d9f3611dde636",
+    "fault_controls.py": "d1b3e445b19eeba50fcc477cbf86184c3ab794e71d5ac7e1b21c83388b59dddf",
+    "native_commitment.py": "7e1b99c660cdd98ffa5b294eb7338f81685419949246d930dfe69588766cbc6d",
+    "registry.py": "5f8dac585654f372b86920a1a1299e8d78d53e430aa071e7ecb11fbcb7962b21",
+    "verify_compact.py": "e178f0e9d3b59b31e15118cde87c38de5e2f07972f8648ff778e5c5cc80315d1",
+    "verify_inputs.py": "5c711fd72a34e6c5b37fedcc79d8f38365c04df8f9525601bc71a09bd4a45a2d",
+    "verify_results.py": "f4f3238bda25bc1855bedbdb9951ff212ec01cb0d54f3f6d64dc4faa3c16c351"
+  }
+}

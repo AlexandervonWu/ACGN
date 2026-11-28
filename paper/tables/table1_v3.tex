@@ -1,17 +1,14 @@
 \begin{table}[H]
 \centering
-\caption{Mean of the larger endpoint size in each representation on the paired natural corpus
-($n=61{,}598$ eligible distinct-AST pairs). Each view uses its own structural
-units.}
+\caption{Mean size of the larger endpoint in each paired comparison, in representation-specific units.}
 \label{tab:compact}
-\small
-\begin{tabular}{@{}p{4.3cm}p{5.5cm}r@{}}
-\toprule
-View & Experimental role & Mean units\\
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lr@{}}\toprule
+Representation & Mean units\\
 \midrule
-Raw Alloy AST & source-level structural baseline & 19.669\\
-\CanDis{} repair observation & editable view used by the repair metric & 17.893\\
-\CanDis{} representative tree & deterministic finite tree for diagnostic TED & 33.187\\
-\bottomrule
-\end{tabular}
+Raw Alloy AST & 19.669\\
+\CanDis{} repair observation & 17.514\\
+\CanDis{} representative tree & 32.737\\
+\bottomrule\end{tabular}
 \end{table}

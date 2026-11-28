@@ -1,0 +1,22 @@
+{
+  "comparisonSummarySha256": "4355a04ebb1bf2161bc9c2cab3a09a675cbcd31396350bb02ddf61bc9117fd62",
+  "differenceRowsSha256": "f7308784a16c3aa63947acd3c5bfbada5fb6e299ec9907c688496033f61780df",
+  "exactFreshAndPriorReconstructions": 196,
+  "fiveStageRunId": "b9346c8a-e9f1-49b6-a752-4cf87d686533",
+  "freshColdReceiptsSha256": "6af4003169af7031911105f0c7d484b338746466788f01c1798663003eb90573",
+  "freshSummarySha256": "0ad52d05cea4b67861f93c8b977f01faf07225691219f5bbcee06a3f89417f8f",
+  "jarSha256": "3a6d8a1c2bcb385d859acdc8dcc3ef293ddcb437032b823480561f4a5146ddec",
+  "knownTemporalCandidates": 196,
+  "literalRawDifferent": 196,
+  "literalRawEqual": 1893972,
+  "measuredCommit": "9fadcfbc974813d947cd1a4991b407d6d638116e",
+  "nativeRunId": "6429ed50-05e8-488b-a460-413a204b237e",
+  "offsetRecordsSha256": "b2d3ae05e1ace8201d6b28169140fe9d78c1110adeea80ea6ed08fc722a85bca",
+  "priorSummarySha256": "257e07ff3657328ad05a93410b0a6f921fc11cd4652a5d94ee955aa904d64b38",
+  "publishedLineageCheckerSha256": "07fbc7e39088416d31047f7ad2cb3f0701c65907a8c402c1555c9d0d6296a4bb",
+  "rows": 1894168,
+  "schema": "acgn-v34-native-temporal-occurrence-comparison-v1",
+  "status": "VERIFIED",
+  "unexplainedDifferences": 0,
+  "verifierSha256": "ff05f2d82b971c187c320477c0545ee484283ae2656dd56fd5e02ce9b613cb22"
+}

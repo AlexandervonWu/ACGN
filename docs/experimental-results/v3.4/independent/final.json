@@ -1,0 +1,24 @@
+{
+  "evidenceSha256": {
+    "five-stage-signoff.json": "0c2b47a4f627cde04506aceb74c565f47028305cda65c44fdfe65f936475a489",
+    "native-comparison/compare.py": "485997e053bd92d786d44e33bcd1c6e870d2a511b7a2cf9595f172158c5bc7ca",
+    "native-comparison/differences.csv": "f7308784a16c3aa63947acd3c5bfbada5fb6e299ec9907c688496033f61780df",
+    "native-comparison/summary.json": "4355a04ebb1bf2161bc9c2cab3a09a675cbcd31396350bb02ddf61bc9117fd62",
+    "native/reproduce/registered.json": "b628fbbf844728f36d6ec62a6a420f9378d4338a6b45011e030f4dd210562ba0",
+    "native/score-binding.json": "c2479730f41d9b6428b4828d819739686d7ee0a7836a1a1972e95335622386ea",
+    "native/summary.json": "0ad52d05cea4b67861f93c8b977f01faf07225691219f5bbcee06a3f89417f8f",
+    "natural.json": "94ca840cc3ebef28f64cdf938cbd0f8a94b294e188cc74700e7bced9639efe0b",
+    "ranking-scores.json": "d7aecdcb55a7a6404d034eaed019f0bb5d7587e35a77af9ea4122a1c5a1fa74c",
+    "runtime/measured-builds.json": "e0b33f7ef20bd915e8848f33071a2a50622144fb56a5bf09fcdaa823a94289e1",
+    "synthetic.json": "e344eadbbfc9697053e315e8971bcc5fd9cbb8137fe7e608e635a0748aee51fb"
+  },
+  "measuredJarSha256": "3a6d8a1c2bcb385d859acdc8dcc3ef293ddcb437032b823480561f4a5146ddec",
+  "nativeRunId": "6429ed50-05e8-488b-a460-413a204b237e",
+  "originalIndependentSeal": {
+    "finalSha256": "a1857e426750b1a35a22197f122bcb19d0545d80171eea21310a9331149923b8",
+    "manifestSha256": "8cc7759cebe7805d78f1f622bb5eb48060b2154acd599777fc5932a302b9eb21"
+  },
+  "sourceCommit": "9fadcfbc974813d947cd1a4991b407d6d638116e",
+  "sourceRunId": "b9346c8a-e9f1-49b6-a752-4cf87d686533",
+  "status": "VERIFIED"
+}

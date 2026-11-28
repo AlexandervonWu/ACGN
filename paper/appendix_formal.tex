@@ -182,12 +182,12 @@ abstract model. \texttt{TraceEnvelopeWitness} supplies a checked abstract trace.
 In Java, Certificate-Integrated checks each transition. An independent
 verifier exercises support contraction, collision, union, symmetry,
 rebuilding, path compression, container laws, binder orbits and incomplete
-evidence. Bounded Alloy checked 5,137 natural zero claims in the full
+evidence. Bounded Alloy checked 5,137 natural zero claims in the v3.4
 experiment and 29 capability subtype checks.
 
-The native checker starts at the frozen normalized IR. It replayed both
+The native checker starts at the frozen normalized IR. In the earlier exhaustive study at \texttt{177500af}, it replayed both
 paths on all 61,598 student--oracle comparisons and all \replayPairs{}
-ranking pairs. The checks include the source
+ranking pairs. The v3.4 supplement repeated all 1,894,168 ranked comparisons at the release commit. The checks include the source
 certificates, endpoint correspondence and replay of fixed choices.
 General Java-to-Lean correspondence, source-to-certificate wire replay
 and public repair-sequence linkage remain open.

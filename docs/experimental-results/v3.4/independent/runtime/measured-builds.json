@@ -1,0 +1,11 @@
+{
+  "allProductionClassBytesExceptNestedSetAndRuntimeLibrariesMatch": true,
+  "classInventorySha256": "e5fbc93d6050100131500e985990d4811ef3bc04312ca636fe64f8856555ec53",
+  "classes": 1583,
+  "cleanComparison": "d3d8e6238fc5ade65d044282d9df87cb364b39e7a71f9963d33101e2328750ad",
+  "commit": "9fadcfbc974813d947cd1a4991b407d6d638116e",
+  "jarSha256": "3a6d8a1c2bcb385d859acdc8dcc3ef293ddcb437032b823480561f4a5146ddec",
+  "priorMeasuredJar": "79e63cd786f7da185185a078ffd7979c036b8034abd1643b5797ae8dd1613bdd",
+  "status": "VERIFIED",
+  "syntheticClassInventorySha256": "e5fbc93d6050100131500e985990d4811ef3bc04312ca636fe64f8856555ec53"
+}

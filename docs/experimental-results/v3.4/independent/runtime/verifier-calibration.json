@@ -1,0 +1,13 @@
+{
+  "genuineExampleKinds": [
+    "flat",
+    "temporal"
+  ],
+  "historicalNonmatchesRejected": 386,
+  "historicalNonmatchingSha256": "b8d951c01b6ba98e0766a18c8eb8f13499399cfbb9b2aabd3751b4583ac74dbe",
+  "rejectedInjectedCorruptions": {
+    "flat": 23,
+    "temporal": 24
+  },
+  "status": "VERIFIED"
+}

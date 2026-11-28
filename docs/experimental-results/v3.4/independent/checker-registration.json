@@ -1,0 +1,35 @@
+{
+  "checkerAcceptanceCalibrationSha256": "88bf9e214706973234852492f507b3b3fee04ebf20cbdd71d7e2d5e9fe2bdb61",
+  "code": {
+    "audit_grid.py": "80e7fa9d9635760bdf975bcb85cac3352ff00a68f24651f7d7c937c34272a2d4",
+    "audit_natural.py": "df7727c56190828d5be766ceecc12b844c9d3dd221d7dab0d281d80eae8a55f9",
+    "audit_rank.py": "d92fdb07e5c0bc055f1f7bcb8a16a17f4b191fd361cc7cbbec00ce06089d5d78",
+    "build_check.py": "efd6919fa6442094a5a6d66c299d56a872853b470e8bb770af4283ea94b52dc1",
+    "bundle-README.md": "526de7a66751c05f35263ff6fb7c4a1c8f85febca476c35f3b7de09808e449c5",
+    "manage.py": "e4841c6fbbba1db0986ab8eb8db6f26a75254bd0a78ec0ca5fbdc849c5377f9e",
+    "native-README.md": "d456cbfd40e528cabf96bf7dcf3b7c2620bc4540a70b4c3f15275a9126b8ff00",
+    "native-verifier/enroll.py": "b09e2405fd901076279c8c8d7daec328837f874a2228dcb8fc8d9f3611dde636",
+    "native-verifier/fault_controls.py": "d1b3e445b19eeba50fcc477cbf86184c3ab794e71d5ac7e1b21c83388b59dddf",
+    "native-verifier/native_commitment.py": "7e1b99c660cdd98ffa5b294eb7338f81685419949246d930dfe69588766cbc6d",
+    "native-verifier/registry.py": "5f8dac585654f372b86920a1a1299e8d78d53e430aa071e7ecb11fbcb7962b21",
+    "native-verifier/verify_compact.py": "e178f0e9d3b59b31e15118cde87c38de5e2f07972f8648ff778e5c5cc80315d1",
+    "native-verifier/verify_inputs.py": "5c711fd72a34e6c5b37fedcc79d8f38365c04df8f9525601bc71a09bd4a45a2d",
+    "native-verifier/verify_results.py": "f4f3238bda25bc1855bedbdb9951ff212ec01cb0d54f3f6d64dc4faa3c16c351",
+    "register_checker.py": "b02220450f1affccdca87407e8ae433195aebb343e34680780ab72b172be801f",
+    "verify.py": "6bb04826204a61e5f89866b95e58585c25e878f58d2dc2bfcbd97e553b7072f3"
+  },
+  "evidenceBoundaries": [
+    "Natural and synthetic measured after frozen build.",
+    "Full paid native measured separately after all timed stages complete.",
+    "Original source selections checked in both fresh score lanes on every ranking pair.",
+    "Within-run native arm agreement requires ordered arrays, whole sequence digests and per-arm endpoint, certificate and replay checks.",
+    "Synthetic outcomes and positive timing medians are reported for all and jointly completed cases."
+  ],
+  "fiveStageRunId": "b9346c8a-e9f1-49b6-a752-4cf87d686533",
+  "inputManifestSha256": "074fbe5573ccf33de100f85cc14a7d0f33c297271b933401ee061d066da99ff5",
+  "jarSha256": "3a6d8a1c2bcb385d859acdc8dcc3ef293ddcb437032b823480561f4a5146ddec",
+  "nativeProducerRegistrationSha256": "99de458f04328719fc6500423e23a1479d28419e021afe54130577b4604fe70f",
+  "nativeRunId": "6429ed50-05e8-488b-a460-413a204b237e",
+  "schema": "v3.4-independent-audit-contract-v1",
+  "sourceCommit": "9fadcfbc974813d947cd1a4991b407d6d638116e"
+}
