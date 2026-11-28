@@ -28,7 +28,13 @@ Alloy theorem prover. A canonical distance of zero means equality under the
 implemented rewrite theory. Bounded Alloy checks and dataset labels provide
 separate semantic evidence.
 
-### Latest results · v3.3
+### Latest results · v3.4
+
+Fast Rewrite and Certificate-Integrated matched on all **1,894,168 ordered native ranking replays**. They found **5,137** correct student–oracle zeros, retained all 2,228 original Slotted zeros and assigned zero to none of the 42,386 incorrect submissions. Across 181 reference pools, the two paths found 19,271 structural zeros, including all 8,952 original Slotted zeros.
+
+Typed slots finished 530/540 synthetic predicates before the 300-second deadline, compared with 442/540 for untyped slots. On the same 442 successful predicates the ratio of untyped to typed median engine time was 25.57×. The end-to-end ratio was 4.89×. [Full results and evidence](https://github.com/AlexandervonWu/ACGN/blob/v3.4/docs/experimental-results/v3.4/README.md) · [Paper](https://github.com/AlexandervonWu/ACGN/releases/download/v3.4/paper-v3.4.pdf) · [GitHub release](https://github.com/AlexandervonWu/ACGN/releases/tag/v3.4)
+
+### v3.3 full-corpus results
 
 The supervised study covered all 66,080 Alloy4Fun files. Fast Rewrite and
 Certificate-Integrated each recognized **4,499 correct structural zeros**,
