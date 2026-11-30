@@ -36,6 +36,8 @@ jobs:
           "${bootstrap_dir}/elan-init" -y --default-toolchain none --no-modify-path
           printf '%s\n' "${ELAN_HOME}/bin" >> "${GITHUB_PATH}"
           printf 'ELAN_HOME=%s\n' "${ELAN_HOME}" >> "${GITHUB_ENV}"
+      - name: Run the legacy distance parity suite against the measured v42 JAR
+        run: ./scripts/run_distance_parity_tests.sh --measured-v34
       - name: Compile and audit cataloged rewrite obligations
         run: ./scripts/run_rewrite_rule_lean_checks.sh
       - name: Exercise proven rewrite rule scopes and audit compiled Lean dependencies

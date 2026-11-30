@@ -2,6 +2,11 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
+mode=${1---workspace}
+if (( $# > 1 )) || [[ $mode != --workspace && $mode != --measured-v34 ]]; then
+    echo "Usage: $0 [--workspace|--measured-v34]" >&2
+    exit 2
+fi
 BUILD_DIR="$(mktemp -d "${TMPDIR:-/tmp}/acgn-distance-parity.XXXXXX")"
 trap 'rm -rf "$BUILD_DIR"' EXIT
 lean docs/distance-parity-20261107/IncidentLaws.lean
@@ -60,119 +65,152 @@ for contract in DependentChainSequence DependentJoinGuard PhaseA2DependentChains
         "docs/section3-repair-audit/formal/$contract.lean"
 done
 LEAN_PATH="$BUILD_DIR" lean docs/distance-parity-20261107/FastChainGeometry.lean
-mapfile -t sources < <(rg --files src -g '*.java' | sort)
-javac -J-Xmx512m --release 17 -encoding UTF-8 -cp "$ROOT/lib/*" -d "$BUILD_DIR" "${sources[@]}"
-python3 -B scripts/test_native_operation_scan.py --classpath "$BUILD_DIR:$ROOT/lib/*" \
-    --output "$BUILD_DIR/native-operation-cli"
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.RetainedTupleCallReplayTest "$BUILD_DIR/retained-tuple-call"
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.metric.MetricDecisionProgramTest
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.DistanceDerivedTraceTest "$BUILD_DIR/distance-derived-trace"
-local_owner_args=("${ACGN_LOCAL_OWNER_RECEIPTS:-$BUILD_DIR/local-owner-trace}")
-if [[ -n "${ACGN_LOCAL_OWNER_FAMILY:-}" || -n "${ACGN_LOCAL_OWNER_BASELINE:-}" ]]; then
-    : "${ACGN_LOCAL_OWNER_FAMILY:?Both local-owner family and baseline are required}"
-    : "${ACGN_LOCAL_OWNER_BASELINE:?Both local-owner family and baseline are required}"
-    local_owner_args+=(candidate "$ACGN_LOCAL_OWNER_FAMILY" "$ACGN_LOCAL_OWNER_BASELINE")
+
+# Each entry names a test main and, when needed, its receipt directory.
+before_strict=(
+    'RetainedTupleCallReplayTest retained-tuple-call'
+    metric.MetricDecisionProgramTest
+    'DistanceDerivedTraceTest distance-derived-trace'
+    LocalOwnerTraceTest
+    core.RetainedPaidCompletionTest
+    BatchParityGateTest
+    AugmentedPreludeTest
+    theory.FlatOperandExposureTest
+    theory.GuardedJoinRotationTest
+    PartialJoinCompositionTest
+    metric.RepairProjectionPermutationTest
+    metric.MatrixReplayTest
+    metric.TemporalReplayTest
+    metric.PhaseReplayTest
+    NativePhaseReplayTest
+    LocalDomainSingletonTest
+    FastChainGeometryTest
+    P06ShorterReplayTest
+    ProductShorterReplayTest
+    FastProductGeometryTest
+    core.ScopedTemporalShorterReplayTest
+    core.TemporalOccurrenceAccountingTest
+    core.InjectiveVariableFallbackTest
+    core.InjectiveVariableReplayTest
+    PaidDeclarationShorterReplayTest
+    core.FastPaidDeclarationAlignmentTest
+    core.ClosedTemporalPhaseTest
+    DistanceReplayDiagnosticsTest
+    FirstIncidentReplayTest
+    CertifiedSingletonCompositionTest
+    FastResultTypeCostTest
+    FastRewriteParityTest
+    EGraphSaturationTest
+    metric.QuotientRepairDistanceTest
+    CanonicalAlloyPipelineTest
+    MixedPaidDeclarationShorterReplayTest
+    core.FastLocalPaidScopeTest
+    LocalPaidDeclarationShorterReplayTest
+    core.LonePaidDeclarationAlignmentTest
+    LonePaidDeclarationShorterReplayTest
+    core.GroupedPaidDeclarationAlignmentTest
+    GroupedPaidDeclarationShorterReplayTest
+    metric.CertifiedDeclarationOrbitTest
+    DeclarationOrbitSourceTest
+    core.DeclarationOrbitShorterReplayTest
+    core.OnePaidDeclarationAlignmentTest
+    OnePaidDeclarationShorterReplayTest
+    core.BoundVariableCostTest
+    BoundVariableShorterReplayTest
+    core.FastNestedPaidScopeTest
+    NestedPaidDeclarationReplayTest
+    core.ScopedPaidAdmissionTest
+    ScopedPaidAdmissionReplayTest
+    JointDeclarationTieReplayTest
+    UnusedDeclarationCompletionTest
+)
+after_strict=(
+    'NativeOperationComparisonTest native-operation-comparison'
+    'NativeOperationGateTest native-operation-gate'
+    'ScopeBlockTieReplayTest scope-block-tie'
+    core.RetainedExistentialAdmissionTest
+    'RetainedExistentialReplayTest retained-existential'
+    'RetainedPaidCandidateReplayTest retained-paid-candidate'
+    'GroupedPaidOrbitReplayTest grouped-paid-orbit'
+    'SeparatePrefixOrbitReplayTest separate-prefix-orbit'
+    'MixedRetainedAdmissionReplayTest mixed-retained'
+    'CertifiedSetEncounterOrderReplayTest set-encounter'
+    'GuardedJoinOccurrenceReplayTest join-occurrence'
+    'DisjointPaidDeclarationReplayTest disjoint-paid'
+    'EmptyBindingEvidenceReplayTest empty-binding'
+    'GroupedDomainEvidenceReplayTest grouped-domain'
+    'ClosedCallPaidReplayTest closed-call'
+    'RetainedDifferenceDomainReplayTest retained-domain'
+    'GroupedRetainedScopeReplayTest grouped-retained'
+    'BoundCallPaidReplayTest bound-call'
+    'ImportedBoundCallPaidReplayTest imported-bound-call'
+    'EmptyCallArgumentPaidReplayTest empty-call-argument'
+    'GroupedOnePaidReplayTest grouped-one'
+    'GuardedJoinErasureReplayTest join-erasure'
+)
+
+classes="$BUILD_DIR/classes"
+mkdir "$classes"
+if [[ $mode == --measured-v34 ]]; then
+    runtime=$("$ROOT/scripts/prepare_v34_runtime.sh")
+    jar="$runtime/acgn-experiments.jar"
+    runtime_cp="$jar:$runtime/source/lib/*"
+    sources=()
+    for entry in "${before_strict[@]}" "${after_strict[@]}"; do
+        name=${entry%% *}
+        source_path="src/is/fivefivefive/CanDis/${name//.//}.java"
+        case "$name" in
+            # The workspace self-tests also require the later projection snapshot
+            # and typed owner-partition contracts. Test each engine's own contract.
+            CanonicalAlloyPipelineTest|metric.QuotientRepairDistanceTest)
+                sources+=("$runtime/source/$source_path") ;;
+            *) sources+=("$ROOT/$source_path") ;;
+        esac
+    done
+    # Compile only the named test drivers. All engine classes come from the release.
+    javac -J-Xmx512m --release 17 -encoding UTF-8 -proc:none -sourcepath '' \
+        -cp "$runtime_cp" -d "$classes" "${sources[@]}"
+    test_cp="$classes:$runtime_cp"
+    echo "Testing measured v42 JAR $(sha256sum < "$jar" | cut -d' ' -f1)"
+else
+    mapfile -t sources < <(find src -type f -name '*.java' | sort)
+    javac -J-Xmx512m --release 17 -encoding UTF-8 -cp "$ROOT/lib/*" -d "$classes" "${sources[@]}"
+    runtime_cp="$classes:$ROOT/lib/*"
+    test_cp="$runtime_cp"
+    echo "Testing workspace build $(git rev-parse --short HEAD)"
 fi
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.LocalOwnerTraceTest "${local_owner_args[@]}"
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.core.RetainedPaidCompletionTest
-for test in BatchParityGateTest AugmentedPreludeTest theory.FlatOperandExposureTest theory.GuardedJoinRotationTest PartialJoinCompositionTest metric.RepairProjectionPermutationTest metric.MatrixReplayTest metric.TemporalReplayTest metric.PhaseReplayTest NativePhaseReplayTest LocalDomainSingletonTest FastChainGeometryTest P06ShorterReplayTest ProductShorterReplayTest FastProductGeometryTest core.ScopedTemporalShorterReplayTest core.TemporalOccurrenceAccountingTest core.InjectiveVariableFallbackTest core.InjectiveVariableReplayTest PaidDeclarationShorterReplayTest core.FastPaidDeclarationAlignmentTest core.ClosedTemporalPhaseTest DistanceReplayDiagnosticsTest FirstIncidentReplayTest CertifiedSingletonCompositionTest FastResultTypeCostTest FastRewriteParityTest EGraphSaturationTest metric.QuotientRepairDistanceTest CanonicalAlloyPipelineTest; do
-    java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-        -cp "$BUILD_DIR:$ROOT/lib/*" "is.fivefivefive.CanDis.$test"
-done
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.MixedPaidDeclarationShorterReplayTest
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.core.FastLocalPaidScopeTest
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.LocalPaidDeclarationShorterReplayTest
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.core.LonePaidDeclarationAlignmentTest
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.LonePaidDeclarationShorterReplayTest
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.core.GroupedPaidDeclarationAlignmentTest
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.GroupedPaidDeclarationShorterReplayTest
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.metric.CertifiedDeclarationOrbitTest
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.DeclarationOrbitSourceTest
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.core.DeclarationOrbitShorterReplayTest
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.core.OnePaidDeclarationAlignmentTest
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.OnePaidDeclarationShorterReplayTest
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.core.BoundVariableCostTest
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.BoundVariableShorterReplayTest
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.core.FastNestedPaidScopeTest
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.NestedPaidDeclarationReplayTest
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.core.ScopedPaidAdmissionTest
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.ScopedPaidAdmissionReplayTest
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.JointDeclarationTieReplayTest
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.UnusedDeclarationCompletionTest
-python3 -B scripts/test_batch_parity_stop.py --classpath "$BUILD_DIR:$ROOT/lib/*" \
+
+run_tests() {
+    local entry name receipt
+    local -a args
+    for entry in "$@"; do
+        read -r name receipt <<< "$entry"
+        args=()
+        if [[ $name == LocalOwnerTraceTest ]]; then
+            args+=("${ACGN_LOCAL_OWNER_RECEIPTS:-$BUILD_DIR/local-owner-trace}")
+            if [[ -n ${ACGN_LOCAL_OWNER_FAMILY:-} || -n ${ACGN_LOCAL_OWNER_BASELINE:-} ]]; then
+                : "${ACGN_LOCAL_OWNER_FAMILY:?Both local-owner family and baseline are required}"
+                : "${ACGN_LOCAL_OWNER_BASELINE:?Both local-owner family and baseline are required}"
+                args+=(candidate "$ACGN_LOCAL_OWNER_FAMILY" "$ACGN_LOCAL_OWNER_BASELINE")
+            fi
+        elif [[ -n $receipt ]]; then
+            args+=("$BUILD_DIR/$receipt")
+        fi
+        echo "Running $name"
+        java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
+            -cp "$test_cp" "is.fivefivefive.CanDis.$name" "${args[@]}"
+    done
+}
+
+python3 -B scripts/test_native_operation_scan.py --classpath "$runtime_cp" \
+    --output "$BUILD_DIR/native-operation-cli"
+run_tests "${before_strict[@]}"
+python3 -B scripts/test_batch_parity_stop.py --classpath "$runtime_cp" \
     --output "$BUILD_DIR/parity-stop-cli"
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.NativeOperationComparisonTest "$BUILD_DIR/native-operation-comparison"
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.NativeOperationGateTest "$BUILD_DIR/native-operation-gate"
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.ScopeBlockTieReplayTest "$BUILD_DIR/scope-block-tie"
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.core.RetainedExistentialAdmissionTest
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.RetainedExistentialReplayTest "$BUILD_DIR/retained-existential"
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.RetainedPaidCandidateReplayTest "$BUILD_DIR/retained-paid-candidate"
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.GroupedPaidOrbitReplayTest "$BUILD_DIR/grouped-paid-orbit"
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.SeparatePrefixOrbitReplayTest "$BUILD_DIR/separate-prefix-orbit"
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.MixedRetainedAdmissionReplayTest "$BUILD_DIR/mixed-retained"
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.CertifiedSetEncounterOrderReplayTest "$BUILD_DIR/set-encounter"
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.GuardedJoinOccurrenceReplayTest "$BUILD_DIR/join-occurrence"
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.DisjointPaidDeclarationReplayTest "$BUILD_DIR/disjoint-paid"
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.EmptyBindingEvidenceReplayTest "$BUILD_DIR/empty-binding"
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.GroupedDomainEvidenceReplayTest "$BUILD_DIR/grouped-domain"
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.ClosedCallPaidReplayTest "$BUILD_DIR/closed-call"
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.RetainedDifferenceDomainReplayTest "$BUILD_DIR/retained-domain"
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.GroupedRetainedScopeReplayTest "$BUILD_DIR/grouped-retained"
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.BoundCallPaidReplayTest "$BUILD_DIR/bound-call"
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.ImportedBoundCallPaidReplayTest "$BUILD_DIR/imported-bound-call"
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.EmptyCallArgumentPaidReplayTest "$BUILD_DIR/empty-call-argument"
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.GroupedOnePaidReplayTest "$BUILD_DIR/grouped-one"
-java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
-    -cp "$BUILD_DIR:$ROOT/lib/*" is.fivefivefive.CanDis.GuardedJoinErasureReplayTest "$BUILD_DIR/join-erasure"
-python3 -B scripts/test_diagnostic_parity_scan.py --classpath "$BUILD_DIR:$ROOT/lib/*" \
+run_tests "${after_strict[@]}"
+python3 -B scripts/test_diagnostic_parity_scan.py --classpath "$runtime_cp" \
     --output "$BUILD_DIR/diagnostic-stop-cli"
-python3 -B scripts/test_distance_replay_diagnostics.py --classpath "$BUILD_DIR:$ROOT/lib/*" \
+python3 -B scripts/test_distance_replay_diagnostics.py --classpath "$runtime_cp" \
     --output "$BUILD_DIR/replay-cli"
 python3 -B -m unittest discover -s scripts -p test_classify_distance_mismatches.py
 python3 -B -m unittest discover -s scripts -p test_v3_release_gates.py

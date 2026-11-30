@@ -175,6 +175,10 @@ Note that omitting `--diagnostic-operations` invokes the strict CLI mode, which 
 test_dir=$(mktemp -d)
 python3 -B scripts/test_serial_v34.py "$test_dir/run"
 
+# Run the legacy distance parity suite against the checksum-verified v3.4 engine.
+# Omit the flag to run the same fixtures against a fresh workspace build.
+./scripts/run_distance_parity_tests.sh --measured-v34
+
 # Verify README measured results against pinned v3.4 headlines.json
 python3 scripts/render_v34_headlines.py
 

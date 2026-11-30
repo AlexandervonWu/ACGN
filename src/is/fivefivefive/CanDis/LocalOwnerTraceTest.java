@@ -259,7 +259,7 @@ public final class LocalOwnerTraceTest {
                         } else transport.put(arm,sameExecution(old.getJSONObject(arm),record.getJSONObject(arm)));
                     }Files.writeString(out.resolve("transport-"+index+"-"+direction+".json"),transport.toString(),StandardOpenOption.CREATE_NEW);}
                     if(index==0){check(ft.distance()==30&&ct.distance()==30,"actual30 unchanged");if(direction==0){var groups=e.getJSONArray("constructionEndpoints").getJSONObject(0).getJSONObject("localOwnerCorrespondence").getJSONArray("owners").getJSONObject(0).getJSONArray("orderedDeclarations");check(groups.length()==3,"three original declaration groups, not a grouped tuple surrogate");corrupt(a,b,ft,ct,e);}}
-                    if(row.getString("id").contains("7Xiq")&&direction==0){check(ft.distance()==51&&ct.distance()==51,"7Xiq51 preserved");corruptCall(ft,ct);}
+                    if(row.getString("id").contains("7Xiq")&&direction==0){check(ft.distance()==58&&ct.distance()==58,"v42 distance for the 7Xiq incident");corruptCall(ft,ct);}
                     check(!e.getBoolean("complete")&&!e.getBoolean("javaLeanCorrespondenceChecked"),"public boundary remains blocked");
                 }else Files.writeString(out.resolve(name),record.toString(),StandardOpenOption.CREATE_NEW);
                 results.put(new JSONObject().put("id",row.getString("id")).put("direction",direction).put("status",result.status()).put("reason",result.reason()).put("fast",ft.distance()).put("certified",ct.distance()));

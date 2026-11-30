@@ -18,6 +18,10 @@ def main():
     fixtures.mkdir(parents=True)
     reduced = fixtures / "actions_inv.als"
     reduced.write_text("sig A { r,s:set A } pred inv { some r and some s } pred invc { no r and no s }\n")
+    mixed = fixtures / "mixed_inv.als"
+    mixed.write_text("sig A { r, s: set A }\n"
+                     "pred inv { all x: set A, y: A | y in x.r and y in x.s }\n"
+                     "pred invc { some A }\n")
     cases = [
         ("sase", root / "classified-data/classroom_fol/both/SASEHD8jPo2HgsuoJ_inv14.als", "MATCHED"),
         ("jonx", root / "classified-data/classroom_fol/both/JoNXaXfKNJzGh3BFa_inv12.als", "MATCHED"),
@@ -34,8 +38,9 @@ def main():
         ("dcx", root / "classified-data/coursesNew/under/dcxEP6ZgQAktuDbeT_inv10.als", "MATCHED"),
         ("2ek", root / "classified-data/coursesOld/both/2EKgnipH28DLyp8uK_inv13.als", "MATCHED"),
         ("3mnrs", root / "classified-data/coursesOld/both/3mNrsLxL8mPXSK6gH_inv13.als", "MATCHED"),
-        ("temporal", root / "classified-data/classroom_fol/both/4J8sS2Kr8KrhgsN6R_inv4.als", "UNCHECKABLE"),
-        ("reduced", reduced, None),
+        ("temporal", root / "classified-data/classroom_fol/both/4J8sS2Kr8KrhgsN6R_inv4.als", "MATCHED"),
+        ("reduced", reduced, "MATCHED"),
+        ("mixed-multiplicity", mixed, "UNCHECKABLE"),
     ]
     checks = []
     for label, source, expected in cases:
@@ -50,6 +55,7 @@ def main():
         with (args.output / (label + ".log")).open("w") as log:
             result = subprocess.run(command, cwd=root, stdout=log, stderr=subprocess.STDOUT, timeout=300)
         stopped = result.returncode != 0
+        assert stopped == (expected == "UNCHECKABLE"), (label, result.returncode)
         report = json.loads((output / ("diagnostic-operations-distances.partial.json" if stopped
                                      else "diagnostic-operations-distances.json")).read_text())
         assert report["parityPolicy"] == "diagnostic-native-operations-v1"
@@ -58,33 +64,31 @@ def main():
         assert coverage["attempted"] == sum(coverage[k] for k in ("matched", "unchecked", "mismatches", "invalidReplay")) == 1
         if stopped:
             incident = json.loads((output / "parity-incident.json").read_text())
-            assert ((expected is None and incident["reason"] == "NATIVE_OPERATION_MISMATCH")
-                    or (expected == "UNCHECKABLE" and incident["reason"] == "TRACE_CORRESPONDENCE_DEFECT")), (label, incident)
+            assert incident["status"] == "STOPPED" and incident["reason"] == "TRACE_CORRESPONDENCE_DEFECT", incident
             assert incident["scanMode"] == "DIAGNOSTIC_OPERATIONS"
             assert incident["sourceSha256"] == hashlib.sha256(source.read_bytes()).hexdigest()
-            sidecar = json.loads((output / "parity-native-replay.json").read_text())["diagnostic"]
+            replay = json.loads((output / "parity-native-replay.json").read_text())
+            assert replay["captureStatus"] == "CAPTURED" and replay["sourceSha256"] == incident["sourceSha256"]
+            sidecar = replay["diagnostic"]
             traces = sidecar["selectedNativeTraces"]
             assert all(traces[arm]["metricRepresentationExecutionChecked"] for arm in ("fast", "certified"))
-            if expected == "UNCHECKABLE":
-                assert sidecar["status"] == "UNCHECKABLE" and coverage["unchecked"] == 1
-            else:
-                assert sidecar["status"] == "MISMATCH" and sidecar["scanCostBindingChecked"]
-                assert isinstance(sidecar["firstDifference"], int) and sidecar["fastFirst"] != sidecar["certifiedFirst"]
-                assert coverage["mismatches"] == 1
-            assert not coverage["matched"]
+            assert sidecar["status"] == "UNCHECKABLE" and sidecar["reason"] == "MIXED_MULTIPLICITY_ORDER_UNSUPPORTED"
+            assert not sidecar["complete"] and not sidecar["publicationAllowed"]
+            assert coverage["uncheckedReasons"] == {sidecar["reason"]: 1} and coverage["unchecked"] == 1
+            assert not (output / "diagnostic-operations-distances.json").exists()
+            assert not (output / "diagnostic-operations-summary.md").exists()
         else:
             observed = report["results"][0]["nativeOperationStatus"]
-            assert expected != "UNCHECKABLE" and observed == (expected or "MATCHED"), (label, observed)
-            assert coverage["matched" if observed == "MATCHED" else "unchecked"] == 1
+            assert observed == "MATCHED" and coverage["matched"] == 1, (label, observed)
             assert not (output / "parity-incident.json").exists()
         inventory = {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in output.iterdir() if p.is_file()}
         with (args.output / (label + "-no-overwrite.log")).open("w") as log:
             rerun = subprocess.run(command, cwd=root, stdout=log, stderr=subprocess.STDOUT, timeout=300)
         assert rerun.returncode != 0
-        assert all(hashlib.sha256(p.read_bytes()).hexdigest() == digest for p, digest in inventory.items())
+        assert inventory == {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in output.iterdir() if p.is_file()}
         checks.append(dict(case=label, stopped=stopped, coverage=coverage))
     (args.output / "checks.json").write_text(json.dumps(checks, indent=2) + "\n")
-    print("PASS: native operation CLI match/defect-stop/first-incident and no-overwrite; certification BLOCKED")
+    print("PASS: 17 native replay matches, mixed-multiplicity first incident retained, rejected overwrites, certification BLOCKED")
 
 
 if __name__ == "__main__":

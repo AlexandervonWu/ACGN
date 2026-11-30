@@ -94,7 +94,7 @@ public final class NativeOperationComparisonTest {
                 && groupedResult.evidence().getBoolean("sourceCertificatesChecked")
                 && groupedResult.evidence().getJSONArray("fastActions").similar(groupedResult.evidence().getJSONArray("certifiedActions")),
                 "retained grouped owner uses its actual selected representative: "+groupedResult.evidence());
-        var multiplicity=pair("sig A { r:set A } pred inv { all x:set A, y:A | y in x.r } pred invc { some A }","inv","invc");
+        var multiplicity=pair("sig A { r,s:set A } pred inv { all x:set A, y:A | y in x.r and y in x.s } pred invc { some A }","inv","invc");
         var mixedPrefix=multiplicity.left.normalizedForms().get(0).getMatrixQuantiVars();
         check(mixedPrefix.size()==2 && mixedPrefix.get(0).getQuantifier()==mixedPrefix.get(1).getQuantifier()
                 && mixedPrefix.get(0).getCardinality()!=mixedPrefix.get(1).getCardinality(),"negative fixture actually retains mixed-multiplicity prefix run");

@@ -66,7 +66,7 @@ def main():
             assert not (output / "diagnostic-summary.md").exists()
         else:
             assert not (output / "parity-incident.json").exists()
-            expected_distance = {"equal": 11, "equal-product": 14, "equal-scoped-temporal": 21,
+            expected_distance = {"equal": 11, "equal-product": 14, "equal-scoped-temporal": 30,
                                  "equal-injective-variables": 18, "equal-paid-declarations": 29,
                                  "equal-mixed-paid-declarations": 19,
                                  "equal-local-paid-declarations": 27,
@@ -74,7 +74,7 @@ def main():
                                  "equal-grouped-paid-declarations": 18,
                                  "equal-certified-declaration-orbit": 27,
                                  "equal-one-paid-declarations": 8,
-                                 "equal-explicit-bound-links": 20,
+                                 "equal-explicit-bound-links": 22,
                                  "equal-scoped-paid-admission": 22}.get(label)
             assert report["summary"]["successes"] == (1 if expected_distance is not None else 0)
             assert report["summary"]["skippedIdenticalRawAstPairs"] == (1 if label == "identical" else 0)

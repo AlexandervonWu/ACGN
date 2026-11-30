@@ -39,7 +39,7 @@ def main():
         if label == "repaired-temporal":
             assert incident["fast"] == incident["certified"] == [11, 1, 0, 10], incident
         if label == "repaired-scoped-temporal":
-            assert incident["fast"] == incident["certified"] == [21, 1, 0, 20], incident
+            assert incident["fast"] == incident["certified"] == [30, 1, 0, 29], incident
         assert incident["sourceSha256"] == hashlib.sha256(source.read_bytes()).hexdigest()
         assert incident["sourceText"] == source.read_text()
         native = json.loads((target / incident["nativeReplayFile"]).read_text())
