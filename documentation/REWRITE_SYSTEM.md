@@ -20,11 +20,12 @@ pair of semantically equivalent Alloy predicates rewrites to distance zero.
 
 ## Frozen bootstrap and adaptive misses
 
-The rules in this document now form immutable bootstrap theory `R0` for the
-adaptive equivalence layer. Do not extend this inventory when a later corpus
-pair is semantically equivalent but remains at positive repair distance.
-Instead, submit that pair to the optional in-flight augmenter described in
-[`docs/adaptive-equivalence-augmentation.md`](../docs/adaptive-equivalence-augmentation.md).
+For each build, `BootstrapTheoryR0.current()` identifies the adaptive
+equivalence layer's starting theory by hashing its producer, Alloy and
+parser runtime images together with its theory and toolchain identifiers.
+An adaptive run keeps that identity fixed. A semantically equivalent corpus
+pair with positive repair distance can be submitted to the optional augmenter.
+[Adaptive equivalence augmentation](../docs/adaptive-equivalence-augmentation.md)
 It records exact local evidence, proposes guarded anti-unified schemas from at
 least two witnesses, requires independent Alloy and Lean validation, and keeps
 equality admission separate from rewrite orientation. The default canonical
@@ -78,9 +79,12 @@ following sequence:
     scope.
 15. After the full temporal tree is normalized, discard unreachable e-classes.
 
-Quantifiers never move across a temporal boundary. A descendant phase may refer
-to an ancestor slot, but binding ownership remains in the phase where the
-binder was introduced.
+Prenexing works within a temporal phase. Before alpha-renaming, the source
+rule `R0-BIND-003` can rewrite `all x: S | always P[x]` to
+`always (all x: S | P[x])` when the parser identifies `S` as a static
+signature, each binding has multiplicity `one`, and the `always` phase is
+unshared. A descendant phase can also refer to an ancestor's slot.
+[Proven rewrite rules](../docs/proven-rewrite-rules.md)
 
 ## Structural Rewrites
 
@@ -268,7 +272,8 @@ Operators are assigned one of three algebraic representations:
 | formula `and`, formula `or` | ACI | `SET` |
 | relational union `+`, intersection `&` | ACI | `SET` |
 | integer addition, multiplication | AC | `BAG` |
-| relational join `.`, product `->` | A | `SEQUENCE` |
+| relational join `.` | A when the typed JOIN guard holds | `SEQUENCE` |
+| plain relational product `->` | A | `SEQUENCE` |
 | equality and inequality | C only | fixed arity |
 | all other operators | none unless listed | fixed/structural arity |
 
@@ -286,8 +291,12 @@ Examples:
 (A and B) and A       -> SET[AND]{A, B}
 (R + S) + R           -> SET[PLUS]{R, S}
 (i + j) + i           -> BAG[IPLUS]{i x 2, j}
-(A.B).C               -> SEQUENCE[JOIN]{A, B, C}
+(A.B).C               -> SEQUENCE[JOIN]{A, B, C}   when the JOIN guard holds
 ```
+
+The typed JOIN guard checks the retained arity of each interior operand in the
+chain. It must be at least two. An interior unary relation preserves the source
+association. [Typed JOIN theory](../src/is/fivefivefive/CanDis/theory/DependentChainTheory.java)
 
 A BAG records repeated child e-class invocations and exposes their
 cardinalities. It must not collapse duplicates merely because their e-class IDs
@@ -318,13 +327,20 @@ Complement detection also recognizes atomic duals such as `x in S` versus
 ### Relational identities
 
 ```text
-x in none            -> false
+x in none            -> false   when x is proved nonempty
+x not in none        -> true    when x is proved nonempty
+none in none         -> true
+none not in none     -> false
 x in univ            -> true
 R + none             -> R
 R & none             -> none
 R + R                -> R
 R & R                -> R
 ```
+
+Bindings with multiplicity `set` or `lone` can be empty. A binding with
+multiplicity `one` or `some` supplies the nonemptiness evidence for the first
+two rules. [Source-rule regression cases](../src/is/fivefivefive/CanDis/AlloySourceRuleRegressionTest.java)
 
 The last two rules follow from the ACI/SET representation. They do not apply to
 AC/BAG arithmetic operators.
@@ -477,7 +493,7 @@ After normalization of a well-formed predicate:
 - lifted formula declarations are represented by flat `QuantiVar` lists;
 - `SUM` and `COMPREHENSION` declarations remain local;
 - every retained matrix negation is above an irreducible or unsupported atom;
-- no quantifier crosses a temporal phase;
+- prenexing preserves phase boundaries after the guarded `R0-BIND-003` rewrite;
 - source names do not affect alpha-equivalence;
 - separate `disj` declarations have separate classes;
 - SET children are unique, BAG multiplicity is retained, and SEQUENCE order is
@@ -518,11 +534,11 @@ core equivalence vocabulary.
 
 ## Catalog Reference Connectivity
 
-The immutable `R0` rewrite inventory is governed directly by
-[`rewrite-rule-traceability.tsv`](../docs/section3-repair-audit/rewrite-rule-traceability.tsv).
-It contains 61 catalog rows: all 24 names exported by the shared ablation
-rewrite system and 37 production-only binder, alpha, and relational rows. Each
-row names at least one Lean theorem or lemma declaration, one or more Java
+The source catalog records 65 rows, including all 24 names exported by the
+shared ablation rewrite system and 41 production-only rules.
+[Rewrite rule catalog](../docs/section3-repair-audit/rewrite-rule-traceability.tsv)
+
+Each row names at least one Lean theorem or lemma declaration, one or more Java
 methods, and at least one source-level regression entry point. Those references
 are catalog metadata; they are not an exhaustive inventory of every executable
 rewrite method or branch.

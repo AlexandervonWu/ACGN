@@ -1,6 +1,8 @@
 # Experiment diary
 
-This archive preserves the default branch’s November 28, 2026 README, including its release notes, experiment results, build instructions, and assurance history. The historical commands and measurements below refer to the revisions described there. Use the [current README](../README.md) for the supported run command.
+For the current measurements, read the [published v3.4 results](https://github.com/AlexandervonWu/ACGN/blob/9551f35d0f011ef1ac2c6382eaf32574d1322ff8/docs/experimental-results/v3.4/README.md). For the supported run command, see the [repository guide](../README.md#run-the-experiments).
+
+This archive preserves the default branch’s November 28, 2026 README, including its release notes, experiment results, build instructions, and assurance history. The historical commands and measurements below refer to the revisions described there.
 
 The v3.4 release README also records the exhaustive native replay and changes to the command-scoped rewrite rules. [Original default-branch README](https://github.com/AlexandervonWu/ACGN/blob/aa1be1ed3496c40ce40c051b3287b7f8aaeb4c25/README.md) · [Original v3.4 README](https://github.com/AlexandervonWu/ACGN/blob/9551f35d0f011ef1ac2c6382eaf32574d1322ff8/README.md)
 

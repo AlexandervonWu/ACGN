@@ -1,52 +1,23 @@
-# Documentation Map
+# CanDis documentation
 
-Start with the current architecture and measured results; historical development
-notes are supporting evidence, not additional installation steps.
+The repository guide explains how to run the experiments, summarizes the v3.4 results, and credits the dataset authors. [Run the experiments](../README.md#run-the-experiments) · [Measured results](../README.md#measured-results) · [Dataset and attribution](../README.md#dataset-and-attribution)
 
-## Current Artifact
+## v3.4 evidence
 
-- [Repository guide](../README.md): installation, experiments and published results.
-- [CanDis reference](../documentation/README.md): representation and runner APIs.
-- [Rewrite system](../documentation/REWRITE_SYSTEM.md): rules and side conditions.
-- [Three-layer architecture](three-layer-canonical-repair-architecture.md).
-- [Fast/certificate equality disagreements](fast-rewrite-certificate-equality-disagreements.md).
-- [Certificate verifier](../certificate-verifier/README.md).
+The five-stage study used source revision `9fadcfbc`. Its release report connects the student–oracle comparisons, repair rankings, ablation, capability tests, and slot-typing measurements to the underlying data. [Measured source](https://github.com/AlexandervonWu/ACGN/tree/9fadcfbc974813d947cd1a4991b407d6d638116e) · [Full report](https://github.com/AlexandervonWu/ACGN/blob/9551f35d0f011ef1ac2c6382eaf32574d1322ff8/docs/experimental-results/v3.4/README.md) · [Machine-readable results](https://github.com/AlexandervonWu/ACGN/blob/9551f35d0f011ef1ac2c6382eaf32574d1322ff8/docs/experimental-results/v3.4/headlines.json)
 
-## Experimental Evidence
+## Implementation
 
-- [Latest final results: November 16, 2026](https://github.com/AlexandervonWu/ACGN/blob/v3/docs/experimental-results/2026-11-16/README.md).
-- [v3 research summary and assurance boundary](https://github.com/AlexandervonWu/ACGN/blob/v3/docs/release-v3.md).
-- [Structured headline data](https://github.com/AlexandervonWu/ACGN/blob/v3/docs/experimental-results/2026-11-16/headlines.json).
-- [v3 release and downloadable research data](https://github.com/AlexandervonWu/ACGN/releases/tag/v3).
+- [CanDis representations, Java APIs, and experiment runners](../documentation/README.md)
+- [Rewrite rules and their side conditions](../documentation/REWRITE_SYSTEM.md)
+- [Three-layer canonical repair architecture](three-layer-canonical-repair-architecture.md)
+- [Certificate verifier](../certificate-verifier/README.md)
 
-These links identify the frozen v3 experiment. Earlier reports below retain
-their own source and run identities and are not the latest headline results.
+## Historical results and design records
 
-### Earlier Experiments
+The [experiment diary](experiment-diary.md) preserves the earlier release notes, measurements, and assurance history. The reports below identify the source and run used for each study.
 
-- [Paired-oracle results](../distance_results/summary.md).
-- [Nearest-correct-pool results](../alloy4fun-augmented/summary.md).
-- [Ablation results](../egraph_ablation/summary.md).
-- [Capability results](../capability_benchmark/REPORT.md).
-- [Slot-typing controlled ablation](slot-typing-ablation/README.md).
-- [Repair-learning findings](repair-search/MULTISTEP-ITERATION-ANALYSIS.md).
-
-## Historical Material
-
-`theory-phase-*`, `obligation-repair/`, `java-lean-refinement/`,
-`section3-repair-audit/`, release notes and learning-study directories record
-earlier design decisions, failures and bounded checks. Their manifests and
-source snapshots identify the version to which each claim applies. A historical
-PASS is not a claim about today's source tree.
-
-Do not delete a historical file merely because a later report supersedes it:
-proof manifests and published hashes may still refer to it. Untracked source,
-Lean proofs and unique experiment evidence are not disposable intermediates.
-Python caches and empty build directories may be removed; tracked verifier
-artifacts referenced by archived input manifests are retained.
-
-The 2026-11-06 cleanup was deliberately limited to cache/empty-directory
-hygiene and new ignore rules. No large reclaimable untracked intermediate was
-established in this pass; unique in-progress learning work and hash-bound
-historical evidence were preserved. This index reduces navigation overhead
-without silently invalidating archived reproductions.
+- November 2026 v3 study. [Full report](experimental-results/2026-11-16/README.md) · [Headline data](experimental-results/2026-11-16/headlines.json) · [Release summary and assurance scope](release-v3.md) · [Release assets](https://github.com/AlexandervonWu/ACGN/releases/tag/v3)
+- Earlier corpus and benchmark reports. [Paired student–oracle comparisons](../distance_results/summary.md) · [Nearest correct references](../alloy4fun-augmented/summary.md) · [Ablation](../egraph_ablation/summary.md) · [Controlled capabilities](../capability_benchmark/REPORT.md)
+- Other studies. [Slot-typing ablation](slot-typing-ablation/README.md) · [Repair-learning findings](repair-search/MULTISTEP-ITERATION-ANALYSIS.md)
+- Design and verification records. [Historical Fast Rewrite and Certificate-Integrated disagreements](fast-rewrite-certificate-equality-disagreements.md) · [Section 3 assurance audit](section3-repair-audit/README.md) · [Java–Lean refinement](java-lean-refinement/README.md) · [Bounded obligation repairs](obligation-repair/README.md)
