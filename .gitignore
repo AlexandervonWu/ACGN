@@ -3,11 +3,12 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+*.class
+*.jar
 *.olean
 *.ilean
 /build/
-/certificate-verifier/build/classes/
-/certificate-verifier/build/test-classes/
+/certificate-verifier/build/
 node_modules/
 /frontend/dist/
 .lake/

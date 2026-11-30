@@ -2,6 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+python3 "$ROOT/scripts/restore_java_artifacts.py"
 BUILD_DIR=""
 if [[ -n "${ACGN_EXPERIMENT_JAR:-}" ]]; then
   [[ -f "$ACGN_EXPERIMENT_JAR" ]] \

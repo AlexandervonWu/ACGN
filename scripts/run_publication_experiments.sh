@@ -55,6 +55,7 @@ if [[ -n "$(git -C "$ROOT" status --porcelain --untracked-files=all)" ]]; then
   exit 1
 fi
 
+python3 "$ROOT/scripts/restore_java_artifacts.py"
 mkdir -p "$RUN_ROOT/build/classes"
 JAR="$RUN_ROOT/build/acgn-experiments.jar"
 MANIFEST="$RUN_ROOT/run-manifest.json"

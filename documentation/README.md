@@ -448,8 +448,9 @@ preserved.
 
 ## Building And Testing
 
-The repository currently uses direct `javac` commands and the JARs in `lib/`.
-Java 17 is the tested runtime.
+Workspace builds use JDK 17. Before invoking `javac` directly, restore the
+eight checksum-pinned dependencies into `lib/` with
+`python3 scripts/restore_java_artifacts.py`. [Dependency details](../lib/README.md)
 
 The two largest publication JSON files use Git LFS. After cloning, run:
 
@@ -509,7 +510,12 @@ core JAR.
 ./scripts/run_experiments_serial.sh
 ```
 
-This launcher runs `CanonicalBatchTest`, `Alloy4FunAugmenter`, the seven-arm
+By default the launcher downloads and verifies the measured v3.4 JAR and
+uses the source and libraries from its recorded revision. Set
+`ACGN_PIPELINE=workspace` to compile this checkout. Use `ACGN_RUN_ROOT`
+to choose a fresh output directory.
+
+The launcher runs `CanonicalBatchTest`, `Alloy4FunAugmenter`, the seven-arm
 ablation, and the capability benchmark one after another. After each stage it
 checks the expected machine-readable artifacts and verifies that the Markdown
 summary contains both the Fast Rewrite IR and Certificate-Integrated IR. The
@@ -517,7 +523,8 @@ final `experiment_results_summary.md` indexes all four detailed summaries and
 their primary data files. It is written only after every stage and dual-path
 validation succeeds.
 
-Set `LIMIT=N` for a natural-corpus smoke run, `REWARD_POOL=N` to enable rewards,
+Set `LIMIT=N` to bound the natural corpus, `CAPABILITY_TARGET=N` to bound
+generated cases per family, `REWARD_POOL=N` to change the default pool of 100,
 or override `DATASET`, the four output-directory variables, `THREADS`,
 `MAX_HEAP`, `CAPABILITY_TARGET`, `SEED`, and `SERIAL_SUMMARY`. The compatibility
 field mapping is recorded in runner JSON: `canonical*` is Certificate-Integrated

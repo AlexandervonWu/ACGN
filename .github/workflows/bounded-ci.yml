@@ -17,6 +17,8 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+      - name: Restore checksum-pinned Java inputs for the isolated builds
+        run: python3 scripts/restore_java_artifacts.py --verifier-build
       - name: Install pinned Lean toolchain manager
         env:
           ELAN_HOME: ${{ runner.temp }}/acgn-elan
@@ -66,6 +68,8 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+      - name: Restore checksum-pinned Java inputs for the isolated builds
+        run: python3 scripts/restore_java_artifacts.py --verifier-build
       - name: Install pinned Lean toolchain manager
         env:
           ELAN_HOME: ${{ runner.temp }}/acgn-elan
@@ -108,6 +112,8 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+      - name: Restore checksum-pinned Java inputs for the isolated builds
+        run: python3 scripts/restore_java_artifacts.py --verifier-build
       - name: Install pinned Lean toolchain manager
         env:
           ELAN_HOME: ${{ runner.temp }}/acgn-elan
@@ -169,6 +175,8 @@ jobs:
           java-version: "17"
       - name: Validate publication identity and report drift gates
         run: ./scripts/run_publication_manifest_tests.sh
+      - name: Verify the default v3.4 serial pipeline and native ranking witness
+        run: python3 -B scripts/test_serial_v34.py "$RUNNER_TEMP/candis-v34-test"
       - name: Validate shell and Python entry points
         run: |
           bash -n scripts/run_publication_experiments.sh

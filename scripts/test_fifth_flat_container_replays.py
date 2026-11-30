@@ -169,10 +169,12 @@ def live(output):
     output = output.resolve()
     if output.exists() or not output.is_relative_to(Path("/tmp")):
         raise ValueError("live output must be a NEW directory under /tmp")
+    subprocess.run([sys.executable, ROOT / "scripts/restore_java_artifacts.py"], check=True)
     output.mkdir(parents=True)
     tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
+    libraries = {f"lib/{name}" for name in json.loads((ROOT / "lib/dependencies.json").read_text())}
     paths = sorted(set(p for p in tracked if p and (p.startswith(("src/", "certificate-verifier/src/", "lib/", "scripts/"))
-                   or p == "lean-toolchain")) | set(OWNED) | set(REJECTION_HELPERS))
+                   or p == "lean-toolchain")) | libraries | set(OWNED) | set(REJECTION_HELPERS))
     files = [{"path": p, "sha256": digest(ROOT/p)} for p in paths]
     manifest = json.dumps({"files": files}, sort_keys=True, separators=(",", ":"))
     root_hash = hashlib.sha256(manifest.encode()).hexdigest()

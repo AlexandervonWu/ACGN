@@ -2,6 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+python3 "$ROOT/scripts/restore_java_artifacts.py"
 work="$(mktemp -d "${TMPDIR:-/tmp}/acgn-bounded-java-tests.XXXXXX")"
 trap 'rm -rf "$work"' EXIT
 classes="$work/classes"

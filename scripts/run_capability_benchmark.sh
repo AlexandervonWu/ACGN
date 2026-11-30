@@ -27,6 +27,7 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
+python3 "$ROOT/scripts/restore_java_artifacts.py"
 mkdir -p "$OUTPUT"
 if [[ -n "${ACGN_EXPERIMENT_JAR:-}" ]]; then
   [[ -f "$ACGN_EXPERIMENT_JAR" ]] \
