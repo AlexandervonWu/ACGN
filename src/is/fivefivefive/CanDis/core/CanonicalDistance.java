@@ -25,7 +25,7 @@ import is.fivefivefive.CanDis.metric.FastTemporalReferences;
  * and unordered matching are metric semantics, not approximation heuristics.
  */
 public final class CanonicalDistance {
-    public static final String VERSION = "typed-fast-distance-v45-dependent-range-edits";
+    public static final String VERSION = "typed-fast-distance-v46-source-ordered-wide-binders";
     private static final ThreadLocal<MutableAllocationStats> ALLOCATION_TRACKER = new ThreadLocal<>();
     private static final ThreadLocal<DecisionCapture> DECISIONS = new ThreadLocal<>();
     private static final ThreadLocal<TemporalContext> TEMPORAL_CONTEXT = new ThreadLocal<>();
@@ -1041,8 +1041,8 @@ public final class CanonicalDistance {
                 return MultiplicityOrder.LEXICAL;
             if (!mixedPrefix && !other.mixedPrefix) {
                 if (sourceForms.size() == 1 && normalForms.size() == 1 && other.sourceForms.size() == 1 && other.normalForms.size() == 1
-                        && SourceDependencyScope.admitsChangedRanges(sourceForms.get(0), other.sourceForms.get(0))
-                        && SourceDependencyScope.admitsChangedRanges(normalForms.get(0), other.normalForms.get(0))) return MultiplicityOrder.SOURCE_ORDERED;
+                        && SourceDependencyScope.admits(sourceForms.get(0), other.sourceForms.get(0))
+                        && SourceDependencyScope.admits(normalForms.get(0), other.normalForms.get(0))) return MultiplicityOrder.SOURCE_ORDERED;
                 return MultiplicityOrder.LEGACY;
             }
             if (supportsMultiplicityOrder() && other.supportsMultiplicityOrder()) return MultiplicityOrder.LEXICAL;

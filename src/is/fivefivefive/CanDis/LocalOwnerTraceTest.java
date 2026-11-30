@@ -99,14 +99,16 @@ public final class LocalOwnerTraceTest {
                 "typed-fast-distance-v41-source-binder-presentations",
                 "typed-fast-distance-v42-source-checked-binder-replay",
                 "typed-fast-distance-v43-temporal-declaration-presentations",
-                "typed-fast-distance-v44-dependent-declaration-scope").contains(a.getString("metricVersion"))
-                && b.getString("metricVersion").equals("typed-fast-distance-v45-dependent-range-edits");
+                "typed-fast-distance-v44-dependent-declaration-scope",
+                "typed-fast-distance-v45-dependent-range-edits").contains(a.getString("metricVersion"))
+                && b.getString("metricVersion").equals("typed-fast-distance-v46-source-ordered-wide-binders");
         boolean certifiedBinderUpdate = List.of("certified-fast-rewrite-repair-distance-v25-retained-phase-representation",
                 "certified-fast-rewrite-repair-distance-v26-source-binder-presentations",
                 "certified-fast-rewrite-repair-distance-v27-source-checked-binder-replay",
                 "certified-fast-rewrite-repair-distance-v28-temporal-declaration-presentations",
-                "certified-fast-rewrite-repair-distance-v29-dependent-declaration-scope").contains(a.getString("metricVersion"))
-                && b.getString("metricVersion").equals("certified-fast-rewrite-repair-distance-v30-dependent-range-edits");
+                "certified-fast-rewrite-repair-distance-v29-dependent-declaration-scope",
+                "certified-fast-rewrite-repair-distance-v30-dependent-range-edits").contains(a.getString("metricVersion"))
+                && b.getString("metricVersion").equals("certified-fast-rewrite-repair-distance-v31-source-ordered-wide-binders");
         if (fastBinderUpdate || certifiedBinderUpdate) a.put("metricVersion", b.getString("metricVersion"));
         if(!a.getString("metricVersion").equals(b.getString("metricVersion"))) {
             check(List.of("certified-fast-rewrite-repair-distance-v18-retained-native-decisions",
@@ -121,7 +123,8 @@ public final class LocalOwnerTraceTest {
                             "certified-fast-rewrite-repair-distance-v25-retained-phase-representation",
                             "certified-fast-rewrite-repair-distance-v28-temporal-declaration-presentations",
                             "certified-fast-rewrite-repair-distance-v29-dependent-declaration-scope",
-                            "certified-fast-rewrite-repair-distance-v30-dependent-range-edits").contains(b.getString("metricVersion")),
+                            "certified-fast-rewrite-repair-distance-v30-dependent-range-edits",
+                            "certified-fast-rewrite-repair-distance-v31-source-ordered-wide-binders").contains(b.getString("metricVersion")),
                     "explicit certified metric version transition");
             a.put("metricVersion",b.getString("metricVersion"));
         }

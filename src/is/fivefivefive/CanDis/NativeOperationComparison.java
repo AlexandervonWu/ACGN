@@ -458,7 +458,7 @@ public final class NativeOperationComparison {
             supported(source.getTemporalOp()==NormalForm.TemporalOp.NONE && source.getTemporalChildren().isEmpty(),"TEMPORAL_SCOPE_UNSUPPORTED");
             supported(source.getParams().isEmpty() && source.getInheritedQuantiVars().isEmpty()
                     && source.getPhaseLocalBindingImports().isEmpty(),"PARAMETER_OR_IMPORTED_SCOPE_UNSUPPORTED");
-            qs=source.getMatrixQuantiVars(); supported(qs.size()<=MAX_BINDINGS,"BINDER_BUDGET");
+            qs=source.getMatrixQuantiVars(); supported(sourceOrdered || qs.size()<=MAX_BINDINGS,"BINDER_BUDGET");
             supported(source.getLocalQuantiVars().size()<=MAX_NODES,"LOCAL_METADATA_BUDGET");
             supported(order != CanonicalDistance.MultiplicityOrder.UNSUPPORTED_MIXED || !normalized.hasMixedMultiplicityPrefix(),
                     "MIXED_MULTIPLICITY_ORDER_UNSUPPORTED");

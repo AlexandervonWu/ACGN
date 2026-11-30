@@ -31,7 +31,7 @@ import is.fivefivefive.CanDis.metric.RepairView.TemporalNode;
  * authority.
  */
 public final class QuotientRepairDistance {
-    public static final String VERSION = "certified-fast-rewrite-repair-distance-v30-dependent-range-edits";
+    public static final String VERSION = "certified-fast-rewrite-repair-distance-v31-source-ordered-wide-binders";
     private static final long DEFAULT_MAX_QUANTIFIER_ALIGNMENTS = 1_000_000L;
     private static final long DEFAULT_MAX_SCOPE_ALIGNMENTS = 1_000_000L;
     private static final long DEFAULT_MAX_ALPHA_ALIGNMENTS = 10_000_000L;
@@ -636,6 +636,8 @@ public final class QuotientRepairDistance {
         boolean flatSource = authority == KernelAuthority.CERTIFIED_PROJECTION_PRODUCER_CONSISTENCY
                 && left.phases().size() == 1 && right.phases().size() == 1;
         boolean positional = flatSource && SourceDependencyScope.admits(left.originalPhaseSource(0), right.originalPhaseSource(0));
+        if (positional && SourceDependencyScope.exceedsOrbitBudget(left.phases().get(0).quantifiers().size()))
+            positional = projectedOwnerSlots(left, 0) && projectedOwnerSlots(right, 0);
         boolean gapped = flatSource && !positional && SourceDependencyScope.admitsGapped(left.originalPhaseSource(0), right.originalPhaseSource(0));
         QuantificationAlignmentSpace quantification =
                 QuantificationAlignmentSpace.create(left.phases(), right.phases(), positional || gapped, gapped);
@@ -908,6 +910,10 @@ public final class QuotientRepairDistance {
                     new LinkedHashMap<>());
         }
 
+        private boolean widePositional() {
+            return sourceOrdered && !gapped && SourceDependencyScope.exceedsOrbitBudget(components.get(1).left.size());
+        }
+
         private void enumerateComponents(
                 GlobalBindingIndex left,
                 GlobalBindingIndex right,
@@ -922,7 +928,7 @@ public final class QuotientRepairDistance {
                 consumer.accept(Map.copyOf(correspondence));
                 return;
             }
-            components.get(componentIndex).forEachMinimumAlignment(
+            components.get(componentIndex).forEachMinimumAlignment(componentIndex == 1 && widePositional(),
                     pairs -> {
                 List<Integer> insertedLeft = new ArrayList<>();
                 List<Integer> insertedRight = new ArrayList<>();
@@ -1086,12 +1092,13 @@ public final class QuotientRepairDistance {
         }
 
         private void forEachMinimumAlignment(
+                boolean diagonalOnly,
                 Consumer<List<EditCorrespondence>> consumer, Consumer<List<DeclarationReplay.Move>> pathConsumer) {
             enumerateMinimumAlignments(
                     left.size(),
                     right.size(),
                     new ArrayList<>(),
-                    consumer,pathConsumer,pathConsumer==null?null:new ArrayList<>());
+                    consumer,pathConsumer,pathConsumer==null?null:new ArrayList<>(),diagonalOnly);
         }
 
         private void enumerateMinimumAlignments(
@@ -1099,7 +1106,7 @@ public final class QuotientRepairDistance {
                 int column,
                 List<EditCorrespondence> reversed,
                 Consumer<List<EditCorrespondence>> consumer,Consumer<List<DeclarationReplay.Move>> pathConsumer,
-                List<DeclarationReplay.Move> path) {
+                List<DeclarationReplay.Move> path, boolean diagonalOnly) {
             if (row == 0 && column == 0) {
                 List<EditCorrespondence> result = new ArrayList<>(reversed);
                 java.util.Collections.reverse(result);
@@ -1121,19 +1128,22 @@ public final class QuotientRepairDistance {
                     }
                     if(path!=null)path.add(new DeclarationReplay.Move(row-1,column-1));
                     enumerateMinimumAlignments(
-                            row - 1, column - 1, reversed, consumer,pathConsumer,path);
+                            row - 1, column - 1, reversed, consumer,pathConsumer,path,diagonalOnly);
                     if(path!=null)path.remove(path.size()-1);
                     if (carriesBinding) {
                         reversed.remove(reversed.size() - 1);
                     }
                 }
             }
+            // The authenticated original-slot path may tie many gapped minima.
+            // Its diagonal still has to pass the certified DP equality above.
+            if (diagonalOnly) return;
             if (row > 0
                     && distance[row][column]
                             == Math.addExact(distance[row - 1][column], 1)) {
                 if(path!=null)path.add(new DeclarationReplay.Move(row-1,-1));
                 enumerateMinimumAlignments(
-                        row - 1, column, reversed, consumer,pathConsumer,path);
+                        row - 1, column, reversed, consumer,pathConsumer,path,false);
                 if(path!=null)path.remove(path.size()-1);
             }
             if (column > 0
@@ -1141,7 +1151,7 @@ public final class QuotientRepairDistance {
                             == Math.addExact(distance[row][column - 1], 1)) {
                 if(path!=null)path.add(new DeclarationReplay.Move(-1,column-1));
                 enumerateMinimumAlignments(
-                        row, column - 1, reversed, consumer,pathConsumer,path);
+                        row, column - 1, reversed, consumer,pathConsumer,path,false);
                 if(path!=null)path.remove(path.size()-1);
             }
         }
@@ -1210,11 +1220,11 @@ public final class QuotientRepairDistance {
         MatrixAlignmentResult[] cached = {null};
         quantification.forEachEditAlignment(
                 leftBindings, rightBindings, correspondence -> {
-            if (quantification.gapped) {
+            if (quantification.gapped || quantification.widePositional()) {
                 var mapping = new int[leftBindings.bindings.size()];
                 Arrays.fill(mapping, -1);
-                // The authenticated ranges are lowered into the matrix. A zero
-                // declaration-tuple update can therefore still cost matrix edits.
+                // Each surviving source slot fixes a projected matrix owner, including
+                // zero-cost keeps. Only paid tuples enter the declaration correspondence.
                 selectedDeclarationLinks(quantification, leftBindings, rightBindings, stats)
                         .forEach((i, j) -> mapping[i] = j);
                 stats.consumeAlphaAlignment();

@@ -11,7 +11,14 @@ import java.util.Set;
 
 /** Original-slot alignment witnessed by source-dependent declaration domains. */
 public final class SourceDependencyScope {
+    // Positional replay only builds a quadratic declaration table. The orbit
+    // and changed-range searches keep their separate, smaller width budget.
+    private static final int MAX_POSITIONAL_BINDINGS = 64;
     private SourceDependencyScope() { }
+
+    public static boolean exceedsOrbitBudget(int width) {
+        return width > FastGroupedDeclarationOrbit.MAX_BINDINGS;
+    }
 
     public static boolean admits(NormalForm left, NormalForm right) {
         return alignment(left, right) != null
@@ -38,7 +45,7 @@ public final class SourceDependencyScope {
 
     /** Changed ranges also require native receipts for their original membership guards. */
     public static boolean admitsChangedRanges(NormalForm left, NormalForm right) {
-        return alignment(left, right) == Alignment.CHANGED
+        return !exceedsOrbitBudget(left.getMatrixQuantiVars().size()) && alignment(left, right) == Alignment.CHANGED
                 && CanonicalDistance.originalDeclarationPathIsMinimum(left.getMatrixQuantiVars(), right.getMatrixQuantiVars());
     }
 
@@ -47,7 +54,7 @@ public final class SourceDependencyScope {
     private static Alignment alignment(NormalForm left, NormalForm right) {
         var a = left.getMatrixQuantiVars();
         var b = right.getMatrixQuantiVars();
-        if (a.size() < 2 || a.size() > FastGroupedDeclarationOrbit.MAX_BINDINGS || a.size() != b.size())
+        if (a.size() < 2 || a.size() > MAX_POSITIONAL_BINDINGS || a.size() != b.size())
             return null;
         boolean mixed = FastPaidDeclarationAlignment.hasMixedRun(left) || FastPaidDeclarationAlignment.hasMixedRun(right);
         if (!mixed && a.get(0).getCardinality() == b.get(0).getCardinality()) return null;
@@ -63,8 +70,13 @@ public final class SourceDependencyScope {
             if (!before.frame.domain().equals(after.frame.domain()) || !before.owners.equals(after.owners)) changed = true;
             if (before.binding.getCardinality() != after.binding.getCardinality()) multiplicityEdits++;
         }
-        if (!mixed && (!changed || multiplicityEdits != a.size())) return null;
         boolean sameScope = oneQuantifier(source) && oneQuantifier(target);
+        if (exceedsOrbitBudget(a.size())) {
+            if (!sameScope || changed || multiplicityEdits == 0 || !distinguishedByPredecessors(source))
+                return null;
+            return Alignment.UNCHANGED;
+        }
+        if (!mixed && (!changed || multiplicityEdits != a.size())) return null;
         if (changed) {
             if (!sameScope || !uniqueRangeEdits(source, target)
                     || !GuardedDomainCarriers.checkedEndpoint(left, true) || !GuardedDomainCarriers.checkedEndpoint(right, true)) return null;
@@ -131,6 +143,19 @@ public final class SourceDependencyScope {
     private static boolean isPredecessorChain(List<Slot> slots) {
         for (int position = 1; position < slots.size(); position++)
             if (!slots.get(position).owners.contains(position - 1)) return false;
+        return true;
+    }
+
+    // Roots must be distinct. Once every predecessor is fixed, the next
+    // binder is fixed if no other declaration has its domain and owner list.
+    private static boolean distinguishedByPredecessors(List<Slot> slots) {
+        for (int i = 0; i < slots.size(); i++) {
+            var slot = slots.get(i);
+            for (int j = 0; j < i; j++) {
+                var other = slots.get(j);
+                if (slot.owners.equals(other.owners) && slot.sameDomain(other)) return false;
+            }
+        }
         return true;
     }
 

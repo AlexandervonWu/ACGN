@@ -1,6 +1,6 @@
 # Binder multiplicity regression
 
-The workspace compares Fast metric v45 and Certified repair metric v30. Both score from their own representations. For a native match, the checker replays both selected programs, binds their costs to the independently computed scalar components and compares their actions in original binder coordinates. Temporal actions use the existing ordered block comparison.
+The workspace compares Fast metric v46 and Certified repair metric v31. Both score from their own representations. For a native match, the checker replays both selected programs, binds their costs to the independently computed scalar components and compares their actions in original binder coordinates. Temporal actions use the existing ordered block comparison.
 
 ## Results
 
@@ -11,6 +11,14 @@ At the v42/v27 checkpoint, 572 comparisons gained a checked replay in three grou
 - **336 flat ↔ temporal.** Both endpoints issue an independent prefix over the same carrier. Fast now uses the lexical multiplicity order within each issuing phase. The phase tree and inherited reads still determine where each declaration acts. All 336 Certified programs kept their original ordered blocks.
 - **224 independent ↔ dependent domains.** A declaration such as `y: set x.r` contributes a membership guard to the matrix. Each arm replays its selected alignment against the original declaration, the slot it reads and the matrix action covering that guard. For `all x: one A, y: set A | x.r = y`, changing the range of `y` to `x` costs nine matrix edits. Changing it to `x.r` costs eleven. The declaration charge is zero in both directions.
 - **12 unchanged dependent prefixes.** When the original dependency chain is the same, each binder retains its predecessor even at zero declaration cost. The four self-comparisons cost zero. Reversing the two matrix references costs two in the other eight directions.
+
+### Multiplicity edits in wider dependent scopes (v46/v31)
+
+A single Alloy quantifier can declare several variables whose ranges read earlier variables in that quantifier. When those ranges stay fixed, each changed multiplicity costs one on the original binder. This also applies to uniform changes such as seven `one` declarations becoming seven `set` declarations. The diagonal alignment must attain the minimum declaration cost. Both engines then evaluate the body under that fixed alignment, including the owners of unchanged declarations.
+
+Above six binders, the checker admits a direct alignment when each declaration is distinguished by its exact carrier, source range and ordered list of already identified owners. This works for chains and for forks with distinguishable branches. Wider scopes with repeated sibling domains, changed ranges or a cheaper gapped alignment retain the previous replay boundary. The direct path accepts up to 64 retained binders. Certificate construction has its own resource limits, including the existing budget for typed renamings.
+
+For example, consider `all a:one A, b:set a.r, c:lone b.r, d:set c.r, e:lone d.r, f:set e.r, g:one f.r`. With each binder live, changing `g` to `set f.r` costs one in each direction. Also changing the body read `g.s=a` to `g.s=b` costs one more. Each engine emits the original seven owner links in its replay.
 
 ### Changed dependent ranges and gapped declaration paths in v45/v30
 

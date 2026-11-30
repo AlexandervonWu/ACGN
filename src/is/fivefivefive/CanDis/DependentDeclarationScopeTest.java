@@ -28,6 +28,7 @@ public final class DependentDeclarationScopeTest {
                 case 'O' -> "one";
                 case 'S' -> "set";
                 case 'L' -> "lone";
+                case 'M' -> "some";
                 default -> throw new IllegalArgumentException(cards);
             };
             String domain = domains.isEmpty() ? (i == 0 ? "A" : variable + (i - 1) + ".r")
@@ -44,6 +45,11 @@ public final class DependentDeclarationScopeTest {
     }
 
     private static void checkPredicates(String left, String right, Path path, String before, String after) throws Exception {
+        checkPredicates(left, right, path, before, after, 0);
+    }
+
+    private static void checkPredicates(String left, String right, Path path, String before, String after,
+            int matrixCost) throws Exception {
         var forward = NativeOperationComparisonTest.pair("sig A { r,s:set A } " + before + " " + after,
                 "beforeEdit", "afterEdit");
         var reverse = new Pair(forward.right(), forward.left(), forward.exactRight(), forward.exactLeft());
@@ -67,7 +73,7 @@ public final class DependentDeclarationScopeTest {
             var certified = CanonicalAlloyPipeline.distanceEvaluation(p.exactLeft(), p.exactRight());
             int[] f = {fast.distance(), fast.temporalDistance(), fast.quantifierDistance(), fast.matrixDistance()};
             int[] c = {certified.distance(), certified.temporalDistance(), certified.quantifierDistance(), certified.matrixDistance()};
-            int[] expected = {changes, 0, changes, 0};
+            int[] expected = {changes + matrixCost, 0, changes, matrixCost};
             check(Arrays.equals(f, expected) && Arrays.equals(c, expected),
                     left + " / " + right + " expected " + Arrays.toString(expected)
                             + ", Fast " + Arrays.toString(f) + ", Certified " + Arrays.toString(c));
@@ -84,6 +90,14 @@ public final class DependentDeclarationScopeTest {
                         "Incorrect original-owner action at slot " + i);
             }
             if (path == Path.TIED) rejectGappedMinimum(p, result);
+            if (ordinals.size() == 7 && changes == 1) {
+                var report = result.evidence().getJSONObject("diagnostic");
+                var selected = report.getJSONObject("certified").getJSONArray("selectedGlobalMapping");
+                int first = selected.getInt(0);
+                selected.put(0, selected.getInt(1)).put(1, first);
+                check(NativeOperationComparison.compareCaptured(p.left(), p.right(), report).status()
+                        == NativeOperationComparison.Status.INVALID_REPLAY, "Accepted exchanged original owners");
+            }
         }
     }
 
@@ -188,7 +202,18 @@ public final class DependentDeclarationScopeTest {
         checkPair("OOOS", "SSSO", Path.TIED);
         checkPair("OOOOO", "SLSLS", Path.POSITIONAL);
         checkPair("OOOOOO", "SLSLSL", Path.POSITIONAL);
-        checkPair("SLSLSLS", "SLSLSLL", Path.OVER_BUDGET);
+        checkPair("SLSLSLS", "SLSLSLL", Path.POSITIONAL);
+        checkPair("OOOOOOO", "SSSSSSS", Path.POSITIONAL);
+        checkPair("OSOSOSOS", "LMLMLMLM", Path.POSITIONAL, "A", "@0.r", "@0.s", "@1.r",
+                "@1.s", "@2.r", "@2.s", "(@3 + @4)");
+        checkPair("SLSLSLS", "SLSLSLL", Path.OVER_BUDGET, "A", "@0.r", "@0.r", "@1.s",
+                "@2.s", "@3.r", "@4.r");
+        checkPair("OSLOSLO", "SLOSLOS", Path.OVER_BUDGET);
+        String chain = "all a:one A, b:set a.r, c:lone b.r, d:set c.r, e:lone d.r, f:set e.r, g:one f.r | ";
+        String uses = " and some b and some c and some d and some e and some f }";
+        checkPredicates("OSLSLSO", "OSLSLSS", Path.POSITIONAL,
+                "pred beforeEdit { " + chain + "g.s=a" + uses,
+                "pred afterEdit { " + chain.replace("g:one", "g:set") + "g.s=b" + uses, 1);
         checkPair("OSLO", "SLOS", Path.CHEAPER_GAPS);
         cheaperMatrixOnTiedGaps();
         String fork = " | z.s=x and some x.r and some y.r and some w.r and some z.r }";

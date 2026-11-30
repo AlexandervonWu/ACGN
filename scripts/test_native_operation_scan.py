@@ -31,8 +31,8 @@ def main():
                              "pred inv[x: A] { some x.r }\n"
                              "pred invc[x: A] { no x.r }\n")
     expected_refusals = {"parameterized": "PARAMETER_OR_IMPORTED_SCOPE_UNSUPPORTED"}
-    expected_metric = "typed-fast-distance-v45-dependent-range-edits"
-    expected_quotient = "certified-fast-rewrite-repair-distance-v30-dependent-range-edits"
+    expected_metric = "typed-fast-distance-v46-source-ordered-wide-binders"
+    expected_quotient = "certified-fast-rewrite-repair-distance-v31-source-ordered-wide-binders"
     if args.engine == "measured-v34":
         expected_quotient = "certified-fast-rewrite-repair-distance-v25-retained-phase-representation"
         expected_metric = "typed-fast-distance-v38-selected-temporal-references"
