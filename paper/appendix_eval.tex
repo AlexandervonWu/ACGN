@@ -1,0 +1,122 @@
+\section{Experimental Detail and v3.4 Reproduction Receipts}
+\label{app:evaluation-detail}
+
+All tables, plots, and checksums in this appendix correspond directly to the
+\CanDis{} v3.4 evaluation reported in Section~\ref{sec:evaluation}.
+
+\subsection{Pipeline Variants}
+
+\begin{table}[H]
+\caption{Representation and equality discovery across the five internal
+ablation baselines and the two co-maintained \CanDis{} implementations.}
+\label{tab:engine-boundary}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}%
+>{\raggedright\arraybackslash}p{2.45cm}%
+>{\raggedright\arraybackslash}p{2.7cm}%
+>{\raggedright\arraybackslash}p{3.05cm}%
+>{\raggedright\arraybackslash}p{3.25cm}@{}}
+\toprule
+Arm & Stored form & Equality discovery & Role\\
+\midrule
+Raw & ordered fixed-arity keys & bounded concrete rewrite frontier & fixed-arity baseline\\
+Raw + De Bruijn & fixed keys with DB leaves & same frontier & binding encoding added\\
+Java egglog & flattened concrete keys & same frontier & variadic internal baseline\\
+Java egglog + De Bruijn & flattened keys with DB leaves & same frontier & combined internal baseline\\
+Slotted & ordered invocations and integer slots & frontier plus bounded slot canonicalizer & untyped slot-aware baseline\\
+\CanDis{} (Fast Rewrite) & flexible Alloy repair view & staged normalization and reference metric & high-throughput canonical path\\
+\CanDis{} (Cert.-Integrated) & typed $\Seq/\Bag/\Set/\texttt{One}$ ports & certified graph, orbit, rebuild, finite unfolding & in-process certificate and invariant checks\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Per-Invariant Truth-Pool Consolidation}
+
+\input{figures/scoped-by-invariant}
+
+\subsection{Representation Sizes, Truth Pools, and Distance Distributions}
+
+\input{tables/tab_representation_sizes}
+\input{tables/tab_truth_pools}
+\input{tables/tab_distance_summary}
+
+\subsection{Complete Natural Ablation and Controlled Capability Tables}
+
+\input{tables/tab_natural_ablation}
+\input{tables/tab_capability_benchmark}
+
+\subsection{Natural Slot Typing and Synthetic Scaling Summary}
+
+\input{tables/tab_slot_typing}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/wall-speedup-surface.pdf}
+\caption{Synthetic untyped-to-typed end-to-end wall-time speedup surface
+($\log_{10}$ ratio) over the 44/54 complete matched cells, leaving censored
+$N=10$ cells open. Complements Figure~\ref{fig:synthetic-grid}.}
+\label{fig:synthetic-wall-surface}
+\end{figure}
+
+\subsection{Bounded Semantic Checks, Native Replay, and Solver Isolation}
+
+\paragraph{Bounded Alloy validation.}
+Under the exercises' recorded Alloy commands, bounded model checking tested all
+5,137 distinct natural structural-zero claims and found zero counterexamples.
+All seven ablation arms rejected all 4 negative probes. On the controlled
+capability suite, bounded checks tested 29 sampled family/subtype cases
+(including 8 temporal formulas) with zero conclusive failures and zero
+inconclusive checks.
+
+\paragraph{Native ranking replay and solver concurrency.}
+The v3.4 paired stage checked native operation replay on all 61,598 eligible
+student--oracle pairs, and the release gate replayed 469 historically divergent
+ranking pairs in both directions (938 comparisons). Following the timed
+synthetic grid, the v3.4 native supplement independently verified all
+1,894,168 freshly ranked comparisons from frozen normalized inputs
+(1,867,495 flat action sequences and 26,673 ordered temporal block-effect
+sequences; zero disagreements). An earlier v3.4 attempt
+(\texttt{a0a44ec5-a11f-478c-be66-367370e56ff4}) halted after 69 paired rows due
+to shared mutable Pardinus solver state across concurrent reward threads and is
+excluded from all reported results; commit \texttt{9fadcfbc} isolated Pardinus
+variable scopes per simultaneous solve, after which the full v3.4 five-stage
+run completed with zero reward failures across all 61,598 paired and 42,386
+ranking evaluations.
+
+\subsection{v3.4 Reproduction Identifiers}
+\begingroup
+\def\UrlBreaks{\do\-\do\_\do\/\do0\do1\do2\do3\do4\do5\do6\do7\do8\do9}
+\Urlmuskip=0mu plus 1mu\relax
+\begin{itemize}
+\item \textbf{Measured source revision:} \path{9fadcfbc974813d947cd1a4991b407d6d638116e}
+  (clean checkout); compiled experiment JAR SHA-256
+  \path{3a6d8a1c2bcb385d859acdc8dcc3ef293ddcb437032b823480561f4a5146ddec}
+  (5,069,617 bytes).
+\item \textbf{Published v3.4 archive and release tag:} complete data archive
+  and verifier at commit \path{9551f35d0f011ef1ac2c6382eaf32574d1322ff8};
+  distribution tag \texttt{v3.4} at \path{dd68b772320260104f8f8c82fba7142c14dede93};
+  \path{headlines.json} SHA-256
+  \path{a910595268bf22589cc55e8dbceb36a066fb8e831534dcdab1c4038be656155f}.
+\item \textbf{Natural and controlled run:} run UUID
+  \path{b9346c8a-e9f1-49b6-a752-4cf87d686533}; corpus SHA-256
+  \path{d6741fbf4c4a9b3714d012d068f84cc918052f1f55211bf4d0443b990736a689}
+  (66,080 files, 30,141,317 bytes); 16 workers, 8\,GiB JVM heap, reward pool
+  100, seed \texttt{55520260811}.
+\item \textbf{Matched natural slot-typing run:} run UUID
+  \path{45683477-9f1f-463e-ba3b-3516ba21ebe9} (16 workers, 8\,GiB heap, same
+  corpus and build).
+\item \textbf{Synthetic slot-typing grid:} run UUID
+  \path{1ded0756-4e92-4245-8560-8df6b23e7d88}; source-manifest SHA-256
+  \path{a885e298da79170aea98384cda15d85673ff760ec177c16fa52e9de2dfc3206c};
+  1,080-trial ledger SHA-256
+  \path{59315211f0922ee475120b6f5841da503711b7ab7d4e4a7f6d40bdbcf883f044};
+  8 isolated JVMs (768\,MiB each), seed \texttt{20261107}, 300\,s deadline per
+  predicate and arm.
+\item \textbf{Exhaustive native ranking replay supplement:} run UUID
+  \path{6429ed50-05e8-488b-a460-413a204b237e}; input-manifest SHA-256
+  \path{074fbe5573ccf33de100f85cc14a7d0f33c297271b933401ee061d066da99ff5};
+  1,894,168 verified ordered witnesses (1,867,495 flat, 26,673 temporal).
+\end{itemize}
+\endgroup

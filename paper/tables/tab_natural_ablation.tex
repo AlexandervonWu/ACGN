@@ -1,0 +1,19 @@
+\begin{table}[H]
+\centering
+\caption{Complete seven-arm natural-corpus ablation across all 61,598 eligible distinct-AST pairs (19,212 correct, 42,386 incorrect). Both \CanDis{} paths (\textsf{Fast Rewrite} and \textsf{Cert.-Integrated}) produced identical distance distributions.}
+\label{tab:ablation-natural}
+\scriptsize
+\setlength{\tabcolsep}{2.1pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Arm & Correct $d=0$ & Incorr.\ $d=0$ & All mean & Corr.\ mean & Inc.\ mean & P50 / P95\\
+\midrule
+Raw & 820 & 0 & 16.606 & 12.906 & 18.283 & 14 / 37\\
+Raw + De Bruijn & 2,160 & 0 & 16.145 & 12.508 & 17.794 & 14 / 36\\
+Java egglog & 820 & 0 & 16.477 & 12.811 & 18.139 & 14 / 36\\
+Java egglog + De Bruijn & 2,160 & 0 & 16.018 & 12.422 & 17.648 & 14 / 36\\
+Slotted & 2,228 & 0 & 16.324 & 12.638 & 17.995 & 14 / 37\\
+\CanDis{} & 5,137 & 0 & 13.471 & 8.468 & 15.739 & 11 / 33\\
+\bottomrule
+\end{tabular}
+\end{table}

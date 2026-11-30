@@ -1,0 +1,328 @@
+\section{Implementation and Evaluation}
+\label{sec:evaluation}
+
+We evaluate \CanDis{} (built
+with Alloy~6, Kodkod, SAT4J, and Pardinus) through a five-stage experimental
+suite covering student--oracle comparisons, full-reference repair ranking, a
+seven-arm natural ablation, a controlled capability benchmark, and both natural
+and synthetic slot-typing ablations, followed by an exhaustive native-replay
+supplement across all ranked reference pairs. Appendix~\ref{app:evaluation-detail}
+records the full per-problem tables, per-invariant consolidation plots, and
+SHA-256 reproduction receipts.
+
+\subsection{Implementations, Baselines, Metric, and Setup}
+\label{sec:eval-setup}
+
+\paragraph{Two co-maintained \CanDis{} implementations.}
+Our codebase maintains two implementations of \CanDis{} over the same source
+normalization rules and repair distance objective:
+\begin{itemize}
+\item \textbf{Fast Rewrite IR} executes the staged temporal, prenex, and
+  slotted normalization pipeline directly alongside the reference repair metric
+  for high-throughput analysis.
+\item \textbf{Certificate-Integrated IR} adapts the normalized phases into the
+  typed flexible-arity slotted e-graph with in-process certificate construction,
+  strict per-transition invariant checks, congruence rebuilding, and bounded
+  finite-unfolding observation.
+\end{itemize}
+Both implementations produced identical scalar distances on every eligible
+student--oracle pair (61,598/61,598) and every ranked reference comparison
+(1,894,168/1,894,168), and agreed on every native replay check on the measured
+build.
+
+\paragraph{Ablation baselines.}
+To isolate representation choices, we compare both \CanDis{} paths against five
+internal ablation baselines sharing a common bounded explicit-law rewrite
+frontier: \textbf{Raw}
+(fixed-arity AST-like e-nodes), \textbf{Raw + De Bruijn} (nameless bound
+indices), \textbf{Java egglog} (variadic constructors and semi-naive congruence
+rounds), \textbf{Java egglog + De Bruijn}, and \textbf{Slotted} (untyped
+slotted invocations and permutation groups). Variant names denote internal
+pipeline configurations rather than external tools
+(Table~\ref{tab:engine-boundary}).
+
+\paragraph{Repair projection and distance.}
+Canonical equality ($d=0$) tests deterministic finite-term keys. When equality
+fails ($d>0$), a separate \emph{repair projection} omits proof metadata and
+decomposes each formula $\varphi$ into its temporal skeleton $T_\varphi$,
+phase-local binding prefix $B_\varphi$, and normalized matrix $M_\varphi$:
+\[
+ d_{\mathrm{repair}}(\varphi,\psi)=
+ d_{\mathrm{temp}}(T_\varphi,T_\psi)+
+ d_{\mathrm{quant}}(B_\varphi,B_\psi)+
+ d_{\mathrm{matrix}}(M_\varphi,M_\psi),
+\]
+using ordered tree dynamic programming for $d_{\mathrm{temp}}$, exact
+type-compatible matching over admitted binder orbits for $d_{\mathrm{quant}}$,
+and carrier-appropriate matching ($\Seq$, $\Bag$, $\Set$, or singleton) for
+$d_{\mathrm{matrix}}$ under a shared binder mapping across inherited phases.
+
+\paragraph{Corpus and runtime environment.}
+The classified Alloy4Fun snapshot~\cite{alloy4funDataset2023,alloy4fun,novice}
+contains 66,080 student--oracle files across 17 exercise directories and 181
+invariant pools. We account separately for 4,482 files whose student and oracle
+ASTs are already identical. Of the 61,598 eligible distinct-AST pairs, 19,212
+are labeled \texttt{CORRECT} and 42,386 are labeled incorrect (21,715
+\texttt{BOTH}, 12,576 \texttt{UNDERCONSTRAINED}, and 8,095
+\texttt{OVERCONSTRAINED}). All natural and controlled experiments ran on
+OpenJDK~17.0.21.1 with 16 worker threads, an 8\,GiB JVM heap cap, and seed
+\texttt{55520260811}. Throughout, a structural zero denotes equality under the
+implemented unconditional rewrite theory.
+
+\subsection{Distinct-AST Student--Oracle Equivalence Recognition}
+\label{sec:eval-paired}
+
+Across the 61,598 eligible student--oracle pairs, both \CanDis{} paths assigned
+structural distance zero to \textbf{5,137} of 19,212 correct pairs (26.74\%)
+and to \textbf{0} of 42,386 incorrect pairs. These 5,137 structural zeros
+retain all 2,228 pairs recognized by the untyped Slotted baseline and recover
+2,909 additional equivalences.
+
+Across all 61,598 pairs, the larger endpoint averaged 19.669 raw Alloy AST
+nodes, 17.514 \CanDis{} repair-projection units, and 32.737 representative-tree
+nodes (Table~\ref{tab:compact}). Mean paired distance was 13.471 repair units
+for \CanDis{}, compared with 17.087 raw-AST edits, 39.261 Levenshtein
+characters, and 31.383 tree edits between canonical representatives
+(Table~\ref{tab:distance-summary}).
+
+\subsection{Full-Reference Nearest-Truth Ranking and Exhaustive Native Replay}
+\label{sec:eval-augmenter}
+
+For each of the 42,386 incorrect submissions, the augmenter searched the full
+pool of unique correct references for its invariant (4,315 distinct correct
+student ASTs plus 181 oracles, totaling 4,496 references across 181 pools).
+Twenty-one cross-file raw-AST identities with differing support contexts were
+tracked separately, leaving 1,894,168 AST-distinct ranked comparisons. Every
+measured distance was positive (zero false merges against any correct
+reference), and \textsf{Fast Rewrite} and \textsf{Certificate-Integrated}
+agreed on all 1,894,168 scalar scores. Mean distance to the nearest correct
+reference was 12.267 raw-AST edits versus 11.478 \CanDis{} repair edits
+(28.055 Levenshtein characters).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/repair-coverage.pdf}
+\caption{Cumulative nearest-reference coverage across 42,386 incorrect
+submissions. At integer radius $r$, each curve counts submissions whose
+nearest distinct-AST correct reference lies within $r$ edits under that metric;
+all 42,386 submissions remain in the denominator through $r=50$.}
+\label{fig:distance-coverage}
+\end{figure}
+
+Figure~\ref{fig:distance-coverage} plots cumulative coverage as a function of
+edit radius. At an inclusive radius of 10 edits, 23,087 incorrect submissions
+lay within reach of a correct reference under raw-AST distance versus 25,036
+under \CanDis{} (Table~\ref{tab:distance-summary}); the two metrics may select
+different nearest references for the same submission.
+
+\paragraph{Exhaustive native-operation replay.}
+Scalar agreement alone does not guarantee that two implementations choose the
+same underlying edit witness on tied optima. The paired stage therefore
+replayed native edit operations on all 61,598 student--oracle comparisons,
+matching 61,598/61,598. In addition, the release regression gate replayed 469
+historically sensitive ranking pairs bidirectionally (938 comparisons), and an
+independent native-replay supplement replayed all 1,894,168 freshly ranked
+comparisons from their frozen normalized inputs. Both engines matched on all
+1,894,168 witnesses: 1,867,495 ordered flat action sequences (including
+zero-cost keeps and binder permutations) and 26,673 ordered temporal
+block-effect sequences.
+
+Achieving full witness parity required resolving 386 equal-score tie
+disagreements identified on an earlier baseline: ordering counting binders by
+source position (136 pairs), visiting permutations in declaration order (47),
+retaining linked temporal witnesses on ties (5), comparing eligible target
+binder groups (188), and preserving distinct original declaration slots when
+normalization coalesced a shared binder across two declarations (10). Across
+independent JVM runs of the repaired builds, 1,893,972 of 1,894,168 literal
+program hashes were byte-identical and 196 temporal program hashes differed
+solely due to process-local occurrence numbering; restoring those verified
+occurrence labels reproduced both recorded hashes for all 196 pairs with every
+edit and block effect unchanged (zero unexplained differences).
+
+\subsection{Command-Scoped Rules and Reference-Pool Consolidation}
+\label{sec:scoped-pools}
+
+Unconditional structural keys must remain sound wherever they are reused:
+commuting a universal quantifier across \texttt{always} (\texttt{R0-BIND-003}),
+for example, is licensed only when the parser authenticates a static domain
+signature. Equivalences that depend on an exercise's specific Alloy command—its
+carrier bounds, trace limits, or integer bitwidth—cannot be folded into global
+structural keys. With signed 4-bit integers, for instance, eight predecessors
+make \texttt{\#succs.t > 1} false while \texttt{not lone succs.t} holds.
+
+We therefore check five command-scoped rule families (\texttt{classifier},
+\texttt{fiber}, \texttt{role}, \texttt{mixedRole}, and \texttt{difference})
+separately against each exercise's recorded Alloy command. A command-scoped
+edge requires matching bidirectional rule witnesses (checking fields, binder
+and temporal frames, carrier bounds, integer width, and cross-file definition
+relocation) together with an Alloy check finding no counterexample at the
+recorded bounds. Each admitted edge applies only to that command and never
+merges underlying e-graph nodes.
+
+On the 61,598 student--oracle pairs, command-scoped rules matched 347 pairs
+(254 \texttt{classifier}, 56 \texttt{fiber}, 30 \texttt{role}, 6
+\texttt{mixedRole}, 1 \texttt{difference}), recognizing \textbf{259} additional
+correct pairs that had positive structural distance.
+
+Within the 181 correct-reference pools, all 132,032 within-pool reference pairs
+had compatible command contexts. Both \CanDis{} implementations found
+\textbf{19,271} direct structural zeros—retaining all 8,952 original Slotted
+reference zeros and recognizing 10,319 additional pairs—which partition the
+4,496 unique raw ASTs into \textbf{1,816} connected structural forms (59.6\%
+fewer than raw ASTs). Adding the 1,234 verified command-scoped rule matches
+(1,087 \texttt{classifier}, 128 \texttt{fiber}, 13 \texttt{role}, 4
+\texttt{mixedRole}, 2 \texttt{difference}) yields \textbf{1,743} fixed-command
+components while keeping all 105 Alloy-SAT counterexample pairs in separate
+components (Table~\ref{tab:truth_metrics} and
+Figures~\ref{fig:scoped-by-invariant}--\ref{fig:scoped-by-invariant-last}).
+For example, two \texttt{classroom\_fol} \texttt{inv6} references require each
+teacher to teach a class using \texttt{some t.Teaches} versus
+\texttt{\#t.Teaches > 0}. Both \CanDis{} paths assign them structural distance
+7, but under the exercise's command (three classes, 4-bit integers) the
+\texttt{fiber} rule matches bidirectionally and Alloy confirms no
+counterexample exists.
+
+\subsection{Controlled Capabilities and Seven-Arm Natural Ablation}
+\label{sec:eval-capability}
+
+Table~\ref{tab:eval-effectiveness} summarizes the seven-arm natural ablation
+alongside the 5,500-pair controlled capability benchmark (500 pairs across each
+of 11 single and composed transformation families; full breakdowns appear in
+Tables~\ref{tab:ablation-natural} and~\ref{tab:capability-benchmark}). On the
+natural corpus, adding De Bruijn indices to \textsf{Raw} or \textsf{Java
+egglog} lifts recognition from 820 to 2,160 correct pairs, untyped
+\textsf{Slotted} reaches 2,228, and both \CanDis{} implementations reach 5,137
+(26.74\%) with zero incorrect zeros. On the controlled suite, fixed-arity and
+variadic baselines without binding encoding recover 2,585/5,500 pairs, adding
+De Bruijn indices recovers 3,628/5,500 (still missing 478/500 binder-block
+permutations), and the slot-aware engines (\textsf{Slotted} and both \CanDis{}
+paths) recover all 5,500/5,500 pairs.
+
+\begin{table}[t]
+\centering
+\caption{Natural-corpus effectiveness ($n=61{,}598$ eligible pairs) and
+controlled capability recovery (5,500 pairs across 11 families). Both
+\CanDis{} paths (\textsf{Fast Rewrite} and \textsf{Cert.-Integrated}) achieved
+identical counts.}
+\label{tab:eval-effectiveness}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Arm & Correct $d=0$ & Incorr.\ $d=0$ & Mean dist. & Cap.\ all & Binder perm.\\
+\midrule
+Raw & 820 (4.27\%) & 0 & 16.606 & 2,585/5,500 & 1/500\\
+Raw + De Bruijn & 2,160 (11.24\%) & 0 & 16.145 & 3,628/5,500 & 22/500\\
+Java egglog & 820 (4.27\%) & 0 & 16.477 & 2,585/5,500 & 1/500\\
+Java egglog + De Bruijn & 2,160 (11.24\%) & 0 & 16.018 & 3,628/5,500 & 22/500\\
+Slotted & 2,228 (11.60\%) & 0 & 16.324 & 5,500/5,500 & 500/500\\
+\CanDis{} & 5,137 (26.74\%) & 0 & 13.471 & 5,500/5,500 & 500/500\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As bounded semantic sanity checks, Alloy tested all 5,137 distinct natural zero
+claims under their recorded exercise commands and found zero counterexamples;
+all seven arms rejected all 4 negative probes; and bounded Alloy checks on 29
+sampled capability subtypes (including 8 temporal cases) found zero conclusive
+failures.
+
+\subsection{Typed vs.\ Untyped Slot Partitioning}
+\label{sec:eval-synthetic}
+
+Exact canonicalization (Section~\ref{sec:canonicalization-procedure})
+enumerates $\prod_\tau |\Delta_{n,\tau}|!$ typed bijections across slot fibres
+of each type $\tau$. Partitioning $N$ bound variables across $M>1$ distinct
+types shrinks the permutation search from $N!$ to $\prod_{j=1}^M n_j!$; when
+all $N$ variables share a single type ($M=1$), typing provides no partition
+reduction. At $N=10$, $M=1$ leaves $10!=3{,}628{,}800$ bijections in both arms,
+whereas a balanced $M=2$ split cuts the space to $5!\,5!=14{,}400$
+($252\times$ smaller), and $M=10$ cuts it to~$1$. This experiment isolates
+representation-construction runtime between typed and untyped slots (neither
+arm builds certificates).
+
+The synthetic grid spans $2\le N\le 10$ outer bindings and $1\le M\le N$
+types across 54 cells, using 270 balanced, seeded source pairs (540 predicates,
+10 predicates per cell, 1,080 trials total). Trials ran in 8 isolated JVMs
+(768\,MiB heap each, seed \texttt{20261107}) with a 300-second deadline per
+predicate and arm.
+
+Typed slots completed \textbf{530/540} trials (the 10 timeouts all occurred in
+the unpartitioned $N=10, M=1$ cell), whereas untyped slots completed
+\textbf{442/540} trials (98 timeouts across all $N=10$ cells). Restricting to
+multi-type predicates ($M>1$), typed slots completed \textbf{450/450} (100\%)
+versus \textbf{362/450} (80.4\%) for untyped slots (Table~\ref{tab:typing-ablation}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.94\linewidth]{figures/completion-grid.pdf}
+\vspace{2pt}
+\includegraphics[width=0.72\linewidth]{figures/engine-speedup-surface.pdf}
+\caption{Synthetic slot-typing grid (300\,s deadline per predicate).
+Top: completions per $(N,M)$ cell out of 10 predicates. Bottom: mean paired
+$\log_{10}(\mathrm{untyped}/\mathrm{typed})$ engine elapsed time across the 44
+complete matched cells; censored $N=10$ cells are omitted from the surface.}
+\label{fig:synthetic-grid}
+\end{figure}
+
+Across the 442 predicates completed by both arms, median engine time fell from
+0.658042\,s (untyped) to 0.025735\,s (typed)—a \textbf{25.57$\times$} speedup—and
+median end-to-end wall time fell from 0.800732\,s to 0.163873\,s
+(\textbf{4.89$\times$}). Figure~\ref{fig:synthetic-grid} reports completions
+and the engine speedup surface over the 44 complete matched cells;
+Figure~\ref{fig:synthetic-wall-surface} gives the corresponding end-to-end
+surface.
+
+On the matched natural-corpus slot-typing study (61,598 eligible pairs,
+170,112 source bindings), untyped and typed slots recognized the exact same
+2,228 structural zeros while typed slots reduced summed engine CPU time by
+43.8\%, from 18.332\,s to 10.298\,s (comparison CPU 18.029\,s to 9.375\,s;
+max RSS 1,868.7\,MiB to 1,751.7\,MiB; Table~\ref{tab:typing-ablation}).
+
+\subsection{Runtime and Memory Cost of Certificate Integration}
+\label{sec:eval-cost}
+
+Table~\ref{tab:eval-runtime} reports full-corpus wall time, summed worker
+engine CPU, worst-case per-file latency, peak Java heap, and maximum RSS across
+all seven natural-ablation arms, each run in a fresh JVM process.
+\textsf{Fast Rewrite} completed all 61,598 eligible pairs in 27.070\,s wall
+time (154.131\,s engine CPU, 2,102.9\,MiB max RSS), whereas
+\textsf{Certificate-Integrated} required 374.961\,s wall time (5,351.670\,s
+engine CPU, 8,604.7\,MiB max RSS)—roughly a 13.9$\times$ wall-time and
+4.1$\times$ RSS factor for in-process certificate construction, transition
+invariant checks, and congruence rebuilding. Individual sub-component shares
+within the certified engine were not separately profiled.
+
+\begin{table}[t]
+\centering
+\caption{Full-corpus natural-ablation runtime and memory (one fresh
+16-worker JVM process per arm, 61,598 eligible pairs).}
+\label{tab:eval-runtime}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Arm & Wall (s) & Eng.\ CPU (s) & Max file (s) & Heap (MiB) & RSS (MiB)\\
+\midrule
+Raw & 18.008 & 3.364 & 0.134 & 783.7 & 1,463.6\\
+Raw + De Bruijn & 18.050 & 4.129 & 0.124 & 777.0 & 1,470.7\\
+Java egglog & 18.018 & 3.258 & 0.133 & 774.7 & 1,469.4\\
+Java egglog + De Bruijn & 19.054 & 4.015 & 0.136 & 718.5 & 1,363.5\\
+Slotted & 19.271 & 18.510 & 1.449 & 1,065.9 & 1,927.5\\
+\CanDis{} (Fast Rewrite) & 27.070 & 154.131 & 0.382 & 1,016.6 & 2,102.9\\
+\CanDis{} (Cert.-Integrated) & 374.961 & 5,351.670 & 3.128 & 6,321.8 & 8,604.7\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Scope and Limitations}
+\label{sec:eval-limits}
+
+The natural evaluation inherits Alloy4Fun's exercise classifications and
+recorded command bounds, and excludes 4,482 paired AST identities and 21
+cross-file ranking AST identities from distance averages. Synthetic timeouts
+remain right-censored observations rather than imputed runtimes. Exhaustive
+native replay begins from frozen normalized inputs on the measured build, and
+command-scoped checks validate equivalence only at the exercise's fixed bounds.
+Appendix~\ref{app:formal-details} delineates the exact boundary between our
+Lean~4.33.0 proofs and Java implementation checks.
