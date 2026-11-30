@@ -4,15 +4,16 @@ The active runtime uses Alloy 6.2.0, Commons CLI 1.11.0, JSON-java 20260814,
 and SLF4J API/simple 2.0.20. `dependencies.json` records upstream Maven URLs,
 upstream SHA-256 digests, and the exact installed JAR digests.
 
-Run the following command from the repository root to restore the eight
-dependencies before compiling the workspace sources.
+The repository includes all eight JARs used in the measured v3.4 run. A fresh
+checkout contains the full dependency classpath for an offline workspace build.
+To verify the files against `dependencies.json`, run this from the repository root.
 
 ```sh
 python3 scripts/restore_java_artifacts.py
 ```
 
-The helper verifies each JAR and places it under `lib/`. Git ignores these
-local files.
+The helper can also recover missing JARs from the pinned snapshot. The original
+run recorded each file's size and SHA-256. [v3.4 run receipt](https://github.com/AlexandervonWu/ACGN/blob/9551f35d0f011ef1ac2c6382eaf32574d1322ff8/docs/experimental-results/v3.4/run-receipt.json)
 
 Refresh the pinned artifacts with builds stopped:
 

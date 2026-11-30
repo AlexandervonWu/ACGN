@@ -448,9 +448,9 @@ preserved.
 
 ## Building And Testing
 
-Workspace builds use JDK 17. Before invoking `javac` directly, restore the
-eight checksum-pinned dependencies into `lib/` with
-`python3 scripts/restore_java_artifacts.py`. [Dependency details](../lib/README.md)
+Workspace builds use JDK 17 and the eight dependency JARs checked into `lib/`.
+Run `python3 scripts/restore_java_artifacts.py` to verify their checksums.
+[Dependency details](../lib/README.md)
 
 The two largest publication JSON files use Git LFS. After cloning, run:
 

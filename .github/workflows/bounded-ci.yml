@@ -173,6 +173,9 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+      - name: Verify the dependency JARs in the fresh checkout
+        run: |
+          jq -r 'to_entries[] | "\(.value.sha256)  lib/\(.key)"' lib/dependencies.json | sha256sum --strict --check
       - name: Validate publication identity and report drift gates
         run: ./scripts/run_publication_manifest_tests.sh
       - name: Verify the default v3.4 serial pipeline and native ranking witness

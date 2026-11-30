@@ -5,6 +5,8 @@ __pycache__/
 .ruff_cache/
 *.class
 *.jar
+# The experiment's pinned third-party and adapter dependencies ship in lib/.
+!/lib/*.jar
 *.olean
 *.ilean
 /build/

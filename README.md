@@ -12,7 +12,7 @@ From the repository root on Linux, with Bash, JDK 17, Git, curl, Python 3, flock
 
 The launcher prepares and verifies the measured v3.4 runtime on first use. It runs the student–oracle comparison, reference ranking, seven-arm ablation, and capability benchmark in sequence. Each run gets a fresh directory under `$XDG_STATE_HOME/acgn-experiments` (normally `~/.local/state/acgn-experiments`). The launcher prints the path to `experiment_results_summary.md`. Set `ACGN_RUN_ROOT` to choose a different output directory.
 
-For a smaller run, use `LIMIT=100 CAPABILITY_TARGET=2 ./scripts/run_experiments_serial.sh`. To test local source edits, select the workspace build. It restores its pinned dependencies automatically.
+For a smaller run, use `LIMIT=100 CAPABILITY_TARGET=2 ./scripts/run_experiments_serial.sh`. To test local source edits, select the workspace build. It uses the eight dependency JARs included in the checkout. [Libraries and checksums](lib/README.md)
 
 ```bash
 ACGN_PIPELINE=workspace ./scripts/run_experiments_serial.sh
