@@ -1,0 +1,2891 @@
+{
+  "captureSha256": {
+    "current": "290c33953fdba82cda8d0291c31066e07b629e092f00d256e3da74b22b30c5ce",
+    "prior": "8f29a5dd329f56b3cf26dc97b0720a423759e6284d3e12e0d63fa39cbfcaf84d",
+    "v34": "d9f83990214bee565328253893dae4ec7357d2235ec0660e160d9236b6caf34a"
+  },
+  "captureSourceSha256": "587d4dc82fc46a1867e5f89bd3448dc5815b41c09bce59340091734c6acc3bce",
+  "checkerSha256": "e1a1369e521f0055ed02e302c9adcbfb804b8f648edc616f9c86151835bcdb06",
+  "componentDeltas": [
+    {
+      "declaration": -1,
+      "matrix": 3,
+      "rows": 6,
+      "temporal": 0
+    },
+    {
+      "declaration": -1,
+      "matrix": 4,
+      "rows": 33,
+      "temporal": 0
+    },
+    {
+      "declaration": -1,
+      "matrix": 5,
+      "rows": 15,
+      "temporal": 0
+    },
+    {
+      "declaration": 1,
+      "matrix": 6,
+      "rows": 1,
+      "temporal": 0
+    },
+    {
+      "declaration": 1,
+      "matrix": 8,
+      "rows": 5,
+      "temporal": 0
+    }
+  ],
+  "counts": {
+    "v34VsV35ChangedPrograms": 60,
+    "v45VsV46SameProgramsAndComponents": 60
+  },
+  "freshAugmenterSha256": "e82767eebdff1d566650e6f187f4b0463471f35ac715102bc3f30de24beaae16",
+  "freshCensusSha256": "f132320953f89fb791eeb1f78cd678f37979a41995d8211842175f809355b51f",
+  "freshChangedLeafSetSha256": "c45cc5b29fdb1acf480217164321b8d2bda6c1e8c1c94a56d28a5591f8d127ac",
+  "freshCompactRows": 60,
+  "freshManifestSha256": "768860b3e8281ecea211dd0ff0b0b80a58d4676ba307bd82d49bee71635a0c3c",
+  "freshProducerIdentitySha256": "75d9ef9afd250ea87a437948cfaec911a7e7ebfedab32b1244ee6710fabb910d",
+  "freshPublishedShardBindingsSha256": "82e2d2a621876fe68c0ec2f60f7413e340ff7d48753d3828763cff1f7ccc1f61",
+  "freshRankingTableSha256": "322a84b364fbbae82ea0713696a5edfd956933b56c916496c101770d50a22780",
+  "historicalCompactMatches": 60,
+  "leaves": [
+    {
+      "ordinal": 170,
+      "priorComponents": {
+        "distance": 29,
+        "matrixDistance": 28,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        390,
+        "F",
+        19,
+        "f6dc1708ad029b16178721b08fa530f2445bd8e8261e232e5f6d9df9a2bea52d"
+      ],
+      "reference": "classroom_rl/correct/2i6dWF5h8NXKNe3eF_inv15.als",
+      "referenceId": 390,
+      "referencePredicate": "inv15c",
+      "referenceSha256": "823960f5fe21edc5065dbd9fe8780a29a7fa620c41b0c1ac07cabea94dacc3c5",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "76927290e55403ceb3f16b41af8af48feeda786564dfcc0130e70e7589b3ad19",
+      "submission": "classroom_rl/under/6PBHsfGMiobdZ7ThG_inv15.als",
+      "v34Components": {
+        "distance": 26,
+        "matrixDistance": 24,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        390,
+        "F",
+        18,
+        "1655cdf4365183f6ab2d02f795e1fc773c2cae48c891893bb9234e050850c65b"
+      ],
+      "v35Components": {
+        "distance": 29,
+        "matrixDistance": 28,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        390,
+        "F",
+        19,
+        "f6dc1708ad029b16178721b08fa530f2445bd8e8261e232e5f6d9df9a2bea52d"
+      ]
+    },
+    {
+      "ordinal": 171,
+      "priorComponents": {
+        "distance": 29,
+        "matrixDistance": 28,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        391,
+        "F",
+        19,
+        "f6dc1708ad029b16178721b08fa530f2445bd8e8261e232e5f6d9df9a2bea52d"
+      ],
+      "reference": "classroom_rl/correct/2i6dWF5h8NXKNe3eF_inv15.als",
+      "referenceId": 391,
+      "referencePredicate": "inv15",
+      "referenceSha256": "823960f5fe21edc5065dbd9fe8780a29a7fa620c41b0c1ac07cabea94dacc3c5",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "76927290e55403ceb3f16b41af8af48feeda786564dfcc0130e70e7589b3ad19",
+      "submission": "classroom_rl/under/6PBHsfGMiobdZ7ThG_inv15.als",
+      "v34Components": {
+        "distance": 26,
+        "matrixDistance": 24,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        391,
+        "F",
+        18,
+        "1655cdf4365183f6ab2d02f795e1fc773c2cae48c891893bb9234e050850c65b"
+      ],
+      "v35Components": {
+        "distance": 29,
+        "matrixDistance": 28,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        391,
+        "F",
+        19,
+        "f6dc1708ad029b16178721b08fa530f2445bd8e8261e232e5f6d9df9a2bea52d"
+      ]
+    },
+    {
+      "ordinal": 172,
+      "priorComponents": {
+        "distance": 31,
+        "matrixDistance": 30,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        392,
+        "F",
+        17,
+        "7664c89cce1859cca56b10c6a8a954248002e2629f042b80b0326fcc276afb08"
+      ],
+      "reference": "classroom_rl/correct/6B3Wvgj4DyxCFNMru_inv15.als",
+      "referenceId": 392,
+      "referencePredicate": "inv15",
+      "referenceSha256": "be917125dbef9ce6cb0d60eae79ed69af9f8a5f4258ea5c5396e4c9b5dfcd8f1",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "76927290e55403ceb3f16b41af8af48feeda786564dfcc0130e70e7589b3ad19",
+      "submission": "classroom_rl/under/6PBHsfGMiobdZ7ThG_inv15.als",
+      "v34Components": {
+        "distance": 27,
+        "matrixDistance": 25,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        392,
+        "F",
+        18,
+        "35ca3fcd88ae899aabdb1a9a2e39e9ae2b3459e696f4d7d9d9fb34db7e931122"
+      ],
+      "v35Components": {
+        "distance": 31,
+        "matrixDistance": 30,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        392,
+        "F",
+        17,
+        "7664c89cce1859cca56b10c6a8a954248002e2629f042b80b0326fcc276afb08"
+      ]
+    },
+    {
+      "ordinal": 173,
+      "priorComponents": {
+        "distance": 46,
+        "matrixDistance": 44,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        393,
+        "F",
+        28,
+        "a2365b8fa388b4d69bba8e581150e2a28e8ee0067fa787c8e276f54c2384d876"
+      ],
+      "reference": "classroom_rl/correct/8TpJp5rsMcez5ECRK_inv15.als",
+      "referenceId": 393,
+      "referencePredicate": "inv15",
+      "referenceSha256": "75a09e61f9a3b4900128b70024eda3e9e935456ba9ce22aea2daa178d0dfb7a4",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "76927290e55403ceb3f16b41af8af48feeda786564dfcc0130e70e7589b3ad19",
+      "submission": "classroom_rl/under/6PBHsfGMiobdZ7ThG_inv15.als",
+      "v34Components": {
+        "distance": 37,
+        "matrixDistance": 36,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        393,
+        "F",
+        26,
+        "247cfc424daf67dc25b241eedba7e3d6b7cf8e39156ed1a320b7519af8a53d83"
+      ],
+      "v35Components": {
+        "distance": 46,
+        "matrixDistance": 44,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        393,
+        "F",
+        28,
+        "a2365b8fa388b4d69bba8e581150e2a28e8ee0067fa787c8e276f54c2384d876"
+      ]
+    },
+    {
+      "ordinal": 174,
+      "priorComponents": {
+        "distance": 29,
+        "matrixDistance": 28,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        394,
+        "F",
+        19,
+        "f6dc1708ad029b16178721b08fa530f2445bd8e8261e232e5f6d9df9a2bea52d"
+      ],
+      "reference": "classroom_rl/correct/9HgYvadiPc3LRLsNW_inv15.als",
+      "referenceId": 394,
+      "referencePredicate": "inv15",
+      "referenceSha256": "6b804838932711c4ddb6faf00f7537ac6d6843eda9183ca666a26694edd3784a",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "76927290e55403ceb3f16b41af8af48feeda786564dfcc0130e70e7589b3ad19",
+      "submission": "classroom_rl/under/6PBHsfGMiobdZ7ThG_inv15.als",
+      "v34Components": {
+        "distance": 26,
+        "matrixDistance": 24,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        394,
+        "F",
+        18,
+        "1655cdf4365183f6ab2d02f795e1fc773c2cae48c891893bb9234e050850c65b"
+      ],
+      "v35Components": {
+        "distance": 29,
+        "matrixDistance": 28,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        394,
+        "F",
+        19,
+        "f6dc1708ad029b16178721b08fa530f2445bd8e8261e232e5f6d9df9a2bea52d"
+      ]
+    },
+    {
+      "ordinal": 175,
+      "priorComponents": {
+        "distance": 29,
+        "matrixDistance": 28,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        395,
+        "F",
+        19,
+        "f6dc1708ad029b16178721b08fa530f2445bd8e8261e232e5f6d9df9a2bea52d"
+      ],
+      "reference": "classroom_rl/correct/CjmZFaAvq94MSB9jc_inv15.als",
+      "referenceId": 395,
+      "referencePredicate": "inv15",
+      "referenceSha256": "0deacd962d0443e204696a4ce415ecd87a3723450a6bacc42c131d833f9d0c07",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "76927290e55403ceb3f16b41af8af48feeda786564dfcc0130e70e7589b3ad19",
+      "submission": "classroom_rl/under/6PBHsfGMiobdZ7ThG_inv15.als",
+      "v34Components": {
+        "distance": 26,
+        "matrixDistance": 24,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        395,
+        "F",
+        18,
+        "1655cdf4365183f6ab2d02f795e1fc773c2cae48c891893bb9234e050850c65b"
+      ],
+      "v35Components": {
+        "distance": 29,
+        "matrixDistance": 28,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        395,
+        "F",
+        19,
+        "f6dc1708ad029b16178721b08fa530f2445bd8e8261e232e5f6d9df9a2bea52d"
+      ]
+    },
+    {
+      "ordinal": 176,
+      "priorComponents": {
+        "distance": 31,
+        "matrixDistance": 30,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        396,
+        "F",
+        17,
+        "7664c89cce1859cca56b10c6a8a954248002e2629f042b80b0326fcc276afb08"
+      ],
+      "reference": "classroom_rl/correct/NwTeA38iCySi9x9nm_inv15.als",
+      "referenceId": 396,
+      "referencePredicate": "inv15",
+      "referenceSha256": "9a49992269a94ade4df87309275e8d347549b5e26c777ff1dc4eeaea7015e445",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "76927290e55403ceb3f16b41af8af48feeda786564dfcc0130e70e7589b3ad19",
+      "submission": "classroom_rl/under/6PBHsfGMiobdZ7ThG_inv15.als",
+      "v34Components": {
+        "distance": 27,
+        "matrixDistance": 25,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        396,
+        "F",
+        18,
+        "35ca3fcd88ae899aabdb1a9a2e39e9ae2b3459e696f4d7d9d9fb34db7e931122"
+      ],
+      "v35Components": {
+        "distance": 31,
+        "matrixDistance": 30,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        396,
+        "F",
+        17,
+        "7664c89cce1859cca56b10c6a8a954248002e2629f042b80b0326fcc276afb08"
+      ]
+    },
+    {
+      "ordinal": 177,
+      "priorComponents": {
+        "distance": 29,
+        "matrixDistance": 27,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        397,
+        "F",
+        19,
+        "7794e5ce4745ece4f4e1b3e99b3eafa5e47a5f0eb49461a8ed6f1de7d74f05e0"
+      ],
+      "reference": "classroom_rl/correct/Q9ty5tSnbQwopMJh4_inv15.als",
+      "referenceId": 397,
+      "referencePredicate": "inv15",
+      "referenceSha256": "c7e6be8e56277ee27dc26ed141b44e7c8a556e5c6928a4718c608b640dfeee04",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "76927290e55403ceb3f16b41af8af48feeda786564dfcc0130e70e7589b3ad19",
+      "submission": "classroom_rl/under/6PBHsfGMiobdZ7ThG_inv15.als",
+      "v34Components": {
+        "distance": 27,
+        "matrixDistance": 24,
+        "quantifierDistance": 3,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        397,
+        "F",
+        17,
+        "a00a0113f904dddb5f42a4bd0eebeab452522179a061bbfed170ba98abbd9001"
+      ],
+      "v35Components": {
+        "distance": 29,
+        "matrixDistance": 27,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        397,
+        "F",
+        19,
+        "7794e5ce4745ece4f4e1b3e99b3eafa5e47a5f0eb49461a8ed6f1de7d74f05e0"
+      ]
+    },
+    {
+      "ordinal": 178,
+      "priorComponents": {
+        "distance": 29,
+        "matrixDistance": 28,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        398,
+        "F",
+        19,
+        "f6dc1708ad029b16178721b08fa530f2445bd8e8261e232e5f6d9df9a2bea52d"
+      ],
+      "reference": "classroom_rl/correct/mcgrrTdoXw4qSkx6Q_inv15.als",
+      "referenceId": 398,
+      "referencePredicate": "inv15",
+      "referenceSha256": "c30d6d17ab6edb927f23f40a2c1c1406fda477aeb21507532dc6a49a42b41be8",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "76927290e55403ceb3f16b41af8af48feeda786564dfcc0130e70e7589b3ad19",
+      "submission": "classroom_rl/under/6PBHsfGMiobdZ7ThG_inv15.als",
+      "v34Components": {
+        "distance": 26,
+        "matrixDistance": 24,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        398,
+        "F",
+        18,
+        "1655cdf4365183f6ab2d02f795e1fc773c2cae48c891893bb9234e050850c65b"
+      ],
+      "v35Components": {
+        "distance": 29,
+        "matrixDistance": 28,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        398,
+        "F",
+        19,
+        "f6dc1708ad029b16178721b08fa530f2445bd8e8261e232e5f6d9df9a2bea52d"
+      ]
+    },
+    {
+      "ordinal": 179,
+      "priorComponents": {
+        "distance": 31,
+        "matrixDistance": 30,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        399,
+        "F",
+        17,
+        "7664c89cce1859cca56b10c6a8a954248002e2629f042b80b0326fcc276afb08"
+      ],
+      "reference": "classroom_rl/correct/omBz6uZc658QfXHaW_inv15.als",
+      "referenceId": 399,
+      "referencePredicate": "inv15",
+      "referenceSha256": "322b3e027079f5b895db33c220257933cd04d356cc567e4adda916ad7d1eb766",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "76927290e55403ceb3f16b41af8af48feeda786564dfcc0130e70e7589b3ad19",
+      "submission": "classroom_rl/under/6PBHsfGMiobdZ7ThG_inv15.als",
+      "v34Components": {
+        "distance": 27,
+        "matrixDistance": 25,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        399,
+        "F",
+        18,
+        "35ca3fcd88ae899aabdb1a9a2e39e9ae2b3459e696f4d7d9d9fb34db7e931122"
+      ],
+      "v35Components": {
+        "distance": 31,
+        "matrixDistance": 30,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        399,
+        "F",
+        17,
+        "7664c89cce1859cca56b10c6a8a954248002e2629f042b80b0326fcc276afb08"
+      ]
+    },
+    {
+      "ordinal": 270,
+      "priorComponents": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        390,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ],
+      "reference": "classroom_rl/correct/2i6dWF5h8NXKNe3eF_inv15.als",
+      "referenceId": 390,
+      "referencePredicate": "inv15c",
+      "referenceSha256": "823960f5fe21edc5065dbd9fe8780a29a7fa620c41b0c1ac07cabea94dacc3c5",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/Gu3MMLpNiJpHpn2R2_inv15.als",
+      "v34Components": {
+        "distance": 20,
+        "matrixDistance": 18,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        390,
+        "F",
+        16,
+        "95a6a1848bf3334b79e0ef16429be062bbfac65ac9927bbeb0d193a605c01e0f"
+      ],
+      "v35Components": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        390,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ]
+    },
+    {
+      "ordinal": 271,
+      "priorComponents": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        391,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ],
+      "reference": "classroom_rl/correct/2i6dWF5h8NXKNe3eF_inv15.als",
+      "referenceId": 391,
+      "referencePredicate": "inv15",
+      "referenceSha256": "823960f5fe21edc5065dbd9fe8780a29a7fa620c41b0c1ac07cabea94dacc3c5",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/Gu3MMLpNiJpHpn2R2_inv15.als",
+      "v34Components": {
+        "distance": 20,
+        "matrixDistance": 18,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        391,
+        "F",
+        16,
+        "95a6a1848bf3334b79e0ef16429be062bbfac65ac9927bbeb0d193a605c01e0f"
+      ],
+      "v35Components": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        391,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ]
+    },
+    {
+      "ordinal": 272,
+      "priorComponents": {
+        "distance": 25,
+        "matrixDistance": 24,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        392,
+        "F",
+        15,
+        "eb333128a130627f0101b5e29d8028101ed66e5a946a560d757dbd0f99e0bdd3"
+      ],
+      "reference": "classroom_rl/correct/6B3Wvgj4DyxCFNMru_inv15.als",
+      "referenceId": 392,
+      "referencePredicate": "inv15",
+      "referenceSha256": "be917125dbef9ce6cb0d60eae79ed69af9f8a5f4258ea5c5396e4c9b5dfcd8f1",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/Gu3MMLpNiJpHpn2R2_inv15.als",
+      "v34Components": {
+        "distance": 21,
+        "matrixDistance": 19,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        392,
+        "F",
+        16,
+        "07bbefd858d5c6b0e9e211f4b5338916d923e3de3ccc3be915804c0d26e38960"
+      ],
+      "v35Components": {
+        "distance": 25,
+        "matrixDistance": 24,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        392,
+        "F",
+        15,
+        "eb333128a130627f0101b5e29d8028101ed66e5a946a560d757dbd0f99e0bdd3"
+      ]
+    },
+    {
+      "ordinal": 273,
+      "priorComponents": {
+        "distance": 40,
+        "matrixDistance": 38,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        393,
+        "F",
+        26,
+        "ab8f6c890b5af3495979d189a10dec1cafd2b55e4e9bf43e0fb0a1964d45cfad"
+      ],
+      "reference": "classroom_rl/correct/8TpJp5rsMcez5ECRK_inv15.als",
+      "referenceId": 393,
+      "referencePredicate": "inv15",
+      "referenceSha256": "75a09e61f9a3b4900128b70024eda3e9e935456ba9ce22aea2daa178d0dfb7a4",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/Gu3MMLpNiJpHpn2R2_inv15.als",
+      "v34Components": {
+        "distance": 31,
+        "matrixDistance": 30,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        393,
+        "F",
+        24,
+        "d2f7c46ee1e347ed734011f125c996b0f2ae5095e508555e6a9c470575e910fe"
+      ],
+      "v35Components": {
+        "distance": 40,
+        "matrixDistance": 38,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        393,
+        "F",
+        26,
+        "ab8f6c890b5af3495979d189a10dec1cafd2b55e4e9bf43e0fb0a1964d45cfad"
+      ]
+    },
+    {
+      "ordinal": 274,
+      "priorComponents": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        394,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ],
+      "reference": "classroom_rl/correct/9HgYvadiPc3LRLsNW_inv15.als",
+      "referenceId": 394,
+      "referencePredicate": "inv15",
+      "referenceSha256": "6b804838932711c4ddb6faf00f7537ac6d6843eda9183ca666a26694edd3784a",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/Gu3MMLpNiJpHpn2R2_inv15.als",
+      "v34Components": {
+        "distance": 20,
+        "matrixDistance": 18,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        394,
+        "F",
+        16,
+        "95a6a1848bf3334b79e0ef16429be062bbfac65ac9927bbeb0d193a605c01e0f"
+      ],
+      "v35Components": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        394,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ]
+    },
+    {
+      "ordinal": 275,
+      "priorComponents": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        395,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ],
+      "reference": "classroom_rl/correct/CjmZFaAvq94MSB9jc_inv15.als",
+      "referenceId": 395,
+      "referencePredicate": "inv15",
+      "referenceSha256": "0deacd962d0443e204696a4ce415ecd87a3723450a6bacc42c131d833f9d0c07",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/Gu3MMLpNiJpHpn2R2_inv15.als",
+      "v34Components": {
+        "distance": 20,
+        "matrixDistance": 18,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        395,
+        "F",
+        16,
+        "95a6a1848bf3334b79e0ef16429be062bbfac65ac9927bbeb0d193a605c01e0f"
+      ],
+      "v35Components": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        395,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ]
+    },
+    {
+      "ordinal": 276,
+      "priorComponents": {
+        "distance": 25,
+        "matrixDistance": 24,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        396,
+        "F",
+        15,
+        "eb333128a130627f0101b5e29d8028101ed66e5a946a560d757dbd0f99e0bdd3"
+      ],
+      "reference": "classroom_rl/correct/NwTeA38iCySi9x9nm_inv15.als",
+      "referenceId": 396,
+      "referencePredicate": "inv15",
+      "referenceSha256": "9a49992269a94ade4df87309275e8d347549b5e26c777ff1dc4eeaea7015e445",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/Gu3MMLpNiJpHpn2R2_inv15.als",
+      "v34Components": {
+        "distance": 21,
+        "matrixDistance": 19,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        396,
+        "F",
+        16,
+        "07bbefd858d5c6b0e9e211f4b5338916d923e3de3ccc3be915804c0d26e38960"
+      ],
+      "v35Components": {
+        "distance": 25,
+        "matrixDistance": 24,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        396,
+        "F",
+        15,
+        "eb333128a130627f0101b5e29d8028101ed66e5a946a560d757dbd0f99e0bdd3"
+      ]
+    },
+    {
+      "ordinal": 277,
+      "priorComponents": {
+        "distance": 23,
+        "matrixDistance": 21,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        397,
+        "F",
+        17,
+        "b9c44f573b8b6ef39c5f4f3904f8518a5f5e8b346f4a50bb8e2ccd652d890ca8"
+      ],
+      "reference": "classroom_rl/correct/Q9ty5tSnbQwopMJh4_inv15.als",
+      "referenceId": 397,
+      "referencePredicate": "inv15",
+      "referenceSha256": "c7e6be8e56277ee27dc26ed141b44e7c8a556e5c6928a4718c608b640dfeee04",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/Gu3MMLpNiJpHpn2R2_inv15.als",
+      "v34Components": {
+        "distance": 21,
+        "matrixDistance": 18,
+        "quantifierDistance": 3,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        397,
+        "F",
+        15,
+        "9af1a2b5bcb5ed95939c6002c1987012e47b6094a247dced2c30623ed5072e38"
+      ],
+      "v35Components": {
+        "distance": 23,
+        "matrixDistance": 21,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        397,
+        "F",
+        17,
+        "b9c44f573b8b6ef39c5f4f3904f8518a5f5e8b346f4a50bb8e2ccd652d890ca8"
+      ]
+    },
+    {
+      "ordinal": 278,
+      "priorComponents": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        398,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ],
+      "reference": "classroom_rl/correct/mcgrrTdoXw4qSkx6Q_inv15.als",
+      "referenceId": 398,
+      "referencePredicate": "inv15",
+      "referenceSha256": "c30d6d17ab6edb927f23f40a2c1c1406fda477aeb21507532dc6a49a42b41be8",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/Gu3MMLpNiJpHpn2R2_inv15.als",
+      "v34Components": {
+        "distance": 20,
+        "matrixDistance": 18,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        398,
+        "F",
+        16,
+        "95a6a1848bf3334b79e0ef16429be062bbfac65ac9927bbeb0d193a605c01e0f"
+      ],
+      "v35Components": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        398,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ]
+    },
+    {
+      "ordinal": 279,
+      "priorComponents": {
+        "distance": 25,
+        "matrixDistance": 24,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        399,
+        "F",
+        15,
+        "eb333128a130627f0101b5e29d8028101ed66e5a946a560d757dbd0f99e0bdd3"
+      ],
+      "reference": "classroom_rl/correct/omBz6uZc658QfXHaW_inv15.als",
+      "referenceId": 399,
+      "referencePredicate": "inv15",
+      "referenceSha256": "322b3e027079f5b895db33c220257933cd04d356cc567e4adda916ad7d1eb766",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/Gu3MMLpNiJpHpn2R2_inv15.als",
+      "v34Components": {
+        "distance": 21,
+        "matrixDistance": 19,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        399,
+        "F",
+        16,
+        "07bbefd858d5c6b0e9e211f4b5338916d923e3de3ccc3be915804c0d26e38960"
+      ],
+      "v35Components": {
+        "distance": 25,
+        "matrixDistance": 24,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        399,
+        "F",
+        15,
+        "eb333128a130627f0101b5e29d8028101ed66e5a946a560d757dbd0f99e0bdd3"
+      ]
+    },
+    {
+      "ordinal": 330,
+      "priorComponents": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        390,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ],
+      "reference": "classroom_rl/correct/2i6dWF5h8NXKNe3eF_inv15.als",
+      "referenceId": 390,
+      "referencePredicate": "inv15c",
+      "referenceSha256": "823960f5fe21edc5065dbd9fe8780a29a7fa620c41b0c1ac07cabea94dacc3c5",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/XNERFyoSDRvhds7Yq_inv15.als",
+      "v34Components": {
+        "distance": 20,
+        "matrixDistance": 18,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        390,
+        "F",
+        16,
+        "95a6a1848bf3334b79e0ef16429be062bbfac65ac9927bbeb0d193a605c01e0f"
+      ],
+      "v35Components": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        390,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ]
+    },
+    {
+      "ordinal": 331,
+      "priorComponents": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        391,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ],
+      "reference": "classroom_rl/correct/2i6dWF5h8NXKNe3eF_inv15.als",
+      "referenceId": 391,
+      "referencePredicate": "inv15",
+      "referenceSha256": "823960f5fe21edc5065dbd9fe8780a29a7fa620c41b0c1ac07cabea94dacc3c5",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/XNERFyoSDRvhds7Yq_inv15.als",
+      "v34Components": {
+        "distance": 20,
+        "matrixDistance": 18,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        391,
+        "F",
+        16,
+        "95a6a1848bf3334b79e0ef16429be062bbfac65ac9927bbeb0d193a605c01e0f"
+      ],
+      "v35Components": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        391,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ]
+    },
+    {
+      "ordinal": 332,
+      "priorComponents": {
+        "distance": 25,
+        "matrixDistance": 24,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        392,
+        "F",
+        15,
+        "eb333128a130627f0101b5e29d8028101ed66e5a946a560d757dbd0f99e0bdd3"
+      ],
+      "reference": "classroom_rl/correct/6B3Wvgj4DyxCFNMru_inv15.als",
+      "referenceId": 392,
+      "referencePredicate": "inv15",
+      "referenceSha256": "be917125dbef9ce6cb0d60eae79ed69af9f8a5f4258ea5c5396e4c9b5dfcd8f1",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/XNERFyoSDRvhds7Yq_inv15.als",
+      "v34Components": {
+        "distance": 21,
+        "matrixDistance": 19,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        392,
+        "F",
+        16,
+        "07bbefd858d5c6b0e9e211f4b5338916d923e3de3ccc3be915804c0d26e38960"
+      ],
+      "v35Components": {
+        "distance": 25,
+        "matrixDistance": 24,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        392,
+        "F",
+        15,
+        "eb333128a130627f0101b5e29d8028101ed66e5a946a560d757dbd0f99e0bdd3"
+      ]
+    },
+    {
+      "ordinal": 333,
+      "priorComponents": {
+        "distance": 40,
+        "matrixDistance": 38,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        393,
+        "F",
+        26,
+        "ab8f6c890b5af3495979d189a10dec1cafd2b55e4e9bf43e0fb0a1964d45cfad"
+      ],
+      "reference": "classroom_rl/correct/8TpJp5rsMcez5ECRK_inv15.als",
+      "referenceId": 393,
+      "referencePredicate": "inv15",
+      "referenceSha256": "75a09e61f9a3b4900128b70024eda3e9e935456ba9ce22aea2daa178d0dfb7a4",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/XNERFyoSDRvhds7Yq_inv15.als",
+      "v34Components": {
+        "distance": 31,
+        "matrixDistance": 30,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        393,
+        "F",
+        24,
+        "d2f7c46ee1e347ed734011f125c996b0f2ae5095e508555e6a9c470575e910fe"
+      ],
+      "v35Components": {
+        "distance": 40,
+        "matrixDistance": 38,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        393,
+        "F",
+        26,
+        "ab8f6c890b5af3495979d189a10dec1cafd2b55e4e9bf43e0fb0a1964d45cfad"
+      ]
+    },
+    {
+      "ordinal": 334,
+      "priorComponents": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        394,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ],
+      "reference": "classroom_rl/correct/9HgYvadiPc3LRLsNW_inv15.als",
+      "referenceId": 394,
+      "referencePredicate": "inv15",
+      "referenceSha256": "6b804838932711c4ddb6faf00f7537ac6d6843eda9183ca666a26694edd3784a",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/XNERFyoSDRvhds7Yq_inv15.als",
+      "v34Components": {
+        "distance": 20,
+        "matrixDistance": 18,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        394,
+        "F",
+        16,
+        "95a6a1848bf3334b79e0ef16429be062bbfac65ac9927bbeb0d193a605c01e0f"
+      ],
+      "v35Components": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        394,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ]
+    },
+    {
+      "ordinal": 335,
+      "priorComponents": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        395,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ],
+      "reference": "classroom_rl/correct/CjmZFaAvq94MSB9jc_inv15.als",
+      "referenceId": 395,
+      "referencePredicate": "inv15",
+      "referenceSha256": "0deacd962d0443e204696a4ce415ecd87a3723450a6bacc42c131d833f9d0c07",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/XNERFyoSDRvhds7Yq_inv15.als",
+      "v34Components": {
+        "distance": 20,
+        "matrixDistance": 18,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        395,
+        "F",
+        16,
+        "95a6a1848bf3334b79e0ef16429be062bbfac65ac9927bbeb0d193a605c01e0f"
+      ],
+      "v35Components": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        395,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ]
+    },
+    {
+      "ordinal": 336,
+      "priorComponents": {
+        "distance": 25,
+        "matrixDistance": 24,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        396,
+        "F",
+        15,
+        "eb333128a130627f0101b5e29d8028101ed66e5a946a560d757dbd0f99e0bdd3"
+      ],
+      "reference": "classroom_rl/correct/NwTeA38iCySi9x9nm_inv15.als",
+      "referenceId": 396,
+      "referencePredicate": "inv15",
+      "referenceSha256": "9a49992269a94ade4df87309275e8d347549b5e26c777ff1dc4eeaea7015e445",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/XNERFyoSDRvhds7Yq_inv15.als",
+      "v34Components": {
+        "distance": 21,
+        "matrixDistance": 19,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        396,
+        "F",
+        16,
+        "07bbefd858d5c6b0e9e211f4b5338916d923e3de3ccc3be915804c0d26e38960"
+      ],
+      "v35Components": {
+        "distance": 25,
+        "matrixDistance": 24,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        396,
+        "F",
+        15,
+        "eb333128a130627f0101b5e29d8028101ed66e5a946a560d757dbd0f99e0bdd3"
+      ]
+    },
+    {
+      "ordinal": 337,
+      "priorComponents": {
+        "distance": 23,
+        "matrixDistance": 21,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        397,
+        "F",
+        17,
+        "b9c44f573b8b6ef39c5f4f3904f8518a5f5e8b346f4a50bb8e2ccd652d890ca8"
+      ],
+      "reference": "classroom_rl/correct/Q9ty5tSnbQwopMJh4_inv15.als",
+      "referenceId": 397,
+      "referencePredicate": "inv15",
+      "referenceSha256": "c7e6be8e56277ee27dc26ed141b44e7c8a556e5c6928a4718c608b640dfeee04",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/XNERFyoSDRvhds7Yq_inv15.als",
+      "v34Components": {
+        "distance": 21,
+        "matrixDistance": 18,
+        "quantifierDistance": 3,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        397,
+        "F",
+        15,
+        "9af1a2b5bcb5ed95939c6002c1987012e47b6094a247dced2c30623ed5072e38"
+      ],
+      "v35Components": {
+        "distance": 23,
+        "matrixDistance": 21,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        397,
+        "F",
+        17,
+        "b9c44f573b8b6ef39c5f4f3904f8518a5f5e8b346f4a50bb8e2ccd652d890ca8"
+      ]
+    },
+    {
+      "ordinal": 338,
+      "priorComponents": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        398,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ],
+      "reference": "classroom_rl/correct/mcgrrTdoXw4qSkx6Q_inv15.als",
+      "referenceId": 398,
+      "referencePredicate": "inv15",
+      "referenceSha256": "c30d6d17ab6edb927f23f40a2c1c1406fda477aeb21507532dc6a49a42b41be8",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/XNERFyoSDRvhds7Yq_inv15.als",
+      "v34Components": {
+        "distance": 20,
+        "matrixDistance": 18,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        398,
+        "F",
+        16,
+        "95a6a1848bf3334b79e0ef16429be062bbfac65ac9927bbeb0d193a605c01e0f"
+      ],
+      "v35Components": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        398,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ]
+    },
+    {
+      "ordinal": 339,
+      "priorComponents": {
+        "distance": 25,
+        "matrixDistance": 24,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        399,
+        "F",
+        15,
+        "eb333128a130627f0101b5e29d8028101ed66e5a946a560d757dbd0f99e0bdd3"
+      ],
+      "reference": "classroom_rl/correct/omBz6uZc658QfXHaW_inv15.als",
+      "referenceId": 399,
+      "referencePredicate": "inv15",
+      "referenceSha256": "322b3e027079f5b895db33c220257933cd04d356cc567e4adda916ad7d1eb766",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/XNERFyoSDRvhds7Yq_inv15.als",
+      "v34Components": {
+        "distance": 21,
+        "matrixDistance": 19,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        399,
+        "F",
+        16,
+        "07bbefd858d5c6b0e9e211f4b5338916d923e3de3ccc3be915804c0d26e38960"
+      ],
+      "v35Components": {
+        "distance": 25,
+        "matrixDistance": 24,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        399,
+        "F",
+        15,
+        "eb333128a130627f0101b5e29d8028101ed66e5a946a560d757dbd0f99e0bdd3"
+      ]
+    },
+    {
+      "ordinal": 340,
+      "priorComponents": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        390,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ],
+      "reference": "classroom_rl/correct/2i6dWF5h8NXKNe3eF_inv15.als",
+      "referenceId": 390,
+      "referencePredicate": "inv15c",
+      "referenceSha256": "823960f5fe21edc5065dbd9fe8780a29a7fa620c41b0c1ac07cabea94dacc3c5",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/aAbPKscnvgkjbgtBa_inv15.als",
+      "v34Components": {
+        "distance": 20,
+        "matrixDistance": 18,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        390,
+        "F",
+        16,
+        "95a6a1848bf3334b79e0ef16429be062bbfac65ac9927bbeb0d193a605c01e0f"
+      ],
+      "v35Components": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        390,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ]
+    },
+    {
+      "ordinal": 341,
+      "priorComponents": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        391,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ],
+      "reference": "classroom_rl/correct/2i6dWF5h8NXKNe3eF_inv15.als",
+      "referenceId": 391,
+      "referencePredicate": "inv15",
+      "referenceSha256": "823960f5fe21edc5065dbd9fe8780a29a7fa620c41b0c1ac07cabea94dacc3c5",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/aAbPKscnvgkjbgtBa_inv15.als",
+      "v34Components": {
+        "distance": 20,
+        "matrixDistance": 18,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        391,
+        "F",
+        16,
+        "95a6a1848bf3334b79e0ef16429be062bbfac65ac9927bbeb0d193a605c01e0f"
+      ],
+      "v35Components": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        391,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ]
+    },
+    {
+      "ordinal": 342,
+      "priorComponents": {
+        "distance": 25,
+        "matrixDistance": 24,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        392,
+        "F",
+        15,
+        "eb333128a130627f0101b5e29d8028101ed66e5a946a560d757dbd0f99e0bdd3"
+      ],
+      "reference": "classroom_rl/correct/6B3Wvgj4DyxCFNMru_inv15.als",
+      "referenceId": 392,
+      "referencePredicate": "inv15",
+      "referenceSha256": "be917125dbef9ce6cb0d60eae79ed69af9f8a5f4258ea5c5396e4c9b5dfcd8f1",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/aAbPKscnvgkjbgtBa_inv15.als",
+      "v34Components": {
+        "distance": 21,
+        "matrixDistance": 19,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        392,
+        "F",
+        16,
+        "07bbefd858d5c6b0e9e211f4b5338916d923e3de3ccc3be915804c0d26e38960"
+      ],
+      "v35Components": {
+        "distance": 25,
+        "matrixDistance": 24,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        392,
+        "F",
+        15,
+        "eb333128a130627f0101b5e29d8028101ed66e5a946a560d757dbd0f99e0bdd3"
+      ]
+    },
+    {
+      "ordinal": 343,
+      "priorComponents": {
+        "distance": 40,
+        "matrixDistance": 38,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        393,
+        "F",
+        26,
+        "ab8f6c890b5af3495979d189a10dec1cafd2b55e4e9bf43e0fb0a1964d45cfad"
+      ],
+      "reference": "classroom_rl/correct/8TpJp5rsMcez5ECRK_inv15.als",
+      "referenceId": 393,
+      "referencePredicate": "inv15",
+      "referenceSha256": "75a09e61f9a3b4900128b70024eda3e9e935456ba9ce22aea2daa178d0dfb7a4",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/aAbPKscnvgkjbgtBa_inv15.als",
+      "v34Components": {
+        "distance": 31,
+        "matrixDistance": 30,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        393,
+        "F",
+        24,
+        "d2f7c46ee1e347ed734011f125c996b0f2ae5095e508555e6a9c470575e910fe"
+      ],
+      "v35Components": {
+        "distance": 40,
+        "matrixDistance": 38,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        393,
+        "F",
+        26,
+        "ab8f6c890b5af3495979d189a10dec1cafd2b55e4e9bf43e0fb0a1964d45cfad"
+      ]
+    },
+    {
+      "ordinal": 344,
+      "priorComponents": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        394,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ],
+      "reference": "classroom_rl/correct/9HgYvadiPc3LRLsNW_inv15.als",
+      "referenceId": 394,
+      "referencePredicate": "inv15",
+      "referenceSha256": "6b804838932711c4ddb6faf00f7537ac6d6843eda9183ca666a26694edd3784a",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/aAbPKscnvgkjbgtBa_inv15.als",
+      "v34Components": {
+        "distance": 20,
+        "matrixDistance": 18,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        394,
+        "F",
+        16,
+        "95a6a1848bf3334b79e0ef16429be062bbfac65ac9927bbeb0d193a605c01e0f"
+      ],
+      "v35Components": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        394,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ]
+    },
+    {
+      "ordinal": 345,
+      "priorComponents": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        395,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ],
+      "reference": "classroom_rl/correct/CjmZFaAvq94MSB9jc_inv15.als",
+      "referenceId": 395,
+      "referencePredicate": "inv15",
+      "referenceSha256": "0deacd962d0443e204696a4ce415ecd87a3723450a6bacc42c131d833f9d0c07",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/aAbPKscnvgkjbgtBa_inv15.als",
+      "v34Components": {
+        "distance": 20,
+        "matrixDistance": 18,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        395,
+        "F",
+        16,
+        "95a6a1848bf3334b79e0ef16429be062bbfac65ac9927bbeb0d193a605c01e0f"
+      ],
+      "v35Components": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        395,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ]
+    },
+    {
+      "ordinal": 346,
+      "priorComponents": {
+        "distance": 25,
+        "matrixDistance": 24,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        396,
+        "F",
+        15,
+        "eb333128a130627f0101b5e29d8028101ed66e5a946a560d757dbd0f99e0bdd3"
+      ],
+      "reference": "classroom_rl/correct/NwTeA38iCySi9x9nm_inv15.als",
+      "referenceId": 396,
+      "referencePredicate": "inv15",
+      "referenceSha256": "9a49992269a94ade4df87309275e8d347549b5e26c777ff1dc4eeaea7015e445",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/aAbPKscnvgkjbgtBa_inv15.als",
+      "v34Components": {
+        "distance": 21,
+        "matrixDistance": 19,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        396,
+        "F",
+        16,
+        "07bbefd858d5c6b0e9e211f4b5338916d923e3de3ccc3be915804c0d26e38960"
+      ],
+      "v35Components": {
+        "distance": 25,
+        "matrixDistance": 24,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        396,
+        "F",
+        15,
+        "eb333128a130627f0101b5e29d8028101ed66e5a946a560d757dbd0f99e0bdd3"
+      ]
+    },
+    {
+      "ordinal": 347,
+      "priorComponents": {
+        "distance": 23,
+        "matrixDistance": 21,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        397,
+        "F",
+        17,
+        "b9c44f573b8b6ef39c5f4f3904f8518a5f5e8b346f4a50bb8e2ccd652d890ca8"
+      ],
+      "reference": "classroom_rl/correct/Q9ty5tSnbQwopMJh4_inv15.als",
+      "referenceId": 397,
+      "referencePredicate": "inv15",
+      "referenceSha256": "c7e6be8e56277ee27dc26ed141b44e7c8a556e5c6928a4718c608b640dfeee04",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/aAbPKscnvgkjbgtBa_inv15.als",
+      "v34Components": {
+        "distance": 21,
+        "matrixDistance": 18,
+        "quantifierDistance": 3,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        397,
+        "F",
+        15,
+        "9af1a2b5bcb5ed95939c6002c1987012e47b6094a247dced2c30623ed5072e38"
+      ],
+      "v35Components": {
+        "distance": 23,
+        "matrixDistance": 21,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        397,
+        "F",
+        17,
+        "b9c44f573b8b6ef39c5f4f3904f8518a5f5e8b346f4a50bb8e2ccd652d890ca8"
+      ]
+    },
+    {
+      "ordinal": 348,
+      "priorComponents": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        398,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ],
+      "reference": "classroom_rl/correct/mcgrrTdoXw4qSkx6Q_inv15.als",
+      "referenceId": 398,
+      "referencePredicate": "inv15",
+      "referenceSha256": "c30d6d17ab6edb927f23f40a2c1c1406fda477aeb21507532dc6a49a42b41be8",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/aAbPKscnvgkjbgtBa_inv15.als",
+      "v34Components": {
+        "distance": 20,
+        "matrixDistance": 18,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        398,
+        "F",
+        16,
+        "95a6a1848bf3334b79e0ef16429be062bbfac65ac9927bbeb0d193a605c01e0f"
+      ],
+      "v35Components": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        398,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ]
+    },
+    {
+      "ordinal": 349,
+      "priorComponents": {
+        "distance": 25,
+        "matrixDistance": 24,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        399,
+        "F",
+        15,
+        "eb333128a130627f0101b5e29d8028101ed66e5a946a560d757dbd0f99e0bdd3"
+      ],
+      "reference": "classroom_rl/correct/omBz6uZc658QfXHaW_inv15.als",
+      "referenceId": 399,
+      "referencePredicate": "inv15",
+      "referenceSha256": "322b3e027079f5b895db33c220257933cd04d356cc567e4adda916ad7d1eb766",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/aAbPKscnvgkjbgtBa_inv15.als",
+      "v34Components": {
+        "distance": 21,
+        "matrixDistance": 19,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        399,
+        "F",
+        16,
+        "07bbefd858d5c6b0e9e211f4b5338916d923e3de3ccc3be915804c0d26e38960"
+      ],
+      "v35Components": {
+        "distance": 25,
+        "matrixDistance": 24,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        399,
+        "F",
+        15,
+        "eb333128a130627f0101b5e29d8028101ed66e5a946a560d757dbd0f99e0bdd3"
+      ]
+    },
+    {
+      "ordinal": 360,
+      "priorComponents": {
+        "distance": 18,
+        "matrixDistance": 17,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        390,
+        "F",
+        16,
+        "6937fbcbdbef0396c2e319d9b384680fb30035de325b60835add68704ae3e989"
+      ],
+      "reference": "classroom_rl/correct/2i6dWF5h8NXKNe3eF_inv15.als",
+      "referenceId": 390,
+      "referencePredicate": "inv15c",
+      "referenceSha256": "823960f5fe21edc5065dbd9fe8780a29a7fa620c41b0c1ac07cabea94dacc3c5",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "7b334399e751acb71b2128e113bbe08560f8217f1a4599a5b48656a8332e1442",
+      "submission": "classroom_rl/under/ghAubBtQKstjiSRTS_inv15.als",
+      "v34Components": {
+        "distance": 15,
+        "matrixDistance": 13,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        390,
+        "F",
+        15,
+        "1d33d7ee2cd943edc902e2505bc59e4773329c7438e107f9136368611275a6c4"
+      ],
+      "v35Components": {
+        "distance": 18,
+        "matrixDistance": 17,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        390,
+        "F",
+        16,
+        "6937fbcbdbef0396c2e319d9b384680fb30035de325b60835add68704ae3e989"
+      ]
+    },
+    {
+      "ordinal": 361,
+      "priorComponents": {
+        "distance": 18,
+        "matrixDistance": 17,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        391,
+        "F",
+        16,
+        "6937fbcbdbef0396c2e319d9b384680fb30035de325b60835add68704ae3e989"
+      ],
+      "reference": "classroom_rl/correct/2i6dWF5h8NXKNe3eF_inv15.als",
+      "referenceId": 391,
+      "referencePredicate": "inv15",
+      "referenceSha256": "823960f5fe21edc5065dbd9fe8780a29a7fa620c41b0c1ac07cabea94dacc3c5",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "7b334399e751acb71b2128e113bbe08560f8217f1a4599a5b48656a8332e1442",
+      "submission": "classroom_rl/under/ghAubBtQKstjiSRTS_inv15.als",
+      "v34Components": {
+        "distance": 15,
+        "matrixDistance": 13,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        391,
+        "F",
+        15,
+        "1d33d7ee2cd943edc902e2505bc59e4773329c7438e107f9136368611275a6c4"
+      ],
+      "v35Components": {
+        "distance": 18,
+        "matrixDistance": 17,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        391,
+        "F",
+        16,
+        "6937fbcbdbef0396c2e319d9b384680fb30035de325b60835add68704ae3e989"
+      ]
+    },
+    {
+      "ordinal": 362,
+      "priorComponents": {
+        "distance": 20,
+        "matrixDistance": 19,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        392,
+        "F",
+        17,
+        "9a2297cfe4091d6f28db3f1ec9882f8649cdf08f98e93d7d1b3908ef3381816a"
+      ],
+      "reference": "classroom_rl/correct/6B3Wvgj4DyxCFNMru_inv15.als",
+      "referenceId": 392,
+      "referencePredicate": "inv15",
+      "referenceSha256": "be917125dbef9ce6cb0d60eae79ed69af9f8a5f4258ea5c5396e4c9b5dfcd8f1",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "7b334399e751acb71b2128e113bbe08560f8217f1a4599a5b48656a8332e1442",
+      "submission": "classroom_rl/under/ghAubBtQKstjiSRTS_inv15.als",
+      "v34Components": {
+        "distance": 17,
+        "matrixDistance": 15,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        392,
+        "F",
+        15,
+        "9be25704f2b8ef493dd3a3aed129ef50fdca124ee803c8a44e3cd03e6687d64f"
+      ],
+      "v35Components": {
+        "distance": 20,
+        "matrixDistance": 19,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        392,
+        "F",
+        17,
+        "9a2297cfe4091d6f28db3f1ec9882f8649cdf08f98e93d7d1b3908ef3381816a"
+      ]
+    },
+    {
+      "ordinal": 363,
+      "priorComponents": {
+        "distance": 35,
+        "matrixDistance": 33,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        393,
+        "F",
+        25,
+        "3d07d4ca7d6d1fba83fee97cb3a8dd24fe8baee8b4e3af68b016e290802a7f07"
+      ],
+      "reference": "classroom_rl/correct/8TpJp5rsMcez5ECRK_inv15.als",
+      "referenceId": 393,
+      "referencePredicate": "inv15",
+      "referenceSha256": "75a09e61f9a3b4900128b70024eda3e9e935456ba9ce22aea2daa178d0dfb7a4",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "7b334399e751acb71b2128e113bbe08560f8217f1a4599a5b48656a8332e1442",
+      "submission": "classroom_rl/under/ghAubBtQKstjiSRTS_inv15.als",
+      "v34Components": {
+        "distance": 28,
+        "matrixDistance": 27,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        393,
+        "F",
+        19,
+        "7727c6e23c535229de6d95708b3ffaf16bdac9989d0b9036bdb2491b7a33766b"
+      ],
+      "v35Components": {
+        "distance": 35,
+        "matrixDistance": 33,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        393,
+        "F",
+        25,
+        "3d07d4ca7d6d1fba83fee97cb3a8dd24fe8baee8b4e3af68b016e290802a7f07"
+      ]
+    },
+    {
+      "ordinal": 364,
+      "priorComponents": {
+        "distance": 18,
+        "matrixDistance": 17,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        394,
+        "F",
+        16,
+        "6937fbcbdbef0396c2e319d9b384680fb30035de325b60835add68704ae3e989"
+      ],
+      "reference": "classroom_rl/correct/9HgYvadiPc3LRLsNW_inv15.als",
+      "referenceId": 394,
+      "referencePredicate": "inv15",
+      "referenceSha256": "6b804838932711c4ddb6faf00f7537ac6d6843eda9183ca666a26694edd3784a",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "7b334399e751acb71b2128e113bbe08560f8217f1a4599a5b48656a8332e1442",
+      "submission": "classroom_rl/under/ghAubBtQKstjiSRTS_inv15.als",
+      "v34Components": {
+        "distance": 15,
+        "matrixDistance": 13,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        394,
+        "F",
+        15,
+        "1d33d7ee2cd943edc902e2505bc59e4773329c7438e107f9136368611275a6c4"
+      ],
+      "v35Components": {
+        "distance": 18,
+        "matrixDistance": 17,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        394,
+        "F",
+        16,
+        "6937fbcbdbef0396c2e319d9b384680fb30035de325b60835add68704ae3e989"
+      ]
+    },
+    {
+      "ordinal": 365,
+      "priorComponents": {
+        "distance": 18,
+        "matrixDistance": 17,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        395,
+        "F",
+        16,
+        "6937fbcbdbef0396c2e319d9b384680fb30035de325b60835add68704ae3e989"
+      ],
+      "reference": "classroom_rl/correct/CjmZFaAvq94MSB9jc_inv15.als",
+      "referenceId": 395,
+      "referencePredicate": "inv15",
+      "referenceSha256": "0deacd962d0443e204696a4ce415ecd87a3723450a6bacc42c131d833f9d0c07",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "7b334399e751acb71b2128e113bbe08560f8217f1a4599a5b48656a8332e1442",
+      "submission": "classroom_rl/under/ghAubBtQKstjiSRTS_inv15.als",
+      "v34Components": {
+        "distance": 15,
+        "matrixDistance": 13,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        395,
+        "F",
+        15,
+        "1d33d7ee2cd943edc902e2505bc59e4773329c7438e107f9136368611275a6c4"
+      ],
+      "v35Components": {
+        "distance": 18,
+        "matrixDistance": 17,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        395,
+        "F",
+        16,
+        "6937fbcbdbef0396c2e319d9b384680fb30035de325b60835add68704ae3e989"
+      ]
+    },
+    {
+      "ordinal": 366,
+      "priorComponents": {
+        "distance": 20,
+        "matrixDistance": 19,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        396,
+        "F",
+        17,
+        "9a2297cfe4091d6f28db3f1ec9882f8649cdf08f98e93d7d1b3908ef3381816a"
+      ],
+      "reference": "classroom_rl/correct/NwTeA38iCySi9x9nm_inv15.als",
+      "referenceId": 396,
+      "referencePredicate": "inv15",
+      "referenceSha256": "9a49992269a94ade4df87309275e8d347549b5e26c777ff1dc4eeaea7015e445",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "7b334399e751acb71b2128e113bbe08560f8217f1a4599a5b48656a8332e1442",
+      "submission": "classroom_rl/under/ghAubBtQKstjiSRTS_inv15.als",
+      "v34Components": {
+        "distance": 17,
+        "matrixDistance": 15,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        396,
+        "F",
+        15,
+        "9be25704f2b8ef493dd3a3aed129ef50fdca124ee803c8a44e3cd03e6687d64f"
+      ],
+      "v35Components": {
+        "distance": 20,
+        "matrixDistance": 19,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        396,
+        "F",
+        17,
+        "9a2297cfe4091d6f28db3f1ec9882f8649cdf08f98e93d7d1b3908ef3381816a"
+      ]
+    },
+    {
+      "ordinal": 367,
+      "priorComponents": {
+        "distance": 18,
+        "matrixDistance": 16,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        397,
+        "F",
+        16,
+        "13252497b16f8da679266a011b5d641795a82134e4cbd8dc943299822fcfda24"
+      ],
+      "reference": "classroom_rl/correct/Q9ty5tSnbQwopMJh4_inv15.als",
+      "referenceId": 397,
+      "referencePredicate": "inv15",
+      "referenceSha256": "c7e6be8e56277ee27dc26ed141b44e7c8a556e5c6928a4718c608b640dfeee04",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "7b334399e751acb71b2128e113bbe08560f8217f1a4599a5b48656a8332e1442",
+      "submission": "classroom_rl/under/ghAubBtQKstjiSRTS_inv15.als",
+      "v34Components": {
+        "distance": 16,
+        "matrixDistance": 13,
+        "quantifierDistance": 3,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        397,
+        "F",
+        14,
+        "f2a7b07d1a7a7e09c6ce52c98ea95d10e4bfe67adcc859de39e47cefb692e145"
+      ],
+      "v35Components": {
+        "distance": 18,
+        "matrixDistance": 16,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        397,
+        "F",
+        16,
+        "13252497b16f8da679266a011b5d641795a82134e4cbd8dc943299822fcfda24"
+      ]
+    },
+    {
+      "ordinal": 368,
+      "priorComponents": {
+        "distance": 18,
+        "matrixDistance": 17,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        398,
+        "F",
+        16,
+        "6937fbcbdbef0396c2e319d9b384680fb30035de325b60835add68704ae3e989"
+      ],
+      "reference": "classroom_rl/correct/mcgrrTdoXw4qSkx6Q_inv15.als",
+      "referenceId": 398,
+      "referencePredicate": "inv15",
+      "referenceSha256": "c30d6d17ab6edb927f23f40a2c1c1406fda477aeb21507532dc6a49a42b41be8",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "7b334399e751acb71b2128e113bbe08560f8217f1a4599a5b48656a8332e1442",
+      "submission": "classroom_rl/under/ghAubBtQKstjiSRTS_inv15.als",
+      "v34Components": {
+        "distance": 15,
+        "matrixDistance": 13,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        398,
+        "F",
+        15,
+        "1d33d7ee2cd943edc902e2505bc59e4773329c7438e107f9136368611275a6c4"
+      ],
+      "v35Components": {
+        "distance": 18,
+        "matrixDistance": 17,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        398,
+        "F",
+        16,
+        "6937fbcbdbef0396c2e319d9b384680fb30035de325b60835add68704ae3e989"
+      ]
+    },
+    {
+      "ordinal": 369,
+      "priorComponents": {
+        "distance": 20,
+        "matrixDistance": 19,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        399,
+        "F",
+        17,
+        "9a2297cfe4091d6f28db3f1ec9882f8649cdf08f98e93d7d1b3908ef3381816a"
+      ],
+      "reference": "classroom_rl/correct/omBz6uZc658QfXHaW_inv15.als",
+      "referenceId": 399,
+      "referencePredicate": "inv15",
+      "referenceSha256": "322b3e027079f5b895db33c220257933cd04d356cc567e4adda916ad7d1eb766",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "7b334399e751acb71b2128e113bbe08560f8217f1a4599a5b48656a8332e1442",
+      "submission": "classroom_rl/under/ghAubBtQKstjiSRTS_inv15.als",
+      "v34Components": {
+        "distance": 17,
+        "matrixDistance": 15,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        399,
+        "F",
+        15,
+        "9be25704f2b8ef493dd3a3aed129ef50fdca124ee803c8a44e3cd03e6687d64f"
+      ],
+      "v35Components": {
+        "distance": 20,
+        "matrixDistance": 19,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        399,
+        "F",
+        17,
+        "9a2297cfe4091d6f28db3f1ec9882f8649cdf08f98e93d7d1b3908ef3381816a"
+      ]
+    },
+    {
+      "ordinal": 420,
+      "priorComponents": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        390,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ],
+      "reference": "classroom_rl/correct/2i6dWF5h8NXKNe3eF_inv15.als",
+      "referenceId": 390,
+      "referencePredicate": "inv15c",
+      "referenceSha256": "823960f5fe21edc5065dbd9fe8780a29a7fa620c41b0c1ac07cabea94dacc3c5",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/oBTgKY6zENm3KFzyL_inv15.als",
+      "v34Components": {
+        "distance": 20,
+        "matrixDistance": 18,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        390,
+        "F",
+        16,
+        "95a6a1848bf3334b79e0ef16429be062bbfac65ac9927bbeb0d193a605c01e0f"
+      ],
+      "v35Components": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        390,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ]
+    },
+    {
+      "ordinal": 421,
+      "priorComponents": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        391,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ],
+      "reference": "classroom_rl/correct/2i6dWF5h8NXKNe3eF_inv15.als",
+      "referenceId": 391,
+      "referencePredicate": "inv15",
+      "referenceSha256": "823960f5fe21edc5065dbd9fe8780a29a7fa620c41b0c1ac07cabea94dacc3c5",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/oBTgKY6zENm3KFzyL_inv15.als",
+      "v34Components": {
+        "distance": 20,
+        "matrixDistance": 18,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        391,
+        "F",
+        16,
+        "95a6a1848bf3334b79e0ef16429be062bbfac65ac9927bbeb0d193a605c01e0f"
+      ],
+      "v35Components": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        391,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ]
+    },
+    {
+      "ordinal": 422,
+      "priorComponents": {
+        "distance": 25,
+        "matrixDistance": 24,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        392,
+        "F",
+        15,
+        "eb333128a130627f0101b5e29d8028101ed66e5a946a560d757dbd0f99e0bdd3"
+      ],
+      "reference": "classroom_rl/correct/6B3Wvgj4DyxCFNMru_inv15.als",
+      "referenceId": 392,
+      "referencePredicate": "inv15",
+      "referenceSha256": "be917125dbef9ce6cb0d60eae79ed69af9f8a5f4258ea5c5396e4c9b5dfcd8f1",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/oBTgKY6zENm3KFzyL_inv15.als",
+      "v34Components": {
+        "distance": 21,
+        "matrixDistance": 19,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        392,
+        "F",
+        16,
+        "07bbefd858d5c6b0e9e211f4b5338916d923e3de3ccc3be915804c0d26e38960"
+      ],
+      "v35Components": {
+        "distance": 25,
+        "matrixDistance": 24,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        392,
+        "F",
+        15,
+        "eb333128a130627f0101b5e29d8028101ed66e5a946a560d757dbd0f99e0bdd3"
+      ]
+    },
+    {
+      "ordinal": 423,
+      "priorComponents": {
+        "distance": 40,
+        "matrixDistance": 38,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        393,
+        "F",
+        26,
+        "ab8f6c890b5af3495979d189a10dec1cafd2b55e4e9bf43e0fb0a1964d45cfad"
+      ],
+      "reference": "classroom_rl/correct/8TpJp5rsMcez5ECRK_inv15.als",
+      "referenceId": 393,
+      "referencePredicate": "inv15",
+      "referenceSha256": "75a09e61f9a3b4900128b70024eda3e9e935456ba9ce22aea2daa178d0dfb7a4",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/oBTgKY6zENm3KFzyL_inv15.als",
+      "v34Components": {
+        "distance": 31,
+        "matrixDistance": 30,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        393,
+        "F",
+        24,
+        "d2f7c46ee1e347ed734011f125c996b0f2ae5095e508555e6a9c470575e910fe"
+      ],
+      "v35Components": {
+        "distance": 40,
+        "matrixDistance": 38,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        393,
+        "F",
+        26,
+        "ab8f6c890b5af3495979d189a10dec1cafd2b55e4e9bf43e0fb0a1964d45cfad"
+      ]
+    },
+    {
+      "ordinal": 424,
+      "priorComponents": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        394,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ],
+      "reference": "classroom_rl/correct/9HgYvadiPc3LRLsNW_inv15.als",
+      "referenceId": 394,
+      "referencePredicate": "inv15",
+      "referenceSha256": "6b804838932711c4ddb6faf00f7537ac6d6843eda9183ca666a26694edd3784a",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/oBTgKY6zENm3KFzyL_inv15.als",
+      "v34Components": {
+        "distance": 20,
+        "matrixDistance": 18,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        394,
+        "F",
+        16,
+        "95a6a1848bf3334b79e0ef16429be062bbfac65ac9927bbeb0d193a605c01e0f"
+      ],
+      "v35Components": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        394,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ]
+    },
+    {
+      "ordinal": 425,
+      "priorComponents": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        395,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ],
+      "reference": "classroom_rl/correct/CjmZFaAvq94MSB9jc_inv15.als",
+      "referenceId": 395,
+      "referencePredicate": "inv15",
+      "referenceSha256": "0deacd962d0443e204696a4ce415ecd87a3723450a6bacc42c131d833f9d0c07",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/oBTgKY6zENm3KFzyL_inv15.als",
+      "v34Components": {
+        "distance": 20,
+        "matrixDistance": 18,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        395,
+        "F",
+        16,
+        "95a6a1848bf3334b79e0ef16429be062bbfac65ac9927bbeb0d193a605c01e0f"
+      ],
+      "v35Components": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        395,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ]
+    },
+    {
+      "ordinal": 426,
+      "priorComponents": {
+        "distance": 25,
+        "matrixDistance": 24,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        396,
+        "F",
+        15,
+        "eb333128a130627f0101b5e29d8028101ed66e5a946a560d757dbd0f99e0bdd3"
+      ],
+      "reference": "classroom_rl/correct/NwTeA38iCySi9x9nm_inv15.als",
+      "referenceId": 396,
+      "referencePredicate": "inv15",
+      "referenceSha256": "9a49992269a94ade4df87309275e8d347549b5e26c777ff1dc4eeaea7015e445",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/oBTgKY6zENm3KFzyL_inv15.als",
+      "v34Components": {
+        "distance": 21,
+        "matrixDistance": 19,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        396,
+        "F",
+        16,
+        "07bbefd858d5c6b0e9e211f4b5338916d923e3de3ccc3be915804c0d26e38960"
+      ],
+      "v35Components": {
+        "distance": 25,
+        "matrixDistance": 24,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        396,
+        "F",
+        15,
+        "eb333128a130627f0101b5e29d8028101ed66e5a946a560d757dbd0f99e0bdd3"
+      ]
+    },
+    {
+      "ordinal": 427,
+      "priorComponents": {
+        "distance": 23,
+        "matrixDistance": 21,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        397,
+        "F",
+        17,
+        "b9c44f573b8b6ef39c5f4f3904f8518a5f5e8b346f4a50bb8e2ccd652d890ca8"
+      ],
+      "reference": "classroom_rl/correct/Q9ty5tSnbQwopMJh4_inv15.als",
+      "referenceId": 397,
+      "referencePredicate": "inv15",
+      "referenceSha256": "c7e6be8e56277ee27dc26ed141b44e7c8a556e5c6928a4718c608b640dfeee04",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/oBTgKY6zENm3KFzyL_inv15.als",
+      "v34Components": {
+        "distance": 21,
+        "matrixDistance": 18,
+        "quantifierDistance": 3,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        397,
+        "F",
+        15,
+        "9af1a2b5bcb5ed95939c6002c1987012e47b6094a247dced2c30623ed5072e38"
+      ],
+      "v35Components": {
+        "distance": 23,
+        "matrixDistance": 21,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        397,
+        "F",
+        17,
+        "b9c44f573b8b6ef39c5f4f3904f8518a5f5e8b346f4a50bb8e2ccd652d890ca8"
+      ]
+    },
+    {
+      "ordinal": 428,
+      "priorComponents": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        398,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ],
+      "reference": "classroom_rl/correct/mcgrrTdoXw4qSkx6Q_inv15.als",
+      "referenceId": 398,
+      "referencePredicate": "inv15",
+      "referenceSha256": "c30d6d17ab6edb927f23f40a2c1c1406fda477aeb21507532dc6a49a42b41be8",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/oBTgKY6zENm3KFzyL_inv15.als",
+      "v34Components": {
+        "distance": 20,
+        "matrixDistance": 18,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        398,
+        "F",
+        16,
+        "95a6a1848bf3334b79e0ef16429be062bbfac65ac9927bbeb0d193a605c01e0f"
+      ],
+      "v35Components": {
+        "distance": 23,
+        "matrixDistance": 22,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        398,
+        "F",
+        17,
+        "44f559c262773dd90b98f4ba0a961671855b2471f89cfd5be39b14f93339e4f4"
+      ]
+    },
+    {
+      "ordinal": 429,
+      "priorComponents": {
+        "distance": 25,
+        "matrixDistance": 24,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "priorProgram": [
+        399,
+        "F",
+        15,
+        "eb333128a130627f0101b5e29d8028101ed66e5a946a560d757dbd0f99e0bdd3"
+      ],
+      "reference": "classroom_rl/correct/omBz6uZc658QfXHaW_inv15.als",
+      "referenceId": 399,
+      "referencePredicate": "inv15",
+      "referenceSha256": "322b3e027079f5b895db33c220257933cd04d356cc567e4adda916ad7d1eb766",
+      "shard": "shard-0049",
+      "sourcePredicate": "inv15",
+      "sourceSha256": "5f6bd04a6c1fb97c66019372a6638834977e9003e4a7ac620876f43f0448a425",
+      "submission": "classroom_rl/under/oBTgKY6zENm3KFzyL_inv15.als",
+      "v34Components": {
+        "distance": 21,
+        "matrixDistance": 19,
+        "quantifierDistance": 2,
+        "temporalDistance": 0
+      },
+      "v34Program": [
+        399,
+        "F",
+        16,
+        "07bbefd858d5c6b0e9e211f4b5338916d923e3de3ccc3be915804c0d26e38960"
+      ],
+      "v35Components": {
+        "distance": 25,
+        "matrixDistance": 24,
+        "quantifierDistance": 1,
+        "temporalDistance": 0
+      },
+      "v35Program": [
+        399,
+        "F",
+        15,
+        "eb333128a130627f0101b5e29d8028101ed66e5a946a560d757dbd0f99e0bdd3"
+      ]
+    }
+  ],
+  "pairFileSha256": "b6df96b4e0bbfc313a61b2a897cd76cb01a54f9309690a50543c5a8afabb5c40",
+  "priorCensusSha256": "0ad52d05cea4b67861f93c8b977f01faf07225691219f5bbcee06a3f89417f8f",
+  "priorScoreTableSha256": "d2e711efc659f546ba48cf6343989a59adc2dd33ad739d8bc3177428b36dd229",
+  "rows": 60,
+  "scope": "both signed censuses and published compact ledgers",
+  "signedFreshRows": 60,
+  "signedShards": {
+    "shard-0049": {
+      "inputSha256": "c35251ddcf94b5aea4580be756a95a817a2eb8d605b2bbca8bfa09f64cf7db6d",
+      "nativeOutputSha256": "7899a073ff2075d94f524ad7b34211a150d95868962843d6643db6d3a729dd43",
+      "producerIdentitySha256": "75d9ef9afd250ea87a437948cfaec911a7e7ebfedab32b1244ee6710fabb910d",
+      "shardReceiptSha256": "40d1f745fa89b32fdc9cb1a1c28c66e17ee12821f4ebbedd8d58da899383c154"
+    }
+  },
+  "status": "VERIFIED"
+}

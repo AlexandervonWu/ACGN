@@ -1,0 +1,90 @@
+{
+  "2a54ad5ec201551756e5836521e1c4f2d603b6af": {
+    "attempt": 1,
+    "closures": [
+      {
+        "artifactId": 15382722897,
+        "builds": 2,
+        "claimCounts": {
+          "passed": 5,
+          "total": 5,
+          "unresolved": 0
+        },
+        "closureId": "fourth-five-v1-ece268ce9228889d",
+        "inputRootHash": "ece268ce9228889d29bc51df7a8e34ed3be9ca9924ac34b98bd74768858cf06c",
+        "reportSha256": "7e0aaac9ef6bdfb5f51f1ceb959a5f92f430844c651859fe494c6cc500d9af7b",
+        "status": "VERIFIED"
+      },
+      {
+        "artifactId": 15380412528,
+        "builds": 2,
+        "claimCounts": {
+          "passed": 5,
+          "total": 5,
+          "unresolved": 0
+        },
+        "closureId": "fifth-five-v1-53ae4f12fcd1e9cb",
+        "inputRootHash": "53ae4f12fcd1e9cb38f7f7a648f84422f380e0fafe1a0fda0fd53c1edcfeb62d",
+        "reportSha256": "d01cc1e1039a3fce5905ae8fd75bf845df1ba9da99224e4e069348e57a14ed97",
+        "status": "VERIFIED"
+      }
+    ],
+    "commit": "2a54ad5ec201551756e5836521e1c4f2d603b6af",
+    "conclusion": "success",
+    "jobs": {
+      "fifth-obligation-closure": "success",
+      "fourth-obligation-closure": "success",
+      "frontend": "success",
+      "java-and-certificates": "success",
+      "manifest-contracts": "success"
+    },
+    "receiptSha256": "551896c7a66834e23ae3ce35f649b739c85f4348c668d38256b3ec2783d2d4ed",
+    "run": 46414474817,
+    "url": "https://github.com/AlexandervonWu/ACGN/actions/runs/46414474817",
+    "workflow": "Bounded artifact checks"
+  },
+  "b35202f2d84f64f12f9bc03e1992265304151d40": {
+    "attempt": 1,
+    "closures": [
+      {
+        "artifactId": 15385185187,
+        "builds": 2,
+        "claimCounts": {
+          "passed": 5,
+          "total": 5,
+          "unresolved": 0
+        },
+        "closureId": "fifth-five-v1-1e7a681144492213",
+        "inputRootHash": "1e7a68114449221333a2f765987462a8a3bde35b217c06d0df82b42767dfe667",
+        "reportSha256": "f460e6868b777d170925bfd586d26b8351dd33d22d577ba3a6e4f2ff0457cee1",
+        "status": "VERIFIED"
+      },
+      {
+        "artifactId": 15378882489,
+        "builds": 2,
+        "claimCounts": {
+          "passed": 5,
+          "total": 5,
+          "unresolved": 0
+        },
+        "closureId": "fourth-five-v1-105ab0d8f7a78650",
+        "inputRootHash": "105ab0d8f7a7865049c6aab353902f1345d9be1102d8516de4d31a8073ba2ddc",
+        "reportSha256": "df54ff1c70e59babe5154df9d70a32be57a1ae45f877dabb116bb1111eb99802",
+        "status": "VERIFIED"
+      }
+    ],
+    "commit": "b35202f2d84f64f12f9bc03e1992265304151d40",
+    "conclusion": "success",
+    "jobs": {
+      "fifth-obligation-closure": "success",
+      "fourth-obligation-closure": "success",
+      "frontend": "success",
+      "java-and-certificates": "success",
+      "manifest-contracts": "success"
+    },
+    "receiptSha256": "4c5413183c22c1d6fbb890a1e058ec0aa4256e180a3a4e1ac012dbbda25d538e",
+    "run": 46413927490,
+    "url": "https://github.com/AlexandervonWu/ACGN/actions/runs/46413927490",
+    "workflow": "Bounded artifact checks"
+  }
+}

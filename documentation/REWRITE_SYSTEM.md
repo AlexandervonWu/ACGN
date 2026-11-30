@@ -1,6 +1,6 @@
 # CanDis Rewrite System
 
-This specification documents the structural equivalence theory implemented in **CanDis v3.4**. It describes how an Alloy predicate is normalized into a temporal tree of prenex normal forms whose matrices are saturated slotted e-graphs, how the **Fast Rewrite IR** and **Certificate-Integrated IR** relate, and where the unconditional rewrite theory stops.
+This specification documents the structural equivalence theory used by canonical pipeline v42 in **CanDis v3.5**. It describes how an Alloy predicate is normalized into a temporal tree of prenex normal forms whose matrices are saturated slotted e-graphs, how the **Fast Rewrite IR** and **Certificate-Integrated IR** relate, and where the unconditional rewrite theory stops.
 
 - **Fast Rewrite IR** executes the staged normalization pipeline described below and computes the reference repair distance (`D = D_temporal + D_bindings + D_matrix`).
 - **Certificate-Integrated IR** adapts the normalized phases through `TheoryAlloyAdapter` into typed flexible-arity slotted e-graphs (`Seq`, `Bag`, `Set`, `One` ports), admitting A, AC, ACI, binder-orbit, and congruence transitions only with checked evidence. Certificate integration strengthens the fail-closed assurance boundary; it shares the same structural equality relation and repair objective.
@@ -52,6 +52,8 @@ Rule ordering is part of the specification. `IRAgent` first partitions the tempo
 15. Prune unreachable e-classes after full temporal-tree normalization.
 
 Prenexing is strictly phase-local except for the guarded source rule `R0-BIND-003`, which runs before alpha-renaming to rewrite `all x: S | always P[x]` to `always (all x: S | P[x])` only when the parser authenticates `S` as a static signature, each binding has multiplicity `one`, and the `always` phase is unshared ([proven rewrite rules](../docs/proven-rewrite-rules.md)). Descendant phases may reference ancestor slots without lifting quantifiers across temporal boundaries.
+
+Moving a quantifier across a Boolean connective can require proof that its carrier is inhabited. The measured implementation checks the enclosing declaration’s parsed source binding. In six Alloy4Fun submissions this check kept an existential inside an implication. [Measured effects on ranking](../docs/experimental-results/v3.5/ranking-changes/README.md) · [Source-aligned multiplicity edits](../docs/distance-parity-20261107/BINDER_MULTIPLICITY.md)
 
 ## Structural Rewrites
 
@@ -156,7 +158,7 @@ After branch elimination and NNF, prenexable formula quantifiers lift to the cur
 (all x: S | P) or Q    <=>  all x: S | (P or Q)
 ```
 
-Scope-aware slots prevent variable capture. Where an empty domain makes unconditional lifting unsound, the binder is relativized to `univ` with its original domain preserved as a matrix guard, keeping prenexing sound without assuming nonempty carriers.
+Scope-aware slots prevent variable capture. On a supported prenex path, the normalizer can use `univ` as a carrier and retain the original domain as a matrix guard. If moving a quantifier across a connective requires an inhabited carrier and the enclosing bindings supply no authenticated witness, the quantifier stays in its original Boolean scope. [Measured example and ordered edits](../docs/experimental-results/v3.5/ranking-changes/README.md)
 
 ### Domains, cardinality, empty domains, and disjointness
 

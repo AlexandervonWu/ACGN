@@ -1,0 +1,18 @@
+--- src/is/fivefivefive/CanDis/core/NormalForm.java
++++ src/is/fivefivefive/CanDis/core/NormalForm.java
+@@ -4844,6 +4844,15 @@
+         enclosing.addAll(matrixQuantiVars);
+         String required = normalizeType(primitiveType);
+         for (QuantiVar binding : enclosing) {
++            if (normalizeType(binding.getTypeName()).equals(required) && normalizeType(binding.getCarrierTypeName()).equals(required)) {
++                var witness = sourceNonemptySlots(binding);
++                System.err.println("BIND-CHECK " + required + " " + binding.getName() + " " + binding.getCardinality()
++                    + " frames=" + binding.getDeclarationFrames().size() + " admissible=" + witness.size());
++                for (var f : binding.getDeclarationFrames())
++                    System.err.println("BIND-FRAME exactVariable=" + (f.variable==binding) + " parsed=" + (f.parsedBinding!=null)
++                        + " range=" + f.cardinality + " sourceOne=" + (f.parsedBinding!=null && f.parsedBinding.authorizesOne())
++                        + " owner=this=" + (f.owner==this) + " issued=" + (f.owner.issuedDeclarationOrigins.get(f)==f.sourceOrigin));
++            }
+             if (normalizeType(binding.getTypeName()).equals(required)
+                     && normalizeType(binding.getCarrierTypeName()).equals(required)
+                     && !sourceNonemptySlots(binding).isEmpty()) {

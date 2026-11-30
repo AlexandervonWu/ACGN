@@ -1,0 +1,39 @@
+{
+  "counts": {
+    "certified": 0,
+    "fast": 0,
+    "rows": 6633
+  },
+  "shards": [
+    {
+      "cohortSha256": "48197a93c15766a4be1251408bd52313ad0ae85d138f1e9f71c69a7ee2b1f949",
+      "id": "shard-0000",
+      "observationSha256": "ae8d37b8739d2274594a7ffb42a777597b5d0ab5e48f83fcb18d9a7d28255440",
+      "rows": 144
+    },
+    {
+      "cohortSha256": "29d6af31e140b71184e7d07be1624a92a3cb66dcda5f602766e16a82eda562df",
+      "id": "shard-0001",
+      "observationSha256": "f66e16a0c9e2260453be023870ba14c667427ecf234b353c210bcc8a2ae45d37",
+      "rows": 390
+    },
+    {
+      "cohortSha256": "5024ec1742a9765204e50fb81d3ed954a351abd6a358622c3a78b0c931e2f90a",
+      "id": "shard-0002",
+      "observationSha256": "09e8d90e301b2dc3a7ed9c40fc3487258034fa3564336d5a7d58033cb5e13f9e",
+      "rows": 2033
+    },
+    {
+      "cohortSha256": "9f685b5eae8d4135a517911f402660bbeb244ca9ed9ef405a94e197225d343d9",
+      "id": "shard-0003",
+      "observationSha256": "afd01207f3540d99aa2cea1a38764bf2e1849429e7dca7ed50f81adf3b323858",
+      "rows": 2033
+    },
+    {
+      "cohortSha256": "88aa2296249e253fd32060204fc6f3648452af8b81f418a3daef4863a81480de",
+      "id": "shard-0004",
+      "observationSha256": "1e12269ffd0d45d24cb86d14e4cb8aef20f45af1d3d01db695b6a36884ff4b9d",
+      "rows": 2033
+    }
+  ]
+}

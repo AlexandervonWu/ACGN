@@ -4,6 +4,8 @@ The workspace compares Fast metric v46 and Certified repair metric v31. Both sco
 
 ## Results
 
+The measured v3.5 engines replayed matching ordered native edits on 1,894,168 of 1,894,168 ranked student-to-reference pairs. The synthetic comparisons below exercise additional binder and range patterns. [Full-corpus results](../experimental-results/v3.5/README.md#native-replay) · [Synthetic results by graph shape](../experimental-results/v3.5/focused/graph-neighborhood.json) · [Why the widened rule changed zero natural ranking scores](../experimental-results/v3.5/binder-ranking/README.md)
+
 All **3,876 directed comparisons** in the 360-predicate synthetic cohort replay as `MATCHED` and retain both engines’ v43/v28 component scores and ordered programs. The separate wider cohort now has **384 of 384 native matches**. The 340 prior matches retained their scores and programs, and all 44 former disagreements gained a source-checked replay. Fast’s score decreased on all 44 and Certified’s decreased on four.
 
 At the v42/v27 checkpoint, 572 comparisons gained a checked replay in three groups.
@@ -39,7 +41,7 @@ The 128 remaining refusals comprise 48 comparisons with distinct source roots, 4
 
 Additional tests exercised 112 rotations of four- and five-binder graphs and 40 rotations of six-binder graphs. All 44 prior matches survived in the 112-case grid, another 44 matched, and six score disagreements remained on indistinguishable siblings. All 40 six-binder directions gained native matches. In 26 directions, declaration-minimal paths had different matrix costs, and the engines selected the lower one.
 
-A separate 128-comparison holdout covered relational difference, projection order and nested scopes. All 16 prior matches kept their scores and programs, and 16 reordered unions gained a verified replay. The number of score disagreements fell from 64 to 56. They occurred in ranges under relational difference, ordered joins and cross-scope comparisons. The 138-comparison focused ranking sample and the 1,725-comparison escalated sample each reproduced the published scores and ordered native programs. Eight temporal comparisons in the escalated sample required reconstruction at the archived occurrence numbers. The full 1,894,168-comparison census belongs to the measured v3.4 JAR.
+A separate 128-comparison holdout covered relational difference, projection order and nested scopes. All 16 prior matches kept their scores and programs, and 16 reordered unions gained a verified replay. The number of score disagreements fell from 64 to 56. They occurred in ranges under relational difference, ordered joins and cross-scope comparisons. The 138-comparison focused ranking sample and the 1,725-comparison escalated sample each reproduced the published scores and ordered native programs. Eight temporal comparisons in the escalated sample required reconstruction at the archived occurrence numbers. The historical ranking baseline for those two samples is the measured v3.4 JAR.
 
 ### Same-scope dependent declarations in v44/v29
 
@@ -84,7 +86,7 @@ Two additional synthetic grids tested the limits of the change. In 480 two-binde
 
 The v41/v26 checkpoint had already repaired 672 v39 score disagreements, covering 336 pairs in both directions. Forty previously agreeing v39 scores also changed in that earlier repair. Thirty-six decreased and four increased from two to four when the source dependency required two declaration edits. All 1,776 v39 native matches survived. Of those, 1,768 kept their ordered programs and eight disjoint declarations with reversed bodies took a lower-cost alignment. The current regression still checks both historical fingerprints.
 
-The published 1,894,168-comparison study used the frozen v3.4 JAR. The workspace checks here cover the synthetic cohorts and the 938 recorded historical ranking replays. On the 1,480 auxiliary comparisons both engines retained all component costs and statuses, including both ordered programs on all 1,462 matches. At the v42/v27 checkpoint, the wider set had 304 matches, 36 mismatches and 44 refusals.
+At that checkpoint the published ranking study used the frozen v3.4 JAR. The workspace checks covered the synthetic cohorts and the 938 recorded historical ranking replays. On the 1,480 auxiliary comparisons both engines retained all component costs and statuses, including both ordered programs on all 1,462 matches. At the v42/v27 checkpoint, the wider set had 304 matches, 36 mismatches and 44 refusals.
 
 ### Side effects at the v42/v27 checkpoint
 

@@ -1,0 +1,7 @@
+{
+  "status": "PASSED",
+  "rows": 241,
+  "pools": 181,
+  "comparison": "v46 reloaded compact prepare and both scalar entry points versus separately produced v46 augmenter scores",
+  "v34changedRows": 60
+}

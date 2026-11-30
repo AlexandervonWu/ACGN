@@ -1,0 +1,212 @@
+diff --git a/src/is/fivefivefive/CanDis/core/CanonicalDistance.java b/src/is/fivefivefive/CanDis/core/CanonicalDistance.java
+index 29c1409be5b06d3800636bc4c09abb35cd98182a..870318299db39da605aa08b6b6a93e92a4879cfa 100644
+--- a/src/is/fivefivefive/CanDis/core/CanonicalDistance.java
++++ b/src/is/fivefivefive/CanDis/core/CanonicalDistance.java
+@@ -25,7 +25,7 @@ import is.fivefivefive.CanDis.metric.FastTemporalReferences;
+  * and unordered matching are metric semantics, not approximation heuristics.
+  */
+ public final class CanonicalDistance {
+-    public static final String VERSION = "typed-fast-distance-v45-dependent-range-edits";
++    public static final String VERSION = "typed-fast-distance-v46-source-ordered-wide-binders";
+     private static final ThreadLocal<MutableAllocationStats> ALLOCATION_TRACKER = new ThreadLocal<>();
+     private static final ThreadLocal<DecisionCapture> DECISIONS = new ThreadLocal<>();
+     private static final ThreadLocal<TemporalContext> TEMPORAL_CONTEXT = new ThreadLocal<>();
+@@ -1041,8 +1041,8 @@ public final class CanonicalDistance {
+                 return MultiplicityOrder.LEXICAL;
+             if (!mixedPrefix && !other.mixedPrefix) {
+                 if (sourceForms.size() == 1 && normalForms.size() == 1 && other.sourceForms.size() == 1 && other.normalForms.size() == 1
+-                        && SourceDependencyScope.admitsChangedRanges(sourceForms.get(0), other.sourceForms.get(0))
+-                        && SourceDependencyScope.admitsChangedRanges(normalForms.get(0), other.normalForms.get(0))) return MultiplicityOrder.SOURCE_ORDERED;
++                        && SourceDependencyScope.admits(sourceForms.get(0), other.sourceForms.get(0))
++                        && SourceDependencyScope.admits(normalForms.get(0), other.normalForms.get(0))) return MultiplicityOrder.SOURCE_ORDERED;
+                 return MultiplicityOrder.LEGACY;
+             }
+             if (supportsMultiplicityOrder() && other.supportsMultiplicityOrder()) return MultiplicityOrder.LEXICAL;
+diff --git a/src/is/fivefivefive/CanDis/core/SourceDependencyScope.java b/src/is/fivefivefive/CanDis/core/SourceDependencyScope.java
+index 44c41d275e42df40cbdf61cd8e3b06fc4a1c0be5..24c442bd627e7cf334a841db1d8d9e4774cde36f 100644
+--- a/src/is/fivefivefive/CanDis/core/SourceDependencyScope.java
++++ b/src/is/fivefivefive/CanDis/core/SourceDependencyScope.java
+@@ -11,8 +11,15 @@ import java.util.Set;
+ 
+ /** Original-slot alignment witnessed by source-dependent declaration domains. */
+ public final class SourceDependencyScope {
++    // Positional replay only builds a quadratic declaration table. The orbit
++    // and changed-range searches keep their separate, smaller width budget.
++    private static final int MAX_POSITIONAL_BINDINGS = 64;
+     private SourceDependencyScope() { }
+ 
++    public static boolean exceedsOrbitBudget(int width) {
++        return width > FastGroupedDeclarationOrbit.MAX_BINDINGS;
++    }
++
+     public static boolean admits(NormalForm left, NormalForm right) {
+         return alignment(left, right) != null
+                 && CanonicalDistance.originalDeclarationPathIsMinimum(left.getMatrixQuantiVars(), right.getMatrixQuantiVars());
+@@ -38,7 +45,7 @@ public final class SourceDependencyScope {
+ 
+     /** Changed ranges also require native receipts for their original membership guards. */
+     public static boolean admitsChangedRanges(NormalForm left, NormalForm right) {
+-        return alignment(left, right) == Alignment.CHANGED
++        return !exceedsOrbitBudget(left.getMatrixQuantiVars().size()) && alignment(left, right) == Alignment.CHANGED
+                 && CanonicalDistance.originalDeclarationPathIsMinimum(left.getMatrixQuantiVars(), right.getMatrixQuantiVars());
+     }
+ 
+@@ -47,7 +54,7 @@ public final class SourceDependencyScope {
+     private static Alignment alignment(NormalForm left, NormalForm right) {
+         var a = left.getMatrixQuantiVars();
+         var b = right.getMatrixQuantiVars();
+-        if (a.size() < 2 || a.size() > FastGroupedDeclarationOrbit.MAX_BINDINGS || a.size() != b.size())
++        if (a.size() < 2 || a.size() > MAX_POSITIONAL_BINDINGS || a.size() != b.size())
+             return null;
+         boolean mixed = FastPaidDeclarationAlignment.hasMixedRun(left) || FastPaidDeclarationAlignment.hasMixedRun(right);
+         if (!mixed && a.get(0).getCardinality() == b.get(0).getCardinality()) return null;
+@@ -63,8 +70,13 @@ public final class SourceDependencyScope {
+             if (!before.frame.domain().equals(after.frame.domain()) || !before.owners.equals(after.owners)) changed = true;
+             if (before.binding.getCardinality() != after.binding.getCardinality()) multiplicityEdits++;
+         }
+-        if (!mixed && (!changed || multiplicityEdits != a.size())) return null;
+         boolean sameScope = oneQuantifier(source) && oneQuantifier(target);
++        if (exceedsOrbitBudget(a.size())) {
++            if (!sameScope || changed || multiplicityEdits == 0 || !distinguishedByPredecessors(source))
++                return null;
++            return Alignment.UNCHANGED;
++        }
++        if (!mixed && (!changed || multiplicityEdits != a.size())) return null;
+         if (changed) {
+             if (!sameScope || !uniqueRangeEdits(source, target)
+                     || !GuardedDomainCarriers.checkedEndpoint(left, true) || !GuardedDomainCarriers.checkedEndpoint(right, true)) return null;
+@@ -134,6 +146,19 @@ public final class SourceDependencyScope {
+         return true;
+     }
+ 
++    // Roots must be distinct. Once every predecessor is fixed, the next
++    // binder is fixed if no other declaration has its domain and owner list.
++    private static boolean distinguishedByPredecessors(List<Slot> slots) {
++        for (int i = 0; i < slots.size(); i++) {
++            var slot = slots.get(i);
++            for (int j = 0; j < i; j++) {
++                var other = slots.get(j);
++                if (slot.owners.equals(other.owners) && slot.sameDomain(other)) return false;
++            }
++        }
++        return true;
++    }
++
+     // Rigidity at each endpoint does not by itself identify an owner across an edited range.
+     // Exhibit edits under identity, then compare their cost with a lower bound for every
+     // other carrier bijection. This identifies the source presentation. The native engines
+diff --git a/src/is/fivefivefive/CanDis/metric/QuotientRepairDistance.java b/src/is/fivefivefive/CanDis/metric/QuotientRepairDistance.java
+index 498612230041c4f80a609db8195cf9fff3ce21d8..5529ecb05c67fe416b33505996b5801058b7f836 100644
+--- a/src/is/fivefivefive/CanDis/metric/QuotientRepairDistance.java
++++ b/src/is/fivefivefive/CanDis/metric/QuotientRepairDistance.java
+@@ -31,7 +31,7 @@ import is.fivefivefive.CanDis.metric.RepairView.TemporalNode;
+  * authority.
+  */
+ public final class QuotientRepairDistance {
+-    public static final String VERSION = "certified-fast-rewrite-repair-distance-v30-dependent-range-edits";
++    public static final String VERSION = "certified-fast-rewrite-repair-distance-v31-source-ordered-wide-binders";
+     private static final long DEFAULT_MAX_QUANTIFIER_ALIGNMENTS = 1_000_000L;
+     private static final long DEFAULT_MAX_SCOPE_ALIGNMENTS = 1_000_000L;
+     private static final long DEFAULT_MAX_ALPHA_ALIGNMENTS = 10_000_000L;
+@@ -636,6 +636,8 @@ public final class QuotientRepairDistance {
+         boolean flatSource = authority == KernelAuthority.CERTIFIED_PROJECTION_PRODUCER_CONSISTENCY
+                 && left.phases().size() == 1 && right.phases().size() == 1;
+         boolean positional = flatSource && SourceDependencyScope.admits(left.originalPhaseSource(0), right.originalPhaseSource(0));
++        if (positional && SourceDependencyScope.exceedsOrbitBudget(left.phases().get(0).quantifiers().size()))
++            positional = projectedOwnerSlots(left, 0) && projectedOwnerSlots(right, 0);
+         boolean gapped = flatSource && !positional && SourceDependencyScope.admitsGapped(left.originalPhaseSource(0), right.originalPhaseSource(0));
+         QuantificationAlignmentSpace quantification =
+                 QuantificationAlignmentSpace.create(left.phases(), right.phases(), positional || gapped, gapped);
+@@ -908,6 +910,10 @@ public final class QuotientRepairDistance {
+                     new LinkedHashMap<>());
+         }
+ 
++        private boolean widePositional() {
++            return sourceOrdered && !gapped && SourceDependencyScope.exceedsOrbitBudget(components.get(1).left.size());
++        }
++
+         private void enumerateComponents(
+                 GlobalBindingIndex left,
+                 GlobalBindingIndex right,
+@@ -922,7 +928,7 @@ public final class QuotientRepairDistance {
+                 consumer.accept(Map.copyOf(correspondence));
+                 return;
+             }
+-            components.get(componentIndex).forEachMinimumAlignment(
++            components.get(componentIndex).forEachMinimumAlignment(componentIndex == 1 && widePositional(),
+                     pairs -> {
+                 List<Integer> insertedLeft = new ArrayList<>();
+                 List<Integer> insertedRight = new ArrayList<>();
+@@ -1086,12 +1092,13 @@ public final class QuotientRepairDistance {
+         }
+ 
+         private void forEachMinimumAlignment(
++                boolean diagonalOnly,
+                 Consumer<List<EditCorrespondence>> consumer, Consumer<List<DeclarationReplay.Move>> pathConsumer) {
+             enumerateMinimumAlignments(
+                     left.size(),
+                     right.size(),
+                     new ArrayList<>(),
+-                    consumer,pathConsumer,pathConsumer==null?null:new ArrayList<>());
++                    consumer,pathConsumer,pathConsumer==null?null:new ArrayList<>(),diagonalOnly);
+         }
+ 
+         private void enumerateMinimumAlignments(
+@@ -1099,7 +1106,7 @@ public final class QuotientRepairDistance {
+                 int column,
+                 List<EditCorrespondence> reversed,
+                 Consumer<List<EditCorrespondence>> consumer,Consumer<List<DeclarationReplay.Move>> pathConsumer,
+-                List<DeclarationReplay.Move> path) {
++                List<DeclarationReplay.Move> path, boolean diagonalOnly) {
+             if (row == 0 && column == 0) {
+                 List<EditCorrespondence> result = new ArrayList<>(reversed);
+                 java.util.Collections.reverse(result);
+@@ -1121,19 +1128,22 @@ public final class QuotientRepairDistance {
+                     }
+                     if(path!=null)path.add(new DeclarationReplay.Move(row-1,column-1));
+                     enumerateMinimumAlignments(
+-                            row - 1, column - 1, reversed, consumer,pathConsumer,path);
++                            row - 1, column - 1, reversed, consumer,pathConsumer,path,diagonalOnly);
+                     if(path!=null)path.remove(path.size()-1);
+                     if (carriesBinding) {
+                         reversed.remove(reversed.size() - 1);
+                     }
+                 }
+             }
++            // The authenticated original-slot path may tie many gapped minima.
++            // Its diagonal still has to pass the certified DP equality above.
++            if (diagonalOnly) return;
+             if (row > 0
+                     && distance[row][column]
+                             == Math.addExact(distance[row - 1][column], 1)) {
+                 if(path!=null)path.add(new DeclarationReplay.Move(row-1,-1));
+                 enumerateMinimumAlignments(
+-                        row - 1, column, reversed, consumer,pathConsumer,path);
++                        row - 1, column, reversed, consumer,pathConsumer,path,false);
+                 if(path!=null)path.remove(path.size()-1);
+             }
+             if (column > 0
+@@ -1141,7 +1151,7 @@ public final class QuotientRepairDistance {
+                             == Math.addExact(distance[row][column - 1], 1)) {
+                 if(path!=null)path.add(new DeclarationReplay.Move(-1,column-1));
+                 enumerateMinimumAlignments(
+-                        row, column - 1, reversed, consumer,pathConsumer,path);
++                        row, column - 1, reversed, consumer,pathConsumer,path,false);
+                 if(path!=null)path.remove(path.size()-1);
+             }
+         }
+@@ -1210,11 +1220,11 @@ public final class QuotientRepairDistance {
+         MatrixAlignmentResult[] cached = {null};
+         quantification.forEachEditAlignment(
+                 leftBindings, rightBindings, correspondence -> {
+-            if (quantification.gapped) {
++            if (quantification.gapped || quantification.widePositional()) {
+                 var mapping = new int[leftBindings.bindings.size()];
+                 Arrays.fill(mapping, -1);
+-                // The authenticated ranges are lowered into the matrix. A zero
+-                // declaration-tuple update can therefore still cost matrix edits.
++                // Each surviving source slot fixes a projected matrix owner, including
++                // zero-cost keeps. Only paid tuples enter the declaration correspondence.
+                 selectedDeclarationLinks(quantification, leftBindings, rightBindings, stats)
+                         .forEach((i, j) -> mapping[i] = j);
+                 stats.consumeAlphaAlignment();

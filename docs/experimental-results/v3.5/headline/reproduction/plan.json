@@ -1,0 +1,56 @@
+{
+  "schema": "acgn-v35-five-stage-schedule-v1",
+  "stages": [
+    "CanonicalBatchTest plus full candidate-binary SAT/UNSAT archived native controls",
+    "Alloy4FunAugmenter plus all positive rank score pairs and both directions of the 469-pair floor",
+    "Seven natural ablation arms plus bounded semantic checks",
+    "Eleven capability families with 500 positives per family, each evaluated by all seven arms",
+    "Natural two-arm typed/untyped slot study then complete synthetic slot-typing grid"
+  ],
+  "natural": {
+    "files": 66080,
+    "comparisons": 61598,
+    "workers": 16,
+    "heap": "8g",
+    "rewardPool": 100,
+    "diagnosticNativeOperations": true,
+    "seed": 55520260811
+  },
+  "historical": {
+    "newSlottedPoolReplay": true,
+    "allHistoricalCoverage": true,
+    "fullRankingScalarComparisons": 1894168,
+    "paidNativeHistoricalDirections": 938,
+    "nativeCommands": {
+      "SAT": 105,
+      "UNSAT": 1234
+    }
+  },
+  "synthetic": {
+    "source": "synthetic-data/slot-typing-grid",
+    "pairs": 270,
+    "predicates": 540,
+    "cells": 54,
+    "timedComparisons": 1080,
+    "seed": 20261107,
+    "workers": 8,
+    "heap": "768m",
+    "timeoutSecondsPerPredicatePerArm": 300,
+    "successStates": [
+      "SUCCESS",
+      "TIMEOUT"
+    ],
+    "generateFigures": true
+  },
+  "resourceGuard": {
+    "hostMinimumAvailableGiB": 6,
+    "startupAvailableGiB": 18,
+    "minimumRunDiskGiB": 32,
+    "minimumInternalDiskGiB": 10,
+    "serviceMemoryHighGiB": 10,
+    "serviceMemoryMaxGiB": 12,
+    "serviceSwapMax": 0,
+    "heartbeatSeconds": 1800
+  },
+  "recovery": "Single writer and immutable clean source. On unsolicited reboot preserve incomplete attempt in interrupted/<boot> and rerun fresh. Completed stage or gate failures are not reused as new evidence."
+}

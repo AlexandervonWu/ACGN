@@ -1,0 +1,9 @@
+{
+  "start.sh": "cabf97773e22020bae8ce11d8ee13392e7b7a0f47cd11db921ce6177b56956e6",
+  "launch-service.sh": "2324fdb68ee3f53aac9d32bf3d686bd9cf30b5a1e382a0ecd311f3bbadfda350",
+  "postrun.py": "baee7b8d472e583a03bb35cafb007d4b0ce68ccf70c35c300061021da10e7000",
+  "export/classroom_example.py": "5d48a356b544eec336d28dea10d814de3dc8e680dafed6a2322de0f4658dbca4",
+  "export/compare_releases.py": "156e8a5f2e7bc6bfdd81134bd919d2ca71de4acfdc3c36f21db1539254994901",
+  "export/stage_headline.py": "ab4dfcbb531c63d2cc3be3409b5a4a6e67cfacf0d006d2ee26c9f7e9b341c419",
+  "export/verify_headline.py": "04a65dab4f115a280d87ff4d49bb283c255ca865acdec7c9391938d1a67a78e1"
+}

@@ -1,0 +1,10 @@
+Native compareCaptured rejected all 14 altered executable receipts.
+edge.left edge.right [6, 0, 4, 2]
+edge.right edge.left [6, 0, 4, 2]
+unionedge.left unionedge.right [5, 0, 4, 1]
+unionedge.right unionedge.left [5, 0, 4, 1]
+relation.left relation.right [5, 0, 4, 1]
+relation.right relation.left [5, 0, 4, 1]
+gap.left gap.right [10, 0, 2, 8]
+gap.right gap.left [10, 0, 2, 8]
+All 8 directed source witnesses and ordered programs passed. Rejected 5 tamper controls.

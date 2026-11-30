@@ -1,0 +1,603 @@
+{
+  "artifacts": [
+    {
+      "digest": "sha256:dbecc0ed052b72c00b649c6d887d64a043ba252cb3557c4c06fb4b1990e3c9f2",
+      "expired": false,
+      "id": 15385185187,
+      "name": "fifth-obligation-closure-b35202f2d84f64f12f9bc03e1992265304151d40",
+      "size_in_bytes": 853684
+    },
+    {
+      "digest": "sha256:377489a14c1a89edcbe9861bfc3892a7bf876ba83d1bc88fb401507188fe4db6",
+      "expired": false,
+      "id": 15378882489,
+      "name": "fourth-obligation-closure-b35202f2d84f64f12f9bc03e1992265304151d40",
+      "size_in_bytes": 969302
+    }
+  ],
+  "attempt": 1,
+  "checkedAt": "2026-11-30T13:27:30.929468+00:00",
+  "closureReports": [
+    {
+      "archiveSha256": "dbecc0ed052b72c00b649c6d887d64a043ba252cb3557c4c06fb4b1990e3c9f2",
+      "artifactId": 15385185187,
+      "closureId": "fifth-five-v1-1e7a681144492213",
+      "errors": [],
+      "reportSha256": "f460e6868b777d170925bfd586d26b8351dd33d22d577ba3a6e4f2ff0457cee1",
+      "status": "VERIFIED"
+    },
+    {
+      "archiveSha256": "377489a14c1a89edcbe9861bfc3892a7bf876ba83d1bc88fb401507188fe4db6",
+      "artifactId": 15378882489,
+      "closureId": "fourth-five-v1-105ab0d8f7a78650",
+      "errors": [],
+      "reportSha256": "df54ff1c70e59babe5154df9d70a32be57a1ae45f877dabb116bb1111eb99802",
+      "status": "VERIFIED"
+    }
+  ],
+  "conclusion": "success",
+  "createdAt": "2026-11-30T11:56:51Z",
+  "databaseId": 46413927490,
+  "event": "push",
+  "failedJobLogs": [],
+  "headBranch": "codex/v3.5-release",
+  "headSha": "b35202f2d84f64f12f9bc03e1992265304151d40",
+  "jobs": [
+    {
+      "completedAt": "2026-11-30T12:47:11Z",
+      "conclusion": "success",
+      "databaseId": 141831658691,
+      "name": "java-and-certificates",
+      "startedAt": "2026-11-30T11:56:53Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-30T11:56:55Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-30T11:56:54Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:57:02Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "startedAt": "2026-11-30T11:56:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:57:02Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-java@v4",
+          "number": 3,
+          "startedAt": "2026-11-30T11:57:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:57:05Z",
+          "conclusion": "success",
+          "name": "Restore checksum-pinned Java inputs for the isolated builds",
+          "number": 4,
+          "startedAt": "2026-11-30T11:57:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:57:05Z",
+          "conclusion": "success",
+          "name": "Install pinned Lean toolchain manager",
+          "number": 5,
+          "startedAt": "2026-11-30T11:57:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T12:03:17Z",
+          "conclusion": "success",
+          "name": "Run the legacy distance parity suite against the measured v42 JAR",
+          "number": 6,
+          "startedAt": "2026-11-30T11:57:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T12:03:28Z",
+          "conclusion": "success",
+          "name": "Compile and audit cataloged rewrite obligations",
+          "number": 7,
+          "startedAt": "2026-11-30T12:03:17Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T12:03:51Z",
+          "conclusion": "success",
+          "name": "Exercise proven rewrite rule scopes and audit compiled Lean dependencies",
+          "number": 8,
+          "startedAt": "2026-11-30T12:03:28Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T12:04:00Z",
+          "conclusion": "success",
+          "name": "Recount the published v3.2 pooled comparisons",
+          "number": 9,
+          "startedAt": "2026-11-30T12:03:51Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T12:04:30Z",
+          "conclusion": "success",
+          "name": "Replay finite Java container traces in Lean from two clean builds",
+          "number": 10,
+          "startedAt": "2026-11-30T12:04:00Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T12:07:20Z",
+          "conclusion": "success",
+          "name": "Refine the compiler-extracted Java selector and replay certified constructions",
+          "number": 11,
+          "startedAt": "2026-11-30T12:04:30Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T12:07:29Z",
+          "conclusion": "success",
+          "name": "Check decomposition prerequisites and report remaining obligations",
+          "number": 12,
+          "startedAt": "2026-11-30T12:07:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T12:11:25Z",
+          "conclusion": "success",
+          "name": "Replay the five bounded obligation repairs in two clean builds",
+          "number": 13,
+          "startedAt": "2026-11-30T12:07:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T12:18:04Z",
+          "conclusion": "success",
+          "name": "Replay the next five bounded obligation repairs in two clean builds",
+          "number": 14,
+          "startedAt": "2026-11-30T12:11:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T12:30:04Z",
+          "conclusion": "success",
+          "name": "Replay CALL authority, registry admission and guarded JOIN obligations",
+          "number": 15,
+          "startedAt": "2026-11-30T12:18:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T12:46:40Z",
+          "conclusion": "success",
+          "name": "Compile and run bounded Java tests",
+          "number": 16,
+          "startedAt": "2026-11-30T12:30:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T12:47:08Z",
+          "conclusion": "success",
+          "name": "Run clean producer and standalone verifier harness",
+          "number": 17,
+          "startedAt": "2026-11-30T12:46:40Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T12:47:08Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-java@v4",
+          "number": 33,
+          "startedAt": "2026-11-30T12:47:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T12:47:08Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 34,
+          "startedAt": "2026-11-30T12:47:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T12:47:08Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 35,
+          "startedAt": "2026-11-30T12:47:08Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/AlexandervonWu/ACGN/actions/runs/46413927490/job/141831658691"
+    },
+    {
+      "completedAt": "2026-11-30T13:27:21Z",
+      "conclusion": "success",
+      "databaseId": 141831659030,
+      "name": "fifth-obligation-closure",
+      "startedAt": "2026-11-30T11:56:54Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-30T11:56:55Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-30T11:56:54Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:57:06Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "startedAt": "2026-11-30T11:56:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:57:06Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-java@v4",
+          "number": 3,
+          "startedAt": "2026-11-30T11:57:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:57:07Z",
+          "conclusion": "success",
+          "name": "Restore checksum-pinned Java inputs for the isolated builds",
+          "number": 4,
+          "startedAt": "2026-11-30T11:57:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:57:07Z",
+          "conclusion": "success",
+          "name": "Install pinned Lean toolchain manager",
+          "number": 5,
+          "startedAt": "2026-11-30T11:57:07Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:57:19Z",
+          "conclusion": "success",
+          "name": "Install frozen Lean toolchain before offline verification",
+          "number": 6,
+          "startedAt": "2026-11-30T11:57:07Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T13:27:17Z",
+          "conclusion": "success",
+          "name": "Replay complete law, construction, wire and occurrence records",
+          "number": 7,
+          "startedAt": "2026-11-30T11:57:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T13:27:19Z",
+          "conclusion": "success",
+          "name": "Retain closure reports and command logs",
+          "number": 8,
+          "startedAt": "2026-11-30T13:27:17Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T13:27:19Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-java@v4",
+          "number": 15,
+          "startedAt": "2026-11-30T13:27:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T13:27:19Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 16,
+          "startedAt": "2026-11-30T13:27:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T13:27:19Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 17,
+          "startedAt": "2026-11-30T13:27:19Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/AlexandervonWu/ACGN/actions/runs/46413927490/job/141831659030"
+    },
+    {
+      "completedAt": "2026-11-30T12:45:23Z",
+      "conclusion": "success",
+      "databaseId": 141831659035,
+      "name": "fourth-obligation-closure",
+      "startedAt": "2026-11-30T11:56:54Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-30T11:56:56Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-30T11:56:54Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:57:04Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "startedAt": "2026-11-30T11:56:56Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:57:04Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-java@v4",
+          "number": 3,
+          "startedAt": "2026-11-30T11:57:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:57:08Z",
+          "conclusion": "success",
+          "name": "Restore checksum-pinned Java inputs for the isolated builds",
+          "number": 4,
+          "startedAt": "2026-11-30T11:57:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:57:08Z",
+          "conclusion": "success",
+          "name": "Install pinned Lean toolchain manager",
+          "number": 5,
+          "startedAt": "2026-11-30T11:57:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:57:25Z",
+          "conclusion": "success",
+          "name": "Install frozen Lean toolchain before offline verification",
+          "number": 6,
+          "startedAt": "2026-11-30T11:57:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T12:45:19Z",
+          "conclusion": "success",
+          "name": "Replay typed flattening, leaf and wire-index obligations",
+          "number": 7,
+          "startedAt": "2026-11-30T11:57:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T12:45:21Z",
+          "conclusion": "success",
+          "name": "Retain closure reports and command logs",
+          "number": 8,
+          "startedAt": "2026-11-30T12:45:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T12:45:21Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-java@v4",
+          "number": 15,
+          "startedAt": "2026-11-30T12:45:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T12:45:21Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 16,
+          "startedAt": "2026-11-30T12:45:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T12:45:21Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 17,
+          "startedAt": "2026-11-30T12:45:21Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/AlexandervonWu/ACGN/actions/runs/46413927490/job/141831659035"
+    },
+    {
+      "completedAt": "2026-11-30T11:58:12Z",
+      "conclusion": "success",
+      "databaseId": 141831659054,
+      "name": "manifest-contracts",
+      "startedAt": "2026-11-30T11:56:54Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-30T11:56:56Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-30T11:56:54Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:57:06Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "startedAt": "2026-11-30T11:56:56Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:57:06Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-java@v4",
+          "number": 3,
+          "startedAt": "2026-11-30T11:57:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:57:06Z",
+          "conclusion": "success",
+          "name": "Verify the dependency JARs in the fresh checkout",
+          "number": 4,
+          "startedAt": "2026-11-30T11:57:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:57:07Z",
+          "conclusion": "success",
+          "name": "Validate publication identity and report drift gates",
+          "number": 5,
+          "startedAt": "2026-11-30T11:57:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:57:07Z",
+          "conclusion": "success",
+          "name": "Check README measurements against the published v3.4 results",
+          "number": 6,
+          "startedAt": "2026-11-30T11:57:07Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:58:09Z",
+          "conclusion": "success",
+          "name": "Verify v42 and native ranking with the measured JAR and the workspace build",
+          "number": 7,
+          "startedAt": "2026-11-30T11:57:07Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:58:09Z",
+          "conclusion": "success",
+          "name": "Validate shell and Python entry points",
+          "number": 8,
+          "startedAt": "2026-11-30T11:58:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:58:09Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-java@v4",
+          "number": 15,
+          "startedAt": "2026-11-30T11:58:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:58:09Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 16,
+          "startedAt": "2026-11-30T11:58:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:58:09Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 17,
+          "startedAt": "2026-11-30T11:58:09Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/AlexandervonWu/ACGN/actions/runs/46413927490/job/141831659054"
+    },
+    {
+      "completedAt": "2026-11-30T11:57:27Z",
+      "conclusion": "success",
+      "databaseId": 141831659071,
+      "name": "frontend",
+      "startedAt": "2026-11-30T11:56:54Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-30T11:56:55Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-30T11:56:54Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:57:06Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "startedAt": "2026-11-30T11:56:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:57:13Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@v4",
+          "number": 3,
+          "startedAt": "2026-11-30T11:57:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:57:17Z",
+          "conclusion": "success",
+          "name": "Run npm ci",
+          "number": 4,
+          "startedAt": "2026-11-30T11:57:13Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:57:22Z",
+          "conclusion": "success",
+          "name": "Run npm test",
+          "number": 5,
+          "startedAt": "2026-11-30T11:57:17Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:57:24Z",
+          "conclusion": "success",
+          "name": "Run npm run build",
+          "number": 6,
+          "startedAt": "2026-11-30T11:57:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:57:24Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@v4",
+          "number": 11,
+          "startedAt": "2026-11-30T11:57:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:57:24Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 12,
+          "startedAt": "2026-11-30T11:57:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:57:24Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 13,
+          "startedAt": "2026-11-30T11:57:24Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/AlexandervonWu/ACGN/actions/runs/46413927490/job/141831659071"
+    }
+  ],
+  "name": "Bounded artifact checks",
+  "startedAt": "2026-11-30T11:56:51Z",
+  "status": "completed",
+  "updatedAt": "2026-11-30T13:27:22Z",
+  "url": "https://github.com/AlexandervonWu/ACGN/actions/runs/46413927490"
+}

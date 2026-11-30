@@ -1,6 +1,6 @@
 # Experiment diary
 
-For the current measurements, read the [published v3.4 results](https://github.com/AlexandervonWu/ACGN/blob/9551f35d0f011ef1ac2c6382eaf32574d1322ff8/docs/experimental-results/v3.4/README.md). For the supported run command, see the [repository guide](../README.md#run-the-experiments).
+For the current measurements, see the [v3.5 results](experimental-results/v3.5/README.md) and the [experiment runner](../README.md#run-candis).
 
 This archive preserves the default branch’s November 28, 2026 README, including its release notes, experiment results, build instructions, and assurance history. The historical commands and measurements below refer to the revisions described there.
 

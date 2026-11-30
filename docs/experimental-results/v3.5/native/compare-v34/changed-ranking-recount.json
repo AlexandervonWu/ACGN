@@ -1,0 +1,16 @@
+{
+  "changedRows": 60,
+  "checkerSha256": "c14a6a8aa8d87eb112ea0b1543c081550528c561631ac7dc6c54e0b9fcf91c22",
+  "freshNativeCommitments": 60,
+  "historicalNativeCommitments": 60,
+  "priorDiagnostics": 60,
+  "referenceIds": 10,
+  "signedCensusBindingSha256": "79d8fa7d818e10d491f696e417208ad4468babc00a8b5ea68952a3cc721ca921",
+  "signedShardReceiptSha256": {
+    "shard-0049": "40d1f745fa89b32fdc9cb1a1c28c66e17ee12821f4ebbedd8d58da899383c154"
+  },
+  "sourceSubmissions": 6,
+  "status": "VERIFIED",
+  "v34NativeSummarySha256": "0ad52d05cea4b67861f93c8b977f01faf07225691219f5bbcee06a3f89417f8f",
+  "v35NativeSummarySha256": "f132320953f89fb791eeb1f78cd678f37979a41995d8211842175f809355b51f"
+}

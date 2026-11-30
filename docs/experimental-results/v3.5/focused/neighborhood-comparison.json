@@ -1,0 +1,15 @@
+{
+  "graph-neighborhood": {
+    "rows": 720,
+    "before": {
+      "MATCHED": 592,
+      "UNCHECKABLE": 128
+    },
+    "after": {
+      "MATCHED": 592,
+      "UNCHECKABLE": 128
+    },
+    "changes": 0,
+    "examples": []
+  }
+}

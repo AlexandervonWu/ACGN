@@ -2,9 +2,9 @@
 
 <a id="current-experimental-snapshot"></a>
 
-This guide documents how to run the pinned **CanDis v3.4** experiments, read their outputs, call the CanDis Java APIs directly, and build or test workspace changes. For the published v3.4 numbers, see the [repository headline](../README.md#measured-results) and the [full v3.4 report](https://github.com/AlexandervonWu/ACGN/blob/9551f35d0f011ef1ac2c6382eaf32574d1322ff8/docs/experimental-results/v3.4/README.md).
+This guide covers the CanDis v3.5 experiment runner, output files and Java APIs. [Measured results](../README.md#measured-results) · [v3.5 evidence and verification](../docs/experimental-results/v3.5/README.md)
 
-## Run the Pinned v3.4 Experiment
+## Run the pinned v3.5 experiment
 
 From the repository root on Linux (requiring Bash, JDK 17, Git, `curl`, Python 3, `flock`, and GNU `time`), run:
 
@@ -12,9 +12,9 @@ From the repository root on Linux (requiring Bash, JDK 17, Git, `curl`, Python 3
 ./scripts/run_experiments_serial.sh
 ```
 
-On first use, the launcher caches the measured v3.4 experiment JAR (`3a6d8a1c2bcb385d859acdc8dcc3ef293ddcb437032b823480561f4a5146ddec`) together with the matching source snapshot, dependency JARs, and stage scripts from revision `9fadcfbc`, verifying their identities before execution. The canonical engine in that release is `canonical-alloy-pipeline-v42-guarded-image-membership`. The launcher prints the version loaded from the selected JAR. Each run records it in `experiment_results_summary.md` and in the paired and ranking JSON field `canonicalPipelineVersion`. By default, outputs go to a fresh directory under `${XDG_STATE_HOME:-$HOME/.local/state}/acgn-experiments`.
+The launcher caches the measured v3.5 JAR (SHA-256 `039197415999c9265a818c9311e72adf9b1bfd98881fe8f62c3588f4438341e8`) and the matching source snapshot, dependencies and stage scripts from `b35202f2`. Each run records the canonical pipeline (v42), Fast metric (v46), Certified metric (v31), commit and JAR digest in `experiment_results_summary.md`. Outputs go under `${XDG_STATE_HOME:-$HOME/.local/state}/acgn-experiments` by default.
 
-References: [Serial launcher](../scripts/run_experiments_serial.sh) · [Runtime preparation](../scripts/prepare_v34_runtime.sh)
+References: [Serial launcher](../scripts/run_experiments_serial.sh) · [Runtime preparation](../scripts/prepare_measured_runtime.sh)
 
 ### Bounded runs and configuration overrides
 
@@ -30,8 +30,8 @@ Common environment overrides:
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `ACGN_RUN_ROOT` | fresh dir under `$XDG_STATE_HOME/acgn-experiments` | Output directory for all four stages and the run index |
-| `ACGN_PIPELINE` | pinned v3.4 runtime | Set `workspace` to compile and run local source edits |
-| `ACGN_EXPERIMENT_JAR` | cached v3.4 JAR | Run an explicit JAR with this checkout's `lib/*` |
+| `ACGN_PIPELINE` | `v3.5` | Select `v3.4` to reproduce the previous release or `workspace` to test local source edits |
+| `ACGN_EXPERIMENT_JAR` | cached v3.5 JAR | Run an explicit JAR with this checkout's `lib/*` |
 | `LIMIT` | unset (full corpus) | Positive maximum number of natural files to process |
 | `CAPABILITY_TARGET` | `500` | Pairs generated per capability family (11 families total) |
 | `REWARD_POOL` | `100` | Instance-pool size for stages 1–2 (`0` disables solver rewards) |
@@ -40,7 +40,7 @@ Common environment overrides:
 | `DATASET` | `classified-data` | Path to a classified Alloy corpus |
 | `SEED` | `55520260811` | PRNG seed for deterministic benchmark generation |
 
-The published v3.4 study also executed a 1,080-trial synthetic slot-typing grid (`1ded0756-4e92-4245-8560-8df6b23e7d88`), a matched natural slot-typing run (`45683477-9f1f-463e-ba3b-3516ba21ebe9`), and an exhaustive 1,894,168-pair native ranking replay (`6429ed50-05e8-488b-a460-413a204b237e`). Their exact commands are preserved in the release archive: [Five-stage commands](https://github.com/AlexandervonWu/ACGN/blob/9551f35d0f011ef1ac2c6382eaf32574d1322ff8/docs/experimental-results/v3.4/planned-commands.txt) · [Native ranking replay](https://github.com/AlexandervonWu/ACGN/blob/9551f35d0f011ef1ac2c6382eaf32574d1322ff8/docs/experimental-results/v3.4/independent/native/README.md).
+The five-stage study includes the matched natural slot-typing ablation and 1,080 timed synthetic trials. A separate native census checks all 1,894,168 ranked pairs. [Study commands](../docs/experimental-results/v3.5/headline/planned-commands.txt) · [Native replay](../docs/experimental-results/v3.5/README.md#native-replay)
 
 ## Reading a Run Directory
 
@@ -51,13 +51,13 @@ Paths below are relative to `ACGN_RUN_ROOT`. The top-level `experiment_results_s
 3. **Seven-arm natural ablation (`egraph_ablation/`).** `EGraphAblationSuite` runs each arm in a fresh JVM process on the same corpus: five baselines (`raw-egraph`, `raw-egraph-debruijn`, `java-egglog`, `java-egglog-debruijn`, `slotted-egraph`) and the two CanDis paths (`canonical` and `typed-slotted-port-egraph`). Start with `summary.md`, `comparison.json`, and `minimum_distances.csv`; per-arm subdirectories store pair-level outputs and `manifest.json`.
 4. **Controlled capability benchmark (`capability_benchmark/`).** Generates 11 transformation families embedded in Alloy models (`metadata.json`, `pair_results.csv`, `SOUNDNESS.md`) and evaluates all seven arms (`arms/`). Read `REPORT.md` and `results.json` for recovery rates by family and arm.
 
-Published v3.4 stage reports:
-[Paired comparisons](https://github.com/AlexandervonWu/ACGN/blob/9551f35d0f011ef1ac2c6382eaf32574d1322ff8/docs/experimental-results/v3.4/canonical-run.md) ·
-[Reference ranking](https://github.com/AlexandervonWu/ACGN/blob/9551f35d0f011ef1ac2c6382eaf32574d1322ff8/docs/experimental-results/v3.4/augmenter-run.md) ·
-[Natural ablation](https://github.com/AlexandervonWu/ACGN/blob/9551f35d0f011ef1ac2c6382eaf32574d1322ff8/docs/experimental-results/v3.4/seven-arm-run.md) ·
-[Controlled capability](https://github.com/AlexandervonWu/ACGN/blob/9551f35d0f011ef1ac2c6382eaf32574d1322ff8/docs/experimental-results/v3.4/capability-run.md) ·
-[Natural slot typing](https://github.com/AlexandervonWu/ACGN/blob/9551f35d0f011ef1ac2c6382eaf32574d1322ff8/docs/experimental-results/v3.4/slot-typing-run.md) ·
-[Synthetic grid](https://github.com/AlexandervonWu/ACGN/blob/9551f35d0f011ef1ac2c6382eaf32574d1322ff8/docs/experimental-results/v3.4/synthetic/summary.md)
+Reports from the v3.5 run
+[Paired comparisons](../docs/experimental-results/v3.5/headline/canonical-run.md) ·
+[Reference ranking](../docs/experimental-results/v3.5/headline/augmenter-run.md) ·
+[Natural ablation](../docs/experimental-results/v3.5/headline/seven-arm-run.md) ·
+[Controlled capability](../docs/experimental-results/v3.5/headline/capability-run.md) ·
+[Natural slot typing](../docs/experimental-results/v3.5/headline/slot-typing-run.md) ·
+[Synthetic grid](../docs/experimental-results/v3.5/headline/synthetic/summary.md)
 
 ## Representation and Distance Architecture
 
@@ -95,7 +95,7 @@ In matrix expressions, the container carrier attached to each operator port dete
 
 ### Diagnostic native replay
 
-Stage 1 checks diagnostic native-operation replay on every eligible student–oracle comparison. The v3.4 native ranking supplement separately checked ordered flat action sequences (1,867,495 pairs) and ordered temporal block-effect sequences (26,673 pairs) across all 1,894,168 ranked pairs on the measured build. These empirical checks apply to the measured inputs and build and are documented separately from general public certification. [Native replay evidence](https://github.com/AlexandervonWu/ACGN/blob/9551f35d0f011ef1ac2c6382eaf32574d1322ff8/docs/experimental-results/v3.4/independent/native/README.md)
+The v3.5 native census found matching ordered programs for 1,894,168 of 1,894,168 directed student-to-reference comparisons. The census covers the enrolled corpus and the measured JAR. [Census scope and outcomes](../docs/experimental-results/v3.5/README.md#native-replay)
 
 ## Java APIs
 
@@ -152,7 +152,7 @@ java -ea -cp "$build_dir:lib/*" is.fivefivefive.CanDis.DependencyCompatibilityTe
 
 ### Workspace smoke run through all four stages
 
-The Java sources in this checkout implement v42 and include the default branch's subsequent source-evidence checks. The workspace launcher compiles those sources and the ablation manifests record the current checkout. The no-override launcher uses the exact published JAR for reproducing the v3.4 measurement.
+The workspace runner compiles the checked-out source. The default runner verifies and uses the v3.5 release JAR. Both retain the v42 canonical pipeline identifier.
 
 ```bash
 ACGN_PIPELINE=workspace LIMIT=100 CAPABILITY_TARGET=2 ./scripts/run_experiments_serial.sh
@@ -171,21 +171,21 @@ Note that omitting `--diagnostic-operations` invokes the strict CLI mode, which 
 ### CI regression and headline checks
 
 ```bash
-# Exercise both the measured JAR and a fresh workspace build on the same ranking witness
+# Exercise the measured v3.5 JAR on the ranking witness
 test_dir=$(mktemp -d)
-python3 -B scripts/test_serial_v34.py "$test_dir/run"
+python3 -B scripts/test_serial_runner.py "$test_dir/run"
 
 # Run the legacy distance parity suite against the checksum-verified v3.4 engine.
 # Omit the flag to run the same fixtures against a fresh workspace build.
 ./scripts/run_distance_parity_tests.sh --measured-v34
 
-# Verify README measured results against pinned v3.4 headlines.json
-python3 scripts/render_v34_headlines.py
+# Verify the current README against the v3.5 results
+python3 -B scripts/render_v35_headlines.py
 
 # Run command-scoped rule controls and Lean checks
 bash scripts/proven-rules/test.sh
 ```
 
-The published v3.4 run uses the measured v42 JAR with Fast metric v38. Workspace Fast metric v45 and Certified repair metric v30 have a focused regression for binder edits and complete sampled rankings. [Binder multiplicity results and reproduction](../docs/distance-parity-20261107/BINDER_MULTIPLICITY.md)
+Fast v46 and Certified v31 have source-checked regressions for multiplicity edits and same-scope dependent declarations. [Binder regressions and reproduction](../docs/distance-parity-20261107/BINDER_MULTIPLICITY.md)
 
 References: [Libraries and checksums](../lib/README.md) · [Serial regression assertions](../scripts/test_serial_v34.py) · [Memory attribution launcher](../scripts/run_canonical_memory_attribution.sh) · [Experiment diary](../docs/experiment-diary.md)

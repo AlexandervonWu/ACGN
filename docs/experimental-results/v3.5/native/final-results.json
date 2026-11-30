@@ -1,0 +1,20 @@
+{
+  "checked": 1894168,
+  "commit": "b35202f2d84f64f12f9bc03e1992265304151d40",
+  "headlineRunId": "c98d6d3d-b818-4aea-80b7-d2b2732d77ac",
+  "inputRecountSha256": "2713933d70c86d86deed0c1aaa1479deec0867299eeabf0ebfeb5a57de516057",
+  "jarSha256": "039197415999c9265a818c9311e72adf9b1bfd98881fe8f62c3588f4438341e8",
+  "manifestSha256": "f0c529b1e87d6e408b537f76bdcc349df88e06828c941c0d00e9e40d9a1e5778",
+  "matchedModes": {
+    "FLAT_ACTIONS": 1867495,
+    "TEMPORAL_BLOCK_EFFECTS": 26673
+  },
+  "nativeRunId": "5f7c348f-ad40-4f9a-bf08-246ff798c783",
+  "nonconforming": 0,
+  "producerCompletionSha256": "bf5ed2328f5dd476d6da33e96f77e4e68ab1898ea90bb46a945840e0a249360e",
+  "rows": 1894168,
+  "status": "VERIFIED",
+  "submissions": 42386,
+  "summarySha256": "f132320953f89fb791eeb1f78cd678f37979a41995d8211842175f809355b51f",
+  "v34ComparisonSha256": "ce02817f15d1bd6a4921d10452daecee2a9f2b917e9cabf29cf924c3528aebfa"
+}

@@ -58,7 +58,7 @@ and carrier-appropriate matching ($\Seq$, $\Bag$, $\Set$, or singleton) for
 $d_{\mathrm{matrix}}$ under a shared binder mapping across inherited phases.
 
 \paragraph{Corpus and runtime environment.}
-The classified Alloy4Fun snapshot~\cite{alloy4funDataset2023,alloy4fun,novice}
+We use Jovanovic and Sullivan's classifications~\cite{novice} of student submissions from the Alloy4Fun dataset~\cite{alloy4funDataset2023,alloy4fun}. The classified snapshot
 contains 66,080 student--oracle files across 17 exercise directories and 181
 invariant pools. We account separately for 4,482 files whose student and oracle
 ASTs are already identical. Of the 61,598 eligible distinct-AST pairs, 19,212
@@ -79,7 +79,7 @@ retain all 2,228 pairs recognized by the untyped Slotted baseline and recover
 2,909 additional equivalences.
 
 Across all 61,598 pairs, the larger endpoint averaged 19.669 raw Alloy AST
-nodes, 17.514 \CanDis{} repair-projection units, and 32.737 representative-tree
+nodes, 17.514 \CanDis{} repair-projection units, and 32.738 representative-tree
 nodes (Table~\ref{tab:compact}). Mean paired distance was 13.471 repair units
 for \CanDis{}, compared with 17.087 raw-AST edits, 39.261 Levenshtein
 characters, and 31.383 tree edits between canonical representatives
@@ -91,7 +91,7 @@ characters, and 31.383 tree edits between canonical representatives
 For each of the 42,386 incorrect submissions, the augmenter searched the full
 pool of unique correct references for its invariant (4,315 distinct correct
 student ASTs plus 181 oracles, totaling 4,496 references across 181 pools).
-Twenty-one cross-file raw-AST identities with differing support contexts were
+The 21 cross-file raw-AST identities with differing support contexts were
 tracked separately, leaving 1,894,168 AST-distinct ranked comparisons. Every
 measured distance was positive (zero false merges against any correct
 reference), and \textsf{Fast Rewrite} and \textsf{Certificate-Integrated}
@@ -115,6 +115,8 @@ lay within reach of a correct reference under raw-AST distance versus 25,036
 under \CanDis{} (Table~\ref{tab:distance-summary}); the two metrics may select
 different nearest references for the same submission.
 
+Compared with v3.4, 60 of 1,894,168 ranked distances changed across 6 incorrect submissions. Every change increased the distance for a submission to \texttt{classroom\_rl/inv15}. The minimum distance changed for 6 submissions and the set of nearest references changed for 6. An earlier quantifier-normalization change keeps \texttt{some p3: Person} inside the implication unless the parser supplies evidence that the carrier is nonempty. Restoring the v3.4 carrier test recovered all 60 earlier scores and ordered edits. Enabling the new wide-binder alignment left the scores and edits identical on those pairs.
+
 \paragraph{Exhaustive native-operation replay.}
 Scalar agreement alone does not guarantee that two implementations choose the
 same underlying edit witness on tied optima. The paired stage therefore
@@ -127,7 +129,7 @@ comparisons from their frozen normalized inputs. Both engines matched on all
 zero-cost keeps and binder permutations) and 26,673 ordered temporal
 block-effect sequences.
 
-Achieving full witness parity required resolving 386 equal-score tie
+In v3.4, achieving full witness parity required resolving 386 equal-score tie
 disagreements identified on an earlier baseline: ordering counting binders by
 source position (136 pairs), visiting permutations in declaration order (47),
 retaining linked temporal witnesses on ties (5), comparing eligible target
@@ -138,6 +140,8 @@ program hashes were byte-identical and 196 temporal program hashes differed
 solely due to process-local occurrence numbering; restoring those verified
 occurrence labels reproduced both recorded hashes for all 196 pairs with every
 edit and block effect unchanged (zero unexplained differences).
+
+Comparing the v3.4 and v3.5 censuses on paired identities, 1,893,912 of 1,894,168 literal program commitments agreed. Source-bound occurrence-label translation reproduced the earlier commitment for 196 further comparisons. The comparison recorded 60 different flat programs.
 
 \subsection{Command-Scoped Rules and Reference-Pool Consolidation}
 \label{sec:scoped-pools}
@@ -247,11 +251,10 @@ types across 54 cells, using 270 balanced, seeded source pairs (540 predicates,
 (768\,MiB heap each, seed \texttt{20261107}) with a 300-second deadline per
 predicate and arm.
 
-Typed slots completed \textbf{530/540} trials (the 10 timeouts all occurred in
-the unpartitioned $N=10, M=1$ cell), whereas untyped slots completed
-\textbf{442/540} trials (98 timeouts across all $N=10$ cells). Restricting to
-multi-type predicates ($M>1$), typed slots completed \textbf{450/450} (100\%)
-versus \textbf{362/450} (80.4\%) for untyped slots (Table~\ref{tab:typing-ablation}).
+Typed slots completed \textbf{530/540} trials and untyped slots completed \textbf{442/540}.
+The typed arm timed out on 10 predicates ($N=10,M=1$). The untyped arm timed out on 98 predicates (all $N=10$ cells).
+On multi-type predicates ($M>1$), typed slots completed \textbf{450/450}
+(100.0\%) and untyped slots completed \textbf{362/450} (80.4\%, Table~\ref{tab:typing-ablation}).
 
 \begin{figure}[tbp]
 \centering
@@ -261,36 +264,36 @@ versus \textbf{362/450} (80.4\%) for untyped slots (Table~\ref{tab:typing-ablati
 \caption{Synthetic slot-typing grid (300\,s deadline per predicate).
 Top: completions per $(N,M)$ cell out of 10 predicates. Bottom: mean paired
 $\log_{10}(\mathrm{untyped}/\mathrm{typed})$ engine elapsed time across the 44
-complete matched cells; censored $N=10$ cells are omitted from the surface.}
+complete matched cells. Cells with incomplete observations are omitted.}
 \label{fig:synthetic-grid}
 \end{figure}
 
-Across the 442 predicates completed by both arms, median engine time fell from
-0.658042\,s (untyped) to 0.025735\,s (typed)—a \textbf{25.57$\times$} speedup—and
-median end-to-end wall time fell from 0.800732\,s to 0.163873\,s
-(\textbf{4.89$\times$}). Figure~\ref{fig:synthetic-grid} reports completions
-and the engine speedup surface over the 44 complete matched cells;
-Figure~\ref{fig:synthetic-wall-surface} gives the corresponding end-to-end
-surface.
+Across the 442 predicates completed by both arms, median engine time was
+0.651367\,s (untyped) and 0.028157\,s (typed), an untyped-to-typed ratio of \textbf{23.13$\times$}.
+Median end-to-end wall times were 0.800756\,s and 0.163927\,s (\textbf{4.88$\times$}).
+Figure~\ref{fig:synthetic-grid} reports completions and the engine speedup surface over the 44 complete matched cells;
+Figure~\ref{fig:synthetic-wall-surface} gives the corresponding end-to-end surface.
 
 On the matched natural-corpus slot-typing study (61,598 eligible pairs,
-170,112 source bindings), untyped and typed slots recognized the exact same
-2,228 structural zeros while typed slots reduced summed engine CPU time by
-43.8\%, from 18.332\,s to 10.298\,s (comparison CPU 18.029\,s to 9.375\,s;
-max RSS 1,868.7\,MiB to 1,751.7\,MiB; Table~\ref{tab:typing-ablation}).
+170,112 source bindings), untyped and typed slots recognized
+2,228 and 2,228 structural zeros. Typed slots reduced summed engine CPU time by
+44.4\%, from 19.662\,s to 10.926\,s (comparison CPU 19.197\,s to 9.829\,s;
+max RSS 1,933.2\,MiB to 1,686.1\,MiB; Table~\ref{tab:typing-ablation}).
 
 \subsection{Runtime and Memory Cost of Certificate Integration}
 \label{sec:eval-cost}
 
-Table~\ref{tab:eval-runtime} reports full-corpus wall time, summed worker
+Table~\ref{tab:eval-runtime} reports elapsed batch time, summed worker
 engine CPU, worst-case per-file latency, peak Java heap, and maximum RSS across
 all seven natural-ablation arms, each run in a fresh JVM process.
-\textsf{Fast Rewrite} completed all 61,598 eligible pairs in 27.070\,s wall
-time (154.131\,s engine CPU, 2,102.9\,MiB max RSS), whereas
-\textsf{Certificate-Integrated} required 374.961\,s wall time (5,351.670\,s
-engine CPU, 8,604.7\,MiB max RSS)—roughly a 13.9$\times$ wall-time and
-4.1$\times$ RSS factor for in-process certificate construction, transition
-invariant checks, and congruence rebuilding. Individual sub-component shares
+\textsf{Fast Rewrite} completed all 61,598 eligible pairs in 27.308\,s wall
+time (157.551\,s engine CPU, 2,025.1\,MiB max RSS), whereas
+\textsf{Certificate-Integrated} required 379.930\,s wall time (5,414.490\,s
+engine CPU, 8,679.9\,MiB max RSS), a 13.9$\times$ wall-time and
+4.3$\times$ RSS factor for in-process certificate construction, transition
+invariant checks, and congruence rebuilding.
+
+Individual sub-component shares
 within the certified engine were not separately profiled.
 
 \begin{table}[t]
@@ -302,15 +305,15 @@ within the certified engine were not separately profiled.
 \setlength{\tabcolsep}{2.4pt}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Arm & Wall (s) & Eng.\ CPU (s) & Max file (s) & Heap (MiB) & RSS (MiB)\\
+Arm & \shortstack{Batch\\wall (s)} & Eng.\ CPU (s) & Max file (s) & Heap (MiB) & RSS (MiB)\\
 \midrule
-Raw & 18.008 & 3.364 & 0.134 & 783.7 & 1,463.6\\
-Raw + De Bruijn & 18.050 & 4.129 & 0.124 & 777.0 & 1,470.7\\
-Java egglog & 18.018 & 3.258 & 0.133 & 774.7 & 1,469.4\\
-Java egglog + De Bruijn & 19.054 & 4.015 & 0.136 & 718.5 & 1,363.5\\
-Slotted & 19.271 & 18.510 & 1.449 & 1,065.9 & 1,927.5\\
-\CanDis{} (Fast Rewrite) & 27.070 & 154.131 & 0.382 & 1,016.6 & 2,102.9\\
-\CanDis{} (Cert.-Integrated) & 374.961 & 5,351.670 & 3.128 & 6,321.8 & 8,604.7\\
+Raw & 18.201 & 3.510 & 0.134 & 778.2 & 1,479.3\\
+Raw + De Bruijn & 18.825 & 4.327 & 0.147 & 710.9 & 1,367.7\\
+Java egglog & 17.951 & 3.426 & 0.123 & 810.1 & 1,510.1\\
+Java egglog + De Bruijn & 18.322 & 4.168 & 0.128 & 777.0 & 1,498.2\\
+Slotted & 19.047 & 19.720 & 1.560 & 1,068.6 & 1,960.6\\
+\CanDis{} (Fast Rewrite) & 27.308 & 157.551 & 0.360 & 993.6 & 2,025.1\\
+\CanDis{} (Cert.-Integrated) & 379.930 & 5,414.490 & 3.426 & 6,598.0 & 8,679.9\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -318,7 +321,7 @@ Slotted & 19.271 & 18.510 & 1.449 & 1,065.9 & 1,927.5\\
 \subsection{Scope and Limitations}
 \label{sec:eval-limits}
 
-The natural evaluation inherits Alloy4Fun's exercise classifications and
+The natural evaluation uses the published exercise classifications and
 recorded command bounds, and excludes 4,482 paired AST identities and 21
 cross-file ranking AST identities from distance averages. Synthetic timeouts
 remain right-censored observations rather than imputed runtimes. Exhaustive

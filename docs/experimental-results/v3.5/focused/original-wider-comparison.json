@@ -1,0 +1,24 @@
+{
+  "original": {
+    "rows": 3876,
+    "before": {
+      "MATCHED": 3876
+    },
+    "after": {
+      "MATCHED": 3876
+    },
+    "changes": 0,
+    "examples": []
+  },
+  "wider": {
+    "rows": 384,
+    "before": {
+      "MATCHED": 384
+    },
+    "after": {
+      "MATCHED": 384
+    },
+    "changes": 0,
+    "examples": []
+  }
+}

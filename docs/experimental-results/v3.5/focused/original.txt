@@ -1,0 +1,1 @@
+typed-fast-distance-v46-source-ordered-wide-binders / certified-fast-rewrite-repair-distance-v31-source-ordered-wide-binders: 3876 component and trace comparisons passed, 3,304 previous programs preserved, 336 mismatches and 236 refusals resolved. New programs SHA-256 9db256ded7379e39204a184266360f50c4962ba6d84283f4587cc34398e43d41. Native outcomes {'MATCHED': 3876}

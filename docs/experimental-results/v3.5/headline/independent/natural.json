@@ -1,0 +1,193 @@
+{
+  "ablation": {
+    "canonical": {
+      "changedScalars": 6,
+      "correctZeros": 5137,
+      "gainedZeros": 0,
+      "lostZeros": 0,
+      "pairs": 61598
+    },
+    "java-egglog": {
+      "changedScalars": 0,
+      "correctZeros": 820,
+      "gainedZeros": 0,
+      "lostZeros": 0,
+      "pairs": 61598
+    },
+    "java-egglog-debruijn": {
+      "changedScalars": 0,
+      "correctZeros": 2160,
+      "gainedZeros": 0,
+      "lostZeros": 0,
+      "pairs": 61598
+    },
+    "raw-egraph": {
+      "changedScalars": 0,
+      "correctZeros": 820,
+      "gainedZeros": 0,
+      "lostZeros": 0,
+      "pairs": 61598
+    },
+    "raw-egraph-debruijn": {
+      "changedScalars": 0,
+      "correctZeros": 2160,
+      "gainedZeros": 0,
+      "lostZeros": 0,
+      "pairs": 61598
+    },
+    "slotted-egraph": {
+      "changedScalars": 0,
+      "correctZeros": 2228,
+      "gainedZeros": 0,
+      "lostZeros": 0,
+      "pairs": 61598
+    },
+    "typed-slotted-port-egraph": {
+      "changedScalars": 6,
+      "correctZeros": 5137,
+      "gainedZeros": 0,
+      "lostZeros": 0,
+      "pairs": 61598
+    }
+  },
+  "capability": {
+    "canonical": {
+      "changedScalars": 0,
+      "correctZeros": 5500,
+      "gainedZeros": 0,
+      "lostZeros": 0,
+      "pairs": 5500
+    },
+    "java-egglog": {
+      "changedScalars": 0,
+      "correctZeros": 2585,
+      "gainedZeros": 0,
+      "lostZeros": 0,
+      "pairs": 5500
+    },
+    "java-egglog-debruijn": {
+      "changedScalars": 0,
+      "correctZeros": 3628,
+      "gainedZeros": 0,
+      "lostZeros": 0,
+      "pairs": 5500
+    },
+    "raw-egraph": {
+      "changedScalars": 0,
+      "correctZeros": 2585,
+      "gainedZeros": 0,
+      "lostZeros": 0,
+      "pairs": 5500
+    },
+    "raw-egraph-debruijn": {
+      "changedScalars": 0,
+      "correctZeros": 3628,
+      "gainedZeros": 0,
+      "lostZeros": 0,
+      "pairs": 5500
+    },
+    "slotted-egraph": {
+      "changedScalars": 0,
+      "correctZeros": 5500,
+      "gainedZeros": 0,
+      "lostZeros": 0,
+      "pairs": 5500
+    },
+    "typed-slotted-port-egraph": {
+      "changedScalars": 0,
+      "correctZeros": 5500,
+      "gainedZeros": 0,
+      "lostZeros": 0,
+      "pairs": 5500
+    }
+  },
+  "changedPairedCommandRows": [
+    "classroom_rl/under/6PBHsfGMiobdZ7ThG_inv15.als",
+    "classroom_rl/under/Gu3MMLpNiJpHpn2R2_inv15.als",
+    "classroom_rl/under/XNERFyoSDRvhds7Yq_inv15.als",
+    "classroom_rl/under/aAbPKscnvgkjbgtBa_inv15.als",
+    "classroom_rl/under/ghAubBtQKstjiSRTS_inv15.als",
+    "classroom_rl/under/oBTgKY6zENm3KFzyL_inv15.als"
+  ],
+  "changedReferenceRows": [],
+  "commit": "b35202f2d84f64f12f9bc03e1992265304151d40",
+  "fixedCommandComponents": 1743,
+  "fixedCommandDirect": 1234,
+  "fixedCommandDirectOnly": 1107,
+  "fixedCommandImpliedPairs": 20629,
+  "historicalGateSha256": "946f5ffb593b7e68e83203522735c0ae8da1c3a636c8b817ee9bda8d2d3bbb4d",
+  "historicalPaidDirections": 938,
+  "historicalPairedScoreChanges": [
+    {
+      "current": 29,
+      "path": "classroom_rl/under/6PBHsfGMiobdZ7ThG_inv15.als",
+      "previous": 26
+    },
+    {
+      "current": 23,
+      "path": "classroom_rl/under/Gu3MMLpNiJpHpn2R2_inv15.als",
+      "previous": 20
+    },
+    {
+      "current": 23,
+      "path": "classroom_rl/under/XNERFyoSDRvhds7Yq_inv15.als",
+      "previous": 20
+    },
+    {
+      "current": 23,
+      "path": "classroom_rl/under/aAbPKscnvgkjbgtBa_inv15.als",
+      "previous": 20
+    },
+    {
+      "current": 18,
+      "path": "classroom_rl/under/ghAubBtQKstjiSRTS_inv15.als",
+      "previous": 15
+    },
+    {
+      "current": 23,
+      "path": "classroom_rl/under/oBTgKY6zENm3KFzyL_inv15.als",
+      "previous": 20
+    }
+  ],
+  "jarSha256": "039197415999c9265a818c9311e72adf9b1bfd98881fe8f62c3588f4438341e8",
+  "naturalQuestionPools": 181,
+  "naturalSlottedTyping": {
+    "slotted-egraph": {
+      "changedScalars": 0,
+      "correctZeros": 2228,
+      "gainedZeros": 0,
+      "lostZeros": 0,
+      "pairs": 61598
+    },
+    "slotted-egraph-typed": {
+      "changedScalars": 0,
+      "correctZeros": 2228,
+      "gainedZeros": 0,
+      "lostZeros": 0,
+      "pairs": 61598
+    }
+  },
+  "pairedByStatus": {
+    "BOTH": 21715,
+    "CORRECT": 19212,
+    "OVERCONSTRAINED": 8095,
+    "UNDERCONSTRAINED": 12576
+  },
+  "pairedNativeMatched": 61598,
+  "preparedRewardPoolSizes": {
+    "100": 61598
+  },
+  "refPairs": 132032,
+  "referenceGainsOverSlotted": 10319,
+  "refs": 4496,
+  "semanticControlOutcomes": {
+    "SAT": 105,
+    "UNSAT": 1234
+  },
+  "slottedRefZeros": 8952,
+  "sourceRunId": "c98d6d3d-b818-4aea-80b7-d2b2732d77ac",
+  "status": "VERIFIED",
+  "structuralClasses": 1816,
+  "structuralImpliedPairs": 19271,
+  "structuralRefZeros": 19271
+}

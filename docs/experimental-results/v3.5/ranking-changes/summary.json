@@ -1,0 +1,216 @@
+{
+  "changedBestScores": 6,
+  "changedComparisons": 60,
+  "changedNearestSets": 6,
+  "changedSubmissions": 6,
+  "componentChanges": [
+    {
+      "comparisons": 6,
+      "declarationDelta": -1,
+      "matrixDelta": 3
+    },
+    {
+      "comparisons": 33,
+      "declarationDelta": -1,
+      "matrixDelta": 4
+    },
+    {
+      "comparisons": 15,
+      "declarationDelta": -1,
+      "matrixDelta": 5
+    },
+    {
+      "comparisons": 1,
+      "declarationDelta": 1,
+      "matrixDelta": 6
+    },
+    {
+      "comparisons": 5,
+      "declarationDelta": 1,
+      "matrixDelta": 8
+    }
+  ],
+  "fullRankingComparisons": 1894168,
+  "fullRankingRun": "c98d6d3d-b818-4aea-80b7-d2b2732d77ac",
+  "nearestBySubmission": [
+    {
+      "source": "classroom_rl/under/6PBHsfGMiobdZ7ThG_inv15.als",
+      "v34": {
+        "referenceIds": [
+          390,
+          391,
+          394,
+          395,
+          398
+        ],
+        "score": 26
+      },
+      "v35": {
+        "referenceIds": [
+          390,
+          391,
+          394,
+          395,
+          397,
+          398
+        ],
+        "score": 29
+      }
+    },
+    {
+      "source": "classroom_rl/under/Gu3MMLpNiJpHpn2R2_inv15.als",
+      "v34": {
+        "referenceIds": [
+          390,
+          391,
+          394,
+          395,
+          398
+        ],
+        "score": 20
+      },
+      "v35": {
+        "referenceIds": [
+          390,
+          391,
+          394,
+          395,
+          397,
+          398
+        ],
+        "score": 23
+      }
+    },
+    {
+      "source": "classroom_rl/under/XNERFyoSDRvhds7Yq_inv15.als",
+      "v34": {
+        "referenceIds": [
+          390,
+          391,
+          394,
+          395,
+          398
+        ],
+        "score": 20
+      },
+      "v35": {
+        "referenceIds": [
+          390,
+          391,
+          394,
+          395,
+          397,
+          398
+        ],
+        "score": 23
+      }
+    },
+    {
+      "source": "classroom_rl/under/aAbPKscnvgkjbgtBa_inv15.als",
+      "v34": {
+        "referenceIds": [
+          390,
+          391,
+          394,
+          395,
+          398
+        ],
+        "score": 20
+      },
+      "v35": {
+        "referenceIds": [
+          390,
+          391,
+          394,
+          395,
+          397,
+          398
+        ],
+        "score": 23
+      }
+    },
+    {
+      "source": "classroom_rl/under/ghAubBtQKstjiSRTS_inv15.als",
+      "v34": {
+        "referenceIds": [
+          390,
+          391,
+          394,
+          395,
+          398
+        ],
+        "score": 15
+      },
+      "v35": {
+        "referenceIds": [
+          390,
+          391,
+          394,
+          395,
+          397,
+          398
+        ],
+        "score": 18
+      }
+    },
+    {
+      "source": "classroom_rl/under/oBTgKY6zENm3KFzyL_inv15.als",
+      "v34": {
+        "referenceIds": [
+          390,
+          391,
+          394,
+          395,
+          398
+        ],
+        "score": 20
+      },
+      "v35": {
+        "referenceIds": [
+          390,
+          391,
+          394,
+          395,
+          397,
+          398
+        ],
+        "score": 23
+      }
+    }
+  ],
+  "oldAndNewProgramsDiffer": 60,
+  "oneLineControlRestoresV34Programs": 60,
+  "priorV45ProgramsEqualV35": 60,
+  "schema": "candis-ranking-change-summary-v1",
+  "scoreChanges": [
+    {
+      "comparisons": 6,
+      "increase": 2
+    },
+    {
+      "comparisons": 33,
+      "increase": 3
+    },
+    {
+      "comparisons": 15,
+      "increase": 4
+    },
+    {
+      "comparisons": 1,
+      "increase": 7
+    },
+    {
+      "comparisons": 5,
+      "increase": 9
+    }
+  ],
+  "witness": {
+    "checksPerBinder": 2,
+    "enclosingBindersWithoutAuthorizedParsedSlot": [
+      "_q0",
+      "_q1"
+    ],
+    "referenceId": 390,
+    "submission": "classroom_rl/under/6PBHsfGMiobdZ7ThG_inv15.als"
+  }
+}

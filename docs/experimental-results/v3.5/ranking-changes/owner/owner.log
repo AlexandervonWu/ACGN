@@ -1,0 +1,53 @@
+Adding key: is.fivefivefive.ACGN.alloy.EndSymbol@0
+Adding key: is.fivefivefive.ACGN.alloy.AssertSymbol@7fffffff
+Adding key: DummySymbol{type='field'}
+Adding key: DummySymbol{type='predroot'}
+Adding key: MiddleSymbol{name='BOPEXPR_JOIN', infiniteRoot=false, typeConfinerOp= false}
+Adding key: DummySymbol{type='sig'}
+Adding key: MiddleSymbol{name='LIST_FORMULA_1', infiniteRoot=true, typeConfinerOp= false}
+Adding key: MiddleSymbol{name='FIELD_DECL', infiniteRoot=false, typeConfinerOp= false}
+Adding key: DeclRootSymbol{semantic=0}
+Adding key: DummySymbol{type='local_var'}
+Adding key: MiddleSymbol{name='UNOPF_SOME', infiniteRoot=false, typeConfinerOp= false}
+Adding key: MiddleSymbol{name='BOP_NEQ', infiniteRoot=false, typeConfinerOp= false}
+Adding key: ShadowSymbol{signature=0.0}
+Adding key: MiddleSymbol{name='BOP_IN', infiniteRoot=false, typeConfinerOp= false}
+Adding key: MiddleSymbol{name='QT_FORMULA_SOME2', infiniteRoot=true, typeConfinerOp= false}
+Adding key: MiddleSymbol{name='UNOPE_ONE', infiniteRoot=false, typeConfinerOp= false}
+Adding key: MiddleSymbol{name='BOPEXPR_ARROW', infiniteRoot=false, typeConfinerOp= false}
+Adding key: MiddleSymbol{name='UNOPF_NOT', infiniteRoot=false, typeConfinerOp= false}
+Adding key: MiddleSymbol{name='QT_FORMULA_ALL1', infiniteRoot=true, typeConfinerOp= false}
+Adding key: MiddleSymbol{name='UNOPE_CLOSURE', infiniteRoot=false, typeConfinerOp= false}
+Adding key: MiddleSymbol{name='BOP_IFF', infiniteRoot=false, typeConfinerOp= false}
+Adding key: CallSymbol{FORMULA anonymous/sha256-a1b590085a4ac24681ad81b1bd52d3cc4ffa3bf2fac9d02a0ceca3b76b283c14/inv15/0@0}
+Adding key: CallSymbol{FORMULA anonymous/sha256-a1b590085a4ac24681ad81b1bd52d3cc4ffa3bf2fac9d02a0ceca3b76b283c14/inv15c/0@0}
+Adding key: MiddleSymbol{name='BOPEXPR_INTERSECT', infiniteRoot=false, typeConfinerOp= false}
+Adding key: MiddleSymbol{name='BOP_IMPLIES', infiniteRoot=false, typeConfinerOp= false}
+BIND-CHECK Person _q0 ONE frames=1 admissible=0
+BIND-FRAME exactVariable=true parsed=false range=ONE sourceOne=false owner=this=true issued=true
+BIND-CHECK Person _q1 ONE frames=1 admissible=0
+BIND-FRAME exactVariable=true parsed=false range=ONE sourceOne=false owner=this=true issued=true
+BIND-CHECK Person _q0 ONE frames=1 admissible=0
+BIND-FRAME exactVariable=true parsed=false range=ONE sourceOne=false owner=this=true issued=true
+BIND-CHECK Person _q1 ONE frames=1 admissible=0
+BIND-FRAME exactVariable=true parsed=false range=ONE sourceOne=false owner=this=true issued=true
+Adding key: is.fivefivefive.ACGN.alloy.EndSymbol@0
+Adding key: is.fivefivefive.ACGN.alloy.AssertSymbol@7fffffff
+Adding key: MiddleSymbol{name='BOPEXPR_JOIN', infiniteRoot=false, typeConfinerOp= false}
+Adding key: DummySymbol{type='sig'}
+Adding key: MiddleSymbol{name='LIST_FORMULA_1', infiniteRoot=true, typeConfinerOp= false}
+Adding key: DummySymbol{type='predroot'}
+Adding key: MiddleSymbol{name='FIELD_DECL', infiniteRoot=false, typeConfinerOp= false}
+Adding key: DeclRootSymbol{semantic=0}
+Adding key: MiddleSymbol{name='UNOPF_SOME', infiniteRoot=false, typeConfinerOp= false}
+Adding key: DummySymbol{type='field'}
+Adding key: ShadowSymbol{signature=0.0}
+Adding key: MiddleSymbol{name='UNOPE_ONE', infiniteRoot=false, typeConfinerOp= false}
+Adding key: DummySymbol{type='local_var'}
+Adding key: MiddleSymbol{name='UNOPF_NOT', infiniteRoot=false, typeConfinerOp= false}
+Adding key: MiddleSymbol{name='QT_FORMULA_ALL1', infiniteRoot=true, typeConfinerOp= false}
+Adding key: MiddleSymbol{name='UNOPE_CLOSURE', infiniteRoot=false, typeConfinerOp= false}
+Adding key: MiddleSymbol{name='BOP_IFF', infiniteRoot=false, typeConfinerOp= false}
+Adding key: CallSymbol{FORMULA anonymous/sha256-e5b3ad1f7fa050f8b935b6e1da31b3707b44da609076864a8697ce7a889bce39/inv15c/0@0}
+Adding key: MiddleSymbol{name='BOPEXPR_INTERSECT', infiniteRoot=false, typeConfinerOp= false}
+Adding key: CallSymbol{FORMULA anonymous/sha256-e5b3ad1f7fa050f8b935b6e1da31b3707b44da609076864a8697ce7a889bce39/inv15/0@0}

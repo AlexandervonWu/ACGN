@@ -1,26 +1,15 @@
 # CanDis Documentation Index
 
-This index organizes the v3.4 empirical evidence, paper and formalization records, implementation guides, and historical archive. For quickstart commands, measured headlines, and dataset attribution, start at the [repository README](../README.md).
+The v3.5 study measured source `b35202f2` on 66,080 classified Alloy4Fun files. It includes the five-stage run `c98d6d3d-b818-4aea-80b7-d2b2732d77ac`, synthetic grid `b8744567-6ad3-467a-866e-6272fbaf4c52` and native census `5f7c348f-ad40-4f9a-bf08-246ff798c783`. [Quickstart and headline results](../README.md#measured-results)
 
-## v3.4 Evidence and Provenance
-
-The v3.4 five-stage evaluation measured source commit `9fadcfbc974813d947cd1a4991b407d6d638116e` across all 66,080 Alloy4Fun files (run `b9346c8a-e9f1-49b6-a752-4cf87d686533`), a fresh 1,080-trial synthetic slot-typing grid (run `1ded0756-4e92-4245-8560-8df6b23e7d88`), and an exhaustive 1,894,168-pair native ranking replay supplement (run `6429ed50-05e8-488b-a460-413a204b237e`).
-
-- [Local v3.4 evidence summary](experimental-results/v3.4/README.md) · [Pinned machine-readable headlines](experimental-results/v3.4/headlines.json)
-- [Published v3.4 full report (`9551f35d`)](https://github.com/AlexandervonWu/ACGN/blob/9551f35d0f011ef1ac2c6382eaf32574d1322ff8/docs/experimental-results/v3.4/README.md) · [SHA-256 checksums](https://github.com/AlexandervonWu/ACGN/blob/9551f35d0f011ef1ac2c6382eaf32574d1322ff8/docs/experimental-results/v3.4/SHA256SUMS) · [Measured source (`9fadcfbc`)](https://github.com/AlexandervonWu/ACGN/tree/9fadcfbc974813d947cd1a4991b407d6d638116e)
-- [Stage reports](https://github.com/AlexandervonWu/ACGN/blob/9551f35d0f011ef1ac2c6382eaf32574d1322ff8/docs/experimental-results/v3.4/README.md#natural-and-controlled-results):
-  [Paired comparisons](https://github.com/AlexandervonWu/ACGN/blob/9551f35d0f011ef1ac2c6382eaf32574d1322ff8/docs/experimental-results/v3.4/canonical-run.md) ·
-  [Reference ranking](https://github.com/AlexandervonWu/ACGN/blob/9551f35d0f011ef1ac2c6382eaf32574d1322ff8/docs/experimental-results/v3.4/augmenter-run.md) ·
-  [Natural ablation](https://github.com/AlexandervonWu/ACGN/blob/9551f35d0f011ef1ac2c6382eaf32574d1322ff8/docs/experimental-results/v3.4/seven-arm-run.md) ·
-  [Controlled capability](https://github.com/AlexandervonWu/ACGN/blob/9551f35d0f011ef1ac2c6382eaf32574d1322ff8/docs/experimental-results/v3.4/capability-run.md) ·
-  [Natural slot typing](https://github.com/AlexandervonWu/ACGN/blob/9551f35d0f011ef1ac2c6382eaf32574d1322ff8/docs/experimental-results/v3.4/slot-typing-run.md) ·
-  [Synthetic grid](https://github.com/AlexandervonWu/ACGN/blob/9551f35d0f011ef1ac2c6382eaf32574d1322ff8/docs/experimental-results/v3.4/synthetic/summary.md) ·
-  [Exhaustive native replay](https://github.com/AlexandervonWu/ACGN/blob/9551f35d0f011ef1ac2c6382eaf32574d1322ff8/docs/experimental-results/v3.4/independent/native/README.md)
+- [v3.5 experiment report and verification](experimental-results/v3.5/README.md) · [Machine-readable results](experimental-results/v3.5/headlines.json) · [SHA-256 checksums](experimental-results/v3.5/SHA256SUMS)
+- [Paired comparisons](experimental-results/v3.5/headline/canonical-run.md) · [Reference ranking](experimental-results/v3.5/headline/augmenter-run.md) · [Native replay](experimental-results/v3.5/README.md#native-replay)
+- [Natural ablation](experimental-results/v3.5/headline/seven-arm-run.md) · [Controlled capability benchmark](experimental-results/v3.5/headline/capability-run.md) · [Slot typing](experimental-results/v3.5/README.md#slot-typing)
 
 ## Paper and Formal Verification
 
-- [v3.4 paper sources and build guide](../paper/README.md) · [Paper provenance map](../paper/PROVENANCE_NOTE.md) · [Published v3.4 PDF](https://github.com/AlexandervonWu/ACGN/releases/download/v3.4/paper-v3.4.pdf)
-- [Lean 4.33.0 formal development](../paper-claims/formal/) (`TypedSlottedEGraphsPaper/`, 146 active mapped units, zero `sorry`, standard axioms only)
+- [v3.5 paper sources and build guide](../paper/README.md) · [Paper provenance map](../paper/PROVENANCE_NOTE.md) · [Published v3.5 PDF](https://github.com/AlexandervonWu/ACGN/releases/download/v3.5/paper-v3.5.pdf)
+- The formal development currently pins Lean 4.35.0. The archived Lean 4.33.0 audit covered 146 active mapped units and recorded their axiom dependencies. [Current toolchain](../paper-claims/formal/lean-toolchain) · [Formal development](../paper-claims/formal/) · [Archived audit](../paper-claims/formal/foundation-impact-report.md)
 - [Proven rewrite rules and fixed-command checks](proven-rewrite-rules.md)
 - [Independent certificate verifier](../certificate-verifier/README.md)
 

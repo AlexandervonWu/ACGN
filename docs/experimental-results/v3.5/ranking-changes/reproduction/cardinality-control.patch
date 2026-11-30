@@ -1,0 +1,11 @@
+--- src/is/fivefivefive/CanDis/core/NormalForm.java
++++ src/is/fivefivefive/CanDis/core/NormalForm.java
+@@ -4846,7 +4846,7 @@
+         for (QuantiVar binding : enclosing) {
+             if (normalizeType(binding.getTypeName()).equals(required)
+                     && normalizeType(binding.getCarrierTypeName()).equals(required)
+-                    && !sourceNonemptySlots(binding).isEmpty()) {
++                    && (binding.getCardinality() == Cardinality.ONE || binding.getCardinality() == Cardinality.SOME)) {
+                 return true;
+             }
+         }

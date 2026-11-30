@@ -1,0 +1,17 @@
+{
+  "commit": "66ab1b4933e8217ef4645cfa49c7b9b627a84bf6",
+  "natural": "7c70211db739ab913d78b030d11d90b58c57df6c",
+  "synthetic": "980fd2ab4ee56c8517c14e9cff77caa675ca4787",
+  "independentBuilds": [
+    "build-a",
+    "build-b"
+  ],
+  "hashes": {
+    "sources.sha256": "6228b3f788d8bc407c75090d8e97add35bb3bd3f1b2399976efb4f4b686c5a58",
+    "classes.sha256": "11b4656c7947787c26263a860dcc7c56af878d728d53fccc83a1f500d74c2387",
+    "libraries.sha256": "458ec78f43746cbe2360759a7e6c4469af5bb35c54f187d0cac42395b885ccf5",
+    "acgn-experiments.jar": "fcde054f9dab5864562394571fa7a4660f3692b4e0bab96f44587a7a8fb7a4d2"
+  },
+  "validatedEvidenceFiles": 36,
+  "scope": "Frozen starting baseline before testing wider position-locked scopes"
+}

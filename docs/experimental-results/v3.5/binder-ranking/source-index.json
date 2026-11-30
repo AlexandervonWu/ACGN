@@ -1,0 +1,92 @@
+{
+  "changedSource": [
+    "src/is/fivefivefive/CanDis/DependentDeclarationScopeTest.java",
+    "src/is/fivefivefive/CanDis/LocalOwnerTraceTest.java",
+    "src/is/fivefivefive/CanDis/NativeOperationComparison.java",
+    "src/is/fivefivefive/CanDis/core/CanonicalDistance.java",
+    "src/is/fivefivefive/CanDis/core/SourceDependencyScope.java",
+    "src/is/fivefivefive/CanDis/metric/QuotientRepairDistance.java"
+  ],
+  "gitBlobIds": {
+    "src/is/fivefivefive/CanDis/Alloy4FunAugmenter.java": {
+      "66ab1b4933e8217ef4645cfa49c7b9b627a84bf6": "b86976eb62676cfd19265f94b596110566b4e7d5",
+      "b35202f2d84f64f12f9bc03e1992265304151d40": "b86976eb62676cfd19265f94b596110566b4e7d5"
+    },
+    "src/is/fivefivefive/CanDis/Canonical.java": {
+      "66ab1b4933e8217ef4645cfa49c7b9b627a84bf6": "c973f6a7d85494b400dc8a180b71d94665ff1ef1",
+      "b35202f2d84f64f12f9bc03e1992265304151d40": "c973f6a7d85494b400dc8a180b71d94665ff1ef1"
+    },
+    "src/is/fivefivefive/CanDis/CanonicalAlloyPipeline.java": {
+      "66ab1b4933e8217ef4645cfa49c7b9b627a84bf6": "6c85b99d04eca92795d9b0a89242cc90fb4043ce",
+      "b35202f2d84f64f12f9bc03e1992265304151d40": "6c85b99d04eca92795d9b0a89242cc90fb4043ce"
+    },
+    "src/is/fivefivefive/CanDis/DependentDeclarationScopeTest.java": {
+      "66ab1b4933e8217ef4645cfa49c7b9b627a84bf6": "20022191c6698162eea719778622a3060ece7b27",
+      "b35202f2d84f64f12f9bc03e1992265304151d40": "26381de4a10dc8d15eee9853e2023b73bab5a376"
+    },
+    "src/is/fivefivefive/CanDis/LocalOwnerTraceTest.java": {
+      "66ab1b4933e8217ef4645cfa49c7b9b627a84bf6": "eae670b7d34e904dcebf07212f19b01519119318",
+      "b35202f2d84f64f12f9bc03e1992265304151d40": "b901d3ecda0ee9b09d4838ab69734488e4798982"
+    },
+    "src/is/fivefivefive/CanDis/NativeOperationComparison.java": {
+      "66ab1b4933e8217ef4645cfa49c7b9b627a84bf6": "4b104bd901cda7c57105c493bc3d4e60264e2895",
+      "b35202f2d84f64f12f9bc03e1992265304151d40": "e50d9685d52592b3ff1ddf34e64b2bdb917f7e43"
+    },
+    "src/is/fivefivefive/CanDis/core/CanonicalDistance.java": {
+      "66ab1b4933e8217ef4645cfa49c7b9b627a84bf6": "29c1409be5b06d3800636bc4c09abb35cd98182a",
+      "b35202f2d84f64f12f9bc03e1992265304151d40": "870318299db39da605aa08b6b6a93e92a4879cfa"
+    },
+    "src/is/fivefivefive/CanDis/core/FastGroupedDeclarationOrbit.java": {
+      "66ab1b4933e8217ef4645cfa49c7b9b627a84bf6": "cf7eadc2bd19eabd2b157011b90bf4bc8339bf70",
+      "b35202f2d84f64f12f9bc03e1992265304151d40": "cf7eadc2bd19eabd2b157011b90bf4bc8339bf70"
+    },
+    "src/is/fivefivefive/CanDis/core/FastPaidDeclarationAlignment.java": {
+      "66ab1b4933e8217ef4645cfa49c7b9b627a84bf6": "9cd19d2604228e737fc0268cf0f854b82956e003",
+      "b35202f2d84f64f12f9bc03e1992265304151d40": "9cd19d2604228e737fc0268cf0f854b82956e003"
+    },
+    "src/is/fivefivefive/CanDis/core/GuardedDomainCarriers.java": {
+      "66ab1b4933e8217ef4645cfa49c7b9b627a84bf6": "09b6dca192a4708b342a43bf7803855da204e865",
+      "b35202f2d84f64f12f9bc03e1992265304151d40": "09b6dca192a4708b342a43bf7803855da204e865"
+    },
+    "src/is/fivefivefive/CanDis/core/NormalForm.java": {
+      "66ab1b4933e8217ef4645cfa49c7b9b627a84bf6": "56bf032c240963678879d60357464c2d484adbd6",
+      "b35202f2d84f64f12f9bc03e1992265304151d40": "56bf032c240963678879d60357464c2d484adbd6"
+    },
+    "src/is/fivefivefive/CanDis/core/SourceDependencyScope.java": {
+      "66ab1b4933e8217ef4645cfa49c7b9b627a84bf6": "44c41d275e42df40cbdf61cd8e3b06fc4a1c0be5",
+      "b35202f2d84f64f12f9bc03e1992265304151d40": "24c442bd627e7cf334a841db1d8d9e4774cde36f"
+    },
+    "src/is/fivefivefive/CanDis/metric/QuotientRepairDistance.java": {
+      "66ab1b4933e8217ef4645cfa49c7b9b627a84bf6": "498612230041c4f80a609db8195cf9fff3ce21d8",
+      "b35202f2d84f64f12f9bc03e1992265304151d40": "5529ecb05c67fe416b33505996b5801058b7f836"
+    },
+    "src/is/fivefivefive/CanDis/metric/RepairProjection.java": {
+      "66ab1b4933e8217ef4645cfa49c7b9b627a84bf6": "95fcd9d77dd1d01a4e82c71c5613fa7cb5bac4d7",
+      "b35202f2d84f64f12f9bc03e1992265304151d40": "95fcd9d77dd1d01a4e82c71c5613fa7cb5bac4d7"
+    },
+    "src/is/fivefivefive/CanDis/metric/RepairView.java": {
+      "66ab1b4933e8217ef4645cfa49c7b9b627a84bf6": "a92aa37a5d63613b5fcb7c517a64113125c9824c",
+      "b35202f2d84f64f12f9bc03e1992265304151d40": "a92aa37a5d63613b5fcb7c517a64113125c9824c"
+    }
+  },
+  "scalarPatchSha256": "8b987864b6cc1fab7859cd871a7d14abb217d8d9e53311207a348f968cab33b0",
+  "scalarProductionFiles": [
+    "src/is/fivefivefive/CanDis/core/CanonicalDistance.java",
+    "src/is/fivefivefive/CanDis/core/SourceDependencyScope.java",
+    "src/is/fivefivefive/CanDis/metric/QuotientRepairDistance.java"
+  ],
+  "trees": {
+    "66ab1b4933e8217ef4645cfa49c7b9b627a84bf6": {
+      "classified-data": "7c70211db739ab913d78b030d11d90b58c57df6c",
+      "lib": "71c8135bbc54b5ec86de439389f3338a57d37874",
+      "src": "df05bcc0694c6e84ec2485a751275e4fac2a4fb9"
+    },
+    "b35202f2d84f64f12f9bc03e1992265304151d40": {
+      "classified-data": "7c70211db739ab913d78b030d11d90b58c57df6c",
+      "lib": "71c8135bbc54b5ec86de439389f3338a57d37874",
+      "src": "5ab58778a60d897db0182a5be2548237b6cac25b"
+    }
+  },
+  "v45": "66ab1b4933e8217ef4645cfa49c7b9b627a84bf6",
+  "v46": "b35202f2d84f64f12f9bc03e1992265304151d40"
+}

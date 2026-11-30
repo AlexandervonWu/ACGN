@@ -1,0 +1,80 @@
+{
+  "beforeAndAfter": {
+    "graph-neighborhood": {
+      "after": {
+        "MATCHED": 592,
+        "UNCHECKABLE": 128
+      },
+      "before": {
+        "MATCHED": 592,
+        "UNCHECKABLE": 128
+      },
+      "changes": 0,
+      "examples": [],
+      "rows": 720
+    },
+    "original": {
+      "after": {
+        "MATCHED": 3876
+      },
+      "before": {
+        "MATCHED": 3876
+      },
+      "changes": 0,
+      "examples": [],
+      "rows": 3876
+    },
+    "wider": {
+      "after": {
+        "MATCHED": 384
+      },
+      "before": {
+        "MATCHED": 384
+      },
+      "changes": 0,
+      "examples": [],
+      "rows": 384
+    }
+  },
+  "checkedDirections": "forward and reverse",
+  "componentOrder": [
+    "total",
+    "temporal",
+    "declaration",
+    "matrix"
+  ],
+  "jarSha256": "039197415999c9265a818c9311e72adf9b1bfd98881fe8f62c3588f4438341e8",
+  "limits": "Direct source-ordered flat alignment requires uniquely identifiable predecessors, a minimum diagonal, and at most 64 retained binders. Source graph construction and certificate budgets still apply. The 720-row neighborhood retains 128 uncheckable cases, including 60 score disagreements.",
+  "naturalSample": {
+    "comparisons": 138,
+    "flat": 95,
+    "pools": 12,
+    "temporal": 43
+  },
+  "previous": "66ab1b4933e8217ef4645cfa49c7b9b627a84bf6",
+  "previousGraphOracle": {
+    "directions": 8,
+    "rejectedDamagedPrograms": 5
+  },
+  "source": "b35202f2d84f64f12f9bc03e1992265304151d40",
+  "wideLiveExamples": {
+    "eightBinderChangedMultiplicities": [
+      8,
+      0,
+      8,
+      0
+    ],
+    "sevenBinderMultiplicityAndBodyEdit": [
+      2,
+      0,
+      1,
+      1
+    ],
+    "sevenBinderMultiplicityEdit": [
+      1,
+      0,
+      1,
+      0
+    ]
+  }
+}

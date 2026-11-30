@@ -1,0 +1,29 @@
+{
+  "cardinalityOverlaySha256": "67409ebbc0fec9aeaaf08c57d32eca83667f5675225e4da4240f6b8af97302ae",
+  "datasetTree": "7c70211db739ab913d78b030d11d90b58c57df6c",
+  "driverSha256": "587d4dc82fc46a1867e5f89bd3448dc5815b41c09bce59340091734c6acc3bce",
+  "fullRankingManifestSha256": "f0c529b1e87d6e408b537f76bdcc349df88e06828c941c0d00e9e40d9a1e5778",
+  "fullRankingRun": "c98d6d3d-b818-4aea-80b7-d2b2732d77ac",
+  "normalFormSha256": "928345cfe3c8ef3a097db34a3d0b3ccf865e40bb0c5ac4890d7bd612472d670b",
+  "ownerProbeSha256": "7fc179ab86d32728d0746d7d04adaaa53a66d492d7b07f03251c1697625fed4e",
+  "publicRankingTableSha256": {
+    "v34": "d2e711efc659f546ba48cf6343989a59adc2dd33ad739d8bc3177428b36dd229",
+    "v35": "29f8dde2fc162d19e019a2cfd56fef91a0431fff8e378d9957ce899633c18f7b"
+  },
+  "publicationCommitV34": "9551f35d0f011ef1ac2c6382eaf32574d1322ff8",
+  "schema": "candis-ranking-change-traces-v1",
+  "sourceCommits": {
+    "priorV45": {
+      "commit": "66ab1b4933e8217ef4645cfa49c7b9b627a84bf6",
+      "jarSha256": "fcde054f9dab5864562394571fa7a4660f3692b4e0bab96f44587a7a8fb7a4d2"
+    },
+    "v34": {
+      "commit": "9fadcfbc974813d947cd1a4991b407d6d638116e",
+      "jarSha256": "3a6d8a1c2bcb385d859acdc8dcc3ef293ddcb437032b823480561f4a5146ddec"
+    },
+    "v35": {
+      "commit": "b35202f2d84f64f12f9bc03e1992265304151d40",
+      "jarSha256": "039197415999c9265a818c9311e72adf9b1bfd98881fe8f62c3588f4438341e8"
+    }
+  }
+}

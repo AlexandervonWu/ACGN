@@ -5,6 +5,8 @@
 > `df4d8d4c-6265-4fe7-88d5-3aceee60398b`, documented in
 > [`publication_runs/df4d8d4c-6265-4fe7-88d5-3aceee60398b/README.md`](../publication_runs/df4d8d4c-6265-4fe7-88d5-3aceee60398b/README.md).
 
+The current [v3.5 results](experimental-results/v3.5/README.md) cover the measured Fast and Certified implementations described in the experiment guide.
+
 ## Architectural Rule
 
 CanDis now keeps three questions in three dependency-separated layers:
@@ -241,7 +243,7 @@ quiescence, and stale or incomplete evidence is rejected. This strengthens the
 artifact's protection against unsound equality claims caused by scope capture,
 unlicensed permutations, malformed ports, or stale congruence state.
 
-That semantic assurance has an explicit cost. The current corpus shows roughly
+That semantic assurance has an explicit cost. That publication run showed roughly
 116x wall time and substantially more engine CPU for 14 additional certified
 `CORRECT` zeroes. Representation size is slightly smaller, while measured
 maximum RSS is 4.842x higher. Accordingly, the Fast Rewrite IR remains an active production-quality
@@ -250,7 +252,7 @@ is the validation and audit path when fail-closed behavior is more important
 than throughput. Bounded Alloy validation and the absence of incorrect merges
 support this tradeoff claim but do not prove complete Alloy semantic soundness.
 
-The current augmented truth-pool run exercises a different minimization
+That augmented truth-pool run exercises a different minimization
 protocol: each of 42,386 incorrect predicates is compared with every
 AST-distinct correct truth in its invariant group. It completed without
 failures and reports mean nearest certified distance 11.562709. Its release

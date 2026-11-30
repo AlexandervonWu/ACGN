@@ -1,4 +1,4 @@
-"""Check the README's measured results, or regenerate them with --write."""
+"""Check the archived v3.4 measured results, or regenerate them with --write."""
 
 import argparse
 import hashlib
@@ -59,7 +59,7 @@ def main():
     ledger = (ROOT / "docs/experimental-results/v3.4/headlines.json").read_bytes()
     if hashlib.sha256(ledger).hexdigest() != PUBLISHED_SHA256:
         raise SystemExit("headlines.json differs from the published v3.4 SHA-256")
-    readme = ROOT / "README.md"
+    readme = ROOT / "docs/experimental-results/v3.4/README.md"
     contents = readme.read_bytes()
     newline = b"\r\n" if b"\r\n" in contents else b"\n"
     lines = contents.split(newline)

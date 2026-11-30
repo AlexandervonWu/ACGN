@@ -1,0 +1,24 @@
+{
+  "commit": "b35202f2d84f64f12f9bc03e1992265304151d40",
+  "gitTree": "e2c138e38c81fb99292eec6ed8c3768b5ac3274f",
+  "naturalTree": "7c70211db739ab913d78b030d11d90b58c57df6c",
+  "syntheticTree": "980fd2ab4ee56c8517c14e9cff77caa675ca4787",
+  "jarSha256": "039197415999c9265a818c9311e72adf9b1bfd98881fe8f62c3588f4438341e8",
+  "jarBytes": 5193011,
+  "jarClasses": 1615,
+  "independentBuilds": [
+    "release-build/build-a",
+    "release-build/build-b"
+  ],
+  "inputHashes": {
+    "sources.sha256": "8ff19b8e25d0a68a9774a5f4d16f620ab19c26755e80e3fa167dc705cfc6aede",
+    "classes.sha256": "758e65900629e1924e734933017a38876b30c90b65e662b25cb885f561df38f6",
+    "libraries.sha256": "458ec78f43746cbe2360759a7e6c4469af5bb35c54f187d0cac42395b885ccf5"
+  },
+  "focusedCompiledClassDifferences": [
+    "is/fivefivefive/CanDis/DependentDeclarationScopeTest.class"
+  ],
+  "fast": "typed-fast-distance-v46-source-ordered-wide-binders",
+  "certified": "certified-fast-rewrite-repair-distance-v31-source-ordered-wide-binders",
+  "compiler": "javac 17.0.21.1"
+}

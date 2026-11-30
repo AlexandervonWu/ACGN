@@ -1,0 +1,130 @@
+{
+  "categoryTrees": {
+    "classroom_fol": {
+      "both": "52874abc268840cae1e6d099fe498df8e5f53137",
+      "correct": "990d455a43c24127e5e654b1dffec55c8b86df93",
+      "over": "122ff9247210ff131584ceeaeee859ab8309afa8",
+      "under": "95f5f15daa23082e4374b0694e48ac009355f071"
+    },
+    "classroom_rl": {
+      "both": "ae6f40c98ecf91df8949ea6ee4c90f64ed989134",
+      "correct": "9f2637a7e6c190b5e129f2bbb0c8575cc6d89609",
+      "over": "2ea9128d2774d3dcfc6cbcb30a305ba1d94c25b9",
+      "under": "1f5bf927239dfdb91f29af9c4bfadcc20eee5534"
+    },
+    "coursesNew": {
+      "both": "82bad8f7cb87305a13d734d6826f8972992cb51d",
+      "correct": "6617a31f6356c26aa0ac34cf6eef45ee91b60bd7",
+      "over": "5145899232dc64637db602d4a7163ee74d1b882e",
+      "under": "16745866d2df743827dc0ea848af7b9941244489"
+    },
+    "coursesOld": {
+      "both": "2e10d42c755498325f98f5a609407494764c0db7",
+      "correct": "4234158ad2d022d2927a5a4b8d0e91feb2aafd5d",
+      "over": "d4f5a66e7ad81cb20208aee807adeff3e1674978",
+      "under": "b18152d50f367e4d62b864859e7b1e2fcbe5aff0"
+    },
+    "cv_v1": {
+      "both": "33fa220deaf60f6b74ef1d34b103730a36455277",
+      "correct": "361466826aba73acec2a180348af524366bb1c88",
+      "over": "becb452fa1e9b7375d749b38c81a7b21e9ebe8db",
+      "under": "1ae7d86df9c4cfd3ac614a88f0a15bf264311566"
+    },
+    "cv_v2": {
+      "both": "748ef5e4eb2d54d041d6b99b6f87902ed2da52d9",
+      "correct": "36c822c474bd93ed78fc5db5d0dd8337fcaf3471",
+      "over": "d0f8cc5cd1694b4114dd705183a2e7a3273f1cdc",
+      "under": "2ea9deb37655a896459270482041b2c8ac3a4218"
+    },
+    "graphs": {
+      "both": "5881d08e6526d33f2162841bc92da8f6e98c624e",
+      "correct": "084dffdbe25f1dd2a68b391cc4ab35d8e95f2d2a",
+      "over": "31a2a4ee9d6434780f79b381fddd3f48db9c207e",
+      "under": "7e69ed45bd28524a8dd06b2f9676bfca1da142e3"
+    },
+    "lts": {
+      "both": "b1523e5be13ca1d24d853d1a20149e1d2186f052",
+      "correct": "32810a7f4fc1e4053ab0f92560555e6a5f74d09b",
+      "over": "d32207059726acb4a99044b755f00d422f8a576b",
+      "under": "7401e63e28965869d0e87c905dea50f4f67682a7"
+    },
+    "productionLineNew": {
+      "both": "555a7c4b999c233dd1b3631442bd48b855ce1245",
+      "correct": "d3576dbf715e27b57ac27ea8b20c1c24ae06ec09",
+      "over": "ca55406f52068a3cb48c0f20854e4658f225be92",
+      "under": "ec6346f7b0ff16070624375c234761ae5c0f49a4"
+    },
+    "productionLine_v1": {
+      "both": "d64873a8c7146762ec79c77457166e6054a8fc50",
+      "correct": "d861e70ab1767398389c954f0be2bd6f6f2c2513",
+      "over": "b38f0feae57da89b7e7febd2d8bff1417be0c1df",
+      "under": "ab9f539d3becaf179b8338d3229d66470718391b"
+    },
+    "productionLine_v2": {
+      "both": "7e6a5fb815f31a64ce936c0977825859658ce680",
+      "correct": "c7c70fbd31e1b468daa367d4b093c7b0869f7d38",
+      "over": "fb0a36efa5d89b745bc536e777e6773e56eb8c8f",
+      "under": "703fd0d48c819a22bc7b0806df83ec2c1981a6f0"
+    },
+    "socialMedia": {
+      "both": "cbc8b850509fcc8f0c4ee161f003cdc735538f35",
+      "correct": "a85c97dfa84a2c4cf91ac68a539afb57ffb5f427",
+      "over": "d0959567c8e24a944b55920b291a64df1c30ff48",
+      "under": "ddd391ee0da48dc5cab0a0f1aef8d97918d02935"
+    },
+    "trainStationNew": {
+      "both": "9adc7a17674f60dc58f0560c908f4f4c3c951300",
+      "correct": "745eb07dc30b97342a654fc4cbbb46b53b605a29",
+      "over": "c3a3ae477b71cb330d12498dbc0b010dc79ac250",
+      "under": "eeac071ee45826fa012ddde66451e28b0132c52a"
+    },
+    "trainStationOld": {
+      "both": "c7305b204175ca979aba39ce654d626a2fc3b62e",
+      "correct": "9eb2c99c78a4aa8d68b1027c8b4160bad5811d1a",
+      "over": "8294cc7f4919795450f3d924a39798e20a6aa8e7",
+      "under": "34f85b97a209df1cbc64372eeb4f3aea4d272e63"
+    },
+    "trash_fol": {
+      "both": "7803c1b49bfa0763afcea678ff5fcf76958d2dd2",
+      "correct": "cab984dd5382f1c7ba4625c2cfab6ca6dd93d0a3",
+      "over": "90895f479c1fd565d0b3efeef80560a5eb2288f0",
+      "under": "9c313424032c91fb0c5bb0c68c13dd5c68632745"
+    },
+    "trash_ltl": {
+      "both": "782711ad1f109c216b6be811b4d55cb271fe78be",
+      "correct": "bcf1b54a559a339003a102b6663244fe5f83e630",
+      "over": "3305b07fb66ad65d4f1df78e4cf8e29a05721397",
+      "under": "607fb831691cdda803f57fcbfe4e9fdde9acafb1"
+    },
+    "trash_rl": {
+      "both": "85c5b119af7a66a7042826594e06c7d1ead980db",
+      "correct": "cf040e49bb771cfb3a47ab9f89f32cc9c63f58a2",
+      "over": "ededd206fb3e2769c3d82d3f56e95350b35d9374",
+      "under": "8621ff5ff45c4b7743b71bd80c3a73cf7afedecf"
+    }
+  },
+  "datasetBytes": 30141317,
+  "datasetSha256": "d6741fbf4c4a9b3714d012d068f84cc918052f1f55211bf4d0443b990736a689",
+  "exercises": 17,
+  "files": 66080,
+  "filesByCategory": {
+    "both": 21715,
+    "correct": 23694,
+    "over": 8095,
+    "under": 12576
+  },
+  "matchingSubtrees": 68,
+  "selectedCategories": [
+    "both",
+    "correct",
+    "over",
+    "under"
+  ],
+  "sourceCommit": "7ee0846bffdce3e46baf5ed79a4d964071805890",
+  "sourceDirectory": "SubmissionsByClassification",
+  "sourceRepository": "NoviceAlloyModels/NoviceAlloyStudy",
+  "sourceTree": "48f2bcdd7a36351388e6c46e8db9e6406b5fb578",
+  "studyCommit": "b35202f2d84f64f12f9bc03e1992265304151d40",
+  "studyDirectory": "classified-data",
+  "studyTree": "7c70211db739ab913d78b030d11d90b58c57df6c"
+}

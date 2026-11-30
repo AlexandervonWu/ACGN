@@ -1,8 +1,8 @@
-\section{Experimental Detail and v3.4 Reproduction Receipts}
+\section{Experimental Detail and v3.5 Reproduction Receipts}
 \label{app:evaluation-detail}
 
 All tables, plots, and checksums in this appendix correspond directly to the
-\CanDis{} v3.4 evaluation reported in Section~\ref{sec:evaluation}.
+\CanDis{} v3.5 evaluation reported in Section~\ref{sec:evaluation}.
 
 \subsection{Pipeline Variants}
 
@@ -55,8 +55,7 @@ Slotted & ordered invocations and integer slots & frontier plus bounded slot can
 \centering
 \includegraphics[width=0.78\linewidth]{figures/wall-speedup-surface.pdf}
 \caption{Synthetic untyped-to-typed end-to-end wall-time speedup surface
-($\log_{10}$ ratio) over the 44/54 complete matched cells, leaving censored
-$N=10$ cells open. Complements Figure~\ref{fig:synthetic-grid}.}
+($\log_{10}$ ratio) over the 44/54 complete matched cells, leaving cells with incomplete observations open. Complements Figure~\ref{fig:synthetic-grid}.}
 \label{fig:synthetic-wall-surface}
 \end{figure}
 
@@ -71,52 +70,37 @@ capability suite, bounded checks tested 29 sampled family/subtype cases
 inconclusive checks.
 
 \paragraph{Native ranking replay and solver concurrency.}
-The v3.4 paired stage checked native operation replay on all 61,598 eligible
+The v3.5 paired stage checked native operation replay on all 61,598 eligible
 student--oracle pairs, and the release gate replayed 469 historically divergent
-ranking pairs in both directions (938 comparisons). Following the timed
-synthetic grid, the v3.4 native supplement independently verified all
-1,894,168 freshly ranked comparisons from frozen normalized inputs
-(1,867,495 flat action sequences and 26,673 ordered temporal block-effect
-sequences; zero disagreements). An earlier v3.4 attempt
-(\texttt{a0a44ec5-a11f-478c-be66-367370e56ff4}) halted after 69 paired rows due
-to shared mutable Pardinus solver state across concurrent reward threads and is
-excluded from all reported results; commit \texttt{9fadcfbc} isolated Pardinus
-variable scopes per simultaneous solve, after which the full v3.4 five-stage
-run completed with zero reward failures across all 61,598 paired and 42,386
-ranking evaluations.
+ranking pairs in both directions (938 comparisons).
+The independent v3.5 native supplement verified 1,894,168 freshly ranked
+comparisons from frozen normalized inputs (1,867,495 flat action sequences
+and 26,673 temporal block-effect sequences).
+An earlier v3.4 attempt (\texttt{a0a44ec5-a11f-478c-be66-367370e56ff4}) halted after 69 paired rows due to
+shared mutable Pardinus solver state across concurrent reward threads. Commit \texttt{9fadcfbc} isolated
+Pardinus variable scopes per simultaneous solve. The v3.5 run recorded zero reward failures in the paired and ranking stages.
 
-\subsection{v3.4 Reproduction Identifiers}
+\subsection{v3.5 Reproduction Identifiers}
 \begingroup
 \def\UrlBreaks{\do\-\do\_\do\/\do0\do1\do2\do3\do4\do5\do6\do7\do8\do9}
 \Urlmuskip=0mu plus 1mu\relax
 \begin{itemize}
-\item \textbf{Measured source revision:} \path{9fadcfbc974813d947cd1a4991b407d6d638116e}
-  (clean checkout, canonical pipeline v42); compiled experiment JAR SHA-256
-  \path{3a6d8a1c2bcb385d859acdc8dcc3ef293ddcb437032b823480561f4a5146ddec}
-  (5,069,617 bytes).
-\item \textbf{Published v3.4 archive and distribution snapshot:} complete data archive
-  and verifier at commit \path{9551f35d0f011ef1ac2c6382eaf32574d1322ff8};
-  distribution snapshot cited here at \path{dd68b772320260104f8f8c82fba7142c14dede93};
-  \path{headlines.json} SHA-256
-  \path{a910595268bf22589cc55e8dbceb36a066fb8e831534dcdab1c4038be656155f}.
-\item \textbf{Natural and controlled run:} run UUID
-  \path{b9346c8a-e9f1-49b6-a752-4cf87d686533}; corpus SHA-256
-  \path{d6741fbf4c4a9b3714d012d068f84cc918052f1f55211bf4d0443b990736a689}
-  (66,080 files, 30,141,317 bytes); 16 workers, 8\,GiB JVM heap, reward pool
-  100, seed \texttt{55520260811}.
-\item \textbf{Matched natural slot-typing run:} run UUID
-  \path{45683477-9f1f-463e-ba3b-3516ba21ebe9} (16 workers, 8\,GiB heap, same
-  corpus and build).
-\item \textbf{Synthetic slot-typing grid:} run UUID
-  \path{1ded0756-4e92-4245-8560-8df6b23e7d88}; source-manifest SHA-256
-  \path{a885e298da79170aea98384cda15d85673ff760ec177c16fa52e9de2dfc3206c};
-  1,080-trial ledger SHA-256
-  \path{59315211f0922ee475120b6f5841da503711b7ab7d4e4a7f6d40bdbcf883f044};
-  8 isolated JVMs (768\,MiB each), seed \texttt{20261107}, 300\,s deadline per
-  predicate and arm.
-\item \textbf{Exhaustive native ranking replay supplement:} run UUID
-  \path{6429ed50-05e8-488b-a460-413a204b237e}; input-manifest SHA-256
-  \path{074fbe5573ccf33de100f85cc14a7d0f33c297271b933401ee061d066da99ff5};
-  1,894,168 verified ordered witnesses (1,867,495 flat, 26,673 temporal).
+\item \textbf{Measured source revision:} \path{b35202f2d84f64f12f9bc03e1992265304151d40}
+  (clean checkout, canonical pipeline v42, Fast metric v46, Certified metric v31). The experiment JAR SHA-256 is
+  \path{039197415999c9265a818c9311e72adf9b1bfd98881fe8f62c3588f4438341e8} (5,193,011 bytes).
+\item \textbf{Published empirical evidence:} five-stage measurement ledger SHA-256
+  \path{1f378162fb5dcda02d0f69290e120a1274ea8cbfdf48543bd6dff6d568ec8610}. The release records inputs, checksums, runner configuration and verification receipts.
+\item \textbf{Natural and controlled run:} run UUID \path{c98d6d3d-b818-4aea-80b7-d2b2732d77ac};
+  corpus SHA-256 \path{d6741fbf4c4a9b3714d012d068f84cc918052f1f55211bf4d0443b990736a689} (66,080 files, 30,141,317 bytes);
+  16 workers, 8\,GiB heap, reward pool 100, seed \texttt{55520260811}.
+\item \textbf{Matched natural slot-typing run:} run UUID \path{5a26e971-40ad-401f-a9c0-be04f51720fb}
+  (same corpus and build).
+\item \textbf{Synthetic slot-typing grid:} run UUID \path{b8744567-6ad3-467a-866e-6272fbaf4c52};
+  source-manifest SHA-256 \path{a885e298da79170aea98384cda15d85673ff760ec177c16fa52e9de2dfc3206c};
+  1,080-trial ledger SHA-256 \path{4fb9f15746eba8b3924345ee7e84052d374caec6b72d570ba6c7498cab7a1f5e};
+  8 isolated JVMs, seed \texttt{20261107}, 300\,s deadline per predicate and arm.
+\item \textbf{Exhaustive native ranking replay supplement:} run UUID \path{5f7c348f-ad40-4f9a-bf08-246ff798c783};
+  input-manifest SHA-256 \path{768860b3e8281ecea211dd0ff0b0b80a58d4676ba307bd82d49bee71635a0c3c};
+  1,894,168 verified ordered witnesses.
 \end{itemize}
 \endgroup

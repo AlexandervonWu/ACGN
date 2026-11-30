@@ -1,0 +1,100 @@
+{
+  "bidirectionalOccurrenceReconstructions": 196,
+  "comparisonSummarySha256": "ce02817f15d1bd6a4921d10452daecee2a9f2b917e9cabf29cf924c3528aebfa",
+  "counts": {
+    "differentFlatProgram": 60,
+    "literalSame": 1893912,
+    "verifiedOccurrenceTranslation": 196
+  },
+  "currentCommit": "b35202f2d84f64f12f9bc03e1992265304151d40",
+  "currentJarSha256": "039197415999c9265a818c9311e72adf9b1bfd98881fe8f62c3588f4438341e8",
+  "currentNativeRunId": "5f7c348f-ad40-4f9a-bf08-246ff798c783",
+  "currentSummarySha256": "f132320953f89fb791eeb1f78cd678f37979a41995d8211842175f809355b51f",
+  "differencesSha256": "ea4d05e461407c5eda1c3e82b824c54155bd49e65205aba0ac33f603c91f7a75",
+  "otherDifferenceExamples": [
+    {
+      "classification": "differentFlatProgram",
+      "current": [
+        390,
+        "F",
+        19,
+        "f6dc1708ad029b16178721b08fa530f2445bd8e8261e232e5f6d9df9a2bea52d"
+      ],
+      "newCertifiedScore": 29,
+      "newFastScore": 29,
+      "oldScore": 26,
+      "prior": [
+        390,
+        "F",
+        18,
+        "1655cdf4365183f6ab2d02f795e1fc773c2cae48c891893bb9234e050850c65b"
+      ],
+      "reference": "classroom_rl/correct/2i6dWF5h8NXKNe3eF_inv15.als",
+      "referencePredicate": "inv15c",
+      "studentPredicate": "inv15",
+      "submission": "classroom_rl/under/6PBHsfGMiobdZ7ThG_inv15.als"
+    },
+    {
+      "classification": "differentFlatProgram",
+      "current": [
+        391,
+        "F",
+        19,
+        "f6dc1708ad029b16178721b08fa530f2445bd8e8261e232e5f6d9df9a2bea52d"
+      ],
+      "newCertifiedScore": 29,
+      "newFastScore": 29,
+      "oldScore": 26,
+      "prior": [
+        391,
+        "F",
+        18,
+        "1655cdf4365183f6ab2d02f795e1fc773c2cae48c891893bb9234e050850c65b"
+      ],
+      "reference": "classroom_rl/correct/2i6dWF5h8NXKNe3eF_inv15.als",
+      "referencePredicate": "inv15",
+      "studentPredicate": "inv15",
+      "submission": "classroom_rl/under/6PBHsfGMiobdZ7ThG_inv15.als"
+    },
+    {
+      "classification": "differentFlatProgram",
+      "current": [
+        392,
+        "F",
+        17,
+        "7664c89cce1859cca56b10c6a8a954248002e2629f042b80b0326fcc276afb08"
+      ],
+      "newCertifiedScore": 31,
+      "newFastScore": 31,
+      "oldScore": 27,
+      "prior": [
+        392,
+        "F",
+        18,
+        "35ca3fcd88ae899aabdb1a9a2e39e9ae2b3459e696f4d7d9d9fb34db7e931122"
+      ],
+      "reference": "classroom_rl/correct/6B3Wvgj4DyxCFNMru_inv15.als",
+      "referencePredicate": "inv15",
+      "studentPredicate": "inv15",
+      "submission": "classroom_rl/under/6PBHsfGMiobdZ7ThG_inv15.als"
+    }
+  ],
+  "portableCheckerSha256": "8190a04a4ec9eeb21dbc845bdd2fef4ab6f5d036c1df442491890508c8277c32",
+  "priorSummarySha256": "0ad52d05cea4b67861f93c8b977f01faf07225691219f5bbcee06a3f89417f8f",
+  "reconstructedFreshInputSha256": "c65710401023aec12fcd5ef52b574a77d166e4ec84086aebfad95bf45e4531de",
+  "reconstructedHistoricalInputSha256": "6818cebe040d27d080bd48e3bfdef66a87b8d825b65206e6bc048da88e8017c5",
+  "rows": 1894168,
+  "scalarComparison": {
+    "freshDisagreements": 0,
+    "historicalCertifiedChanges": 60,
+    "historicalFastChanges": 60
+  },
+  "status": "VERIFIED",
+  "submissions": 42386,
+  "v34ColdCaptureSha256": "6af4003169af7031911105f0c7d484b338746466788f01c1798663003eb90573",
+  "v35ChangedTemporalWitnessZipSha256": "2d703582583bcb46a16847d326d6122b7ef67b565e14f930b1c2df0b96e8f8d8",
+  "withinRunCompactOutcomes": {
+    "F": 1867495,
+    "T": 26673
+  }
+}

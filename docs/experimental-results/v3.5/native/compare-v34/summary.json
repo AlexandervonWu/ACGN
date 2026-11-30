@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "differentFlatProgram": 60,
+    "literalSame": 1893912,
+    "verifiedOccurrenceTranslation": 196
+  },
+  "currentJarSha256": "039197415999c9265a818c9311e72adf9b1bfd98881fe8f62c3588f4438341e8",
+  "differencesSha256": "ea4d05e461407c5eda1c3e82b824c54155bd49e65205aba0ac33f603c91f7a75",
+  "freshSummarySha256": "f132320953f89fb791eeb1f78cd678f37979a41995d8211842175f809355b51f",
+  "identicalSelectors": 1894168,
+  "priorSummarySha256": "0ad52d05cea4b67861f93c8b977f01faf07225691219f5bbcee06a3f89417f8f",
+  "rows": 1894168,
+  "submissions": 42386
+}

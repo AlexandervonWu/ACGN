@@ -1,0 +1,140 @@
+{
+  "enrolledProgramsSha256": "e885bd536ba5fc85fb5211b1966b6333286267907f5f6d30527579d7f1347e12",
+  "families": {
+    "addProjection": {
+      "enrolled": 48,
+      "matched": 48,
+      "previouslyMatched": 8,
+      "previouslyUnequal": 24,
+      "rows": 48,
+      "unequal": 0
+    },
+    "changeField": {
+      "enrolled": 48,
+      "matched": 48,
+      "previouslyMatched": 8,
+      "previouslyUnequal": 24,
+      "rows": 48,
+      "unequal": 0
+    },
+    "changeUnionOp": {
+      "enrolled": 48,
+      "matched": 48,
+      "previouslyMatched": 8,
+      "previouslyUnequal": 24,
+      "rows": 48,
+      "unequal": 0
+    },
+    "differentRoots": {
+      "enrolled": 0,
+      "matched": 0,
+      "previouslyMatched": 0,
+      "previouslyUnequal": 20,
+      "rows": 48,
+      "unequal": 20
+    },
+    "redirectLeaf": {
+      "enrolled": 48,
+      "matched": 48,
+      "previouslyMatched": 0,
+      "previouslyUnequal": 32,
+      "rows": 48,
+      "unequal": 0
+    },
+    "redirectTwo": {
+      "enrolled": 48,
+      "matched": 48,
+      "previouslyMatched": 0,
+      "previouslyUnequal": 32,
+      "rows": 48,
+      "unequal": 0
+    },
+    "repeatedUnionInput": {
+      "enrolled": 48,
+      "matched": 48,
+      "previouslyMatched": 0,
+      "previouslyUnequal": 32,
+      "rows": 48,
+      "unequal": 0
+    },
+    "replaceUnionInput": {
+      "enrolled": 48,
+      "matched": 48,
+      "previouslyMatched": 0,
+      "previouslyUnequal": 32,
+      "rows": 48,
+      "unequal": 0
+    },
+    "stableChain": {
+      "enrolled": 48,
+      "matched": 48,
+      "previouslyMatched": 40,
+      "previouslyUnequal": 8,
+      "rows": 48,
+      "unequal": 0
+    },
+    "stableFork": {
+      "enrolled": 48,
+      "matched": 48,
+      "previouslyMatched": 40,
+      "previouslyUnequal": 8,
+      "rows": 48,
+      "unequal": 0
+    },
+    "symmetric": {
+      "enrolled": 8,
+      "matched": 8,
+      "previouslyMatched": 8,
+      "previouslyUnequal": 16,
+      "rows": 48,
+      "unequal": 16
+    },
+    "symmetricChanged": {
+      "enrolled": 8,
+      "matched": 8,
+      "previouslyMatched": 8,
+      "previouslyUnequal": 24,
+      "rows": 48,
+      "unequal": 24
+    },
+    "threeBinder": {
+      "enrolled": 48,
+      "matched": 48,
+      "previouslyMatched": 0,
+      "previouslyUnequal": 16,
+      "rows": 48,
+      "unequal": 0
+    },
+    "threeBinderUnchanged": {
+      "enrolled": 48,
+      "matched": 48,
+      "previouslyMatched": 40,
+      "previouslyUnequal": 0,
+      "rows": 48,
+      "unequal": 0
+    },
+    "unionSwap": {
+      "enrolled": 48,
+      "matched": 48,
+      "previouslyMatched": 0,
+      "previouslyUnequal": 32,
+      "rows": 48,
+      "unequal": 0
+    }
+  },
+  "priorProgramsSha256": "6a7306b1d1779914875701851444adf4fdec1f26155614bcbc3e327c5c9b5479",
+  "totals": {
+    "enrolled": 592,
+    "matched": 592,
+    "previouslyMatched": 160,
+    "previouslyUnequal": 324,
+    "rows": 720,
+    "unequal": 60
+  },
+  "versions": [
+    [
+      "typed-fast-distance-v46-source-ordered-wide-binders",
+      "certified-fast-rewrite-repair-distance-v31-source-ordered-wide-binders"
+    ]
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "acceptedNativeArguments": [
+    "--native PUBLIC_NATIVE",
+    "positional PUBLIC_NATIVE"
+  ],
+  "byteIdenticalResults": {
+    "differences.tsv": "f63d59874e9c53293514fd95f7497bc265dd619e5a4f4bbb0121c6e36afe2a97",
+    "source-excluded-coverage.tsv": "97d1335bb930c5be9545efa2fcc02e49bcf0531eec14579cac448928a57df8ea",
+    "verification.json": "ec5d278fc3766489612c7fe562d6362daf4a907fed9d64d6586f0667a42e30d7",
+    "width-distribution.tsv": "cc1b29e25749a66be4b0310457b9d0d634de8bc9f270d6b4bb5d681dc83cb17a"
+  },
+  "completeThreeWayJoins": 2,
+  "implementation": "CPython",
+  "inputLayout": "Six native public input files, using the exporter\u2019s published names and source bytes. No private manifest.json, jobs directory, or replay run directory was available in this copy. The aggregate release checker reruns the same join on the fully merged native directory.",
+  "nativeInputs": {
+    "cohort-manifest.json": "768860b3e8281ecea211dd0ff0b0b80a58d4676ba307bd82d49bee71635a0c3c",
+    "fresh-ranking-scores.jsonl.gz": "322a84b364fbbae82ea0713696a5edfd956933b56c916496c101770d50a22780",
+    "reference-catalog.tsv": "d2ffb181e2921e8536db9d2836f22f50a2faf9a22edebf83552ce68bb44bf5b1",
+    "score-binding.json": "bbd3de1209be3efe8899963d29c4207c1ab96342d6344b40ecc08aa997bfc21d",
+    "score-changes.tsv": "c45cc5b29fdb1acf480217164321b8d2bda6c1e8c1c94a56d28a5591f8d127ac",
+    "source-catalog.tsv": "3118c85c60a06c1236d438df2f3d1afb9293deecd22cd4c70798ebc57232f84c"
+  },
+  "originalModulesRehashedPerJoin": 46701,
+  "signedSelectorsPerJoin": 1894168,
+  "status": "VERIFIED",
+  "updatedScripts": {
+    "recompute.py": "80b02a98c8c76c233ba50899239a3e18015e98af789680aa4c383a91b59e6f50",
+    "report.py": "e0227c6928b8128dc727bd120e16ff8d8eebc69eb6799826af4c1f1f0b4b7361",
+    "shared.py": "634d7d9d801c3600319ac7b4144b6659a46bcd7b047e05b0e7eb25fb0d167774"
+  },
+  "version": "3.10.11"
+}
