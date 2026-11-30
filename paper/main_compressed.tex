@@ -1,0 +1,81 @@
+\documentclass[runningheads]{llncs}
+
+\usepackage{amsmath,amssymb}
+\usepackage{array,booktabs,float,graphicx,listings,multirow,xcolor,tikz,url}
+\usepackage{longtable,capt-of,needspace,xr}
+\usetikzlibrary{arrows.meta,backgrounds,fit}
+\emergencystretch=1.5em
+
+\definecolor{vanilla}{RGB}{75,105,145}
+\definecolor{flexible}{RGB}{0,125,120}
+\definecolor{slotblue}{RGB}{20,85,155}
+\definecolor{slotorange}{RGB}{180,80,10}
+\input{macros_compressed}
+
+\title{Typed Flexible-Arity Slotted E-Graphs:\\
+Soundness and an Alloy Case Study}
+\titlerunning{Typed Flexible-Arity Slotted E-Graphs}
+\author{Anonymous Author(s)}
+\institute{}
+
+\ifdefined\FullDraft\else
+\externaldocument{supplement}
+\fi
+\begin{document}
+\maketitle
+\begin{abstract}
+Algebraic normalization and sharing of open expressions interact whenever an
+associative, commutative, or idempotent operator combines subterms whose free
+variables come from outer binders. We present typed flexible-arity slotted
+e-graphs, which compose sequence, bag, and set ports—whose sibling equations
+and recursive flattening licenses are certified separately—with explicit typed
+maps for open-term interfaces. Canonicalization separates an expression's
+effective-support kernel from its placement in the caller context. Over the
+abstract formal model, we prove four results formalized in Lean~4.33.0:
+complete finite quotient presentations yield exact canonical shapes; structural
+realization and compatible shape collisions preserve source equations; and
+graph updates preserving a local coherence invariant give sound judgments
+between finite unfoldings.
+
+We evaluate \CanDis{} in an Alloy case study across 66,080
+student--oracle specification files (61,598 eligible distinct-AST comparisons
+and 4,482 AST-identical paired rows), a 5,500-pair controlled transformation
+suite, and a 1,080-trial synthetic slot-typing grid. Both co-maintained
+implementations (\textsf{Fast Rewrite} and \textsf{Certificate-Integrated})
+assigned structural distance zero to 5,137 of 19,212 correct distinct-AST
+student--oracle pairs—retaining all 2,228 original Slotted zeros and adding
+2,909 more—while assigning zero to none of the 42,386 incorrect pairs. Five
+families of rules checked under each exercise's fixed Alloy command recognized
+259 further correct pairs at positive structural distance. Across 181
+correct-reference pools, 4,496 unique raw ASTs consolidated into 1,816
+structural forms and 1,743 fixed-command components. On the controlled suite,
+both \CanDis{} paths recognized all 5,500 transformations versus 3,628 for the
+De Bruijn baselines. On the synthetic grid with a 300-second deadline per
+predicate, typed slots completed 530 of 540 predicates versus 442 for untyped
+slots (25.57$\times$ faster median engine time on the 442 jointly completed
+predicates). Exhaustive native replay matched ordered flat actions or ordered
+temporal block effects across all 61,598 paired comparisons and all 1,894,168
+ranked reference comparisons.
+\keywords{E-graphs \and Binding \and AC rewriting \and Alloy \and
+Canonical intermediate representations}
+\end{abstract}
+\input{intro_compressed}
+\input{prelims_compressed}
+\input{foundations_compressed}
+\input{eval_compressed}
+\input{conclusion_compressed}
+\clearpage
+\label{start:references}
+\bibliographystyle{splncs04}
+\bibliography{ref}
+\ifdefined\FullDraft
+\appendix
+\raggedbottom
+\clearpage
+\input{appendix_formal}
+\clearpage
+\input{appendix_eval}
+\clearpage
+\input{appendixC_vmcai_stage1}
+\fi
+\end{document}

@@ -1,0 +1,249 @@
+\section{Supporting Calculations, Lean Correspondence, and Verification Scope}
+\label{app:formal-details}
+
+The main paper proves the four core theoretical results over the abstract
+formal model. This appendix provides the two elementary calculations referenced
+in Sections~\ref{sec:background} and~\ref{sec:formalism}, the exact
+paper-to-theorem map and proof dependency structure against the Lean~4.33.0
+development pinned to \CanDis{} v3.4 (distribution tag \texttt{v3.4} at
+\texttt{dd68b772} and measured source revision \texttt{9fadcfbc}), the
+supporting source-rule and paid-witness formalizations, and the exact boundary
+between machine-checked formal proofs and Java implementation checks.
+
+\subsection{Supporting Calculations}
+
+\paragraph{Size of binary AC closure.}
+Take $n$ distinct generators with no unit or additional equations. Square-free
+subproducts correspond to nonempty subsets of generators, yielding $2^n-1$
+classes. An ordered binary node corresponds to a pair of nonempty disjoint
+subsets: each generator is placed on the left, on the right, or in neither.
+Of the $3^n$ ternary assignments, $2^n$ leave the left side empty and $2^n$
+leave the right side empty, overlapping on the single all-absent assignment.
+Adding that overlap back yields $3^n+1-2^{n+1}$ ordered binary nodes.
+
+\paragraph{Changing caller names.}
+Suppose two leader invocations align via
+$\rho\circ\widehat m=\widehat m'\circ\pi$. After caller renamings $\eta$ and
+$\eta'$, the alignment transports via conjugation
+$\bar\rho=\eta'\circ\rho\circ\eta^{-1}$ because
+\[
+ \bar\rho\circ\eta\circ\widehat m
+ =\eta'\circ\rho\circ\widehat m
+ =\eta'\circ\widehat m'\circ\pi.
+\]
+When $\rho$ is the identity, $\widehat m=\widehat m'\circ\pi$. Because $\pi$ is
+a bijection, $\operatorname{im}(\widehat m)=\operatorname{im}(\widehat m')$, so
+any justified leader symmetry preserves the set of caller slots used.
+
+\subsection{Paper-to-Theorem Map and Proof Dependencies}
+
+Table~\ref{tab:lean-correspondence} maps each main-text result (plus the
+typed-slot partitioning property underlying Section~\ref{sec:eval-synthetic})
+to its exact file path and Lean~4.33.0 declaration name(s) in the v3.4
+repository (\texttt{paper-claims/formal/TypedSlottedEGraphsPaper/} is unchanged
+between the measured revision \texttt{9fadcfbc} and tag \texttt{v3.4}).
+Table~\ref{tab:lean-remaining} records the remaining supporting formal results.
+
+\begin{table}[ht]
+\centering
+\caption{Paper-to-theorem map against the Lean~4.33.0 development. Module paths under
+\texttt{TypedSlottedEGraphsPaper/} live in
+\texttt{paper-claims/formal/TypedSlottedEGraphsPaper/}.}
+\label{tab:lean-correspondence}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}%
+>{\raggedright\arraybackslash}p{3.0cm}%
+>{\raggedright\arraybackslash}p{3.0cm}%
+>{\raggedright\arraybackslash}p{5.75cm}@{}}
+\toprule
+Paper result & Repository file & Exact Lean declaration(s)\\
+\midrule
+Theorem~\ref{thm:shape-exactness}: Effective-support canonical-shape exactness &
+\texttt{TypedSlottedEGraphs\allowbreak Paper/\allowbreak Normalization\allowbreak Bridge.lean} &
+\texttt{AmbientQuotient\allowbreak Presentation.\allowbreak ambientQuotientNormal\allowbreak FormExactness},
+\texttt{EffectiveSupport\allowbreak Canonicalizer.\allowbreak effectiveSupportCanonical\allowbreak ShapeExactness},
+\texttt{EffectiveSupport\allowbreak Canonicalizer.\allowbreak canonicalRecord\allowbreak Postconditions}\\[4pt]
+Proposition~\ref{thm:structural-soundness}: Structural realization and congruence soundness &
+\texttt{TypedSlottedEGraphs\allowbreak Paper/\allowbreak StructuralContainer\allowbreak Adapter.lean};
+\texttt{Structural\allowbreak Semantics.lean} &
+\texttt{concreteTypedAlpha\allowbreak SemanticSoundness},
+\texttt{concretePortAndNode\allowbreak CongruenceCertificate},
+\texttt{concretePortAndNode\allowbreak CongruenceSemanticSoundness},
+\texttt{StructuralRealizer.\allowbreak structuralRealizationNaturality},
+\texttt{structuralAlphaBinderBlock\allowbreak SemanticSoundness},
+\texttt{structuralPortAndNode\allowbreak CongruenceSoundness}\\[4pt]
+Proposition~\ref{thm:collision-soundness}: Compatible effective-shape collisions &
+\texttt{TypedSlottedEGraphs\allowbreak Paper/\allowbreak TheoremBridge.lean} &
+\texttt{paperF25CertifiedLeader\allowbreak KernelExtraction},
+\texttt{canonicalEqualityYields\allowbreak KernelCollision},
+\texttt{paperF26CertifiedEffective\allowbreak ShapeCollision},
+\texttt{paperAtom038Ambient\allowbreak CollisionCertificate}\\[4pt]
+Theorem~\ref{thm:semantic-sound}: Certificate-preserving reachability and finite-unfolding soundness &
+\texttt{TypedSlottedEGraphs\allowbreak Paper/\allowbreak TheoremBridge.lean};
+\texttt{Reachability.lean}; \texttt{TraceSemantics.lean} &
+\texttt{paperF24FindAndFinite\allowbreak UnfoldingPreserve\allowbreak EquationalCertificates},
+\texttt{paperF27CertificatePreserving\allowbreak ReachabilityAndFinite\allowbreak UnfoldingSoundness},
+\texttt{certificatePreserving\allowbreak ReachabilityAndFinite\allowbreak UnfoldingSoundness},
+\texttt{obligationAddition\allowbreak PreservesCoherence},
+\texttt{obligationRekey\allowbreak PreservesCoherence},
+\texttt{obligationRemoval\allowbreak PreservesCoherence},
+\texttt{obligationComposition\allowbreak PreservesCoherence}\\[4pt]
+Section~\ref{sec:eval-synthetic}: Typed-slot partition search &
+\texttt{docs/slot-typing-\allowbreak ablation/\allowbreak Partitioned\allowbreak Permutation.lean} &
+\texttt{PartitionedPermutation.\allowbreak generated\_\allowbreak preserves\_\allowbreak key},
+\texttt{PartitionedPermutation.\allowbreak generated\_\allowbreak rejects\_\allowbreak cross\_\allowbreak partition},
+\texttt{PartitionedPermutation.\allowbreak every\_\allowbreak preserving\_\allowbreak mapping\_\allowbreak is\_\allowbreak represented}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Supporting formalized Lean~4.33.0 results.}
+\label{tab:lean-remaining}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}%
+>{\raggedright\arraybackslash}p{2.95cm}%
+>{\raggedright\arraybackslash}p{3.05cm}%
+>{\raggedright\arraybackslash}p{5.75cm}@{}}
+\toprule
+Topic & Repository file & Exact Lean declaration(s)\\
+\midrule
+Binary AC closure counts &
+\texttt{TypedSlottedEGraphs\allowbreak Paper/\allowbreak ACClosureCounts.lean} &
+\texttt{ACClosureCounts.\allowbreak completeBinary\allowbreak ACClosureCounts},
+\texttt{ACClosureCounts.\allowbreak sizeOfComplete\allowbreak BinaryACClosure}\\[3pt]
+Category, support, rebuild quiescence &
+\texttt{TypedSlottedEGraphs\allowbreak Paper/\allowbreak StructuralClaims.lean} &
+\texttt{typedEmbedding\allowbreak CategoryLaws},
+\texttt{leaderization\allowbreak ContractsSupport},
+\texttt{finiteRebuildQuiescence}\\[3pt]
+Concrete support and invocation safety &
+\texttt{TypedSlottedEGraphs\allowbreak Paper/\allowbreak SyntaxSupport.lean} &
+\texttt{concreteTypedEmbeddings\allowbreak PreserveTypes},
+\texttt{concreteSlotSupportInvariance},
+\texttt{concreteTypeSafety\allowbreak OfInvocation}\\[3pt]
+Parent forest and collision index &
+\texttt{TypedSlottedEGraphs\allowbreak Paper/\allowbreak ContextGraph.lean} &
+\texttt{FiniteTypedParentForest.\allowbreak find\_\allowbreak support\_\allowbreak contracts},
+\texttt{QuiescentFiniteTypedEGraph.\allowbreak graphInvocation\allowbreak Alignment\_\allowbreak transport},
+\texttt{QuiescentFiniteTypedEGraph.\allowbreak identityAligned\allowbreak LeaderSupport},
+\texttt{F10FiniteQuiescentGraph\allowbreak Environment.\allowbreak collisionIndexExact}\\[3pt]
+Source rule laws and arithmetic profile &
+\texttt{TypedSlottedEGraphs\allowbreak Paper/\allowbreak ProfileRules.lean} &
+\texttt{tsgRule012\_\allowbreak phaseLocalPrenex\allowbreak AndDomainGuarding}--\texttt{tsgRule019\_\allowbreak implicationLocalSaturation},
+\texttt{tsgCe003\_\allowbreak overflowReassociation\allowbreak Counterexample},
+\texttt{tsgScope001\_\allowbreak zeroCanonical\allowbreak DistanceBoundary}\\[3pt]
+Worked abstract trace witness &
+\texttt{TypedSlottedEGraphs\allowbreak Paper/\allowbreak TraceEnvelope\allowbreak Witness.lean} &
+\texttt{TraceEnvelopeWitness.\allowbreak d1\_\allowbreak trace\_\allowbreak obligation},
+\texttt{TraceEnvelopeWitness.\allowbreak d2\_\allowbreak trace\_\allowbreak obligation},
+\texttt{TraceEnvelopeWitness.\allowbreak machineChecked\allowbreak EndToEndWitness}\\[3pt]
+Slot-typing grid \& negative controls &
+\texttt{docs/slot-typing-\allowbreak ablation/\allowbreak Model.lean}, \texttt{BalancedGrid.lean}, \texttt{Independent\allowbreak BindingBlocks.lean} &
+\texttt{different\_\allowbreak sorts\_\allowbreak distinct}, \texttt{erasure\_\allowbreak can\_\allowbreak collide},
+\texttt{typed\_\allowbreak mappings\_\allowbreak subset}, \texttt{allocation\_\allowbreak total}, \texttt{balanced},
+\texttt{mixed\_\allowbreak quantifier\_\allowbreak exchange\_\allowbreak is\_\allowbreak invalid},
+\texttt{dropping\_\allowbreak disjointness\_\allowbreak is\_\allowbreak invalid},
+\texttt{moving\_\allowbreak all\_\allowbreak across\_\allowbreak eventually\_\allowbreak is\_\allowbreak invalid}\\[3pt]
+Source normalization scheduling &
+\texttt{docs/distance-parity-\allowbreak 20261107/\allowbreak CapabilitySource\allowbreak Scheduling.lean} &
+\texttt{membership\_\allowbreak before\_\allowbreak distribution},
+\texttt{subcarrier\_\allowbreak membership\_\allowbreak elimination},
+\texttt{restriction\_\allowbreak universal\_\allowbreak neutral},
+\texttt{empty\_\allowbreak domain\_\allowbreak guard\_\allowbreak retained},
+\texttt{disjoint\_\allowbreak declarations\_\allowbreak retained}\\[3pt]
+Static-domain \& unary source rules &
+\texttt{docs/section3-repair-\allowbreak audit/formal/\allowbreak Phase5SourceRules.lean} &
+\texttt{unary\_restrictions\_are\_intersection},
+\texttt{unary\_image\_of\_domain\_restriction},
+\texttt{static\_all\_commutes\_with\_always},
+\texttt{changing\_domain\_blocks\_all\_always},
+\texttt{next\_fixed\_binding\_observation}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Module dependency structure and trusted computing base.}
+The main formal development under \texttt{paper-claims/formal/} has an acyclic
+module graph:
+\begin{quote}\small
+\texttt{Core} $\to$ \{\texttt{SyntaxSupport}, \texttt{ContextGraph},
+\texttt{Certificates}\}\\
+$\to$ \{\texttt{FiniteNormalization} $\to$ \texttt{NormalizationBridge},\\
+\hspace*{1.2em}\texttt{StructuralSemantics} $\to$ \texttt{StructuralContainerAdapter},\\
+\hspace*{1.2em}\texttt{TraceSemantics} $\to$ \texttt{Reachability}\}\\
+$\to$ \texttt{TheoremBridge} $\to$ \texttt{ClaimLedger} / \texttt{PaperIndex}.
+\end{quote}
+Across the audited Lean~4.33.0 development (\texttt{tcb-manifest.json}
+under \texttt{paper-claims/formal/}), the 146 active mapped units depend solely
+on Lean's standard foundational axioms (\texttt{propext}, \texttt{Quot.sound},
+\texttt{Classical.choice}), with zero project-defined axioms, zero
+\texttt{sorry} placeholders, and zero \texttt{native\_decide} or unsafe
+dependencies.
+
+\subsection{Source-Rewrite, Command-Scoped, and Paid-Witness Models}
+
+\begingroup
+\sloppy
+Beyond the core e-graph soundness theorems in
+Table~\ref{tab:lean-correspondence}, the v3.4 development formalizes three
+targeted Alloy-level subsystems in Lean~4.33.0:
+
+\paragraph{Source rewrites and unary/temporal boundaries.}
+In \texttt{docs/\allowbreak section3-repair-audit/\allowbreak formal/\allowbreak Phase5SourceRules.lean},
+\texttt{unary\_\allowbreak restrictions\_\allowbreak are\_\allowbreak intersection} justifies unary domain/range
+restriction as intersection, \texttt{unary\_\allowbreak image\_\allowbreak of\_\allowbreak domain\_\allowbreak restriction} treats
+the typed join boundary, \texttt{static\_\allowbreak all\_\allowbreak commutes\_\allowbreak with\_\allowbreak always} proves
+\texttt{R0-BIND-003} under a time-invariant domain,
+\texttt{changing\_\allowbreak domain\_\allowbreak blocks\_\allowbreak all\_\allowbreak always} refutes the unrestricted law when the
+domain varies across states, and \texttt{next\_\allowbreak fixed\_\allowbreak binding\_\allowbreak observation} fixes
+the bound atom while priming the observed carrier. Subdomain and difference
+lemmas similarly anchor bindings at their original instant.
+
+\paragraph{Command-scoped rules.}
+The \texttt{Adaptive*.lean} modules under
+\texttt{docs/\allowbreak section3-repair-audit/\allowbreak formal/} formalize the relational semantics
+and integer-width side conditions for the five fixed-command families
+(\texttt{classifier}, \texttt{fiber}, \texttt{role}, \texttt{mixedRole}, and
+\texttt{difference}), while \texttt{Historical\allowbreak CVPairs.lean} (at measured commit
+\texttt{9fadcfbc}) proves the seven recovered CV equivalences, including on
+empty carriers.
+
+\paragraph{Finite models of paid ranking witnesses.}
+At measured revision \texttt{9fadcfbc}, Lean modules under
+\texttt{docs/\allowbreak section3-repair-audit/\allowbreak formal/} (\texttt{Original\allowbreak Occurrence\allowbreak Order.lean},
+\texttt{Survivor\allowbreak Witness\allowbreak Order.lean}, \texttt{Temporal\allowbreak Declaration\allowbreak Tie.lean},
+\texttt{SingleSource\allowbreak Class\allowbreak Minimum.lean}, \texttt{Coalesced\allowbreak Declaration\allowbreak Frames.lean},
+and \texttt{Crossed\allowbreak Declaration\allowbreak Replay.lean}) check finite models of declaration
+edits and tie selection. These models separate occurrence identity from edit
+cost, verify that canonical tie ordering preserves the optimal metric value,
+and model coalesced multi-declaration frames so that completing a selected path
+preserves the matrix program, charge, and mapping under the assumed source and
+permutation evidence. All of these are results about formal source and replay
+models rather than an end-to-end proof of the Java frontend.
+\endgroup
+
+\subsection{Formal Proofs vs.\ Implementation Checks and Empirical Evidence}
+
+Table~\ref{tab:lean-correspondence} establishes exactness, realization and
+collision soundness, and coherence-preserving finite unfolding in the abstract
+model, while \texttt{TraceEnvelopeWitness} supplies a machine-checked abstract
+trace. In Java, \textsf{Certificate-Integrated} enforces per-transition
+invariants in process, and the standalone \texttt{certificate-verifier}
+exercises support contraction, collision, union, symmetry, rebuilding, path
+compression, container laws, binder orbits, and rejection of incomplete
+evidence.
+
+In the v3.4 empirical suite at \texttt{9fadcfbc}, bounded Alloy checked all
+5,137 distinct natural zero claims under their recorded commands (zero
+counterexamples) plus 29 sampled capability subtype checks. The native-operation
+checker—starting from frozen normalized IR—replayed and matched both
+implementations on all 61,598 paired student--oracle comparisons, all 469
+bidirectional regression-gate pairs (938 comparisons), and all 1,894,168 freshly
+ranked reference comparisons in the independent v3.4 native supplement
+(1,867,495 flat action sequences and 26,673 temporal block-effect sequences).
+General Java-to-Lean bytecode refinement, source-to-certificate wire replay,
+and public repair-sequence linkage remain open research boundaries.
