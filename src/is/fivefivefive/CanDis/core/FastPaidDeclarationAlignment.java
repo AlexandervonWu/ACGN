@@ -14,6 +14,7 @@ final class FastPaidDeclarationAlignment {
 
     static boolean supportsPair(List<NormalForm> left,List<NormalForm> right) {
         if(FastNestedPaidScope.supportsPair(left,right)) return true;
+        if (supportsUniformMultiplicityChange(left, right)) return true;
         if(!supportsDirectEndpoint(left) || !supportsDirectEndpoint(right)) return false;
         boolean multipleOwners=(!left.get(0).getLocalQuantiVars().isEmpty()
                 && FastLocalPaidScope.checkedOwnerCount(left.get(0))>1)
@@ -26,6 +27,40 @@ final class FastPaidDeclarationAlignment {
         // No new cross-owner local/local alignment is admitted by this slice.
         return left.get(0).getLocalQuantiVars().isEmpty() || right.get(0).getLocalQuantiVars().isEmpty()
                 || localsAbsentFromSnapshots(left.get(0)) || localsAbsentFromSnapshots(right.get(0));
+    }
+
+    // A uniform change has no mixed run on either endpoint. It still pays for each
+    // declaration and can use the same source-certified singleton exchanges as a mixed run.
+    private static boolean supportsUniformMultiplicityChange(List<NormalForm> left, List<NormalForm> right) {
+        if (left.size() != 1 || right.size() != 1) return false;
+        var a = left.get(0);
+        var b = right.get(0);
+        var xs = a.getMatrixQuantiVars();
+        var ys = b.getMatrixQuantiVars();
+        if (xs.size() < 2 || xs.size() > FastGroupedDeclarationOrbit.MAX_BINDINGS || xs.size() != ys.size()) return false;
+        QuantiVar.Cardinality from = null, to = null;
+        QuantiVar.Quantifier changedKind = null;
+        int changed = 0, first = -1;
+        for (int i = 0; i < xs.size(); i++) {
+            var x = xs.get(i);
+            var y = ys.get(i);
+            if (x.getQuantifier() != y.getQuantifier() || !Objects.equals(x.getExactAlloyType(), y.getExactAlloyType())) return false;
+            var kind = x.getQuantifier();
+            if (kind != QuantiVar.Quantifier.ALL && kind != QuantiVar.Quantifier.SOME) {
+                if (x.getCardinality() != y.getCardinality()) return false;
+                continue;
+            }
+            if (changed == 0) {
+                from = x.getCardinality();
+                to = y.getCardinality();
+                changedKind = kind;
+                first = i;
+            }
+            if (kind != changedKind || i != first + changed || x.getCardinality() != from || y.getCardinality() != to
+                    || from == to || (from != QuantiVar.Cardinality.ONE && to != QuantiVar.Cardinality.ONE)) return false;
+            changed++;
+        }
+        return changed >= 2 && supportsMultiplicityEndpoint(a) && supportsMultiplicityEndpoint(b);
     }
 
     /** Canonical paid paths are additional candidates for symmetric retained
@@ -69,8 +104,11 @@ final class FastPaidDeclarationAlignment {
     }
 
     static boolean supportsPrefixScope(NormalForm form) {
+        if (FlatGroupedDeclarations.needsGroupedOrder(form) && FlatGroupedDeclarations.hasNonUnitMultiplicity(form)
+                && FlatGroupedDeclarations.admitsPrefix(form)) return true;
         var forms = List.of(form);
         if (supports(forms)) return true;
+        if (hasMixedRun(form) && supportsMultiplicityEndpoint(form)) return true;
         // The lowered carrier can hide a dependent domain or two different ranges.
         // Only exchange coalesced slots when their full source domains agree by type.
         if (!supportsCoalescedEndpoint(forms)) return false;
@@ -111,8 +149,46 @@ final class FastPaidDeclarationAlignment {
     }
 
     private static boolean supports(List<NormalForm> forms, boolean rigidGroups, boolean occurrenceSlots) {
-        if (forms.size() != 1) return false;
-        NormalForm f = forms.get(0);
+        return forms.size() == 1 && forms.get(0).getMatrixQuantiVars().stream()
+                .allMatch(q -> q.getCardinality() == QuantiVar.Cardinality.ONE)
+                && supportsDeclarations(forms.get(0), rigidGroups, occurrenceSlots);
+    }
+
+    static boolean hasMixedRun(NormalForm form) {
+        QuantiVar previous = null;
+        for (var q : form.getMatrixQuantiVars()) {
+            if (previous != null && q.getQuantifier() == previous.getQuantifier()
+                    && (q.getQuantifier() == QuantiVar.Quantifier.ALL || q.getQuantifier() == QuantiVar.Quantifier.SOME)
+                    && q.getCardinality() != previous.getCardinality()) return true;
+            previous = q;
+        }
+        return false;
+    }
+
+    // A paid multiplicity edit can use the opposite endpoint's proven ONE exchanges.
+    // A rigid quantifier stays a run boundary. Any retained local owner must pass the source check below.
+    static boolean supportsMultiplicityEndpoint(NormalForm form) {
+        if (form.getMatrixQuantiVars().size() > FastGroupedDeclarationOrbit.MAX_BINDINGS
+                || !form.matrixDeclarationsMatchSource()) return false;
+        if (form.getMatrixQuantiVars().isEmpty()) {
+            return form.getLocalQuantiVars().isEmpty() && form.getTemporalOp() == NormalForm.TemporalOp.NONE && form.getTemporalChildren().isEmpty()
+                    && form.getParams().isEmpty() && form.getInheritedQuantiVars().isEmpty()
+                    && form.getPhaseLocalBindingImports().isEmpty();
+        }
+        for (var q : form.getMatrixQuantiVars()) {
+            boolean exchangeRun = q.getQuantifier() == QuantiVar.Quantifier.ALL || q.getQuantifier() == QuantiVar.Quantifier.SOME;
+            if ((!exchangeRun && q.getCardinality() != QuantiVar.Cardinality.ONE)
+                    || q.getDisjointnessClass() != 0
+                    || q.getDeclarationFrames().stream().anyMatch(frame -> !frame.dependencies().isEmpty())) return false;
+        }
+        try {
+            return supportsDeclarations(form, false, false) && declaredReadsMatchSource(form);
+        } catch (is.fivefivefive.CanDis.metric.TraceResources.Exhausted limit) {
+            return false;
+        }
+    }
+
+    static boolean supportsDeclarations(NormalForm f, boolean rigidGroups, boolean occurrenceSlots) {
         if (!f.isFrozenForCertification() || f.getMatrixEGraph() == null
                 || f.getTemporalOp() != NormalForm.TemporalOp.NONE || !f.getTemporalChildren().isEmpty()
                 || !f.getParams().isEmpty() || !f.getInheritedQuantiVars().isEmpty()
@@ -135,7 +211,7 @@ final class FastPaidDeclarationAlignment {
                         && q.getQuantifier() != QuantiVar.Quantifier.SOME
                         && q.getQuantifier() != QuantiVar.Quantifier.LONE
                         && q.getQuantifier() != QuantiVar.Quantifier.ONE)
-                    || q.getCardinality() != QuantiVar.Cardinality.ONE || q.getDisjointnessClass() < 0
+                    || q.getDisjointnessClass() < 0
                     || (!rigidGroups && q.getDisjointnessClass() > 0
                         && q.getQuantifier() != QuantiVar.Quantifier.ALL
                         && q.getQuantifier() != QuantiVar.Quantifier.SOME)
@@ -328,7 +404,7 @@ final class FastPaidDeclarationAlignment {
         return !declarations.isEmpty() && declarations.values().stream().allMatch(slots -> slots.size() == group.size());
     }
 
-    private static boolean declaredReadsMatchSource(NormalForm form) {
+    static boolean declaredReadsMatchSource(NormalForm form) {
         var declarations = new HashMap<String,QuantiVar>();
         var semanticAliases = new HashMap<String,QuantiVar>();
         for (var q : form.getMatrixQuantiVars()) {

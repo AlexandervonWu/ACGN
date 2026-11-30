@@ -11,7 +11,10 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.function.Consumer;
 
+import is.fivefivefive.CanDis.core.GuardedDomainCarriers;
 import is.fivefivefive.CanDis.core.OrderedTreeEditDistance;
+import is.fivefivefive.CanDis.core.PaidDeclarationPresentation;
+import is.fivefivefive.CanDis.core.SourceDependencyScope;
 import is.fivefivefive.CanDis.metric.RepairView.Binding;
 import is.fivefivefive.CanDis.metric.RepairView.BindingRole;
 import is.fivefivefive.CanDis.metric.RepairView.Declaration;
@@ -28,7 +31,7 @@ import is.fivefivefive.CanDis.metric.RepairView.TemporalNode;
  * authority.
  */
 public final class QuotientRepairDistance {
-    public static final String VERSION = "certified-fast-rewrite-repair-distance-v25-retained-phase-representation";
+    public static final String VERSION = "certified-fast-rewrite-repair-distance-v30-dependent-range-edits";
     private static final long DEFAULT_MAX_QUANTIFIER_ALIGNMENTS = 1_000_000L;
     private static final long DEFAULT_MAX_SCOPE_ALIGNMENTS = 1_000_000L;
     private static final long DEFAULT_MAX_ALPHA_ALIGNMENTS = 10_000_000L;
@@ -100,6 +103,7 @@ public final class QuotientRepairDistance {
                 .put("selectedDeclarationPermutation",new org.json.JSONObject()
                         .put("left",new org.json.JSONArray(stats.selectedDeclarationLeft == null ? new int[0] : stats.selectedDeclarationLeft))
                         .put("right",new org.json.JSONArray(stats.selectedDeclarationRight == null ? new int[0] : stats.selectedDeclarationRight)));
+        PaidDeclarationPresentation.bind(result, stats.paidPresentation);
         return new Captured(result,stats);
     }
 
@@ -119,9 +123,17 @@ public final class QuotientRepairDistance {
     /** Fixed-choice diagnostic verifier; neither chooses a mapping nor grants admission. */
     public static int verifyFixedMatrixReplay(RepairView left,RepairView right,int[] labels,int[] completed,
             org.json.JSONObject receipt) {
-        if(left.phases().size()!=1 || right.phases().size()!=1)
+        return verifyFixedMatrixReplay(left, right, labels, completed, receipt, null);
+    }
+
+    public static int verifyFixedMatrixReplay(RepairView left, RepairView right, int[] labels, int[] completed,
+            org.json.JSONObject receipt, org.json.JSONObject program) {
+        if (left.phases().size() != 1 || right.phases().size() != 1)
             throw new IllegalArgumentException("Single-phase fixed replay required");
-        return matrixReplayEngine(labels,completed,false).verify(left.phases().get(0).matrix(),right.phases().get(0).matrix(),receipt);
+        var engine = matrixReplayEngine(labels, completed, false);
+        var a = left.phases().get(0).matrix();
+        var b = right.phases().get(0).matrix();
+        return program == null ? engine.verify(a, b, receipt) : engine.verifyExecutable(a, b, receipt, program);
     }
 
     private static MatrixReplay<Node> matrixReplayEngine(int[] labels,int[] costs,boolean search) {
@@ -208,11 +220,19 @@ public final class QuotientRepairDistance {
                 .put("constructionLink","Retained sealed RepairViews and producer-observation digests; construction evidence is not an edit");
         PhaseReplay.attach(out,()->declarationReplay(left,right,out,stats),
                 ()->new org.json.JSONObject(out.getJSONObject("nativeTemporalProgram").toString()));
+        var singlePhase = left.phases().size() == 1 && right.phases().size() == 1;
+        var guarded = singlePhase ? GuardedDomainCarriers.certificate(left.originalPhaseSource(0), right.originalPhaseSource(0)) : null;
+        if (guarded != null) out.put("guardedCarrierDomains", guarded);
         var phaseSteps=new org.json.JSONArray();
         var sourceOrder=left.phaseRepresentation("source");var targetOrder=right.phaseRepresentation("target");
         if(sourceOrder!=null)phaseSteps.put(sourceOrder);if(targetOrder!=null)phaseSteps.put(targetOrder);
         if(!phaseSteps.isEmpty())out.put("nativePhaseRepresentationSteps",phaseSteps);
         return NativeRepairTrace.checkedProjected(out,program->{
+            GuardedDomainCarriers.verify(program, guarded == null ? null :
+                    GuardedDomainCarriers.certificate(left.originalPhaseSource(0), right.originalPhaseSource(0)));
+            PaidDeclarationPresentation.verify(program, stats.paidPresentation);
+            if (guarded != null || stats.checkPaidContexts)
+                PaidDeclarationPresentation.verifyContexts(program, traceBindingContexts(left), traceBindingContexts(right));
             if(!phaseSteps.isEmpty()&&!phaseSteps.similar(program.getJSONArray("nativePhaseRepresentationSteps")))
                 throw new IllegalArgumentException("Changed certified original/projection phase correspondence");
             int temporal=TemporalReplay.verify(left.temporalRoot(),right.temporalRoot(),TemporalNode::label,TemporalNode::children,
@@ -240,7 +260,7 @@ public final class QuotientRepairDistance {
         }
     }
 
-    private static org.json.JSONArray traceBindingContexts(RepairView view) {
+    public static org.json.JSONArray traceBindingContexts(RepairView view) {
         var phases=new org.json.JSONArray();
         for(int phase=0;phase<view.phases().size();phase++) {
             var rows=new org.json.JSONArray();int index=0;
@@ -613,8 +633,41 @@ public final class QuotientRepairDistance {
         stats.temporal=OrderedTreeEditDistance.alignment(left.temporalRoot(),right.temporalRoot(),TEMPORAL_ADAPTER);
         stats.temporalPayments=SelectedTemporalPayments.from(left,right,stats.temporal);
         int temporal=stats.temporal.cost();
+        boolean flatSource = authority == KernelAuthority.CERTIFIED_PROJECTION_PRODUCER_CONSISTENCY
+                && left.phases().size() == 1 && right.phases().size() == 1;
+        boolean positional = flatSource && SourceDependencyScope.admits(left.originalPhaseSource(0), right.originalPhaseSource(0));
+        boolean gapped = flatSource && !positional && SourceDependencyScope.admitsGapped(left.originalPhaseSource(0), right.originalPhaseSource(0));
         QuantificationAlignmentSpace quantification =
-                QuantificationAlignmentSpace.create(left.phases(), right.phases());
+                QuantificationAlignmentSpace.create(left.phases(), right.phases(), positional || gapped, gapped);
+        if (authority == KernelAuthority.CERTIFIED_PROJECTION_PRODUCER_CONSISTENCY && temporal == 0
+                && quantification.cost > 0 && (left.hasNonSingletonDeclaration() || right.hasNonSingletonDeclaration())
+                && left.phases().size() == right.phases().size()) {
+            var sourcePhases = java.util.stream.IntStream.range(0, left.phases().size()).mapToObj(left::originalPhaseSource).toList();
+            var targetPhases = java.util.stream.IntStream.range(0, right.phases().size()).mapToObj(right::originalPhaseSource).toList();
+            var candidates = PaidDeclarationPresentation.candidates(sourcePhases, targetPhases);
+            if (!candidates.isEmpty()) {
+                stats.checkPaidContexts = true;
+                var base = quantification;
+                int baseMatrix = presentationMatrixCost(left, right, base, stats);
+                int bestMatrix = baseMatrix;
+                for (var presentation : candidates) {
+                    if (!projectedOwnerSlots(left, presentation.sourcePhase()) || !projectedOwnerSlots(right, presentation.targetPhase())) continue;
+                    var alternate = base.presented(presentation);
+                    if (alternate.cost > quantification.cost) continue;
+                    int matrixCost = presentationMatrixCost(left, right, alternate, stats);
+                    if (left.phases().size() > 1 && !presentation.permitsTemporalCosts(
+                            base.cost, baseMatrix, alternate.cost, matrixCost)) continue;
+                    boolean resolveTie = left.phases().size() > 1 && stats.paidPresentation == null
+                            && matrixCost == 0 && bestMatrix == 0 && alternate.cost == quantification.cost
+                            && presentation.resolvesTemporalOrderTie(sourcePhases, targetPhases);
+                    if (resolveTie || alternate.cost < quantification.cost || matrixCost < bestMatrix) {
+                        quantification = alternate;
+                        bestMatrix = matrixCost;
+                        stats.paidPresentation = presentation;
+                    }
+                }
+            }
+        }
         if (stats.capture) {
             stats.quantification = quantification;
         }
@@ -634,6 +687,30 @@ public final class QuotientRepairDistance {
                 true,
                 authority,
                 stats.alphaAlignments);
+    }
+
+    private static boolean projectedOwnerSlots(RepairView view, int index) {
+        var original = view.originalPhaseSource(index).getMatrixQuantiVars();
+        var phase = view.phases().get(index);
+        if (original.size() != phase.quantifiers().size()) return false;
+        for (int i = 0; i < original.size(); i++) {
+            var binding = QuantificationAlignmentSpace.matrixBinding(phase, index, i);
+            var q = original.get(i);
+            var declaration = phase.quantifiers().get(i);
+            if (binding.originalBinding() != q || binding.declaration() != declaration
+                    || !declaration.quantifier().equals(q.getQuantifier().name()) || !declaration.cardinality().equals(q.getCardinality().name())
+                    || declaration.disjointnessClass() != q.getDisjointnessClass() || declaration.observationType() == null
+                    || declaration.observationDomain() == null) return false;
+        }
+        return true;
+    }
+
+    private static int presentationMatrixCost(RepairView left, RepairView right, QuantificationAlignmentSpace space, MutableStats selected) {
+        var trial = new MutableStats();
+        trial.temporal = selected.temporal;
+        trial.temporalPayments = selected.temporalPayments;
+        trial.activeDeclarationPaths = new ArrayList<>(java.util.Collections.nCopies(space.components.size(), List.of()));
+        return matrixDistance(left.phases(), right.phases(), space, trial);
     }
 
     static int checkedTotal(int temporal, int quantifiers, int matrix) {
@@ -755,18 +832,20 @@ public final class QuotientRepairDistance {
         private final int cost;
         private final List<QuantifierEditComponent> components;
         private final boolean hasAlignedEdits;
+        private final boolean sourceOrdered;
+        private final boolean gapped;
 
         private QuantificationAlignmentSpace(
-                int cost,
-                List<QuantifierEditComponent> components) {
+                int cost, List<QuantifierEditComponent> components, boolean sourceOrdered, boolean gapped) {
             this.cost = cost;
+            this.sourceOrdered = sourceOrdered;
+            this.gapped = gapped;
             this.components = List.copyOf(components);
             this.hasAlignedEdits = components.stream().anyMatch(component -> component.cost() > 0);
         }
 
         private static QuantificationAlignmentSpace create(
-                List<Phase> left,
-                List<Phase> right) {
+                List<Phase> left, List<Phase> right, boolean sourceOrdered, boolean gapped) {
             List<QuantifierEditComponent> components = new ArrayList<>();
             int cost = 0;
 
@@ -780,7 +859,7 @@ public final class QuotientRepairDistance {
                 QuantifierEditComponent component = QuantifierEditComponent.create(
                         quantifiedDeclarations(left.get(phase), phase),
                         quantifiedDeclarations(right.get(phase), phase),
-                        true);
+                        !sourceOrdered);
                 components.add(component);
                 cost = Math.addExact(cost, component.cost());
             }
@@ -790,7 +869,29 @@ public final class QuotientRepairDistance {
             for (int phase = aligned; phase < right.size(); phase++) {
                 cost = Math.addExact(cost, right.get(phase).quantifiers().size());
             }
-            return new QuantificationAlignmentSpace(cost, components);
+            return new QuantificationAlignmentSpace(cost, components, sourceOrdered, gapped);
+        }
+
+        private QuantificationAlignmentSpace presented(PaidDeclarationPresentation presentation) {
+            var changed = new ArrayList<>(components);
+            int total = cost;
+            // Component zero contains parameters. Subsequent components belong to individual phases.
+            for (int index : new java.util.TreeSet<>(List.of(presentation.sourcePhase() + 1, presentation.targetPhase() + 1))) {
+                var current = components.get(index);
+                var a = index == presentation.sourcePhase() + 1 ? presented(current.left, presentation.sourceOriginalOrdinals()) : current.left;
+                var b = index == presentation.targetPhase() + 1 ? presented(current.right, presentation.targetOriginalOrdinals()) : current.right;
+                var next = QuantifierEditComponent.create(a, b, false);
+                total = Math.addExact(total - current.cost(), next.cost());
+                changed.set(index, next);
+            }
+            return new QuantificationAlignmentSpace(total, changed, sourceOrdered, gapped);
+        }
+
+        private static List<IndexedDeclaration> presented(List<IndexedDeclaration> base, List<Integer> order) {
+            if (order.isEmpty()) return base;
+            if (base.size() != order.size()) throw new IllegalArgumentException("Declaration presentation size");
+            var original = base.stream().sorted(java.util.Comparator.comparingInt(d -> d.ordinal)).toList();
+            return order.stream().map(original::get).toList();
         }
 
         private void forEachEditAlignment(
@@ -815,6 +916,8 @@ public final class QuotientRepairDistance {
                 int componentIndex,
                 Map<Integer, Integer> correspondence) {
             if (componentIndex == components.size()) {
+                if (sourceOrdered && !gapped && stats.activeDeclarationPaths.get(1).stream()
+                        .anyMatch(move -> move.left() != move.right())) return;
                 stats.consumeQuantifierAlignment();
                 consumer.accept(Map.copyOf(correspondence));
                 return;
@@ -1107,6 +1210,30 @@ public final class QuotientRepairDistance {
         MatrixAlignmentResult[] cached = {null};
         quantification.forEachEditAlignment(
                 leftBindings, rightBindings, correspondence -> {
+            if (quantification.gapped) {
+                var mapping = new int[leftBindings.bindings.size()];
+                Arrays.fill(mapping, -1);
+                // The authenticated ranges are lowered into the matrix. A zero
+                // declaration-tuple update can therefore still cost matrix edits.
+                selectedDeclarationLinks(quantification, leftBindings, rightBindings, stats)
+                        .forEach((i, j) -> mapping[i] = j);
+                stats.consumeAlphaAlignment();
+                int cost = globallyMappedMatrixDistance(leftBindings, rightBindings, mapping, stats);
+                if (cost < best[0]) {
+                    best[0] = cost;
+                    if (stats.capture) {
+                        stats.selectedMapping = mapping;
+                        stats.selectedPhases = stats.lastPhases;
+                        stats.selectedLeft = leftBindings;
+                        stats.selectedRight = rightBindings;
+                        stats.selectedCorrespondence = new java.util.TreeMap<>(correspondence);
+                        stats.selectedDeclarationLeft = CertifiedDeclarationOrbit.identity(leftBindings.bindings.size());
+                        stats.selectedDeclarationRight = CertifiedDeclarationOrbit.identity(rightBindings.bindings.size());
+                        stats.selectedDeclarationPaths = List.copyOf(stats.activeDeclarationPaths);
+                    }
+                }
+                return;
+            }
             Consumer<CertifiedDeclarationOrbit.Choice> evaluate = choice -> {
                 var prior = priorMatrixAlignment(leftBindings,rightBindings,choice.correspondence(),stats,cached);
                 int candidate = prior.cost();
@@ -1125,7 +1252,7 @@ public final class QuotientRepairDistance {
                 if(complete!=null && !linked && left.size()==1 && right.size()==1) {
                     stats.consumeAlphaAlignment();
                     int fixed=globallyMappedMatrixDistance(leftBindings,rightBindings,complete,stats);
-                    if(quantification.cost!=0 || fixed<=candidate) {
+                    if(quantification.sourceOrdered || quantification.cost!=0 || fixed<=candidate) {
                         candidate=fixed;linked=true;existing=false;
                         stats.candidateMapping=complete;
                         if(stats.capture)stats.candidatePhases=stats.lastPhases;
@@ -1152,7 +1279,7 @@ public final class QuotientRepairDistance {
                     bestKey[0] = key;
                 }
             };
-            if(left.size()==1 && right.size()==1 && quantification.cost!=0
+            if(!quantification.sourceOrdered && left.size()==1 && right.size()==1 && quantification.cost!=0
                     && leftBindings.bindings.size()<=CertifiedDeclarationOrbit.MAX_BINDINGS
                     && rightBindings.bindings.size()<=CertifiedDeclarationOrbit.MAX_BINDINGS) {
                 stats.declarationOrbitBudget.spend();
@@ -1166,7 +1293,7 @@ public final class QuotientRepairDistance {
                     evaluate.accept(retained);
                 }
             }
-            if(left.size()==1 && right.size()==1)
+            if(!quantification.sourceOrdered && left.size()==1 && right.size()==1)
                 CertifiedDeclarationOrbit.forEach(orbitBindings(leftBindings),orbitBindings(rightBindings),correspondence,
                         quantification.cost==0?correspondence:selectedDeclarationLinks(quantification,leftBindings,rightBindings,stats),evaluate,
                         stats.declarationOrbitBudget);
@@ -2354,6 +2481,8 @@ public final class QuotientRepairDistance {
     }
 
     private static final class MutableStats {
+        private PaidDeclarationPresentation paidPresentation;
+        private boolean checkPaidContexts;
         private List<MatrixDecision<Node>> lastPhases,candidatePhases,selectedPhases;
         private final Map<Integer,MatrixDecision<Node>> unaligned=new HashMap<>();
         private QuantificationAlignmentSpace quantification;

@@ -196,18 +196,27 @@ run_tests() {
         elif [[ -n $receipt ]]; then
             args+=("$BUILD_DIR/$receipt")
         fi
+        if [[ $name == NativeOperationComparisonTest && $mode == --measured-v34 ]]; then
+            args+=(--measured-v34)
+        fi
         echo "Running $name"
         java -Xmx1g -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir="$BUILD_DIR" \
             -cp "$test_cp" "is.fivefivefive.CanDis.$name" "${args[@]}"
     done
 }
 
-python3 -B scripts/test_native_operation_scan.py --classpath "$runtime_cp" \
+python3 -B scripts/test_native_operation_scan.py --engine "${mode#--}" --classpath "$runtime_cp" \
     --output "$BUILD_DIR/native-operation-cli"
 run_tests "${before_strict[@]}"
 python3 -B scripts/test_batch_parity_stop.py --classpath "$runtime_cp" \
     --output "$BUILD_DIR/parity-stop-cli"
 run_tests "${after_strict[@]}"
+if [[ $mode == --workspace ]]; then
+    run_tests FlatPaidPresentationTest FlatGroupedMultiplicityTest TemporalMultiplicityPresentationTest \
+        CrossPhaseDeclarationPresentationTest GuardedDomainCarriersTest DependentDeclarationScopeTest
+    python3 -B scripts/binder-multiplicity/test_dependent_graph_edits.py \
+        --classes "$classes" --output "$BUILD_DIR/dependent-graph-oracle"
+fi
 python3 -B scripts/test_diagnostic_parity_scan.py --classpath "$runtime_cp" \
     --output "$BUILD_DIR/diagnostic-stop-cli"
 python3 -B scripts/test_distance_replay_diagnostics.py --classpath "$runtime_cp" \

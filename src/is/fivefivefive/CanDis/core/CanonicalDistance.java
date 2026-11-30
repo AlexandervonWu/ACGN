@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.IdentityHashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -24,12 +25,13 @@ import is.fivefivefive.CanDis.metric.FastTemporalReferences;
  * and unordered matching are metric semantics, not approximation heuristics.
  */
 public final class CanonicalDistance {
-    public static final String VERSION = "typed-fast-distance-v38-selected-temporal-references";
+    public static final String VERSION = "typed-fast-distance-v45-dependent-range-edits";
     private static final ThreadLocal<MutableAllocationStats> ALLOCATION_TRACKER = new ThreadLocal<>();
     private static final ThreadLocal<DecisionCapture> DECISIONS = new ThreadLocal<>();
     private static final ThreadLocal<TemporalContext> TEMPORAL_CONTEXT = new ThreadLocal<>();
+    public enum MultiplicityOrder { LEGACY, LEXICAL, TEMPORAL_LEXICAL, SOURCE_ORDERED, SOURCE_GAPPED, GUARDED_CARRIERS, UNSUPPORTED_MIXED }
     private record TemporalContext(Prepared left,Prepared right,OrderedTreeEditDistance.Alignment alignment,
-            FastTemporalReferences.Payment payments) { }
+            FastTemporalReferences.Payment payments, MultiplicityOrder multiplicityOrder, PaidDeclarationPresentation presentation) { }
 
     private static <T> T withTemporal(Prepared left,Prepared right,java.util.function.Supplier<T> work) {
         var current=TEMPORAL_CONTEXT.get();
@@ -38,7 +40,38 @@ public final class CanonicalDistance {
             return work.get();
         }
         var alignment=OrderedTreeEditDistance.alignment(left.temporalTree,right.temporalTree,TEMPORAL_ADAPTER);
-        return withTemporal(new TemporalContext(left,right,alignment,left.temporalReferences.select(right.temporalReferences,alignment)),work);
+        var baseOrder = left.multiplicityOrderWith(right);
+        // Transporting an owner between two temporal layouts requires their temporal
+        // identity. With one flat endpoint only the independent base order is selected.
+        if (baseOrder == MultiplicityOrder.TEMPORAL_LEXICAL && alignment.cost() != 0
+                && left.normalForms.size() == right.normalForms.size())
+            baseOrder = MultiplicityOrder.UNSUPPORTED_MIXED;
+        var context = new TemporalContext(left, right, alignment, left.temporalReferences.select(right.temporalReferences, alignment),
+                baseOrder, null);
+        var candidates = (left.hasNonSingletonDeclaration || right.hasNonSingletonDeclaration) && alignment.cost() == 0
+                ? PaidDeclarationPresentation.candidates(left.normalForms, right.normalForms) : List.<PaidDeclarationPresentation>of();
+        if (!candidates.isEmpty()) {
+            var sourceCandidates = PaidDeclarationPresentation.candidates(left.sourceForms, right.sourceForms);
+            var baseline = withTemporal(context, () -> evaluateSelected(left, right));
+            var best = baseline;
+            if (baseline.quantifierDistance() > 0) for (var presentation : candidates) {
+                if (!sourceCandidates.contains(presentation)) continue;
+                var trial = new TemporalContext(left, right, alignment, context.payments(), context.multiplicityOrder(), presentation);
+                var value = withTemporal(trial, () -> evaluateSelected(left, right));
+                if (left.normalForms.size() > 1 && !presentation.permitsTemporalCosts(
+                        baseline.quantifierDistance(), baseline.matrixDistance(), value.quantifierDistance(), value.matrixDistance())) continue;
+                boolean resolveTie = left.normalForms.size() > 1 && context.presentation() == null
+                        && value.matrixDistance() == 0 && best.matrixDistance() == 0
+                        && value.quantifierDistance() == best.quantifierDistance()
+                        && presentation.resolvesTemporalOrderTie(left.sourceForms, right.sourceForms);
+                if (resolveTie || value.quantifierDistance() < best.quantifierDistance()
+                        || value.quantifierDistance() == best.quantifierDistance() && value.matrixDistance() < best.matrixDistance()) {
+                    best = value;
+                    context = trial;
+                }
+            }
+        }
+        return withTemporal(context,work);
     }
     private static <T> T withTemporal(TemporalContext context,java.util.function.Supplier<T> work) {
         var previous=TEMPORAL_CONTEXT.get();
@@ -162,6 +195,7 @@ public final class CanonicalDistance {
         if (coherent.sourceOrder != null) result.put("selectedGroupedDeclarationPermutation",
                 new org.json.JSONObject().put("source",new org.json.JSONArray(coherent.sourceOrder))
                         .put("target",new org.json.JSONArray(coherent.targetOrder)));
+        PaidDeclarationPresentation.bind(result, TEMPORAL_CONTEXT.get().presentation());
         return new Captured(result,decisions);
     }
 
@@ -306,6 +340,11 @@ public final class CanonicalDistance {
                 .put("phases",new org.json.JSONArray(out.getJSONArray("phases").toString()));
         }
         final var expectedBranchPrograms=branchPrograms;
+        var guarded = temporalContext.multiplicityOrder() == MultiplicityOrder.GUARDED_CARRIERS
+                || temporalContext.multiplicityOrder() == MultiplicityOrder.SOURCE_GAPPED
+                || temporalContext.multiplicityOrder() == MultiplicityOrder.SOURCE_ORDERED
+                && SourceDependencyScope.admitsChangedRanges(left.sourceForms.get(0), right.sourceForms.get(0));
+        if (guarded) out.put("guardedCarrierDomains", GuardedDomainCarriers.certificate(left.sourceForms.get(0), right.sourceForms.get(0)));
         var slotRoutes = new org.json.JSONArray();
         for (var route : selected.paidSlotRoutes) {
             if (!route.valid() || !route.bindProgram(out)) throw new IllegalStateException("PAID_SLOT_GUARD_PROGRAM_UNBOUND");
@@ -332,6 +371,10 @@ public final class CanonicalDistance {
         is.fivefivefive.CanDis.metric.PhaseReplay.attach(out,()->declarationReplay(left,right,out,captured.decisions),
                 ()->new org.json.JSONObject(out.getJSONObject("nativeTemporalProgram").toString()));
         return is.fivefivefive.CanDis.metric.NativeRepairTrace.checkedFast(out,program->withTemporal(temporalContext,()->{
+            GuardedDomainCarriers.verify(program, guarded ? GuardedDomainCarriers.certificate(left.sourceForms.get(0), right.sourceForms.get(0)) : null);
+            PaidDeclarationPresentation.verify(program, temporalContext.presentation());
+            if (guarded || temporalContext.presentation() != null || temporalContext.multiplicityOrder() == MultiplicityOrder.TEMPORAL_LEXICAL)
+                PaidDeclarationPresentation.verifyContexts(program, traceBindingContexts(left), traceBindingContexts(right));
             for (var route : selected.paidSlotRoutes)
                 if (!route.valid()) throw new IllegalArgumentException("PAID_SLOT_AUTHORITY_CHANGED");
             if (expectedSlotPrograms != null && (!expectedSlotRoutes.similar(program.getJSONArray("selectedPaidSlotRoutes"))
@@ -397,7 +440,7 @@ public final class CanonicalDistance {
                 .put("side",side).put("phases",rows));
     }
 
-    private static org.json.JSONArray traceBindingContexts(Prepared prepared) {
+    public static org.json.JSONArray traceBindingContexts(Prepared prepared) {
         var phases=new org.json.JSONArray();
         for(int phase=0;phase<prepared.normalForms.size();phase++) {
             var f=prepared.normalForms.get(phase);var rows=new org.json.JSONArray();
@@ -423,10 +466,17 @@ public final class CanonicalDistance {
     /** Fixed-choice diagnostic verifier; performs no distance search or admission. */
     public static int verifyFixedMatrixReplay(Prepared left,Prepared right,Map<String,String> labels,
             Map<String,String> completed,org.json.JSONObject receipt) {
-        if(left.normalForms.size()!=1 || right.normalForms.size()!=1)
+        return verifyFixedMatrixReplay(left, right, labels, completed, receipt, null);
+    }
+
+    public static int verifyFixedMatrixReplay(Prepared left, Prepared right, Map<String,String> labels,
+            Map<String,String> completed, org.json.JSONObject receipt, org.json.JSONObject program) {
+        if (left.normalForms.size() != 1 || right.normalForms.size() != 1)
             throw new IllegalArgumentException("Single-phase fixed replay required");
-        return matrixReplayEngine(labels,completed,left,right,false).verify(
-                left.normalForms.get(0).getMatrixEGraph(),right.normalForms.get(0).getMatrixEGraph(),receipt);
+        var engine = matrixReplayEngine(labels, completed, left, right, false);
+        var a = left.normalForms.get(0).getMatrixEGraph();
+        var b = right.normalForms.get(0).getMatrixEGraph();
+        return program == null ? engine.verify(a, b, receipt) : engine.verifyExecutable(a, b, receipt, program);
     }
 
     /** Original-coordinate declaration snapshots, not permission to reorder them. */
@@ -435,9 +485,13 @@ public final class CanonicalDistance {
     }
 
     public static List<Integer> diagnosticDeclarationOrder(NormalForm form) {
+        return diagnosticDeclarationOrder(form, MultiplicityOrder.LEGACY);
+    }
+
+    public static List<Integer> diagnosticDeclarationOrder(NormalForm form, MultiplicityOrder order) {
         var source=form.getMatrixQuantiVars(); var indices=new IdentityHashMap<QuantiVar,Integer>();
         for(int i=0;i<source.size();i++) indices.put(source.get(i),i);
-        return canonicalQuantifierOrder(source).stream().map(indices::get).toList();
+        return canonicalQuantifierOrder(source,order).stream().map(indices::get).toList();
     }
 
     private static org.json.JSONObject declarationReplay(Prepared left, Prepared right,org.json.JSONObject matrix,
@@ -968,12 +1022,59 @@ public final class CanonicalDistance {
     public static final class Prepared {
         private final List<NormalForm> sourceForms;
         private final List<NormalForm> normalForms;
+        private final boolean mixedPrefix;
+        private final boolean hasNonSingletonDeclaration;
         private final TemporalTree temporalTree;
         private final int size;
         private final EGraphMetadata metadata;
         private final FastTemporalReferences temporalReferences;
         private final EGraphNode.ReachabilityStats eGraphStats;
         private final List<org.json.JSONObject> setDeduplications;
+
+        public boolean hasMixedMultiplicityPrefix() { return mixedPrefix; }
+
+        /** Both endpoints select the same base order for scoring, trace capture and replay. */
+        public MultiplicityOrder multiplicityOrderWith(Prepared other) {
+            if (sourceForms.size() == 1 && normalForms.size() == 1 && other.sourceForms.size() == 1 && other.normalForms.size() == 1
+                    && FlatGroupedDeclarations.admitsPair(sourceForms.get(0), other.sourceForms.get(0))
+                    && FlatGroupedDeclarations.admitsPair(normalForms.get(0), other.normalForms.get(0)))
+                return MultiplicityOrder.LEXICAL;
+            if (!mixedPrefix && !other.mixedPrefix) {
+                if (sourceForms.size() == 1 && normalForms.size() == 1 && other.sourceForms.size() == 1 && other.normalForms.size() == 1
+                        && SourceDependencyScope.admitsChangedRanges(sourceForms.get(0), other.sourceForms.get(0))
+                        && SourceDependencyScope.admitsChangedRanges(normalForms.get(0), other.normalForms.get(0))) return MultiplicityOrder.SOURCE_ORDERED;
+                return MultiplicityOrder.LEGACY;
+            }
+            if (supportsMultiplicityOrder() && other.supportsMultiplicityOrder()) return MultiplicityOrder.LEXICAL;
+            var owner = TemporalMultiplicityOwner.presentationOwner(normalForms, other.normalForms);
+            if (owner != null && owner.presentation() != TemporalMultiplicityOwner.Presentation.TERNARY_MINIMUM
+                    && owner.equals(TemporalMultiplicityOwner.presentationOwner(sourceForms, other.sourceForms)))
+                return MultiplicityOrder.TEMPORAL_LEXICAL;
+            if (TemporalMultiplicityOwner.flatTemporalOrder(normalForms, other.normalForms)
+                    && TemporalMultiplicityOwner.flatTemporalOrder(sourceForms, other.sourceForms))
+                return MultiplicityOrder.TEMPORAL_LEXICAL;
+            if (normalForms.size() == 1 && other.normalForms.size() == 1
+                    && sourceForms.size() == 1 && other.sourceForms.size() == 1
+                    && SourceDependencyScope.admits(sourceForms.get(0), other.sourceForms.get(0))
+                    && SourceDependencyScope.admits(normalForms.get(0), other.normalForms.get(0)))
+                return MultiplicityOrder.SOURCE_ORDERED;
+            if (normalForms.size() == 1 && other.normalForms.size() == 1
+                    && sourceForms.size() == 1 && other.sourceForms.size() == 1
+                    && SourceDependencyScope.admitsGapped(sourceForms.get(0), other.sourceForms.get(0))
+                    && SourceDependencyScope.admitsGapped(normalForms.get(0), other.normalForms.get(0)))
+                return MultiplicityOrder.SOURCE_GAPPED;
+            if (sourceForms.size() == 1 && normalForms.size() == 1 && other.sourceForms.size() == 1 && other.normalForms.size() == 1
+                    && GuardedDomainCarriers.admits(sourceForms.get(0), other.sourceForms.get(0))
+                    && GuardedDomainCarriers.admits(normalForms.get(0), other.normalForms.get(0)))
+                return MultiplicityOrder.GUARDED_CARRIERS;
+            return MultiplicityOrder.UNSUPPORTED_MIXED;
+        }
+
+        private boolean supportsMultiplicityOrder() {
+            return sourceForms.size() == 1 && normalForms.size() == 1
+                    && FastPaidDeclarationAlignment.supportsMultiplicityEndpoint(sourceForms.get(0))
+                    && FastPaidDeclarationAlignment.supportsMultiplicityEndpoint(normalForms.get(0));
+        }
 
         /** Frozen metric views for bounded endpoint-linked diagnostic replay. */
         public List<NormalForm> comparisonForms() { return List.copyOf(normalForms); }
@@ -995,6 +1096,10 @@ public final class CanonicalDistance {
                 List<org.json.JSONObject> setDeduplications) {
             this.sourceForms=sourceForms;
             this.normalForms = normalForms;
+            this.hasNonSingletonDeclaration = normalForms.stream().anyMatch(f -> f.getMatrixQuantiVars().stream()
+                    .anyMatch(q -> q.getCardinality() != QuantiVar.Cardinality.ONE));
+            this.mixedPrefix = sourceForms.stream().anyMatch(FastPaidDeclarationAlignment::hasMixedRun)
+                    || normalForms.stream().anyMatch(FastPaidDeclarationAlignment::hasMixedRun);
             this.temporalTree = temporalTree;
             this.size = size;
             this.setDeduplications = List.copyOf(setDeduplications);
@@ -1088,7 +1193,22 @@ public final class CanonicalDistance {
     }
 
     private static List<QuantiVar> canonicalQuantifierOrder(List<QuantiVar> variables) {
+        var context = TEMPORAL_CONTEXT.get();
+        if (context != null && context.presentation() != null && !variables.isEmpty()) {
+            var selected = context.presentation();
+            var left = context.left().normalForms.get(selected.sourcePhase()).getMatrixQuantiVars();
+            var right = context.right().normalForms.get(selected.targetPhase()).getMatrixQuantiVars();
+            if (!selected.sourceOriginalOrdinals().isEmpty() && TemporalMultiplicityOwner.sameVariables(left, variables))
+                return selected.sourceOriginalOrdinals().stream().map(variables::get).toList();
+            if (!selected.targetOriginalOrdinals().isEmpty() && TemporalMultiplicityOwner.sameVariables(right, variables))
+                return selected.targetOriginalOrdinals().stream().map(variables::get).toList();
+        }
+        return canonicalQuantifierOrder(variables, context == null ? MultiplicityOrder.LEGACY : context.multiplicityOrder());
+    }
+
+    private static List<QuantiVar> canonicalQuantifierOrder(List<QuantiVar> variables, MultiplicityOrder order) {
         List<QuantiVar> ordered = new ArrayList<>(variables);
+        if (order == MultiplicityOrder.SOURCE_ORDERED || order == MultiplicityOrder.SOURCE_GAPPED) return ordered;
         for (int start = 0; start < ordered.size();) {
             QuantiVar.Quantifier quantifier = ordered.get(start).getQuantifier();
             int end = start + 1;
@@ -1096,19 +1216,21 @@ public final class CanonicalDistance {
                 while (end < ordered.size() && ordered.get(end).getQuantifier() == quantifier) {
                     end++;
                 }
-                ordered.subList(start, end).sort(CanonicalDistance::compareQuantifierTuple);
+                ordered.subList(start, end).sort((a, b) -> compareQuantifierTuple(a, b, order));
             }
             start = end;
         }
         return ordered;
     }
 
-    private static int compareQuantifierTuple(QuantiVar left, QuantiVar right) {
+    private static int compareQuantifierTuple(QuantiVar left, QuantiVar right, MultiplicityOrder order) {
         int comparison = normalizeType(typeKey(left)).compareTo(normalizeType(typeKey(right)));
         if (comparison != 0) {
             return comparison;
         }
-        comparison = left.getCardinality().compareTo(right.getCardinality());
+        comparison = order == MultiplicityOrder.LEXICAL || order == MultiplicityOrder.TEMPORAL_LEXICAL || order == MultiplicityOrder.GUARDED_CARRIERS
+                ? left.getCardinality().name().compareTo(right.getCardinality().name())
+                : left.getCardinality().compareTo(right.getCardinality());
         if (comparison != 0) {
             return comparison;
         }
@@ -1162,6 +1284,23 @@ public final class CanonicalDistance {
             }
         }
         appendReverse(reversed, edits);
+    }
+
+    /** The source declarations have already supplied the correspondence. Accept
+     * their positional edits only if gaps cannot give a cheaper path. */
+    static boolean originalDeclarationPathIsMinimum(List<QuantiVar> source, List<QuantiVar> target) {
+        if (source.size() != target.size()) return false;
+        int positional = 0;
+        for (int i = 0; i < source.size(); i++) {
+            positional += quantifierUpdateCost(source.get(i), target.get(i));
+        }
+        // Equal-length paths with any gaps pay for at least one insertion and one deletion.
+        return positional <= 2 || positional == originalDeclarationMinimum(source, target);
+    }
+
+    /** Minimum tuple edit cost before any exchange of the original source ordinals. */
+    public static int originalDeclarationMinimum(List<QuantiVar> left, List<QuantiVar> right) {
+        return quantificationDp(left, right)[left.size()][right.size()];
     }
 
     private static int[][] quantificationDp(List<QuantiVar> left, List<QuantiVar> right) {
@@ -1259,7 +1398,14 @@ public final class CanonicalDistance {
             List<NormalForm> right,
             EGraphMetadata leftMetadata,
             EGraphMetadata rightMetadata) {
-        if (FastPaidDeclarationAlignment.supportsPair(left,right)
+        var context = TEMPORAL_CONTEXT.get();
+        if (context != null && context.multiplicityOrder() == MultiplicityOrder.SOURCE_ORDERED)
+            return sourceOrderedMatrixAlignment(left.get(0), right.get(0), leftMetadata, rightMetadata);
+        if (context != null && context.multiplicityOrder() == MultiplicityOrder.SOURCE_GAPPED)
+            return gappedSourceMatrixAlignment(left.get(0), right.get(0), leftMetadata, rightMetadata);
+        boolean mixedPaid = context != null && (context.multiplicityOrder() == MultiplicityOrder.LEXICAL || context.multiplicityOrder() == MultiplicityOrder.GUARDED_CARRIERS)
+                && !left.get(0).getMatrixQuantiVars().isEmpty() && !right.get(0).getMatrixQuantiVars().isEmpty();
+        if (mixedPaid || FastPaidDeclarationAlignment.supportsPair(left,right)
                 || FastPaidDeclarationAlignment.supportsSupplementalPair(left,right))
             return paidDeclarationMatrixAlignment(left.get(0),right.get(0),leftMetadata,rightMetadata);
         // One source binder imported into several temporal phases must consume
@@ -1357,6 +1503,58 @@ public final class CanonicalDistance {
     private static boolean admittedOrder(Prepared endpoint, NormalForm form, int[] proposed) {
         var prefix = canonicalQuantifierOrder(form.getMatrixQuantiVars());
         return endpoint.metadata.groupedOrders(form, prefix).stream().anyMatch(order -> java.util.Arrays.equals(order, proposed));
+    }
+
+    /** Every surviving reference in this source-issued chain keeps its original owner. */
+    private static MatrixAlignment sourceOrderedMatrixAlignment(NormalForm left, NormalForm right,
+            EGraphMetadata leftMetadata, EGraphMetadata rightMetadata) {
+        var source = left.getMatrixQuantiVars();
+        var target = right.getMatrixQuantiVars();
+        var links = new LinkedHashMap<String, String>();
+        var paid = new LinkedHashMap<String, String>();
+        var moves = new ArrayList<is.fivefivefive.CanDis.metric.DeclarationReplay.Move>();
+        for (int i = 0; i < source.size(); i++) {
+            var a = source.get(i);
+            var b = target.get(i);
+            links.put(a.getName(), b.getName());
+            if (quantifierUpdateCost(a, b) != 0) paid.put(a.getName(), b.getName());
+            moves.add(new is.fivefivefive.CanDis.metric.DeclarationReplay.Move(i, i));
+        }
+        var targets = Set.copyOf(links.values());
+        int cost = matrixDistance(left, right, links, links.keySet(), targets, leftMetadata, rightMetadata);
+        var result = new MatrixAlignment(cost, links, links.keySet(), targets);
+        result.paidCorrespondence = Map.copyOf(paid);
+        result.declarationPath = List.copyOf(moves);
+        if (DECISIONS.get() != null) result.phases = List.of(DECISIONS.get().lastPhase);
+        return result;
+    }
+
+    // A gap consumes a declaration on just one side. Its live occurrences must pay
+    // the matrix tariff and cannot silently enter a residual alpha correspondence.
+    private static MatrixAlignment gappedSourceMatrixAlignment(NormalForm left, NormalForm right,
+            EGraphMetadata leftMetadata, EGraphMetadata rightMetadata) {
+        var a = left.getMatrixQuantiVars();
+        var b = right.getMatrixQuantiVars();
+        var lockedLeft = a.stream().map(QuantiVar::getName).collect(java.util.stream.Collectors.toSet());
+        var lockedRight = b.stream().map(QuantiVar::getName).collect(java.util.stream.Collectors.toSet());
+        var capture = DECISIONS.get();
+        int[][] dp = capture == null ? quantificationDp(a, b) : capture.declarations.get(0);
+        var best = new MatrixAlignment[1];
+        FastPaidDeclarationAlignment.enumerateSelected(a, b, dp, CanonicalDistance::quantifierUpdateCost, (paid, path) -> {
+            var links = new LinkedHashMap<String, String>();
+            for (var move : path) {
+                if (move.left() >= 0 && move.right() >= 0)
+                    links.put(a.get(move.left()).getName(), b.get(move.right()).getName());
+            }
+            int cost = matrixDistance(left, right, links, lockedLeft, lockedRight, leftMetadata, rightMetadata);
+            if (best[0] != null && best[0].distance <= cost) return;
+            var result = new MatrixAlignment(cost, links, lockedLeft, lockedRight);
+            result.paidCorrespondence = paid;
+            result.declarationPath = path;
+            if (capture != null) result.phases = List.of(capture.lastPhase);
+            best[0] = result;
+        }, true);
+        return Objects.requireNonNull(best[0], "Missing minimum declaration path");
     }
 
     private static MatrixAlignment paidDeclarationMatrixAlignment(NormalForm left,NormalForm right,

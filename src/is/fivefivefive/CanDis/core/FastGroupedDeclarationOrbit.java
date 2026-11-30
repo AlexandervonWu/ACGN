@@ -212,8 +212,9 @@ final class FastGroupedDeclarationOrbit {
         return result;
     }
     private static boolean samePayload(QuantiVar a,QuantiVar b) {
-        return a.getQuantifier()==b.getQuantifier()&&Objects.equals(a.getTypeName(),b.getTypeName())
-                &&a.getCardinality()==b.getCardinality()&&a.getDisjointnessClass()==b.getDisjointnessClass()
+        return a.getCardinality()==QuantiVar.Cardinality.ONE && b.getCardinality()==QuantiVar.Cardinality.ONE
+                &&a.getQuantifier()==b.getQuantifier()&&Objects.equals(a.getTypeName(),b.getTypeName())
+                &&a.getDisjointnessClass()==b.getDisjointnessClass()
                 &&(a.getDisjointnessClass()==0||a.getBindingPath().equals(b.getBindingPath()));
     }
     private static boolean sameBlock(List<QuantiVar> order,int i,int j) {

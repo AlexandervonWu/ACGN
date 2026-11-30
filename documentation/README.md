@@ -186,4 +186,6 @@ python3 scripts/render_v34_headlines.py
 bash scripts/proven-rules/test.sh
 ```
 
+The published v3.4 run uses the measured v42 JAR with Fast metric v38. Workspace Fast metric v45 and Certified repair metric v30 have a focused regression for binder edits and complete sampled rankings. [Binder multiplicity results and reproduction](../docs/distance-parity-20261107/BINDER_MULTIPLICITY.md)
+
 References: [Libraries and checksums](../lib/README.md) · [Serial regression assertions](../scripts/test_serial_v34.py) · [Memory attribution launcher](../scripts/run_canonical_memory_attribution.sh) · [Experiment diary](../docs/experiment-diary.md)

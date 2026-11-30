@@ -15,8 +15,17 @@ mapfile -t verifier_sources < <(find "$ROOT/certificate-verifier/src" -name '*.j
 javac --release 17 -encoding UTF-8 -d "$classes" "${verifier_sources[@]}"
 
 python3 -B "$ROOT/scripts/proven-rules/tests/default_pipeline.py" "$classes"
+python3 -B "$ROOT/scripts/binder-multiplicity/test_dependent_graph_edits.py" \
+  --classes "$classes" --output "$work/dependent-graph-oracle"
 python3 -B "$ROOT/scripts/test_natural_slotted_coverage.py" "$classes"
 python3 -B "$ROOT/scripts/test_natural_slotted_retention.py" "$classes"
+python3 -B "$ROOT/scripts/test_native_operation_scan.py" --engine workspace \
+  --classpath "$classes:$ROOT/lib/*" --output "$work/native-operation-cli"
+(
+  cd "$ROOT"
+  java -ea -Xmx1g -cp "$classes:$ROOT/lib/*" is.fivefivefive.CanDis.NativeOperationComparisonTest \
+    "$work/native-operation-comparison"
+)
 
 printf 'Running %s\n' is.fivefivefive.CanDis.RewriteRuleTraceability
 printf '%s\n' \
@@ -40,6 +49,12 @@ tests=(
   is.fivefivefive.CanDis.theory.CertificateVerificationScopeTest
   is.fivefivefive.CanDis.AstWrapperErasureTest
   is.fivefivefive.CanDis.DependencyCompatibilityTest
+  is.fivefivefive.CanDis.FlatPaidPresentationTest
+  is.fivefivefive.CanDis.FlatGroupedMultiplicityTest
+  is.fivefivefive.CanDis.TemporalMultiplicityPresentationTest
+  is.fivefivefive.CanDis.CrossPhaseDeclarationPresentationTest
+  is.fivefivefive.CanDis.GuardedDomainCarriersTest
+  is.fivefivefive.CanDis.DependentDeclarationScopeTest
   is.fivefivefive.ACGN.learn.RewarderConcurrencyTest
   is.fivefivefive.CanDis.Section3AssuranceTraceabilityTest
   is.fivefivefive.CanDis.assurance.ContractDecompositionTest

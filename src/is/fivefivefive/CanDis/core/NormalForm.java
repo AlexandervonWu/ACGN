@@ -123,6 +123,7 @@ public class NormalForm {
         private final long declarationOccurrence, variableOccurrence;
         private final int tupleSlot;
         private final ResolvedBindingOrigins.Slot parsedBinding;
+        private final Object quantifierOccurrence;
         private final StructuralKey domain;
         private final List<QuantiVar> dependencies;
         private final is.fivefivefive.ACGN.alloy.SigSymbol signature;
@@ -137,11 +138,12 @@ public class NormalForm {
         private final java.util.Set<String> sourceAliases;
         private final SourceDeclarationOccurrence sourceOrigin;
 
-        private DeclarationFrame(NormalForm owner, QuantiVar variable, QuantiVar sourceCandidate, EGraphNode declaration,
+        private DeclarationFrame(NormalForm owner, Object quantifierOccurrence, QuantiVar variable, QuantiVar sourceCandidate, EGraphNode declaration,
                 EGraphNode sourceVariable, int tupleSlot, StructuralKey domain, List<QuantiVar> dependencies,
                 is.fivefivefive.ACGN.alloy.SigSymbol signature,GuardEditDomain guardEditDomain,
                 DomainNormalization domainNormalization) {
             this.owner = owner;
+            this.quantifierOccurrence = quantifierOccurrence;
             this.variable = variable;
             this.declarationOccurrence = declaration.getSourceOccurrenceLineage();
             this.variableOccurrence = sourceVariable.getSourceOccurrenceLineage();
@@ -182,6 +184,11 @@ public class NormalForm {
         public int tupleSlot() { return tupleSlot; }
         public StructuralKey domain() { return domain; }
         public List<QuantiVar> dependencies() { return dependencies; }
+
+        boolean sharesParsedQuantifierWith(DeclarationFrame other) {
+            return quantifierOccurrence != null && quantifierOccurrence == other.quantifierOccurrence
+                    && parsedBinding != null && other.parsedBinding != null;
+        }
 
         private boolean matchesIssuedBinding(NormalForm original, QuantiVar current, int index) {
             return owner == original && variable == current && vectorIndex == index
@@ -707,6 +714,10 @@ public class NormalForm {
     }
 
     org.json.JSONObject retainedDeclarationDomainEvidence(DeclarationFrame frame) {
+        return retainedDeclarationDomainEvidence(frame, false);
+    }
+
+    org.json.JSONObject retainedDeclarationDomainEvidence(DeclarationFrame frame, boolean allowRelationalUnion) {
         if (!authenticDeclarationFrame(frame)) return null;
         var original = comparisonSource();
         Boolean required = original.issuedDomainLowerings.get(frame);
@@ -728,7 +739,7 @@ public class NormalForm {
         while (!pending.isEmpty()) {
             var occurrence = pending.removeFirst();
             var node = occurrence.node();
-            if (node.domainGuardOrigin == origin && matchesDeclarationGuard(node, frame, env)) {
+            if (node.domainGuardOrigin == origin && matchesDeclarationGuard(node, frame, env, allowRelationalUnion)) {
                 if (found != null) return null;
                 found = evidence.put("kind", "matrix-membership").put("path", occurrence.path())
                         .put("opcode", expected.name()).put("occurrence", node.getSourceOccurrenceLineage())
@@ -755,22 +766,27 @@ public class NormalForm {
 
     private boolean matchesDeclarationGuard(EGraphNode node, DeclarationFrame frame,
             Map<String, QuantiVar> env) {
+        return matchesDeclarationGuard(node, frame, env, false);
+    }
+
+    private boolean matchesDeclarationGuard(EGraphNode node, DeclarationFrame frame,
+            Map<String, QuantiVar> env, boolean allowRelationalUnion) {
         Opcode expected = frame.quantifier == Quantifier.ALL ? Opcode.NOT_IN : Opcode.IN;
         if (node.getOpcode() != expected || node.getChildren().size() != 2) return false;
         var read = node.getChildren().get(0);
         var dependencies = new ArrayList<QuantiVar>();
-        var expectedDomain = retainedDomainKey(frame.domain, frame.dependencies);
+        var expectedDomain = retainedDomainKey(frame.domain, frame.dependencies, allowRelationalUnion);
         if (expectedDomain == null || read.getOpcode() != Opcode.VARIABLE
                 || !frame.variable.getName().equals(read.getAlphaName())
                 || read.getExactAlloyType() == null
                 || frame.exactType == null
                 || !frame.exactType.sameOccurrenceEvidenceAs(read.getExactAlloyType())) return false;
         var actualDomain = retainedDomainKey(
-                declarationDomainKey(node.getChildren().get(1), env, dependencies), dependencies);
+                declarationDomainKey(node.getChildren().get(1), env, dependencies), dependencies, allowRelationalUnion);
         if (expectedDomain.equals(actualDomain)) return true;
         var normalized = frame.domainNormalization;
         if (normalized == null) return false;
-        var normalizedDomain = retainedDomainKey(normalized.key, normalized.dependencies);
+        var normalizedDomain = retainedDomainKey(normalized.key, normalized.dependencies, allowRelationalUnion);
         return normalizedDomain != null && normalizedDomain.equals(actualDomain);
     }
 
@@ -846,25 +862,28 @@ public class NormalForm {
         return new DomainContext(StructuralKey.of(node.getOpcode().name(), scalars, children),containsGuard);
     }
 
-    private StructuralKey retainedDomainKey(StructuralKey key, List<QuantiVar> dependencies) {
+    private StructuralKey retainedDomainKey(StructuralKey key, List<QuantiVar> dependencies, boolean allowRelationalUnion) {
         var coordinates = new HashMap<String, String>();
         for (int i = 0; i < dependencies.size(); i++) {
             int index = identityIndex(comparisonSource().matrixQuantiVars, dependencies.get(i));
             if (index < 0) return null;
             coordinates.put("dependency/" + i, "owner-slot/" + index);
         }
-        return retainedDomainKey(key, coordinates);
+        return retainedDomainKey(key, coordinates, allowRelationalUnion);
     }
 
-    private static StructuralKey retainedDomainKey(StructuralKey key, Map<String, String> coordinates) {
+    private static StructuralKey retainedDomainKey(StructuralKey key, Map<String, String> coordinates, boolean allowRelationalUnion) {
         var scalars = new ArrayList<>(key.scalars());
         if (key.tag().equals("VARIABLE") && !scalars.isEmpty() && coordinates.containsKey(scalars.get(0)))
             scalars.set(0, coordinates.get(scalars.get(0)));
         var children = new ArrayList<StructuralKey>();
-        for (var child : key.children()) children.add(retainedDomainKey(child, coordinates));
-        // Only INTERSECT is commuted here. Dependency identities are substituted
-        // before sorting, so different owners/slots cannot collapse by position.
-        if (key.tag().equals("INTERSECT")) Collections.sort(children);
+        for (var child : key.children()) children.add(retainedDomainKey(child, coordinates, allowRelationalUnion));
+        // Compare issued relational unions after binding each read to its real owner.
+        // IPLUS has a distinct opcode; integer addition is not idempotent.
+        boolean union = allowRelationalUnion && key.tag().equals("PLUS");
+        if (key.tag().equals("INTERSECT") || union) Collections.sort(children);
+        if (union && !children.isEmpty() && children.stream().allMatch(children.get(0)::equals))
+            return children.get(0);
         return StructuralKey.of(key.tag(), scalars, children);
     }
 
@@ -1093,10 +1112,10 @@ public class NormalForm {
                 GuardEditDomain.from(sourceDomain), declarationDomainNormalization(sourceDomain, env));
     }
 
-    private DeclarationFrame retainDeclarationFrame(QuantiVar variable, QuantiVar sourceCandidate, EGraphNode declaration,
+    private DeclarationFrame retainDeclarationFrame(Object quantifierOccurrence, QuantiVar variable, QuantiVar sourceCandidate, EGraphNode declaration,
             EGraphNode sourceVariable, int tupleSlot, SourceDeclarationDomain domain) {
         if(domain==null)return null;
-        var frame=new DeclarationFrame(this,variable,sourceCandidate,declaration,sourceVariable,tupleSlot,domain.key,domain.dependencies,domain.signature,domain.guardEditDomain,domain.normalization);
+        var frame=new DeclarationFrame(this,quantifierOccurrence,variable,sourceCandidate,declaration,sourceVariable,tupleSlot,domain.key,domain.dependencies,domain.signature,domain.guardEditDomain,domain.normalization);
         issuedDeclarationFrames.add(frame);
         issuedDeclarationOrigins.put(frame, frame.sourceOrigin);
         variable.retainDeclarationFrame(frame);return frame;
@@ -3903,12 +3922,14 @@ public class NormalForm {
             List<EGraphNode> bodyParts = new ArrayList<>();
             List<EGraphNode> children = node.getChildren();
             List<QuantiVar> projectionBindings = new ArrayList<>();
+            // A distinct visit issues one shared owner for all declarations of this quantifier.
+            Object quantifierOccurrence = new Object();
             boolean bodyNegated = (node.getOpcode() == Opcode.NO && !negated)
                     || (negated && !consumesMatrixNegation(node.getOpcode()));
             for (int i = 0; i < children.size(); i++) {
                 EGraphNode child = children.get(i);
                 if (isRelDecl(child.getOpcode())) {
-                    RelDeclResult relDecl = prenexRelDecl(node.getOpcode(), child, scopedEnv, nextVarId, false, negated, localConstraints,
+                    RelDeclResult relDecl = prenexRelDecl(quantifierOccurrence, node.getOpcode(), child, scopedEnv, nextVarId, false, negated, localConstraints,
                             bindingPath + "/decl[" + i + "]", slots);
                     if (relDecl.emptyDomainValue != null) {
                         throw new IllegalStateException(
@@ -3983,7 +4004,7 @@ public class NormalForm {
         for (int i : prenexChildOrder(node.getOpcode(), children)) {
             EGraphNode child = children.get(i);
             if (isRelDecl(child.getOpcode())) {
-                prenexRelDecl(Opcode.FORALL, child, env, nextVarId, true, false, constraints,
+                prenexRelDecl(null, Opcode.FORALL, child, env, nextVarId, true, false, constraints,
                         bindingPath + "/param[" + i + "]", slots);
                 continue;
             }
@@ -4594,7 +4615,7 @@ public class NormalForm {
                         + ":" + qv.getCardinality()
                         + ":" + normalizeType(varType)
                         + "@" + bindingPath);
-                var frame=retainDeclarationFrame(qv, qv, relDecl, candidate, i - 1, sourceDomain);
+                var frame=retainDeclarationFrame(null, qv, qv, relDecl, candidate, i - 1, sourceDomain);
                 checkUnusedBindingProjection(relDecl, candidate, i - 1, qv);
                 candidateCopy.setAlphaName(alphaName);
                 if(frame!=null)candidateCopy.currentDeclarationSlot=new CurrentDeclarationSlot(this,candidateCopy,frame);
@@ -4857,6 +4878,7 @@ public class NormalForm {
 
     @LeanVerifiedRewrite("R0-BIND-001")
     private RelDeclResult prenexRelDecl(
+            Object quantifierOccurrence,
             Opcode quantifierOpcode,
             EGraphNode relDecl,
             Map<String, QuantiVar> env,
@@ -4907,7 +4929,7 @@ public class NormalForm {
             qv.setDeBruijnKey(deBruijnBase + "#" + (i - 1) + ":" + qv.getCardinality()
                     + ":" + normalizeType(varType));
             QuantiVar representative = parameterDecl ? qv : slots.bind(qv);
-            var frame = retainDeclarationFrame(representative, qv, relDecl, candidate, i - 1, sourceDomain);
+            var frame = retainDeclarationFrame(quantifierOccurrence, representative, qv, relDecl, candidate, i - 1, sourceDomain);
             if (frame != null) issuedDomainLowerings.put(frame, guardedDomain);
             checkUnusedBindingProjection(relDecl, candidate, i - 1, representative);
             if (representative == qv) {

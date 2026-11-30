@@ -1,0 +1,365 @@
+# typed-fast-distance-v39-lexical-multiplicity-order
+# Each character corresponds to a target in sorted frozen pair order for this source.
+# D = different Fast/Certified tuples, M = checked ordered match, . = other equal tuples.
+# Third column lists verified temporal/declarations/matrix costs for M targets in the same order.
+# Final column lists named target=temporal/declarations/matrix witnesses on all D pairs and four dependent controls.
+crossBack_aLSf	MMMMMMMM	0/2/0 0/2/1 0/2/0 0/1/3 0/2/9 0/2/9 0/2/9 0/1/9	-
+crossBack_aLSr	MMMMMMMM	0/2/1 0/2/0 0/2/2 0/1/1 0/2/9 0/2/9 0/2/9 0/1/9	-
+crossBack_aLTf	MMMMMMMM	0/2/0 0/2/1 0/1/0 0/0/3 0/2/9 0/2/9 0/1/9 0/0/9	-
+crossBack_aLTr	MMMMMMMM	0/2/1 0/2/0 0/1/2 0/0/1 0/2/9 0/2/9 0/1/9 0/0/9	-
+crossBack_aOOf	MMMMMMMMMMDMMMMM	0/2/0 0/2/1 0/2/0 0/2/1 0/0/0 0/0/1 0/1/0 0/1/1 0/2/0 0/2/1 0/2/1 0/0/9 0/0/9 0/1/9 0/2/9	crossBack_aTTf=0/2/0
+crossBack_aOOr	MMMMMMMMMMMDMMMM	0/2/1 0/2/0 0/2/1 0/2/0 0/0/1 0/0/0 0/1/1 0/1/0 0/2/1 0/2/0 0/2/1 0/0/9 0/0/9 0/1/9 0/2/9	crossBack_aTTr=0/2/0
+crossBack_aOTf	MMMMMMMMMMMMMMMM	0/2/0 0/2/2 0/1/0 0/1/2 0/1/0 0/1/1 0/0/0 0/0/2 0/1/3 0/1/1 0/1/0 0/1/2 0/1/9 0/1/9 0/0/9 0/1/9	-
+crossBack_aOTr	MMMMMMMM	0/1/1 0/1/0 0/0/2 0/1/1 0/1/9 0/1/9 0/0/9 0/1/9	-
+crossBack_aTLf	MMMMMMMMMMMMMMMM	0/1/3 0/1/1 0/0/3 0/0/1 0/2/0 0/2/1 0/1/3 0/1/1 0/0/0 0/0/2 0/1/3 0/1/1 0/2/9 0/2/9 0/1/9 0/0/9	-
+crossBack_aTLr	MMMMMMMM	0/2/1 0/2/0 0/1/1 0/0/2 0/2/9 0/2/9 0/1/9 0/0/9	-
+crossBack_aTTf	DMMMMMMM	0/2/1 0/1/0 0/1/3 0/2/9 0/2/9 0/1/9 0/1/9	crossBack_aOOf=0/2/0
+crossBack_aTTr	MDMMMMMM	0/2/1 0/1/2 0/1/1 0/2/9 0/2/9 0/1/9 0/1/9	crossBack_aOOr=0/2/0
+crossBack_sLSf	MMMM	0/2/0 0/2/1 0/2/9 0/2/9	-
+crossBack_sLSr	MMMM	0/2/1 0/2/0 0/2/9 0/2/9	-
+crossBack_sLTf	MMMM	0/2/0 0/2/1 0/2/9 0/2/9	-
+crossBack_sLTr	MMMM	0/2/1 0/2/0 0/2/9 0/2/9	-
+crossBack_sOOf	MMMMMMMMMMDMMM	0/2/0 0/2/1 0/2/0 0/2/1 0/0/0 0/0/1 0/1/0 0/1/1 0/2/0 0/2/1 0/2/1 0/0/9 0/0/9	crossBack_sTTf=0/2/0
+crossBack_sOOr	MMMMMMMMMMMDMM	0/2/1 0/2/0 0/2/1 0/2/0 0/0/1 0/0/0 0/1/1 0/1/0 0/2/1 0/2/0 0/2/1 0/0/9 0/0/9	crossBack_sTTr=0/2/0
+crossBack_sOTf	MMMM	0/1/0 0/1/1 0/1/9 0/1/9	-
+crossBack_sOTr	MMMM	0/1/1 0/1/0 0/1/9 0/1/9	-
+crossBack_sTLf	MMMM	0/2/0 0/2/1 0/2/9 0/2/9	-
+crossBack_sTLr	MMMM	0/2/1 0/2/0 0/2/9 0/2/9	-
+crossBack_sTTf	DMMM	0/2/1 0/2/9 0/2/9	crossBack_sOOf=0/2/0
+crossBack_sTTr	MDMM	0/2/1 0/2/9 0/2/9	crossBack_sOOr=0/2/0
+cross_aLSf	MMMMMMMM	0/2/0 0/2/1 0/2/0 0/1/3 0/2/9 0/2/9 0/2/9 0/1/9	-
+cross_aLSr	MMMMMMMM	0/2/1 0/2/0 0/2/2 0/1/1 0/2/9 0/2/9 0/2/9 0/1/9	-
+cross_aLTf	MMMMMMMM	0/2/0 0/2/1 0/1/0 0/0/3 0/2/9 0/2/9 0/1/9 0/0/9	-
+cross_aLTr	MMMMMMMM	0/2/1 0/2/0 0/1/2 0/0/1 0/2/9 0/2/9 0/1/9 0/0/9	-
+cross_aOOf	MMMMMMMMMMMDMMMM	0/2/0 0/2/1 0/2/0 0/2/1 0/0/0 0/0/1 0/1/0 0/1/1 0/2/0 0/2/1 0/2/0 0/0/9 0/0/9 0/1/9 0/2/9	cross_aTTr=0/2/1
+cross_aOOr	MMMMMMMMMMDMMMMM	0/2/1 0/2/0 0/2/1 0/2/0 0/0/1 0/0/0 0/1/1 0/1/0 0/2/1 0/2/0 0/2/0 0/0/9 0/0/9 0/1/9 0/2/9	cross_aTTf=0/2/1
+cross_aOTf	MMMMMMMMMMMMMMMM	0/2/0 0/2/2 0/1/0 0/1/2 0/1/0 0/1/1 0/0/0 0/0/2 0/1/3 0/1/1 0/1/0 0/1/2 0/1/9 0/1/9 0/0/9 0/1/9	-
+cross_aOTr	MMMMMMMM	0/1/1 0/1/0 0/0/2 0/1/1 0/1/9 0/1/9 0/0/9 0/1/9	-
+cross_aTLf	MMMMMMMMMMMMMMMM	0/1/3 0/1/1 0/0/3 0/0/1 0/2/0 0/2/1 0/1/3 0/1/1 0/0/0 0/0/2 0/1/3 0/1/1 0/2/9 0/2/9 0/1/9 0/0/9	-
+cross_aTLr	MMMMMMMM	0/2/1 0/2/0 0/1/1 0/0/2 0/2/9 0/2/9 0/1/9 0/0/9	-
+cross_aTTf	MDMMMMMM	0/2/0 0/1/0 0/1/3 0/2/9 0/2/9 0/1/9 0/1/9	cross_aOOr=0/2/1
+cross_aTTr	DMMMMMMM	0/2/0 0/1/2 0/1/1 0/2/9 0/2/9 0/1/9 0/1/9	cross_aOOf=0/2/1
+cross_sLSf	MMMM	0/2/0 0/2/1 0/2/9 0/2/9	-
+cross_sLSr	MMMM	0/2/1 0/2/0 0/2/9 0/2/9	-
+cross_sLTf	MMMM	0/2/0 0/2/1 0/2/9 0/2/9	-
+cross_sLTr	MMMM	0/2/1 0/2/0 0/2/9 0/2/9	-
+cross_sOOf	MMMMMMMMMMMDMM	0/2/0 0/2/1 0/2/0 0/2/1 0/0/0 0/0/1 0/1/0 0/1/1 0/2/0 0/2/1 0/2/0 0/0/9 0/0/9	cross_sTTr=0/2/1
+cross_sOOr	MMMMMMMMMMDMMM	0/2/1 0/2/0 0/2/1 0/2/0 0/0/1 0/0/0 0/1/1 0/1/0 0/2/1 0/2/0 0/2/0 0/0/9 0/0/9	cross_sTTf=0/2/1
+cross_sOTf	MMMM	0/1/0 0/1/1 0/1/9 0/1/9	-
+cross_sOTr	MMMM	0/1/1 0/1/0 0/1/9 0/1/9	-
+cross_sTLf	MMMM	0/2/0 0/2/1 0/2/9 0/2/9	-
+cross_sTLr	MMMM	0/2/1 0/2/0 0/2/9 0/2/9	-
+cross_sTTf	MDMM	0/2/0 0/2/9 0/2/9	cross_sOOr=0/2/1
+cross_sTTr	DMMM	0/2/0 0/2/9 0/2/9	cross_sOOf=0/2/1
+dependentSet_aLSf	DD......	-	dependentSet_aOOf=0/2/0 dependentSet_aOOr=0/2/2
+dependentSet_aLSr	DD.D....	-	dependentSet_aOOf=0/2/2 dependentSet_aOOr=0/2/0 dependentSet_aTLf=0/2/2
+dependentSet_aLTf	DD......	-	dependentSet_aOOf=0/2/0 dependentSet_aOOr=0/2/2
+dependentSet_aLTr	DD......	-	dependentSet_aOOf=0/2/2 dependentSet_aOOr=0/2/0 dependentSet_aTLf=0/2/2
+dependentSet_aOOf	DDDDMMDD..MMMM..	0/0/0 0/0/2 0/2/0 0/2/2 0/0/9 0/0/9	dependentSet_aLSf=0/2/0 dependentSet_aLSr=0/2/2 dependentSet_aLTf=0/2/0 dependentSet_aLTr=0/2/2 dependentSet_aOTf=0/1/0 dependentSet_aOTr=0/1/2
+dependentSet_aOOr	DDDDMMDD..MMMM..	0/0/2 0/0/0 0/2/2 0/2/0 0/0/9 0/0/9	dependentSet_aLSf=0/2/2 dependentSet_aLSr=0/2/0 dependentSet_aLTf=0/2/2 dependentSet_aLTr=0/2/0 dependentSet_aOTf=0/1/2 dependentSet_aOTr=0/1/0
+dependentSet_aOTf	....DD...DDD....	-	dependentSet_aOOf=0/1/0 dependentSet_aOOr=0/1/2 dependentSet_aTLr=0/2/2 dependentSet_aTTf=0/1/0 dependentSet_aTTr=0/1/2
+dependentSet_aOTr	DD.D....	-	dependentSet_aOOf=0/1/2 dependentSet_aOOr=0/1/0 dependentSet_aTLf=0/2/2
+dependentSet_aTLf	.D.....D..D.....	-	dependentSet_aLSr=0/2/2 dependentSet_aLTr=0/2/2 dependentSet_aOTr=0/2/2 dependentSet_aTTf=0/1/0
+dependentSet_aTLr	..D.....	-	dependentSet_aOTf=0/2/2
+dependentSet_aTTf	MMDDMM..	0/2/0 0/2/2 0/2/9 0/2/9	dependentSet_aOTf=0/1/0 dependentSet_aTLf=0/1/0
+dependentSet_aTTr	MMD.MM..	0/2/2 0/2/0 0/2/9 0/2/9	dependentSet_aOTf=0/1/2
+dependentSet_sLSf	DD..	-	dependentSet_sOOf=0/2/0 dependentSet_sOOr=0/2/2
+dependentSet_sLSr	DD..	-	dependentSet_sOOf=0/2/2 dependentSet_sOOr=0/2/0
+dependentSet_sLTf	DD..	-	dependentSet_sOOf=0/2/0 dependentSet_sOOr=0/2/2
+dependentSet_sLTr	DD..	-	dependentSet_sOOf=0/2/2 dependentSet_sOOr=0/2/0
+dependentSet_sOOf	DDDDMMDD..MMMM	0/0/0 0/0/2 0/2/0 0/2/2 0/0/9 0/0/9	dependentSet_sLSf=0/2/0 dependentSet_sLSr=0/2/2 dependentSet_sLTf=0/2/0 dependentSet_sLTr=0/2/2 dependentSet_sOTf=0/1/0 dependentSet_sOTr=0/1/2
+dependentSet_sOOr	DDDDMMDD..MMMM	0/0/2 0/0/0 0/2/2 0/2/0 0/0/9 0/0/9	dependentSet_sLSf=0/2/2 dependentSet_sLSr=0/2/0 dependentSet_sLTf=0/2/2 dependentSet_sLTr=0/2/0 dependentSet_sOTf=0/1/2 dependentSet_sOTr=0/1/0
+dependentSet_sOTf	DD..	-	dependentSet_sOOf=0/1/0 dependentSet_sOOr=0/1/2
+dependentSet_sOTr	DD..	-	dependentSet_sOOf=0/1/2 dependentSet_sOOr=0/1/0
+dependentSet_sTLf	....	-	-
+dependentSet_sTLr	....	-	-
+dependentSet_sTTf	MMMM	0/2/0 0/2/2 0/2/9 0/2/9	-
+dependentSet_sTTr	MMMM	0/2/2 0/2/0 0/2/9 0/2/9	-
+dependent_aLSf	DD......	-	dependent_aOOf=0/2/0 dependent_aOOr=0/2/2
+dependent_aLSr	DD.D....	-	dependent_aOOf=0/2/2 dependent_aOOr=0/2/0 dependent_aTLf=0/2/2
+dependent_aLTf	DD......	-	dependent_aOOf=0/2/0 dependent_aOOr=0/2/2
+dependent_aLTr	DD......	-	dependent_aOOf=0/2/2 dependent_aOOr=0/2/0 dependent_aTLf=0/2/2
+dependent_aOOf	DDDDMMDD..MMMM..	0/0/0 0/0/2 0/2/0 0/2/2 0/0/11 0/0/11	dependent_aLSf=0/2/0 dependent_aLSr=0/2/2 dependent_aLTf=0/2/0 dependent_aLTr=0/2/2 dependent_aOTf=0/1/0 dependent_aOTr=0/1/2
+dependent_aOOr	DDDDMMDD..MMMM..	0/0/2 0/0/0 0/2/2 0/2/0 0/0/11 0/0/11	dependent_aLSf=0/2/2 dependent_aLSr=0/2/0 dependent_aLTf=0/2/2 dependent_aLTr=0/2/0 dependent_aOTf=0/1/2 dependent_aOTr=0/1/0
+dependent_aOTf	....DD...DDD....	-	dependent_aOOf=0/1/0 dependent_aOOr=0/1/2 dependent_aTLr=0/2/2 dependent_aTTf=0/1/0 dependent_aTTr=0/1/2
+dependent_aOTr	DD.D....	-	dependent_aOOf=0/1/2 dependent_aOOr=0/1/0 dependent_aTLf=0/2/2
+dependent_aTLf	.D.....D..D.....	-	dependent_aLSr=0/2/2 dependent_aLTr=0/2/2 dependent_aOTr=0/2/2 dependent_aTTf=0/1/0
+dependent_aTLr	..D.....	-	dependent_aOTf=0/2/2
+dependent_aTTf	MMDDMM..	0/2/0 0/2/2 0/2/11 0/2/11	dependent_aOTf=0/1/0 dependent_aTLf=0/1/0
+dependent_aTTr	MMD.MM..	0/2/2 0/2/0 0/2/11 0/2/11	dependent_aOTf=0/1/2
+dependent_sLSf	DD..	-	dependent_sOOf=0/2/0 dependent_sOOr=0/2/2
+dependent_sLSr	DD..	-	dependent_sOOf=0/2/2 dependent_sOOr=0/2/0
+dependent_sLTf	DD..	-	dependent_sOOf=0/2/0 dependent_sOOr=0/2/2
+dependent_sLTr	DD..	-	dependent_sOOf=0/2/2 dependent_sOOr=0/2/0
+dependent_sOOf	DDDDMMDD..MMMM	0/0/0 0/0/2 0/2/0 0/2/2 0/0/11 0/0/11	dependent_sLSf=0/2/0 dependent_sLSr=0/2/2 dependent_sLTf=0/2/0 dependent_sLTr=0/2/2 dependent_sOTf=0/1/0 dependent_sOTr=0/1/2
+dependent_sOOr	DDDDMMDD..MMMM	0/0/2 0/0/0 0/2/2 0/2/0 0/0/11 0/0/11	dependent_sLSf=0/2/2 dependent_sLSr=0/2/0 dependent_sLTf=0/2/2 dependent_sLTr=0/2/0 dependent_sOTf=0/1/2 dependent_sOTr=0/1/0
+dependent_sOTf	DD..	-	dependent_sOOf=0/1/0 dependent_sOOr=0/1/2
+dependent_sOTr	DD..	-	dependent_sOOf=0/1/2 dependent_sOOr=0/1/0
+dependent_sTLf	....	-	-
+dependent_sTLr	....	-	-
+dependent_sTTf	MMMM	0/2/0 0/2/2 0/2/11 0/2/11	-
+dependent_sTTr	MMMM	0/2/2 0/2/0 0/2/11 0/2/11	-
+domain_aLSf	MMMMMMMM	0/2/0 0/2/1 0/2/0 0/1/3 0/2/11 0/2/11 0/2/11 0/1/11	-
+domain_aLSr	MMMMMMMM	0/2/1 0/2/0 0/2/2 0/1/1 0/2/11 0/2/11 0/2/11 0/1/11	-
+domain_aLTf	MMMMMMMM	0/2/0 0/2/1 0/1/0 0/0/3 0/2/11 0/2/11 0/1/11 0/0/11	-
+domain_aLTr	MMMMMMMM	0/2/1 0/2/0 0/1/2 0/0/1 0/2/11 0/2/11 0/1/11 0/0/11	-
+domain_aOOf	MMMMMMMMMMMDMMMM	0/2/0 0/2/1 0/2/0 0/2/1 0/0/0 0/0/1 0/1/0 0/1/1 0/2/0 0/2/1 0/2/0 0/0/11 0/0/11 0/1/11 0/2/11	domain_aTTr=0/2/1
+domain_aOOr	MMMMMMMMMMDMMMMM	0/2/1 0/2/0 0/2/1 0/2/0 0/0/1 0/0/0 0/1/1 0/1/0 0/2/1 0/2/0 0/2/0 0/0/11 0/0/11 0/1/11 0/2/11	domain_aTTf=0/2/1
+domain_aOTf	MMMMMMMMMMMMMMMM	0/2/0 0/2/2 0/1/0 0/1/2 0/1/0 0/1/1 0/0/0 0/0/2 0/1/3 0/1/1 0/1/0 0/1/2 0/1/11 0/1/11 0/0/11 0/1/11	-
+domain_aOTr	MMMMMMMM	0/1/1 0/1/0 0/0/2 0/1/1 0/1/11 0/1/11 0/0/11 0/1/11	-
+domain_aTLf	MMMMMMMMMMMMMMMM	0/1/3 0/1/1 0/0/3 0/0/1 0/2/0 0/2/1 0/1/3 0/1/1 0/0/0 0/0/2 0/1/3 0/1/1 0/2/11 0/2/11 0/1/11 0/0/11	-
+domain_aTLr	MMMMMMMM	0/2/1 0/2/0 0/1/1 0/0/2 0/2/11 0/2/11 0/1/11 0/0/11	-
+domain_aTTf	MDMMMMMM	0/2/0 0/1/0 0/1/3 0/2/11 0/2/11 0/1/11 0/1/11	domain_aOOr=0/2/1
+domain_aTTr	DMMMMMMM	0/2/0 0/1/2 0/1/1 0/2/11 0/2/11 0/1/11 0/1/11	domain_aOOf=0/2/1
+domain_sLSf	MMMM	0/2/0 0/2/1 0/2/11 0/2/11	-
+domain_sLSr	MMMM	0/2/1 0/2/0 0/2/11 0/2/11	-
+domain_sLTf	MMMM	0/2/0 0/2/1 0/2/11 0/2/11	-
+domain_sLTr	MMMM	0/2/1 0/2/0 0/2/11 0/2/11	-
+domain_sOOf	MMMMMMMMMMMDMM	0/2/0 0/2/1 0/2/0 0/2/1 0/0/0 0/0/1 0/1/0 0/1/1 0/2/0 0/2/1 0/2/0 0/0/11 0/0/11	domain_sTTr=0/2/1
+domain_sOOr	MMMMMMMMMMDMMM	0/2/1 0/2/0 0/2/1 0/2/0 0/0/1 0/0/0 0/1/1 0/1/0 0/2/1 0/2/0 0/2/0 0/0/11 0/0/11	domain_sTTf=0/2/1
+domain_sOTf	MMMM	0/1/0 0/1/1 0/1/11 0/1/11	-
+domain_sOTr	MMMM	0/1/1 0/1/0 0/1/11 0/1/11	-
+domain_sTLf	MMMM	0/2/0 0/2/1 0/2/11 0/2/11	-
+domain_sTLr	MMMM	0/2/1 0/2/0 0/2/11 0/2/11	-
+domain_sTTf	MDMM	0/2/0 0/2/11 0/2/11	domain_sOOr=0/2/1
+domain_sTTr	DMMM	0/2/0 0/2/11 0/2/11	domain_sOOf=0/2/1
+oneblock_aLSf	MMMMMDDD	0/2/0 0/2/2 0/2/0 0/2/0 0/2/0	simple_aOOr=0/2/0 simple_aOTf=0/2/0 simple_aTLf=0/2/0
+oneblock_aLSr	MMMDDMDD	0/2/2 0/2/0 0/2/2 0/2/0	oneblock_aTLf=0/2/1 simple_aOOf=0/2/0 simple_aOTf=0/2/0 simple_aTLf=0/2/0
+oneblock_aLTf	MMMMMDDD	0/2/0 0/2/2 0/1/0 0/2/0 0/2/0	simple_aOOr=0/2/0 simple_aOTf=0/2/0 simple_aTLf=0/2/0
+oneblock_aLTr	MMMDDMDD	0/2/2 0/2/0 0/1/2 0/2/0	oneblock_aTLf=0/2/1 simple_aOOf=0/2/0 simple_aOTf=0/2/0 simple_aTLf=0/2/0
+oneblock_aOOf	MMMMMMMMMMMMMMDD	0/2/0 0/2/2 0/2/0 0/2/2 0/0/0 0/0/2 0/1/0 0/1/2 0/2/0 0/2/2 0/2/0 0/2/2 0/2/0 0/2/0	simple_aOTf=0/2/0 simple_aTLf=0/2/0
+oneblock_aOOr	MMMMMMMMMMMMMMDD	0/2/2 0/2/0 0/2/2 0/2/0 0/0/2 0/0/0 0/1/2 0/1/0 0/2/2 0/2/0 0/2/2 0/2/0 0/2/0 0/2/0	simple_aOTf=0/2/0 simple_aTLf=0/2/0
+oneblock_aOTf	MMMMMMMMMDMMMDDD	0/2/0 0/2/2 0/1/0 0/1/2 0/1/0 0/1/2 0/0/0 0/0/2 0/2/0 0/1/0 0/1/2 0/2/0	oneblock_aTLr=0/2/1 simple_aOOr=0/2/0 simple_aOTf=0/2/0 simple_aTLf=0/2/0
+oneblock_aOTr	MMMDDMDD	0/1/2 0/1/0 0/0/2 0/2/0	oneblock_aTLf=0/2/1 simple_aOOf=0/2/0 simple_aOTf=0/2/0 simple_aTLf=0/2/0
+oneblock_aTLf	MDMDMMMDMMMMMDDD	0/2/0 0/2/0 0/2/0 0/2/2 0/2/0 0/0/0 0/0/2 0/1/0 0/1/2 0/2/0	oneblock_aLSr=0/2/1 oneblock_aLTr=0/2/1 oneblock_aOTr=0/2/1 simple_aOOr=0/2/0 simple_aOTf=0/2/0 simple_aTLf=0/2/0
+oneblock_aTLr	MMDMDMDD	0/2/2 0/2/0 0/0/2 0/2/0	oneblock_aOTf=0/2/1 simple_aOOf=0/2/0 simple_aOTf=0/2/0 simple_aTLf=0/2/0
+oneblock_aTTf	MMMMMDDD	0/2/0 0/2/2 0/1/0 0/1/0 0/2/0	simple_aOOr=0/2/0 simple_aOTf=0/2/0 simple_aTLf=0/2/0
+oneblock_aTTr	MMMMDMDD	0/2/2 0/2/0 0/1/2 0/1/2 0/2/0	simple_aOOf=0/2/0 simple_aOTf=0/2/0 simple_aTLf=0/2/0
+oneblock_sLSf	MMMD	0/2/0 0/2/2 0/2/0	simple_sOOr=0/2/0
+oneblock_sLSr	MMDM	0/2/2 0/2/0 0/2/0	simple_sOOf=0/2/0
+oneblock_sLTf	MMMD	0/2/0 0/2/2 0/2/0	simple_sOOr=0/2/0
+oneblock_sLTr	MMDM	0/2/2 0/2/0 0/2/0	simple_sOOf=0/2/0
+oneblock_sOOf	MMMMMMMMMMMMMM	0/2/0 0/2/2 0/2/0 0/2/2 0/0/0 0/0/2 0/1/0 0/1/2 0/2/0 0/2/2 0/2/0 0/2/2 0/2/0 0/2/0	-
+oneblock_sOOr	MMMMMMMMMMMMMM	0/2/2 0/2/0 0/2/2 0/2/0 0/0/2 0/0/0 0/1/2 0/1/0 0/2/2 0/2/0 0/2/2 0/2/0 0/2/0 0/2/0	-
+oneblock_sOTf	MMMD	0/1/0 0/1/2 0/2/0	simple_sOOr=0/2/0
+oneblock_sOTr	MMDM	0/1/2 0/1/0 0/2/0	simple_sOOf=0/2/0
+oneblock_sTLf	MMMD	0/2/0 0/2/2 0/2/0	simple_sOOr=0/2/0
+oneblock_sTLr	MMDM	0/2/2 0/2/0 0/2/0	simple_sOOf=0/2/0
+oneblock_sTTf	MMMD	0/2/0 0/2/2 0/2/0	simple_sOOr=0/2/0
+oneblock_sTTr	MMDM	0/2/2 0/2/0 0/2/0	simple_sOOf=0/2/0
+retainedLocal_aLSf	D.......	-	retainedLocal_aOOf=0/2/0
+retainedLocal_aLSr	.D......	-	retainedLocal_aOOr=0/2/0
+retainedLocal_aLTf	D.......	-	retainedLocal_aOOf=0/2/0
+retainedLocal_aLTr	.D......	-	retainedLocal_aOOr=0/2/0
+retainedLocal_aOOf	D.D.MMD...MMMM..	0/0/0 0/0/2 0/2/0 0/2/2 0/0/22 0/0/22	retainedLocal_aLSf=0/2/0 retainedLocal_aLTf=0/2/0 retainedLocal_aOTf=0/1/0
+retainedLocal_aOOr	.D.DMM.D..MMMM..	0/0/2 0/0/0 0/2/2 0/2/0 0/0/22 0/0/22	retainedLocal_aLSr=0/2/0 retainedLocal_aLTr=0/2/0 retainedLocal_aOTr=0/1/0
+retainedLocal_aOTf	....D.....D.....	-	retainedLocal_aOOf=0/1/0 retainedLocal_aTTf=0/1/0
+retainedLocal_aOTr	.D......	-	retainedLocal_aOOr=0/1/0
+retainedLocal_aTLf	..........D.....	-	retainedLocal_aTTf=0/1/0
+retainedLocal_aTLr	........	-	-
+retainedLocal_aTTf	MMDDMM..	0/2/0 0/2/2 0/2/22 0/2/22	retainedLocal_aOTf=0/1/0 retainedLocal_aTLf=0/1/0
+retainedLocal_aTTr	MM..MM..	0/2/2 0/2/0 0/2/22 0/2/22	-
+retainedLocal_sLSf	D...	-	retainedLocal_sOOf=0/2/0
+retainedLocal_sLSr	.D..	-	retainedLocal_sOOr=0/2/0
+retainedLocal_sLTf	D...	-	retainedLocal_sOOf=0/2/0
+retainedLocal_sLTr	.D..	-	retainedLocal_sOOr=0/2/0
+retainedLocal_sOOf	D.D.MMD...MMMM	0/0/0 0/0/2 0/2/0 0/2/2 0/0/22 0/0/22	retainedLocal_sLSf=0/2/0 retainedLocal_sLTf=0/2/0 retainedLocal_sOTf=0/1/0
+retainedLocal_sOOr	.D.DMM.D..MMMM	0/0/2 0/0/0 0/2/2 0/2/0 0/0/22 0/0/22	retainedLocal_sLSr=0/2/0 retainedLocal_sLTr=0/2/0 retainedLocal_sOTr=0/1/0
+retainedLocal_sOTf	D...	-	retainedLocal_sOOf=0/1/0
+retainedLocal_sOTr	.D..	-	retainedLocal_sOOr=0/1/0
+retainedLocal_sTLf	....	-	-
+retainedLocal_sTLr	....	-	-
+retainedLocal_sTTf	MMMM	0/2/0 0/2/2 0/2/22 0/2/22	-
+retainedLocal_sTTr	MMMM	0/2/2 0/2/0 0/2/22 0/2/22	-
+rigidHead_aLSf	D.......	-	rigidHead_aOOf=0/2/0
+rigidHead_aLSr	.D......	-	rigidHead_aOOr=0/2/0
+rigidHead_aLTf	D.......	-	rigidHead_aOOf=0/2/0
+rigidHead_aLTr	.D......	-	rigidHead_aOOr=0/2/0
+rigidHead_aOOf	D.D.MMD..DMDMM..	0/0/0 0/0/1 0/2/0 0/1/11 0/1/11	rigidHead_aLSf=0/2/0 rigidHead_aLTf=0/2/0 rigidHead_aOTf=0/1/0 rigidHead_aTLr=0/2/1 rigidHead_aTTr=0/2/1
+rigidHead_aOOr	.D.DMM.DD.DMMM..	0/0/1 0/0/0 0/2/0 0/1/11 0/1/11	rigidHead_aLSr=0/2/0 rigidHead_aLTr=0/2/0 rigidHead_aOTr=0/1/0 rigidHead_aTLf=0/2/1 rigidHead_aTTf=0/2/1
+rigidHead_aOTf	....D.....DD....	-	rigidHead_aOOf=0/1/0 rigidHead_aTTf=0/1/0 rigidHead_aTTr=0/1/1
+rigidHead_aOTr	.D......	-	rigidHead_aOOr=0/1/0
+rigidHead_aTLf	.....D....DD....	-	rigidHead_aOOr=0/2/1 rigidHead_aTTf=0/1/0 rigidHead_aTTr=0/1/1
+rigidHead_aTLr	D.......	-	rigidHead_aOOf=0/2/1
+rigidHead_aTTf	MDDDMM..	0/2/0 0/3/11 0/3/11	rigidHead_aOOr=0/2/1 rigidHead_aOTf=0/1/0 rigidHead_aTLf=0/1/0
+rigidHead_aTTr	DMDDMM..	0/2/0 0/3/11 0/3/11	rigidHead_aOOf=0/2/1 rigidHead_aOTf=0/1/1 rigidHead_aTLf=0/1/1
+rigidHead_sLSf	D...	-	rigidHead_sOOf=0/2/0
+rigidHead_sLSr	.D..	-	rigidHead_sOOr=0/2/0
+rigidHead_sLTf	D...	-	rigidHead_sOOf=0/2/0
+rigidHead_sLTr	.D..	-	rigidHead_sOOr=0/2/0
+rigidHead_sOOf	D.D.MMD..DMDMM	0/0/0 0/0/1 0/2/0 0/1/11 0/1/11	rigidHead_sLSf=0/2/0 rigidHead_sLTf=0/2/0 rigidHead_sOTf=0/1/0 rigidHead_sTLr=0/2/1 rigidHead_sTTr=0/2/1
+rigidHead_sOOr	.D.DMM.DD.DMMM	0/0/1 0/0/0 0/2/0 0/1/11 0/1/11	rigidHead_sLSr=0/2/0 rigidHead_sLTr=0/2/0 rigidHead_sOTr=0/1/0 rigidHead_sTLf=0/2/1 rigidHead_sTTf=0/2/1
+rigidHead_sOTf	D...	-	rigidHead_sOOf=0/1/0
+rigidHead_sOTr	.D..	-	rigidHead_sOOr=0/1/0
+rigidHead_sTLf	.D..	-	rigidHead_sOOr=0/2/1
+rigidHead_sTLr	D...	-	rigidHead_sOOf=0/2/1
+rigidHead_sTTf	MDMM	0/2/0 0/3/11 0/3/11	rigidHead_sOOr=0/2/1
+rigidHead_sTTr	DMMM	0/2/0 0/3/11 0/3/11	rigidHead_sOOf=0/2/1
+rigidTail_aLSf	D.......	-	rigidTail_aOOf=0/2/0
+rigidTail_aLSr	.D......	-	rigidTail_aOOr=0/2/0
+rigidTail_aLTf	D.......	-	rigidTail_aOOf=0/2/0
+rigidTail_aLTr	.D......	-	rigidTail_aOOr=0/2/0
+rigidTail_aOOf	D.D.MMD..DMDMM..	0/0/0 0/0/1 0/2/0 0/1/11 0/1/11	rigidTail_aLSf=0/2/0 rigidTail_aLTf=0/2/0 rigidTail_aOTf=0/1/0 rigidTail_aTLr=0/2/1 rigidTail_aTTr=0/2/1
+rigidTail_aOOr	.D.DMM.DD.DMMM..	0/0/1 0/0/0 0/2/0 0/1/11 0/1/11	rigidTail_aLSr=0/2/0 rigidTail_aLTr=0/2/0 rigidTail_aOTr=0/1/0 rigidTail_aTLf=0/2/1 rigidTail_aTTf=0/2/1
+rigidTail_aOTf	....D.....DD....	-	rigidTail_aOOf=0/1/0 rigidTail_aTTf=0/1/0 rigidTail_aTTr=0/1/1
+rigidTail_aOTr	.D......	-	rigidTail_aOOr=0/1/0
+rigidTail_aTLf	.....D....DD....	-	rigidTail_aOOr=0/2/1 rigidTail_aTTf=0/1/0 rigidTail_aTTr=0/1/1
+rigidTail_aTLr	D.......	-	rigidTail_aOOf=0/2/1
+rigidTail_aTTf	MDDDMM..	0/2/0 0/3/11 0/3/11	rigidTail_aOOr=0/2/1 rigidTail_aOTf=0/1/0 rigidTail_aTLf=0/1/0
+rigidTail_aTTr	DMDDMM..	0/2/0 0/3/11 0/3/11	rigidTail_aOOf=0/2/1 rigidTail_aOTf=0/1/1 rigidTail_aTLf=0/1/1
+rigidTail_sLSf	D...	-	rigidTail_sOOf=0/2/0
+rigidTail_sLSr	.D..	-	rigidTail_sOOr=0/2/0
+rigidTail_sLTf	D...	-	rigidTail_sOOf=0/2/0
+rigidTail_sLTr	.D..	-	rigidTail_sOOr=0/2/0
+rigidTail_sOOf	D.D.MMD..DMDMM	0/0/0 0/0/1 0/2/0 0/1/11 0/1/11	rigidTail_sLSf=0/2/0 rigidTail_sLTf=0/2/0 rigidTail_sOTf=0/1/0 rigidTail_sTLr=0/2/1 rigidTail_sTTr=0/2/1
+rigidTail_sOOr	.D.DMM.DD.DMMM	0/0/1 0/0/0 0/2/0 0/1/11 0/1/11	rigidTail_sLSr=0/2/0 rigidTail_sLTr=0/2/0 rigidTail_sOTr=0/1/0 rigidTail_sTLf=0/2/1 rigidTail_sTTf=0/2/1
+rigidTail_sOTf	D...	-	rigidTail_sOOf=0/1/0
+rigidTail_sOTr	.D..	-	rigidTail_sOOr=0/1/0
+rigidTail_sTLf	.D..	-	rigidTail_sOOr=0/2/1
+rigidTail_sTLr	D...	-	rigidTail_sOOf=0/2/1
+rigidTail_sTTf	MDMM	0/2/0 0/3/11 0/3/11	rigidTail_sOOr=0/2/1
+rigidTail_sTTr	DMMM	0/2/0 0/3/11 0/3/11	rigidTail_sOOf=0/2/1
+sameBlockDisjoint_aLSf	DD......	-	sameBlockDisjoint_aOOf=0/3/0 sameBlockDisjoint_aOOr=0/3/1
+sameBlockDisjoint_aLSr	DD.D....	-	sameBlockDisjoint_aOOf=0/3/1 sameBlockDisjoint_aOOr=0/3/0 sameBlockDisjoint_aTLf=0/3/1
+sameBlockDisjoint_aLTf	DD......	-	sameBlockDisjoint_aOOf=0/3/0 sameBlockDisjoint_aOOr=0/3/1
+sameBlockDisjoint_aLTr	DD.D....	-	sameBlockDisjoint_aOOf=0/3/1 sameBlockDisjoint_aOOr=0/3/0 sameBlockDisjoint_aTLf=0/3/1
+sameBlockDisjoint_aOOf	DDDDMMDDDDMMMMD.	0/0/0 0/0/2 0/3/0 0/3/1 0/2/11 0/2/11	sameBlockDisjoint_aLSf=0/3/0 sameBlockDisjoint_aLSr=0/3/1 sameBlockDisjoint_aLTf=0/3/0 sameBlockDisjoint_aLTr=0/3/1 sameBlockDisjoint_aOTf=0/1/0 sameBlockDisjoint_aOTr=0/1/2 sameBlockDisjoint_aTLf=0/3/0 sameBlockDisjoint_aTLr=0/3/1 simple_aOTf=0/2/11
+sameBlockDisjoint_aOOr	DDDDMMDDDDMMMMD.	0/0/2 0/0/0 0/3/1 0/3/0 0/2/11 0/2/11	sameBlockDisjoint_aLSf=0/3/1 sameBlockDisjoint_aLSr=0/3/0 sameBlockDisjoint_aLTf=0/3/1 sameBlockDisjoint_aLTr=0/3/0 sameBlockDisjoint_aOTf=0/1/2 sameBlockDisjoint_aOTr=0/1/0 sameBlockDisjoint_aTLf=0/3/1 sameBlockDisjoint_aTLr=0/3/0 simple_aOTf=0/2/11
+sameBlockDisjoint_aOTf	....DD...DDD....	-	sameBlockDisjoint_aOOf=0/1/0 sameBlockDisjoint_aOOr=0/1/2 sameBlockDisjoint_aTLr=0/3/1 sameBlockDisjoint_aTTf=0/2/0 sameBlockDisjoint_aTTr=0/2/2
+sameBlockDisjoint_aOTr	DD.D....	-	sameBlockDisjoint_aOOf=0/1/2 sameBlockDisjoint_aOOr=0/1/0 sameBlockDisjoint_aTLf=0/3/1
+sameBlockDisjoint_aTLf	.D.DDD.D..DD....	-	sameBlockDisjoint_aLSr=0/3/1 sameBlockDisjoint_aLTr=0/3/1 sameBlockDisjoint_aOOf=0/3/0 sameBlockDisjoint_aOOr=0/3/1 sameBlockDisjoint_aOTr=0/3/1 sameBlockDisjoint_aTTf=0/1/0 sameBlockDisjoint_aTTr=0/1/2
+sameBlockDisjoint_aTLr	DDD.....	-	sameBlockDisjoint_aOOf=0/3/1 sameBlockDisjoint_aOOr=0/3/0 sameBlockDisjoint_aOTf=0/3/1
+sameBlockDisjoint_aTTf	MMDDMMDD	0/3/0 0/3/1 0/3/11 0/3/11	sameBlockDisjoint_aOTf=0/2/0 sameBlockDisjoint_aTLf=0/1/0 simple_aOTf=0/2/11 simple_aTLf=0/2/11
+sameBlockDisjoint_aTTr	MMDDMMDD	0/3/1 0/3/0 0/3/11 0/3/11	sameBlockDisjoint_aOTf=0/2/2 sameBlockDisjoint_aTLf=0/1/2 simple_aOTf=0/2/11 simple_aTLf=0/2/11
+sameBlockDisjoint_sLSf	DD..	-	sameBlockDisjoint_sOOf=0/3/0 sameBlockDisjoint_sOOr=0/3/1
+sameBlockDisjoint_sLSr	DD..	-	sameBlockDisjoint_sOOf=0/3/1 sameBlockDisjoint_sOOr=0/3/0
+sameBlockDisjoint_sLTf	DD..	-	sameBlockDisjoint_sOOf=0/3/0 sameBlockDisjoint_sOOr=0/3/1
+sameBlockDisjoint_sLTr	DD..	-	sameBlockDisjoint_sOOf=0/3/1 sameBlockDisjoint_sOOr=0/3/0
+sameBlockDisjoint_sOOf	DDDDMMDDDDMMMM	0/0/0 0/0/2 0/3/0 0/3/1 0/2/11 0/2/11	sameBlockDisjoint_sLSf=0/3/0 sameBlockDisjoint_sLSr=0/3/1 sameBlockDisjoint_sLTf=0/3/0 sameBlockDisjoint_sLTr=0/3/1 sameBlockDisjoint_sOTf=0/1/0 sameBlockDisjoint_sOTr=0/1/2 sameBlockDisjoint_sTLf=0/3/0 sameBlockDisjoint_sTLr=0/3/1
+sameBlockDisjoint_sOOr	DDDDMMDDDDMMMM	0/0/2 0/0/0 0/3/1 0/3/0 0/2/11 0/2/11	sameBlockDisjoint_sLSf=0/3/1 sameBlockDisjoint_sLSr=0/3/0 sameBlockDisjoint_sLTf=0/3/1 sameBlockDisjoint_sLTr=0/3/0 sameBlockDisjoint_sOTf=0/1/2 sameBlockDisjoint_sOTr=0/1/0 sameBlockDisjoint_sTLf=0/3/1 sameBlockDisjoint_sTLr=0/3/0
+sameBlockDisjoint_sOTf	DD..	-	sameBlockDisjoint_sOOf=0/1/0 sameBlockDisjoint_sOOr=0/1/2
+sameBlockDisjoint_sOTr	DD..	-	sameBlockDisjoint_sOOf=0/1/2 sameBlockDisjoint_sOOr=0/1/0
+sameBlockDisjoint_sTLf	DD..	-	sameBlockDisjoint_sOOf=0/3/0 sameBlockDisjoint_sOOr=0/3/1
+sameBlockDisjoint_sTLr	DD..	-	sameBlockDisjoint_sOOf=0/3/1 sameBlockDisjoint_sOOr=0/3/0
+sameBlockDisjoint_sTTf	MMMM	0/3/0 0/3/1 0/3/11 0/3/11	-
+sameBlockDisjoint_sTTr	MMMM	0/3/1 0/3/0 0/3/11 0/3/11	-
+separateBlocks_aLSf	MMMMMM.D	0/2/0 0/2/2 0/2/0 0/2/0 0/3/11 0/3/11	simple_aTLf=0/2/11
+separateBlocks_aLSr	MMMMMM.D	0/2/2 0/2/0 0/2/2 0/2/2 0/3/11 0/3/11	simple_aTLf=0/2/11
+separateBlocks_aLTf	MMMMMMDD	0/2/0 0/2/2 0/1/0 0/2/0 0/3/11 0/3/11	simple_aOTf=0/2/11 simple_aTLf=0/1/11
+separateBlocks_aLTr	MMMMMMDD	0/2/2 0/2/0 0/1/2 0/2/2 0/3/11 0/3/11	simple_aOTf=0/2/11 simple_aTLf=0/1/11
+separateBlocks_aOOf	MMMMMMMMMMMMMM..	0/2/0 0/2/2 0/2/0 0/2/2 0/0/0 0/0/2 0/1/0 0/1/2 0/2/0 0/2/2 0/2/0 0/2/2 0/1/11 0/1/11	-
+separateBlocks_aOOr	MMMMMMMMMMMMMM..	0/2/2 0/2/0 0/2/2 0/2/0 0/0/2 0/0/0 0/1/2 0/1/0 0/2/2 0/2/0 0/2/2 0/2/0 0/1/11 0/1/11	-
+separateBlocks_aOTf	MMMMMMMMMMMMMMDD	0/2/0 0/2/2 0/1/0 0/1/2 0/1/0 0/1/2 0/0/0 0/0/2 0/2/0 0/2/2 0/1/0 0/1/2 0/2/11 0/2/11	simple_aOTf=0/1/11 simple_aTLf=0/2/11
+separateBlocks_aOTr	MMMMMMDD	0/1/2 0/1/0 0/0/2 0/2/2 0/2/11 0/2/11	simple_aOTf=0/1/11 simple_aTLf=0/2/11
+separateBlocks_aTLf	MMMMMMMMMMMMMMDD	0/2/0 0/2/2 0/2/0 0/2/2 0/2/0 0/2/2 0/2/0 0/2/2 0/0/0 0/0/2 0/1/0 0/1/2 0/3/11 0/3/11	simple_aOTf=0/2/11 simple_aTLf=0/1/11
+separateBlocks_aTLr	MMMMMMDD	0/2/2 0/2/0 0/2/2 0/0/2 0/3/11 0/3/11	simple_aOTf=0/2/11 simple_aTLf=0/1/11
+separateBlocks_aTTf	MMMMMM..	0/2/0 0/2/2 0/1/0 0/1/0 0/3/11 0/3/11	-
+separateBlocks_aTTr	MMMMMM..	0/2/2 0/2/0 0/1/2 0/1/2 0/3/11 0/3/11	-
+separateBlocks_sLSf	MMMM	0/2/0 0/2/2 0/3/11 0/3/11	-
+separateBlocks_sLSr	MMMM	0/2/2 0/2/0 0/3/11 0/3/11	-
+separateBlocks_sLTf	MMMM	0/2/0 0/2/2 0/3/11 0/3/11	-
+separateBlocks_sLTr	MMMM	0/2/2 0/2/0 0/3/11 0/3/11	-
+separateBlocks_sOOf	MMMMMMMMMMMMMM	0/2/0 0/2/2 0/2/0 0/2/2 0/0/0 0/0/2 0/1/0 0/1/2 0/2/0 0/2/2 0/2/0 0/2/2 0/1/11 0/1/11	-
+separateBlocks_sOOr	MMMMMMMMMMMMMM	0/2/2 0/2/0 0/2/2 0/2/0 0/0/2 0/0/0 0/1/2 0/1/0 0/2/2 0/2/0 0/2/2 0/2/0 0/1/11 0/1/11	-
+separateBlocks_sOTf	MMMM	0/1/0 0/1/2 0/2/11 0/2/11	-
+separateBlocks_sOTr	MMMM	0/1/2 0/1/0 0/2/11 0/2/11	-
+separateBlocks_sTLf	MMMM	0/2/0 0/2/2 0/3/11 0/3/11	-
+separateBlocks_sTLr	MMMM	0/2/2 0/2/0 0/3/11 0/3/11	-
+separateBlocks_sTTf	MMMM	0/2/0 0/2/2 0/3/11 0/3/11	-
+separateBlocks_sTTr	MMMM	0/2/2 0/2/0 0/3/11 0/3/11	-
+simple_aLSf	MMMM	0/2/0 0/2/0 0/2/0 0/1/2	-
+simple_aLSr	MMMM	0/2/0 0/2/0 0/2/2 0/1/0	-
+simple_aLTf	MMMM	0/2/0 0/2/0 0/1/0 0/0/2	-
+simple_aLTr	MMMM	0/2/0 0/2/0 0/1/2 0/0/0	-
+simple_aOOf	MMMMMMMMMMMMMMMMMMMMMMMM....MM....MM....MM....MMMMMMMMMMMMMMMDMDMMMDMDMD....MM....MM....MM....MM....MM....MM....MM....MMMMMMMMMMMMMMMMMMMMMMMMMD....MM....MM....MM....MM....MM....MM	0/2/9 0/2/9 0/2/9 0/2/9 0/0/9 0/0/9 0/1/9 0/1/9 0/2/9 0/2/9 0/2/9 0/2/9 0/2/9 0/2/9 0/2/9 0/2/9 0/0/9 0/0/9 0/1/9 0/1/9 0/2/9 0/2/9 0/2/9 0/2/9 0/0/9 0/0/9 0/2/9 0/2/9 0/0/11 0/0/11 0/2/11 0/2/11 0/2/11 0/2/11 0/2/11 0/2/11 0/0/11 0/0/11 0/1/11 0/1/11 0/2/11 0/2/11 0/2/11 0/2/11 0/2/0 0/2/0 0/2/0 0/2/0 0/2/0 0/2/0 0/2/0 0/0/22 0/0/22 0/2/22 0/2/22 0/1/11 0/1/11 0/3/11 0/3/11 0/1/11 0/1/11 0/3/11 0/3/11 0/2/11 0/2/11 0/3/11 0/3/11 0/3/11 0/3/11 0/3/11 0/3/11 0/1/11 0/1/11 0/2/11 0/2/11 0/3/11 0/3/11 0/3/11 0/3/11 0/2/0 0/2/0 0/2/0 0/2/0 0/0/0 0/0/0 0/1/0 0/1/0 0/2/0 0/2/0 0/2/0 2/0/17 2/0/17 2/2/17 2/2/17 1/4/11 1/4/11 1/4/11 1/4/11 1/0/11 1/0/11 1/2/11 1/2/11	oneblock_aLSr=0/2/0 oneblock_aLTr=0/2/0 oneblock_aOTr=0/2/0 oneblock_aTLr=0/2/0 oneblock_aTTr=0/2/0 simple_aTTr=0/2/0
+simple_aOOr	MMMMMMMMMMMMMMMMMMMMMMMM....MM....MM....MM....MMMMMMMMMMMMMMDMDMMMDMDMDM....MM....MM....MM....MM....MM....MM....MM....MMMMMMMMMMMMMMMMMMMMMMMMDM....MM....MM....MM....MM....MM....MM	0/2/9 0/2/9 0/2/9 0/2/9 0/0/9 0/0/9 0/1/9 0/1/9 0/2/9 0/2/9 0/2/9 0/2/9 0/2/9 0/2/9 0/2/9 0/2/9 0/0/9 0/0/9 0/1/9 0/1/9 0/2/9 0/2/9 0/2/9 0/2/9 0/0/9 0/0/9 0/2/9 0/2/9 0/0/11 0/0/11 0/2/11 0/2/11 0/2/11 0/2/11 0/2/11 0/2/11 0/0/11 0/0/11 0/1/11 0/1/11 0/2/11 0/2/11 0/2/11 0/2/11 0/2/0 0/2/0 0/2/0 0/2/0 0/2/0 0/2/0 0/2/0 0/0/22 0/0/22 0/2/22 0/2/22 0/1/11 0/1/11 0/3/11 0/3/11 0/1/11 0/1/11 0/3/11 0/3/11 0/2/11 0/2/11 0/3/11 0/3/11 0/3/11 0/3/11 0/3/11 0/3/11 0/1/11 0/1/11 0/2/11 0/2/11 0/3/11 0/3/11 0/3/11 0/3/11 0/2/0 0/2/0 0/2/0 0/2/0 0/0/0 0/0/0 0/1/0 0/1/0 0/2/0 0/2/0 0/2/0 2/0/17 2/0/17 2/2/17 2/2/17 1/4/11 1/4/11 1/4/11 1/4/11 1/0/11 1/0/11 1/2/11 1/2/11	oneblock_aLSf=0/2/0 oneblock_aLTf=0/2/0 oneblock_aOTf=0/2/0 oneblock_aTLf=0/2/0 oneblock_aTTf=0/2/0 simple_aTTf=0/2/0
+simple_aOTf	MMMMMMMMMMMMMMMMMMMMMMMM........................MMMMMMMMMMMMDDDDDDDDDDDD........................................DD....DD..DD..DDDD..MMMMMMMMMMMM....................................	0/2/9 0/2/9 0/1/9 0/1/9 0/1/9 0/1/9 0/0/9 0/0/9 0/1/9 0/1/9 0/1/9 0/1/9 0/2/9 0/2/9 0/1/9 0/1/9 0/1/9 0/1/9 0/0/9 0/0/9 0/1/9 0/1/9 0/1/9 0/1/9 0/2/11 0/2/11 0/1/11 0/1/11 0/1/11 0/1/11 0/0/11 0/0/11 0/1/11 0/1/11 0/1/11 0/1/11 0/2/0 0/2/2 0/1/0 0/1/2 0/1/0 0/1/0 0/0/0 0/0/2 0/1/2 0/1/0 0/1/0 0/1/2	oneblock_aLSf=0/2/0 oneblock_aLSr=0/2/0 oneblock_aLTf=0/2/0 oneblock_aLTr=0/2/0 oneblock_aOOf=0/2/0 oneblock_aOOr=0/2/0 oneblock_aOTf=0/2/0 oneblock_aOTr=0/2/0 oneblock_aTLf=0/2/0 oneblock_aTLr=0/2/0 oneblock_aTTf=0/2/0 oneblock_aTTr=0/2/0 sameBlockDisjoint_aOOf=0/2/11 sameBlockDisjoint_aOOr=0/2/11 sameBlockDisjoint_aTTf=0/2/11 sameBlockDisjoint_aTTr=0/2/11 separateBlocks_aLTf=0/2/11 separateBlocks_aLTr=0/2/11 separateBlocks_aOTf=0/1/11 separateBlocks_aOTr=0/1/11 separateBlocks_aTLf=0/2/11 separateBlocks_aTLr=0/2/11
+simple_aOTr	MMMM	0/1/0 0/1/0 0/0/2 0/1/0	-
+simple_aTLf	MMMMMMMMMMMMMMMMMMMMMMMM........................MMMMMMMMMMMMDDDDDDDDDDDD..............................................DDDDDD..DDDD..MMMMMMMMMMMM....................................	0/1/9 0/1/9 0/0/9 0/0/9 0/2/9 0/2/9 0/1/9 0/1/9 0/0/9 0/0/9 0/1/9 0/1/9 0/1/9 0/1/9 0/0/9 0/0/9 0/2/9 0/2/9 0/1/9 0/1/9 0/0/9 0/0/9 0/1/9 0/1/9 0/1/11 0/1/11 0/0/11 0/0/11 0/2/11 0/2/11 0/1/11 0/1/11 0/0/11 0/0/11 0/1/11 0/1/11 0/1/2 0/1/0 0/0/2 0/0/0 0/2/0 0/2/0 0/1/2 0/1/0 0/0/0 0/0/2 0/1/2 0/1/0	oneblock_aLSf=0/2/0 oneblock_aLSr=0/2/0 oneblock_aLTf=0/2/0 oneblock_aLTr=0/2/0 oneblock_aOOf=0/2/0 oneblock_aOOr=0/2/0 oneblock_aOTf=0/2/0 oneblock_aOTr=0/2/0 oneblock_aTLf=0/2/0 oneblock_aTLr=0/2/0 oneblock_aTTf=0/2/0 oneblock_aTTr=0/2/0 sameBlockDisjoint_aTTf=0/2/11 sameBlockDisjoint_aTTr=0/2/11 separateBlocks_aLSf=0/2/11 separateBlocks_aLSr=0/2/11 separateBlocks_aLTf=0/1/11 separateBlocks_aLTr=0/1/11 separateBlocks_aOTf=0/2/11 separateBlocks_aOTr=0/2/11 separateBlocks_aTLf=0/1/11 separateBlocks_aTLr=0/1/11
+simple_aTLr	MMMM	0/2/0 0/2/0 0/1/0 0/0/2	-
+simple_aTTf	MDMM	0/2/0 0/1/0 0/1/2	simple_aOOr=0/2/0
+simple_aTTr	DMMM	0/2/0 0/1/2 0/1/0	simple_aOOf=0/2/0
+simple_sLSf	MM	0/2/0 0/2/0	-
+simple_sLSr	MM	0/2/0 0/2/0	-
+simple_sLTf	MM	0/2/0 0/2/0	-
+simple_sLTr	MM	0/2/0 0/2/0	-
+simple_sOOf	MMMMMMMMMMMMMMMMMMMMMMMM....MM....MM....MM....MMMMMMMMMMMMMMMDMDMMMDMDMD....MM....MM....MM....MM....MM....MM....MM....MMMMMMMMMMMMMMMMMMMMMMMMMD....MM....MM....MM....MM....MM....MM	0/2/9 0/2/9 0/2/9 0/2/9 0/0/9 0/0/9 0/1/9 0/1/9 0/2/9 0/2/9 0/2/9 0/2/9 0/2/9 0/2/9 0/2/9 0/2/9 0/0/9 0/0/9 0/1/9 0/1/9 0/2/9 0/2/9 0/2/9 0/2/9 0/0/9 0/0/9 0/2/9 0/2/9 0/0/11 0/0/11 0/2/11 0/2/11 0/2/11 0/2/11 0/2/11 0/2/11 0/0/11 0/0/11 0/1/11 0/1/11 0/2/11 0/2/11 0/2/11 0/2/11 0/2/0 0/2/0 0/2/0 0/2/0 0/2/0 0/2/0 0/2/0 0/0/22 0/0/22 0/2/22 0/2/22 0/1/11 0/1/11 0/3/11 0/3/11 0/1/11 0/1/11 0/3/11 0/3/11 0/2/11 0/2/11 0/3/11 0/3/11 0/3/11 0/3/11 0/3/11 0/3/11 0/1/11 0/1/11 0/2/11 0/2/11 0/3/11 0/3/11 0/3/11 0/3/11 0/2/0 0/2/0 0/2/0 0/2/0 0/0/0 0/0/0 0/1/0 0/1/0 0/2/0 0/2/0 0/2/0 2/0/17 2/0/17 2/2/17 2/2/17 1/4/11 1/4/11 1/4/11 1/4/11 1/0/11 1/0/11 1/2/11 1/2/11	oneblock_sLSr=0/2/0 oneblock_sLTr=0/2/0 oneblock_sOTr=0/2/0 oneblock_sTLr=0/2/0 oneblock_sTTr=0/2/0 simple_sTTr=0/2/0
+simple_sOOr	MMMMMMMMMMMMMMMMMMMMMMMM....MM....MM....MM....MMMMMMMMMMMMMMDMDMMMDMDMDM....MM....MM....MM....MM....MM....MM....MM....MMMMMMMMMMMMMMMMMMMMMMMMDM....MM....MM....MM....MM....MM....MM	0/2/9 0/2/9 0/2/9 0/2/9 0/0/9 0/0/9 0/1/9 0/1/9 0/2/9 0/2/9 0/2/9 0/2/9 0/2/9 0/2/9 0/2/9 0/2/9 0/0/9 0/0/9 0/1/9 0/1/9 0/2/9 0/2/9 0/2/9 0/2/9 0/0/9 0/0/9 0/2/9 0/2/9 0/0/11 0/0/11 0/2/11 0/2/11 0/2/11 0/2/11 0/2/11 0/2/11 0/0/11 0/0/11 0/1/11 0/1/11 0/2/11 0/2/11 0/2/11 0/2/11 0/2/0 0/2/0 0/2/0 0/2/0 0/2/0 0/2/0 0/2/0 0/0/22 0/0/22 0/2/22 0/2/22 0/1/11 0/1/11 0/3/11 0/3/11 0/1/11 0/1/11 0/3/11 0/3/11 0/2/11 0/2/11 0/3/11 0/3/11 0/3/11 0/3/11 0/3/11 0/3/11 0/1/11 0/1/11 0/2/11 0/2/11 0/3/11 0/3/11 0/3/11 0/3/11 0/2/0 0/2/0 0/2/0 0/2/0 0/0/0 0/0/0 0/1/0 0/1/0 0/2/0 0/2/0 0/2/0 2/0/17 2/0/17 2/2/17 2/2/17 1/4/11 1/4/11 1/4/11 1/4/11 1/0/11 1/0/11 1/2/11 1/2/11	oneblock_sLSf=0/2/0 oneblock_sLTf=0/2/0 oneblock_sOTf=0/2/0 oneblock_sTLf=0/2/0 oneblock_sTTf=0/2/0 simple_sTTf=0/2/0
+simple_sOTf	MM	0/1/0 0/1/0	-
+simple_sOTr	MM	0/1/0 0/1/0	-
+simple_sTLf	MM	0/2/0 0/2/0	-
+simple_sTLr	MM	0/2/0 0/2/0	-
+simple_sTTf	MD	0/2/0	simple_sOOr=0/2/0
+simple_sTTr	DM	0/2/0	simple_sOOf=0/2/0
+temporalBranches_aLSf	....D...	-	temporalBranches_aOOf=0/2/0
+temporalBranches_aLSr	.....D..	-	temporalBranches_aOOr=0/2/0
+temporalBranches_aLTf	....D...	-	temporalBranches_aOOf=0/2/0
+temporalBranches_aLTr	.....D..	-	temporalBranches_aOOr=0/2/0
+temporalBranches_aOOf	MM..D.D.MMD.D.MM	2/0/17 2/0/17 0/0/0 0/0/2 0/2/0 0/2/2	temporalBranches_aLSf=0/2/0 temporalBranches_aLTf=0/2/0 temporalBranches_aOTf=0/1/0 temporalBranches_aTLf=0/2/0
+temporalBranches_aOOr	MM...D.DMM.D.DMM	2/0/17 2/0/17 0/0/2 0/0/0 0/2/2 0/2/0	temporalBranches_aLSr=0/2/0 temporalBranches_aLTr=0/2/0 temporalBranches_aOTr=0/1/0 temporalBranches_aTLr=0/2/0
+temporalBranches_aOTf	........D.....D.	-	temporalBranches_aOOf=0/1/0 temporalBranches_aTTf=0/1/0
+temporalBranches_aOTr	.....D..	-	temporalBranches_aOOr=0/1/0
+temporalBranches_aTLf	........D.....D.	-	temporalBranches_aOOf=0/2/0 temporalBranches_aTTf=0/1/0
+temporalBranches_aTLr	.....D..	-	temporalBranches_aOOr=0/2/0
+temporalBranches_aTTf	MM..MMDD	2/2/17 2/2/17 0/2/0 0/2/2	temporalBranches_aOTf=0/1/0 temporalBranches_aTLf=0/1/0
+temporalBranches_aTTr	MM..MM..	2/2/17 2/2/17 0/2/2 0/2/0	-
+temporalBranches_sLSf	..D.	-	temporalBranches_sOOf=0/2/0
+temporalBranches_sLSr	...D	-	temporalBranches_sOOr=0/2/0
+temporalBranches_sLTf	..D.	-	temporalBranches_sOOf=0/2/0
+temporalBranches_sLTr	...D	-	temporalBranches_sOOr=0/2/0
+temporalBranches_sOOf	MMD.D.MMD.D.MM	2/0/17 2/0/17 0/0/0 0/0/2 0/2/0 0/2/2	temporalBranches_sLSf=0/2/0 temporalBranches_sLTf=0/2/0 temporalBranches_sOTf=0/1/0 temporalBranches_sTLf=0/2/0
+temporalBranches_sOOr	MM.D.DMM.D.DMM	2/0/17 2/0/17 0/0/2 0/0/0 0/2/2 0/2/0	temporalBranches_sLSr=0/2/0 temporalBranches_sLTr=0/2/0 temporalBranches_sOTr=0/1/0 temporalBranches_sTLr=0/2/0
+temporalBranches_sOTf	..D.	-	temporalBranches_sOOf=0/1/0
+temporalBranches_sOTr	...D	-	temporalBranches_sOOr=0/1/0
+temporalBranches_sTLf	..D.	-	temporalBranches_sOOf=0/2/0
+temporalBranches_sTLr	...D	-	temporalBranches_sOOr=0/2/0
+temporalBranches_sTTf	MMMM	2/2/17 2/2/17 0/2/0 0/2/2	-
+temporalBranches_sTTr	MMMM	2/2/17 2/2/17 0/2/2 0/2/0	-
+temporalOuter_aLSf	....DD..	-	temporalOuter_aOOf=0/2/0 temporalOuter_aOOr=0/2/0
+temporalOuter_aLSr	....DD..	-	temporalOuter_aOOf=0/2/0 temporalOuter_aOOr=0/2/0
+temporalOuter_aLTf	....DD..	-	temporalOuter_aOOf=0/2/0 temporalOuter_aOOr=0/2/0
+temporalOuter_aLTr	....DD..	-	temporalOuter_aOOf=0/2/0 temporalOuter_aOOr=0/2/0
+temporalOuter_aOOf	MM..DDDDMMDDDDMM	1/4/11 1/4/11 0/0/0 0/0/0 0/2/0 0/2/2	temporalOuter_aLSf=0/2/0 temporalOuter_aLSr=0/2/0 temporalOuter_aLTf=0/2/0 temporalOuter_aLTr=0/2/0 temporalOuter_aOTf=0/1/0 temporalOuter_aOTr=0/1/0 temporalOuter_aTLf=0/2/0 temporalOuter_aTLr=0/2/0
+temporalOuter_aOOr	MM..DDDDMMDDDDMM	1/4/11 1/4/11 0/0/0 0/0/0 0/2/2 0/2/0	temporalOuter_aLSf=0/2/0 temporalOuter_aLSr=0/2/0 temporalOuter_aLTf=0/2/0 temporalOuter_aLTr=0/2/0 temporalOuter_aOTf=0/1/0 temporalOuter_aOTr=0/1/0 temporalOuter_aTLf=0/2/0 temporalOuter_aTLr=0/2/0
+temporalOuter_aOTf	........DD....DD	-	temporalOuter_aOOf=0/1/0 temporalOuter_aOOr=0/1/0 temporalOuter_aTTf=0/1/0 temporalOuter_aTTr=0/1/0
+temporalOuter_aOTr	....DD..	-	temporalOuter_aOOf=0/1/0 temporalOuter_aOOr=0/1/0
+temporalOuter_aTLf	........DD....DD	-	temporalOuter_aOOf=0/2/0 temporalOuter_aOOr=0/2/0 temporalOuter_aTTf=0/1/0 temporalOuter_aTTr=0/1/0
+temporalOuter_aTLr	....DD..	-	temporalOuter_aOOf=0/2/0 temporalOuter_aOOr=0/2/0
+temporalOuter_aTTf	MM..MMDD	1/4/11 1/4/11 0/2/0 0/2/2	temporalOuter_aOTf=0/1/0 temporalOuter_aTLf=0/1/0
+temporalOuter_aTTr	MM..MMDD	1/4/11 1/4/11 0/2/2 0/2/0	temporalOuter_aOTf=0/1/0 temporalOuter_aTLf=0/1/0
+temporalOuter_sLSf	..DD	-	temporalOuter_sOOf=0/2/0 temporalOuter_sOOr=0/2/0
+temporalOuter_sLSr	..DD	-	temporalOuter_sOOf=0/2/0 temporalOuter_sOOr=0/2/0
+temporalOuter_sLTf	..DD	-	temporalOuter_sOOf=0/2/0 temporalOuter_sOOr=0/2/0
+temporalOuter_sLTr	..DD	-	temporalOuter_sOOf=0/2/0 temporalOuter_sOOr=0/2/0
+temporalOuter_sOOf	MMDDDDMMDDDDMM	1/4/11 1/4/11 0/0/0 0/0/0 0/2/0 0/2/2	temporalOuter_sLSf=0/2/0 temporalOuter_sLSr=0/2/0 temporalOuter_sLTf=0/2/0 temporalOuter_sLTr=0/2/0 temporalOuter_sOTf=0/1/0 temporalOuter_sOTr=0/1/0 temporalOuter_sTLf=0/2/0 temporalOuter_sTLr=0/2/0
+temporalOuter_sOOr	MMDDDDMMDDDDMM	1/4/11 1/4/11 0/0/0 0/0/0 0/2/2 0/2/0	temporalOuter_sLSf=0/2/0 temporalOuter_sLSr=0/2/0 temporalOuter_sLTf=0/2/0 temporalOuter_sLTr=0/2/0 temporalOuter_sOTf=0/1/0 temporalOuter_sOTr=0/1/0 temporalOuter_sTLf=0/2/0 temporalOuter_sTLr=0/2/0
+temporalOuter_sOTf	..DD	-	temporalOuter_sOOf=0/1/0 temporalOuter_sOOr=0/1/0
+temporalOuter_sOTr	..DD	-	temporalOuter_sOOf=0/1/0 temporalOuter_sOOr=0/1/0
+temporalOuter_sTLf	..DD	-	temporalOuter_sOOf=0/2/0 temporalOuter_sOOr=0/2/0
+temporalOuter_sTLr	..DD	-	temporalOuter_sOOf=0/2/0 temporalOuter_sOOr=0/2/0
+temporalOuter_sTTf	MMMM	1/4/11 1/4/11 0/2/0 0/2/2	-
+temporalOuter_sTTr	MMMM	1/4/11 1/4/11 0/2/2 0/2/0	-
+temporal_aLSf	....DD..	-	temporal_aOOf=0/2/0 temporal_aOOr=0/2/0
+temporal_aLSr	....DD..	-	temporal_aOOf=0/2/0 temporal_aOOr=0/2/0
+temporal_aLTf	....DD..	-	temporal_aOOf=0/2/0 temporal_aOOr=0/2/0
+temporal_aLTr	....DD..	-	temporal_aOOf=0/2/0 temporal_aOOr=0/2/0
+temporal_aOOf	MM..DDDDMMDDDDMM	1/0/11 1/0/11 0/0/0 0/0/0 0/2/0 0/2/2	temporal_aLSf=0/2/0 temporal_aLSr=0/2/0 temporal_aLTf=0/2/0 temporal_aLTr=0/2/0 temporal_aOTf=0/1/0 temporal_aOTr=0/1/0 temporal_aTLf=0/2/0 temporal_aTLr=0/2/0
+temporal_aOOr	MM..DDDDMMDDDDMM	1/0/11 1/0/11 0/0/0 0/0/0 0/2/2 0/2/0	temporal_aLSf=0/2/0 temporal_aLSr=0/2/0 temporal_aLTf=0/2/0 temporal_aLTr=0/2/0 temporal_aOTf=0/1/0 temporal_aOTr=0/1/0 temporal_aTLf=0/2/0 temporal_aTLr=0/2/0
+temporal_aOTf	........DD....DD	-	temporal_aOOf=0/1/0 temporal_aOOr=0/1/0 temporal_aTTf=0/1/0 temporal_aTTr=0/1/0
+temporal_aOTr	....DD..	-	temporal_aOOf=0/1/0 temporal_aOOr=0/1/0
+temporal_aTLf	........DD....DD	-	temporal_aOOf=0/2/0 temporal_aOOr=0/2/0 temporal_aTTf=0/1/0 temporal_aTTr=0/1/0
+temporal_aTLr	....DD..	-	temporal_aOOf=0/2/0 temporal_aOOr=0/2/0
+temporal_aTTf	MM..MMDD	1/2/11 1/2/11 0/2/0 0/2/2	temporal_aOTf=0/1/0 temporal_aTLf=0/1/0
+temporal_aTTr	MM..MMDD	1/2/11 1/2/11 0/2/2 0/2/0	temporal_aOTf=0/1/0 temporal_aTLf=0/1/0
+temporal_sLSf	..DD	-	temporal_sOOf=0/2/0 temporal_sOOr=0/2/0
+temporal_sLSr	..DD	-	temporal_sOOf=0/2/0 temporal_sOOr=0/2/0
+temporal_sLTf	..DD	-	temporal_sOOf=0/2/0 temporal_sOOr=0/2/0
+temporal_sLTr	..DD	-	temporal_sOOf=0/2/0 temporal_sOOr=0/2/0
+temporal_sOOf	MMDDDDMMDDDDMM	1/0/11 1/0/11 0/0/0 0/0/0 0/2/0 0/2/2	temporal_sLSf=0/2/0 temporal_sLSr=0/2/0 temporal_sLTf=0/2/0 temporal_sLTr=0/2/0 temporal_sOTf=0/1/0 temporal_sOTr=0/1/0 temporal_sTLf=0/2/0 temporal_sTLr=0/2/0
+temporal_sOOr	MMDDDDMMDDDDMM	1/0/11 1/0/11 0/0/0 0/0/0 0/2/2 0/2/0	temporal_sLSf=0/2/0 temporal_sLSr=0/2/0 temporal_sLTf=0/2/0 temporal_sLTr=0/2/0 temporal_sOTf=0/1/0 temporal_sOTr=0/1/0 temporal_sTLf=0/2/0 temporal_sTLr=0/2/0
+temporal_sOTf	..DD	-	temporal_sOOf=0/1/0 temporal_sOOr=0/1/0
+temporal_sOTr	..DD	-	temporal_sOOf=0/1/0 temporal_sOOr=0/1/0
+temporal_sTLf	..DD	-	temporal_sOOf=0/2/0 temporal_sOOr=0/2/0
+temporal_sTLr	..DD	-	temporal_sOOf=0/2/0 temporal_sOOr=0/2/0
+temporal_sTTf	MMMM	1/2/11 1/2/11 0/2/0 0/2/2	-
+temporal_sTTr	MMMM	1/2/11 1/2/11 0/2/2 0/2/0	-
