@@ -18,7 +18,7 @@ From the repository root on Linux, with Bash, JDK 17, Git, `curl`, Python 3, `fl
 ./scripts/run_experiments_serial.sh
 ```
 
-On first use, the launcher prepares and verifies the pinned **v3.4** runtime (measured commit `9fadcfbc`, experiment JAR SHA-256 `3a6d8a1c...46ddec`) under `${XDG_CACHE_HOME:-$HOME/.cache}/acgn`. It then runs the four core stages in strict sequence:
+CanDis **v3.4** uses canonical pipeline **v42** (`canonical-alloy-pipeline-v42-guarded-image-membership`). The default launcher verifies and caches the measured JAR from `9fadcfbc` (SHA-256 `3a6d8a1c...46ddec`) under `${XDG_CACHE_HOME:-$HOME/.cache}/acgn`. It prints the loaded engine version at startup and records it in the run summary. It then runs the four core stages:
 
 1. Student–oracle paired comparison (`CanonicalBatchTest` with diagnostic native-operation replay)
 2. Full-reference repair ranking (`Alloy4FunAugmenter`)
@@ -33,7 +33,7 @@ For a quick bounded run:
 LIMIT=100 CAPABILITY_TARGET=2 ./scripts/run_experiments_serial.sh
 ```
 
-To test local source edits against the eight preserved dependency JARs in `lib/`, switch to the workspace build:
+To build v42 from this checkout and test local source edits against the eight preserved dependency JARs in `lib/`, select the workspace build:
 
 ```bash
 ACGN_PIPELINE=workspace ./scripts/run_experiments_serial.sh
@@ -69,7 +69,7 @@ The published five-stage study also measured slot typing on the natural corpus a
 ## Verification and reproducibility
 
 - **Headline-to-ledger consistency:** `python3 scripts/render_v34_headlines.py` checks that `docs/experimental-results/v3.4/headlines.json` matches its published SHA-256 and that the measured-results section above is synchronized.
-- **Pinned serial regression:** `python3 -B scripts/test_serial_v34.py "$(mktemp -d)/run"` exercises a known ranking pair through the pinned v3.4 serial pipeline, including both seven-arm studies.
+- **Serial regression.** `python3 -B scripts/test_serial_v34.py "$(mktemp -d)/run"` checks a known ranking pair and both seven-arm studies with the measured v3.4 JAR and a fresh v42 workspace build.
 - **Command-scoped rules:** `bash scripts/proven-rules.sh list` lists the fixed-command rule families and `bash scripts/proven-rules/test.sh` runs source controls and Lean verification checks.
 - **Paper build:** `sh paper/build.sh` compiles `main_compressed.pdf`, `supplement.pdf`, and `full_draft.pdf` with Tectonic or TeX Live (`latexmk`).
 

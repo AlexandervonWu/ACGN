@@ -7,10 +7,10 @@ manuscript is pinned to **CanDis v3.4**.
 
 | Artifact | Identifier / Digest |
 | --- | --- |
-| **Measured source revision** | `9fadcfbc974813d947cd1a4991b407d6d638116e` (clean checkout) |
+| **Measured source revision** | `9fadcfbc974813d947cd1a4991b407d6d638116e` (clean checkout, canonical pipeline v42) |
 | **Experiment JAR (`acgn-experiments.jar`)** | SHA-256 `3a6d8a1c2bcb385d859acdc8dcc3ef293ddcb437032b823480561f4a5146ddec` (5,069,617 bytes) |
 | **Published v3.4 evidence archive** | Commit `9551f35d0f011ef1ac2c6382eaf32574d1322ff8` (`docs/experimental-results/v3.4/`) |
-| **Release distribution tag (`v3.4`)** | Commit `dd68b772320260104f8f8c82fba7142c14dede93` |
+| **Distribution snapshot cited by the manuscript** | Commit `dd68b772320260104f8f8c82fba7142c14dede93`. The `v3.4` tag tracks subsequent distribution fixes. |
 | **Pinned `headlines.json`** | SHA-256 `a910595268bf22589cc55e8dbceb36a066fb8e831534dcdab1c4038be656155f` (`docs/experimental-results/v3.4/headlines.json`) |
 | **Alloy4Fun classified corpus** | 66,080 files (30,141,317 bytes), SHA-256 `d6741fbf4c4a9b3714d012d068f84cc918052f1f55211bf4d0443b990736a689` |
 | **Five-stage natural & controlled run** | UUID `b9346c8a-e9f1-49b6-a752-4cf87d686533` (OpenJDK 17.0.21.1, 16 workers, 8 GiB heap, reward pool 100, seed `55520260811`) |

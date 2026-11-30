@@ -114,6 +114,7 @@ require_zero() {
 
 validate_ablation_manifest() {
   require_file "$1"
+  require_text "${1%/*}/typed-slotted-port-egraph/manifest.json" "\"canonicalPipelineVersion\": \"$canonical_version\""
   if [[ "$pipeline" == v3.4 ]]; then
     python3 - "$1" "$pipeline_commit" <<'PY'
 import json
@@ -135,6 +136,7 @@ validate_canonical_batch() {
   local markdown="$BATCH_REPORT"
   require_text "$json" '"diagnosticOnly": true'
   require_text "$json" '"nativeOperationReplay"'
+  require_text "$json" "\"canonicalPipelineVersion\": \"$canonical_version\""
   require_zero "$markdown" 'Failures'
   require_zero "$markdown" 'Reward failures'
   require_text "$json" '"certificateIntegratedEngine"'
@@ -154,6 +156,7 @@ validate_augmenter() {
   require_text "$json" '"implementationFieldMapping"'
   require_text "$json" '"averageNearestCertificateIntegratedDistance"'
   require_text "$json" '"averageNearestFastRewriteDistance"'
+  require_text "$json" "\"canonicalPipelineVersion\": \"$canonical_version\""
   require_text "$markdown" 'Avg nearest Certificate-Integrated IR'
   require_text "$markdown" 'Avg nearest Fast Rewrite IR'
   require_zero "$markdown" 'Parse failures'
@@ -196,6 +199,7 @@ write_serial_summary() {
     printf '# Serial Experiment Run Summary\n\n'
     printf -- '- Completed at: `%s`\n' "$(date --iso-8601=seconds)"
     printf -- '- Pipeline: `%s`\n' "$pipeline"
+    printf -- '- Canonical pipeline version: `%s`\n' "$canonical_version"
     if [[ "$pipeline" == v3.4 ]]; then
       printf -- '- Measured source commit: `%s`\n' "$pipeline_commit"
     fi
@@ -246,13 +250,19 @@ if [[ "$pipeline" == workspace ]]; then
 fi
 export ACGN_EXPERIMENT_JAR
 classpath="$ACGN_EXPERIMENT_JAR:$pipeline_root/lib/*"
+canonical_version=$(javap -classpath "$classpath" -public -constants is.fivefivefive.CanDis.CanonicalAlloyPipeline |
+  sed -n 's/^[[:space:]]*public static final java.lang.String PIPELINE_VERSION = "\([^"]*\)";$/\1/p')
+[[ -n "$canonical_version" ]] || fail "cannot identify the canonical pipeline in $ACGN_EXPERIMENT_JAR"
+if [[ "$pipeline" == v3.4 && "$canonical_version" != canonical-alloy-pipeline-v42-guarded-image-membership ]]; then
+  fail "unexpected canonical pipeline in the v3.4 runtime: $canonical_version"
+fi
 jar_sha256="$(sha256sum < "$ACGN_EXPERIMENT_JAR")"
 jar_sha256="${jar_sha256%% *}"
 cd -- "$pipeline_root"
 if [[ "$pipeline" == v3.4 ]]; then
   pipeline_commit="$(git rev-parse HEAD)"
 fi
-stage "Using $pipeline pipeline (JAR SHA-256 $jar_sha256)"
+stage "Using $pipeline pipeline ($canonical_version, JAR SHA-256 $jar_sha256)"
 
 stage "1/4 CanonicalBatchTest (diagnostic native-operation replay)"
 java -Xmx"$MAX_HEAP" -XX:+ExitOnOutOfMemoryError -cp "$classpath" \

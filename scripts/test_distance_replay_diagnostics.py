@@ -63,7 +63,7 @@ def main():
             assert arm['replayedMatrixCost'] == arm['matrixDistance']
             assert sum(phase['receipt']['replayedCost'] for phase in arm['phases']) == arm['matrixDistance']
             if family == 'outlier':
-                assert arm['distance'] == 49, 'Source-linked local-domain singleton regression'
+                assert arm['distance'] == 35, 'Source-linked local-domain singleton regression'
             if family == 'first-incident':
                 assert arm['distance'] == arm['orderedDiagnosticCost'] == 10
                 assert arm['numericalCostCoverage'] is True and arm['publicSequenceLinked'] is False

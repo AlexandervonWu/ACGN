@@ -12,7 +12,7 @@ From the repository root on Linux (requiring Bash, JDK 17, Git, `curl`, Python 3
 ./scripts/run_experiments_serial.sh
 ```
 
-On first use, the launcher caches the measured v3.4 experiment JAR (`3a6d8a1c2bcb385d859acdc8dcc3ef293ddcb437032b823480561f4a5146ddec`) together with the matching source snapshot, dependency JARs, and stage scripts from revision `9fadcfbc`, verifying all digests before execution. By default, outputs go to a fresh directory under `${XDG_STATE_HOME:-$HOME/.local/state}/acgn-experiments`, and the launcher prints the path to `experiment_results_summary.md`.
+On first use, the launcher caches the measured v3.4 experiment JAR (`3a6d8a1c2bcb385d859acdc8dcc3ef293ddcb437032b823480561f4a5146ddec`) together with the matching source snapshot, dependency JARs, and stage scripts from revision `9fadcfbc`, verifying their identities before execution. The canonical engine in that release is `canonical-alloy-pipeline-v42-guarded-image-membership`. The launcher prints the version loaded from the selected JAR. Each run records it in `experiment_results_summary.md` and in the paired and ranking JSON field `canonicalPipelineVersion`. By default, outputs go to a fresh directory under `${XDG_STATE_HOME:-$HOME/.local/state}/acgn-experiments`.
 
 References: [Serial launcher](../scripts/run_experiments_serial.sh) · [Runtime preparation](../scripts/prepare_v34_runtime.sh)
 
@@ -32,7 +32,7 @@ Common environment overrides:
 | `ACGN_RUN_ROOT` | fresh dir under `$XDG_STATE_HOME/acgn-experiments` | Output directory for all four stages and the run index |
 | `ACGN_PIPELINE` | pinned v3.4 runtime | Set `workspace` to compile and run local source edits |
 | `ACGN_EXPERIMENT_JAR` | cached v3.4 JAR | Run an explicit JAR with this checkout's `lib/*` |
-| `LIMIT` | `0` (all 66,080 files) | Maximum natural files to process |
+| `LIMIT` | unset (full corpus) | Positive maximum number of natural files to process |
 | `CAPABILITY_TARGET` | `500` | Pairs generated per capability family (11 families total) |
 | `REWARD_POOL` | `100` | Instance-pool size for stages 1–2 (`0` disables solver rewards) |
 | `THREADS` | min(logical CPUs, 16) | Worker thread count |
@@ -152,6 +152,8 @@ java -ea -cp "$build_dir:lib/*" is.fivefivefive.CanDis.DependencyCompatibilityTe
 
 ### Workspace smoke run through all four stages
 
+The Java sources in this checkout implement v42 and include the default branch's subsequent source-evidence checks. The workspace launcher compiles those sources and the ablation manifests record the current checkout. The no-override launcher uses the exact published JAR for reproducing the v3.4 measurement.
+
 ```bash
 ACGN_PIPELINE=workspace LIMIT=100 CAPABILITY_TARGET=2 ./scripts/run_experiments_serial.sh
 ```
@@ -169,7 +171,7 @@ Note that omitting `--diagnostic-operations` invokes the strict CLI mode, which 
 ### CI regression and headline checks
 
 ```bash
-# Pinned v3.4 serial regression (includes both seven-arm studies on a known pair)
+# Exercise both the measured JAR and a fresh workspace build on the same ranking witness
 test_dir=$(mktemp -d)
 python3 -B scripts/test_serial_v34.py "$test_dir/run"
 

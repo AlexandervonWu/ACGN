@@ -14,6 +14,10 @@ javac --release 17 -encoding UTF-8 -cp "$ROOT/lib/*" \
 mapfile -t verifier_sources < <(find "$ROOT/certificate-verifier/src" -name '*.java' -type f | sort)
 javac --release 17 -encoding UTF-8 -d "$classes" "${verifier_sources[@]}"
 
+python3 -B "$ROOT/scripts/proven-rules/tests/default_pipeline.py" "$classes"
+python3 -B "$ROOT/scripts/test_natural_slotted_coverage.py" "$classes"
+python3 -B "$ROOT/scripts/test_natural_slotted_retention.py" "$classes"
+
 printf 'Running %s\n' is.fivefivefive.CanDis.RewriteRuleTraceability
 printf '%s\n' \
   'Traceability scope: catalog reference presence only; this gate does not establish Java-Lean refinement or exhaustive executable-branch coverage.'
@@ -64,6 +68,15 @@ tests=(
   is.fivefivefive.CanDis.CanonicalBacktranslatorTest
   is.fivefivefive.CanDis.EGraphSaturationTest
   is.fivefivefive.CanDis.AlloySourceRuleRegressionTest
+  is.fivefivefive.CanDis.DeclarationOrbitWitnessTest
+  is.fivefivefive.CanDis.CoalescedDeclarationWitnessTest
+  is.fivefivefive.CanDis.core.FastLocalPaidScopeTest
+  is.fivefivefive.CanDis.core.RetainedPaidCompletionTest
+  is.fivefivefive.CanDis.TemporalDeclarationWitnessTest
+  is.fivefivefive.CanDis.RetainedPaidCandidateReplayTest
+  is.fivefivefive.CanDis.GroupedPaidOrbitReplayTest
+  is.fivefivefive.CanDis.SeparatePrefixOrbitReplayTest
+  is.fivefivefive.CanDis.ScopeBlockTieReplayTest
   is.fivefivefive.CanDis.MASGVisitorTypeRegressionTest
   is.fivefivefive.CanDis.SemanticProfileSourceCommandTest
   is.fivefivefive.CanDis.CapabilitySoundnessCheckTest
@@ -98,6 +111,14 @@ tests=(
 "${LEAN_BIN:-lean}" "$ROOT/docs/distance-parity-20261107/FastPrefixExchange.lean"
 "${LEAN_BIN:-lean}" -o "$work/UnusedGroupedBindings.olean" \
   "$ROOT/docs/section3-repair-audit/formal/UnusedGroupedBindings.lean"
+python3 -B "$ROOT/scripts/check_historical_cv_proofs.py"
+for module in HistoricalCVPairs SurvivorWitnessOrder DeclarationReplay \
+              CrossedDeclarationReplay OriginalOccurrenceOrder TemporalDeclarationTie \
+              CoursesPaidData CoursesPaidAlignmentTie CoursesRepairedNative SingleSourceClassMinimum \
+              CoalescedDeclarationFrames; do
+  LEAN_PATH="$work${LEAN_PATH:+:$LEAN_PATH}" "${LEAN_BIN:-lean}" -o "$work/$module.olean" \
+    "$ROOT/docs/distance-parity-20261107/$module.lean"
+done
 "${LEAN_BIN:-lean}" -o "$work/Phase5SourceRules.olean" \
   "$ROOT/docs/section3-repair-audit/formal/Phase5SourceRules.lean"
 "${LEAN_BIN:-lean}" -o "$work/TemporalPhaseLocalBinding.olean" \
@@ -107,7 +128,7 @@ LEAN_PATH="$work${LEAN_PATH:+:$LEAN_PATH}" "${LEAN_BIN:-lean}" \
 
 for test_class in "${tests[@]}"; do
   printf 'Running %s\n' "$test_class"
-  java -ea -Xmx1g -cp "$classes:$ROOT/lib/*" "$test_class"
+  java -ea -Xmx1g -Dacgn.test.repoRoot="$ROOT" -cp "$classes:$ROOT/lib/*" "$test_class"
 done
 
 "$ROOT/scripts/run_distance_artifact_regeneration_tests.sh" \

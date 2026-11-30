@@ -12,6 +12,8 @@ import java.util.Set;
 
 import is.fivefivefive.CanDis.core.NormalForm.TemporalOp;
 import is.fivefivefive.CanDis.theory.AlloyTypeBridge;
+import is.fivefivefive.CanDis.theory.CanonicalizationDomainException;
+import is.fivefivefive.CanDis.metric.TraceResources;
 import is.fivefivefive.CanDis.theory.GraphType;
 import is.fivefivefive.CanDis.metric.MatrixDecision;
 import is.fivefivefive.CanDis.metric.FastTemporalReferences;
@@ -103,6 +105,9 @@ public final class CanonicalDistance {
         matrix = selectedPaidImportAlignment(left, right, matrix);
         if (temporalDistance == 0 && quantificationDistance == 0 && matrix.distance > 0)
             matrix = samePhasePrefixAlignment(left, right, matrix);
+        if (temporalDistance == 0 && quantificationDistance > 0 && matrix.declarationPath == null
+                && matrix.importDeclarations == null && left.normalForms.size() == 1 && right.normalForms.size() == 1)
+            completeCoalescedDeclarations(left, right, quantificationDistance, matrix);
         if (capture != null) capture.alignment = matrix;
         int matrixDistance = matrix.distance;
         return new DistanceBreakdown(
@@ -1315,6 +1320,45 @@ public final class CanonicalDistance {
         return existing;
     }
 
+    /** Link a pure insertion/deletion prefix to the already selected matrix. Both endpoints must
+     * independently admit the declaration order. Keep the original matrix mapping and replay. */
+    private static void completeCoalescedDeclarations(Prepared left, Prepared right, int quantifierCost,
+            MatrixAlignment selected) {
+        var a = left.normalForms.get(0);
+        var b = right.normalForms.get(0);
+        int n = a.getMatrixQuantiVars().size(), m = b.getMatrixQuantiVars().size();
+        if (quantifierCost != Math.abs(n - m) || Math.max(n, m) > FastGroupedDeclarationOrbit.MAX_BINDINGS
+                || selected.mappings == null || selected.mappings.size() != 1
+                || selected.mappings.get(0).size() != Math.min(n, m)) return;
+
+        var capture = DECISIONS.get();
+        var originalPhase = capture == null ? null : capture.lastPhase;
+        try {
+            if (!FastPaidDeclarationAlignment.supportsCoalescedPair(left.normalForms, right.normalForms)) return;
+            var candidate = paidDeclarationMatrixAlignment(a, b, left.metadata, right.metadata);
+            if (candidate.distance == selected.distance && candidate.sourceOrder != null
+                    && candidate.paidCorrespondence.isEmpty() && selected.mappings.get(0).equals(candidate.mapping)
+                    && admittedOrder(left, a, candidate.sourceOrder) && admittedOrder(right, b, candidate.targetOrder)) {
+                selected.sourceOrder = candidate.sourceOrder;
+                selected.targetOrder = candidate.targetOrder;
+                selected.declarationPath = candidate.declarationPath;
+                selected.paidCorrespondence = candidate.paidCorrespondence;
+            }
+        } catch (TraceResources.Exhausted exhausted) {
+            // The original numeric decision and its native program are already available.
+            return;
+        } catch (CanonicalizationDomainException failure) {
+            if (!failure.isResourceLimit()) throw failure;
+        } finally {
+            if (capture != null) capture.lastPhase = originalPhase;
+        }
+    }
+
+    private static boolean admittedOrder(Prepared endpoint, NormalForm form, int[] proposed) {
+        var prefix = canonicalQuantifierOrder(form.getMatrixQuantiVars());
+        return endpoint.metadata.groupedOrders(form, prefix).stream().anyMatch(order -> java.util.Arrays.equals(order, proposed));
+    }
+
     private static MatrixAlignment paidDeclarationMatrixAlignment(NormalForm left,NormalForm right,
             EGraphMetadata leftMetadata,EGraphMetadata rightMetadata) {
         List<QuantiVar> a = canonicalQuantifierOrder(left.getMatrixQuantiVars());
@@ -1329,6 +1373,7 @@ public final class CanonicalDistance {
         for(var variable:b)targetCensus.add(variable.getName());
         var budget=new FastGroupedDeclarationOrbit.Budget();
         MatrixAlignment[] best = {null};
+        MatrixAlignment[] bestCompletion = {null};
         boolean[] bestLinked = {false};
         boolean[] bestExisting = {false};
         boolean[] bestPaidSupported = {true};
@@ -1336,7 +1381,10 @@ public final class CanonicalDistance {
         // Zero-charge paths retain their existing source-issued alpha orbit.
         // Mixed paid paths constrain every keep as well as each charged update.
         boolean constrainPath=dp[a.size()][b.size()]!=0;
+        boolean splitTarget = constrainPath && a.size() >= 2 && hasSplitTargetPrior(left,right);
         FastPaidDeclarationAlignment.enumerateSelected(a,b,dp,CanonicalDistance::quantifierUpdateCost,(paid,path) -> {
+            // A single remaining source variable already visits targets in prefix order.
+            boolean splitPrior = splitTarget && a.size() - paid.size() >= 2;
             // Keep every paired step fixed; one-sided slots cannot re-enter the
             // residual search. Zero keeps constrain selection but are not paid.
             var links=new java.util.LinkedHashMap<String,String>();
@@ -1344,19 +1392,31 @@ public final class CanonicalDistance {
                 links.put(a.get(move.left()).getName(),b.get(move.right()).getName());
             if(constrainPath) {
                 var retained=retainedDeclarationMatrixAlignment(left,right,a,b,paid,links,path,
-                        sourceCensus,targetCensus,sourceOrders,leftMetadata,rightMetadata);
-                if(retained!=null && (best[0]==null || retained.distance<best[0].distance
-                        || retained.distance==best[0].distance && !bestExisting[0])) {
-                    best[0]=retained;
-                    bestLinked[0]=true;
-                    bestExisting[0]=true;
-                    bestPaidSupported[0]=true;
+                        sourceCensus,targetCensus,sourceOrders,leftMetadata,rightMetadata,splitPrior);
+                if (retained != null) {
+                    var candidate = retained.alignment();
+                    if (retained.exactPrior()) {
+                        if (best[0] == null || candidate.distance < best[0].distance
+                                || candidate.distance == best[0].distance
+                                    && (candidate.sourceOrder == null && best[0].sourceOrder != null
+                                        || (candidate.sourceOrder == null) == (best[0].sourceOrder == null)
+                                            && !bestExisting[0])) {
+                            best[0] = candidate;
+                            bestLinked[0] = true;
+                            bestExisting[0] = true;
+                            bestPaidSupported[0] = true;
+                        }
+                    } else if (bestCompletion[0] == null || candidate.distance < bestCompletion[0].distance) {
+                        bestCompletion[0] = candidate;
+                    }
                 }
             }
             var distinctSources=FastGroupedDeclarationOrbit.quotientSources(a,b,
                     constrainPath?links:paid,paid,sourceOrders,targetOrders);
-            for(var p:distinctSources)for(var q:targetOrders) {
-                budget.spend();
+            for (var order : FastGroupedDeclarationOrbit.pairedOrders(a, b, left.getMatrixQuantiVars(), right.getMatrixQuantiVars(),
+                    constrainPath ? links : paid, distinctSources, targetOrders, budget)) {
+                int[] p = order.source();
+                int[] q = order.target();
                 var moved=FastGroupedDeclarationOrbit.transport(a,b,constrainPath?links:paid,p,q);
                 Set<String> lockedLeft=constrainPath?sourceCensus:moved.keySet();
                 Set<String> lockedRight=constrainPath?targetCensus:new HashSet<>(moved.values());
@@ -1374,8 +1434,7 @@ public final class CanonicalDistance {
                     // certified path. Never reuse the old unconstrained score.
                     var fullPhase=capture==null?null:capture.lastPhase;
                     var priorMapping=new BestMapping();
-                    int prior=matrixDistance(left,right,paidMoved,paidMoved.keySet(),
-                            new HashSet<>(paidMoved.values()),leftMetadata,rightMetadata,priorMapping);
+                    int prior=paidPriorDistance(left,right,paidMoved,leftMetadata,rightMetadata,priorMapping,splitPrior);
                     existing=prior==distance && declarationPathMatches(a,b,p,q,path,priorMapping.mapping);
                     if(capture!=null)capture.lastPhase=fullPhase;
                 }
@@ -1397,18 +1456,24 @@ public final class CanonicalDistance {
                 }
             }
         },true);
+        // Completing an old partial matrix map can produce a lower score. On a tie
+        // the ordinary declaration search owns the chosen path and its replay.
+        if (bestCompletion[0] != null && (best[0] == null || bestCompletion[0].distance < best[0].distance))
+            return bestCompletion[0];
         if (best[0] == null) throw new IllegalStateException("PAID_DECLARATION_NO_MINIMUM_PATH");
         return best[0];
     }
 
+    private record RetainedDeclarationAlignment(MatrixAlignment alignment, boolean exactPrior) {}
+
     /** Preserve an existing group exchange only with an attaining path and
      * unchanged matrix cost under its complete, source-authorized constraints. */
-    private static MatrixAlignment retainedDeclarationMatrixAlignment(NormalForm left,NormalForm right,
+    private static RetainedDeclarationAlignment retainedDeclarationMatrixAlignment(NormalForm left,NormalForm right,
             List<QuantiVar> a,List<QuantiVar> b,Map<String,String> paid,Map<String,String> links,
             List<is.fivefivefive.CanDis.metric.DeclarationReplay.Move> path,
             Set<String> sourceCensus,Set<String> targetCensus,
             List<int[]> sourceOrders,
-            EGraphMetadata leftMetadata,EGraphMetadata rightMetadata) {
+            EGraphMetadata leftMetadata,EGraphMetadata rightMetadata,boolean splitPrior) {
         var prior=new BestMapping();
         int previous=matrixDistance(left,right,paid,paid.keySet(),new HashSet<>(paid.values()),
                 leftMetadata,rightMetadata,prior);
@@ -1439,7 +1504,17 @@ public final class CanonicalDistance {
                 result.sourceOrder=order.clone();
                 result.targetOrder=FastGroupedDeclarationOrbit.identity(b.size());
             }
-            return result;
+            boolean exactPrior = full.equals(prior.mapping);
+            if (exactPrior && (hasCountingPrior(left,right) || splitPrior)) {
+                // Keep the attaining numeric path even when the source-linked
+                // prior chose a different scope or survivor on this tie.
+                var authenticated = new BestMapping();
+                var phase = capture == null ? null : capture.lastPhase;
+                int trustedCost = paidPriorDistance(left,right,paid,leftMetadata,rightMetadata,authenticated,splitPrior);
+                exactPrior = trustedCost == distance && full.equals(authenticated.mapping);
+                if (capture != null) capture.lastPhase = phase;
+            }
+            return new RetainedDeclarationAlignment(result, exactPrior);
         }
         return null;
     }
@@ -2603,8 +2678,66 @@ public final class CanonicalDistance {
     private static int matrixDistance(NormalForm left,NormalForm right,Map<String,String> fixedMapping,
             Set<String> lockedLeftNames,Set<String> lockedRightNames,
             EGraphMetadata leftMetadata,EGraphMetadata rightMetadata,BestMapping selected) {
-        Map<String, BindingDescriptor> leftBindings = variableBindings(left);
-        Map<String, BindingDescriptor> rightBindings = variableBindings(right);
+        return matrixDistance(left, right, fixedMapping, lockedLeftNames, lockedRightNames,
+                leftMetadata, rightMetadata, selected, variableBindings(left), variableBindings(right));
+    }
+
+    private static boolean hasCountingPrior(NormalForm left, NormalForm right) {
+        return left.getMatrixQuantiVars().stream().anyMatch(FastPrefixSource::countingBinder)
+                && right.getMatrixQuantiVars().stream().anyMatch(FastPrefixSource::countingBinder);
+    }
+
+    private static boolean hasSplitTargetPrior(NormalForm left, NormalForm right) {
+        var source = variableBindings(left).values();
+        var target = variableBindings(right).values();
+        return source.stream().allMatch(b -> b.role == BindingRole.MATRIX && b.exchangeBlock == 0)
+                && target.stream().allMatch(b -> b.role == BindingRole.MATRIX)
+                && target.stream().anyMatch(b -> b.exchangeBlock > 0);
+    }
+
+    private static int paidPriorDistance(NormalForm left, NormalForm right, Map<String,String> paid,
+            EGraphMetadata leftMetadata, EGraphMetadata rightMetadata, BestMapping selected, boolean splitPrior) {
+        boolean counting = hasCountingPrior(left,right);
+        var source = variableBindings(left, counting ? leftMetadata.countingPrior(left) : Map.of());
+        var target = variableBindings(right, counting ? rightMetadata.countingPrior(right) : Map.of());
+        var fixedTargets = new HashSet<>(paid.values());
+        if (!splitPrior) {
+            return matrixDistance(left,right,paid,paid.keySet(),fixedTargets,
+                    leftMetadata,rightMetadata,selected,source,target);
+        }
+
+        // A monotone residual mapping from a single source block uses at
+        // most one target block. On a tie keep the earliest attaining target
+        // block. The ordinary typed search chooses the actual links within it.
+        var blocks = new java.util.TreeMap<Integer,Map<String,BindingDescriptor>>();
+        target.forEach((name, binding) -> blocks
+                .computeIfAbsent(binding.exchangeBlock, unused -> new java.util.LinkedHashMap<>())
+                .put(name,binding));
+        int maximumMatches = -1;
+        int minimum = Integer.MAX_VALUE;
+        var capture = DECISIONS.get();
+        PhaseDecision phase = null;
+        for (var block : blocks.values()) {
+            var candidate = new BestMapping();
+            int cost = matrixDistance(left,right,paid,paid.keySet(),fixedTargets,leftMetadata,rightMetadata,
+                    candidate,new java.util.LinkedHashMap<>(source),block);
+            int matches = candidate.mapping.size();
+            if (matches > maximumMatches || matches == maximumMatches && cost < minimum) {
+                maximumMatches = matches;
+                minimum = cost;
+                selected.mapping = candidate.mapping;
+                selected.decision = candidate.decision;
+                if (capture != null) phase = capture.lastPhase;
+            }
+        }
+        if (capture != null) capture.lastPhase = phase;
+        return minimum;
+    }
+
+    private static int matrixDistance(NormalForm left, NormalForm right, Map<String,String> fixedMapping,
+            Set<String> lockedLeftNames, Set<String> lockedRightNames,
+            EGraphMetadata leftMetadata, EGraphMetadata rightMetadata, BestMapping selected,
+            Map<String,BindingDescriptor> leftBindings, Map<String,BindingDescriptor> rightBindings) {
         leftBindings.keySet().retainAll(matrixVariableNames(left.getMatrixEGraph()));
         rightBindings.keySet().retainAll(matrixVariableNames(right.getMatrixEGraph()));
         leftBindings.keySet().removeAll(lockedLeftNames);
@@ -2618,20 +2751,26 @@ public final class CanonicalDistance {
                 leftNames, leftBindings, rightBindings);
         var capture=DECISIONS.get();
         if(capture!=null && selected==null)selected=new BestMapping();
-        int result=bestMappedDistance(
-                left.getMatrixEGraph(),
-                right.getMatrixEGraph(),
-                leftNames,
-                leftBindings,
-                rightBindings,
-                mapping,
-                new HashSet<>(lockedRightNames),
-                0,
-                0,
-                requiredMatches,
-                Integer.MAX_VALUE,
-                leftMetadata,
-                rightMetadata,selected);
+        // The type-compatible upper bound can span incompatible prefix blocks.
+        // Keep the largest feasible number of residual links before minimizing edit cost.
+        int result;
+        do {
+            result = bestMappedDistance(
+                    left.getMatrixEGraph(),
+                    right.getMatrixEGraph(),
+                    leftNames,
+                    leftBindings,
+                    rightBindings,
+                    mapping,
+                    new HashSet<>(lockedRightNames),
+                    0,
+                    0,
+                    requiredMatches,
+                    Integer.MAX_VALUE,
+                    leftMetadata,
+                    rightMetadata,selected);
+            requiredMatches--;
+        } while (result == Integer.MAX_VALUE && requiredMatches >= 0);
         if(capture!=null)capture.lastPhase=new PhaseDecision(selected.mapping,selected.decision);
         return result;
     }
@@ -2702,18 +2841,21 @@ public final class CanonicalDistance {
         BestMapping best = new BestMapping();
         int requiredMatches = maximumCompatibleMatches(
                 leftNames, leftBindings, rightBindings);
-        searchBestMapping(
-                left.getMatrixEGraph(),
-                right.getMatrixEGraph(),
-                leftNames,
-                leftBindings,
-                rightBindings,
-                new HashMap<>(fixedMapping),
-                new HashSet<>(lockedRightNames),
-                0,
-                0,
-                requiredMatches,
-                best);
+        do {
+            searchBestMapping(
+                    left.getMatrixEGraph(),
+                    right.getMatrixEGraph(),
+                    leftNames,
+                    leftBindings,
+                    rightBindings,
+                    new HashMap<>(fixedMapping),
+                    new HashSet<>(lockedRightNames),
+                    0,
+                    0,
+                    requiredMatches,
+                    best);
+            requiredMatches--;
+        } while (best.distance == Integer.MAX_VALUE && requiredMatches >= 0);
         return best.mapping;
     }
 
@@ -2745,7 +2887,8 @@ public final class CanonicalDistance {
         boolean mapped = false;
         for (Map.Entry<String, BindingDescriptor> rightEntry : rightBindings.entrySet()) {
             if (usedRightNames.contains(rightEntry.getKey())
-                    || !leftBinding.compatibleWith(rightEntry.getValue())) {
+                    || !leftBinding.compatibleWith(rightEntry.getValue())
+                    || !preservesBlockOrder(leftBinding, rightEntry.getValue(), leftBindings, rightBindings, mapping)) {
                 continue;
             }
             mapped = true;
@@ -2765,6 +2908,28 @@ public final class CanonicalDistance {
                     mapping, usedRightNames, index + 1,
                     matched, requiredMatches, best);
         }
+    }
+
+    private static boolean sameExchangeRun(QuantiVar previous, QuantiVar current) {
+        var kind = current.getQuantifier();
+        return kind == previous.getQuantifier() && (kind == QuantiVar.Quantifier.ALL
+                || kind == QuantiVar.Quantifier.SOME || previous.getBindingPath().equals(current.getBindingPath()));
+    }
+
+    /** A partial alpha alignment may skip a prefix block, but cannot split or reverse two blocks. */
+    private static boolean preservesBlockOrder(BindingDescriptor left, BindingDescriptor right,
+            Map<String, BindingDescriptor> leftBindings, Map<String, BindingDescriptor> rightBindings,
+            Map<String, String> mapping) {
+        if (left.role != BindingRole.MATRIX) return true;
+        for (var entry : mapping.entrySet()) {
+            var priorLeft = leftBindings.get(entry.getKey());
+            var priorRight = rightBindings.get(entry.getValue());
+            // A locked paid match is an edit, and is outside this residual alpha search.
+            if (priorLeft != null && priorRight != null && priorLeft.role == BindingRole.MATRIX
+                    && Integer.compare(left.exchangeBlock, priorLeft.exchangeBlock)
+                       != Integer.compare(right.exchangeBlock, priorRight.exchangeBlock)) return false;
+        }
+        return true;
     }
 
     private static int candidateCount(
@@ -2810,7 +2975,8 @@ public final class CanonicalDistance {
         boolean mapped = false;
         for (Map.Entry<String, BindingDescriptor> rightEntry : rightBindings.entrySet()) {
             if (usedRightNames.contains(rightEntry.getKey())
-                    || !leftBinding.compatibleWith(rightEntry.getValue())) {
+                    || !leftBinding.compatibleWith(rightEntry.getValue())
+                    || !preservesBlockOrder(leftBinding, rightEntry.getValue(), leftBindings, rightBindings, mapping)) {
                 continue;
             }
             mapped = true;
@@ -2902,23 +3068,31 @@ public final class CanonicalDistance {
     }
 
     private static Map<String, BindingDescriptor> variableBindings(NormalForm nf) {
+        return variableBindings(nf, Map.of());
+    }
+
+    private static Map<String, BindingDescriptor> variableBindings(NormalForm nf,
+            Map<QuantiVar,FastPrefixSource.CountingCoordinate> countingPrior) {
         // Equal candidate counts retain original declaration order, as in the
         // certified global index. Search coverage and the minimum are unchanged.
         Map<String, BindingDescriptor> bindings = new java.util.LinkedHashMap<>();
-        addBindings(bindings, nf.getParams(), BindingRole.PARAMETER);
-        addBindings(bindings, nf.getMatrixQuantiVars(), BindingRole.MATRIX);
-        addBindings(bindings, nf.getInheritedQuantiVars(), BindingRole.INHERITED);
-        addBindings(bindings, nf.getLocalQuantiVars(), BindingRole.LOCAL);
+        addBindings(bindings, nf.getParams(), BindingRole.PARAMETER, Map.of());
+        addBindings(bindings, nf.getMatrixQuantiVars(), BindingRole.MATRIX, countingPrior);
+        addBindings(bindings, nf.getInheritedQuantiVars(), BindingRole.INHERITED, Map.of());
+        addBindings(bindings, nf.getLocalQuantiVars(), BindingRole.LOCAL, Map.of());
         return bindings;
     }
 
     private static void addBindings(
             Map<String, BindingDescriptor> bindings,
             List<QuantiVar> variables,
-            BindingRole role) {
+            BindingRole role, Map<QuantiVar,FastPrefixSource.CountingCoordinate> countingPrior) {
+        int exchangeBlock = 0;
         for (int i = 0; i < variables.size(); i++) {
             QuantiVar variable = variables.get(i);
-            bindings.put(variable.getName(), new BindingDescriptor(variable, role, i));
+            if (i > 0 && !sameExchangeRun(variables.get(i - 1), variable)) exchangeBlock++;
+            bindings.put(variable.getName(), new BindingDescriptor(variable, role, i, exchangeBlock,
+                    countingPrior.get(variable)));
         }
     }
 
@@ -3234,6 +3408,7 @@ public final class CanonicalDistance {
 
     private static final class EGraphMetadata {
         private final IdentityHashMap<NormalForm,NormalForm> originals=new IdentityHashMap<>();
+        private Map<QuantiVar,FastPrefixSource.CountingCoordinate> countingPrior;
         private final IdentityHashMap<NormalForm,GroupedOrders> groupedOrders=new IdentityHashMap<>();
         private record GroupedOrders(List<QuantiVar> bindings,List<String> policy,List<int[]> orders) { }
         private final IdentityHashMap<EGraphNode, Integer> sizes = new IdentityHashMap<>();
@@ -3263,6 +3438,14 @@ public final class CanonicalDistance {
 
         private NormalForm original(NormalForm comparison) {
             return Objects.requireNonNull(originals.get(comparison),"Missing original metric source");
+        }
+
+        // The paid slice prepares one source and one phase per endpoint. Reuse its
+        // checked coordinates across reference comparisons and repeated DP paths.
+        private synchronized Map<QuantiVar,FastPrefixSource.CountingCoordinate> countingPrior(NormalForm comparison) {
+            NormalForm source = original(comparison);
+            if (countingPrior == null) countingPrior = FastPrefixSource.countingPrior(source, comparison);
+            return countingPrior;
         }
 
         private synchronized List<int[]> groupedOrders(NormalForm comparison,List<QuantiVar> order) {
@@ -4120,11 +4303,16 @@ public final class CanonicalDistance {
         private final QuantiVar variable;
         private final BindingRole role;
         private final int ordinal;
+        private final int exchangeBlock;
+        private final FastPrefixSource.CountingCoordinate countingPrior;
 
-        private BindingDescriptor(QuantiVar variable, BindingRole role, int ordinal) {
+        private BindingDescriptor(QuantiVar variable, BindingRole role, int ordinal, int exchangeBlock,
+                FastPrefixSource.CountingCoordinate countingPrior) {
             this.variable = variable;
             this.role = role;
             this.ordinal = ordinal;
+            this.exchangeBlock = exchangeBlock;
+            this.countingPrior = countingPrior;
         }
 
         private boolean compatibleWith(BindingDescriptor other) {
@@ -4146,7 +4334,8 @@ public final class CanonicalDistance {
                     || variable.getQuantifier() == QuantiVar.Quantifier.SOME) {
                 return true;
             }
-            return safeEquals(variable.getBindingPath(), other.variable.getBindingPath());
+            return safeEquals(variable.getBindingPath(), other.variable.getBindingPath())
+                    || countingPrior != null && countingPrior.licenses(variable, other.variable, other.countingPrior);
         }
 
         private int ownershipPriority() {

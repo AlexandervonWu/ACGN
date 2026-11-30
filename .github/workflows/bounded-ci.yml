@@ -180,7 +180,7 @@ jobs:
         run: ./scripts/run_publication_manifest_tests.sh
       - name: Check README measurements against the published v3.4 results
         run: python3 scripts/render_v34_headlines.py
-      - name: Verify the default v3.4 serial pipeline and native ranking witness
+      - name: Verify v42 and native ranking with the measured JAR and the workspace build
         run: python3 -B scripts/test_serial_v34.py "$RUNNER_TEMP/candis-v34-test"
       - name: Validate shell and Python entry points
         run: |
