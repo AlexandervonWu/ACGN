@@ -8,8 +8,9 @@ set -euo pipefail
 #   ACGN_RUN_ROOT, DATASET, DISTANCE_OUTPUT, AUGMENTED_OUTPUT, ABLATION_OUTPUT,
 #   CAPABILITY_OUTPUT, SERIAL_SUMMARY, THREADS, MAX_HEAP,
 #   CAPABILITY_TARGET, SEED, LIMIT, REWARD_POOL.
-#   The default uses measured CanDis v3.4. ACGN_PIPELINE=workspace builds
-#   local sources. ACGN_EXPERIMENT_JAR selects a caller-provided JAR.
+#   The default uses measured CanDis v3.5. ACGN_PIPELINE=v3.4 selects the previous
+#   release. ACGN_PIPELINE=workspace builds local sources. ACGN_EXPERIMENT_JAR
+#   selects a caller-provided JAR.
 # Rewarder uses 100 instances by default for the first two stages. Set
 # REWARD_POOL=0 only for an explicitly reward-free structural smoke run.
 
@@ -55,21 +56,24 @@ fail() {
 }
 
 pipeline_root="$ROOT"
+measured=false
 if [[ -n "${ACGN_EXPERIMENT_JAR:-}" ]]; then
   [[ -z "${ACGN_PIPELINE:-}" ]] || fail "select either ACGN_PIPELINE or ACGN_EXPERIMENT_JAR"
   [[ -f "$ACGN_EXPERIMENT_JAR" ]] || fail "ACGN_EXPERIMENT_JAR is missing: $ACGN_EXPERIMENT_JAR"
   ACGN_EXPERIMENT_JAR="$(realpath -e -- "$ACGN_EXPERIMENT_JAR")"
   pipeline="custom JAR"
 else
-  pipeline="${ACGN_PIPELINE:-v3.4}"
+  pipeline="${ACGN_PIPELINE:-v3.5}"
   case "$pipeline" in
-    v3.4)
-      runtime="$("$ROOT/scripts/prepare_v34_runtime.sh")"
+    v3.4|v3.5)
+      measured=true
+      source "$ROOT/scripts/pipelines/$pipeline.env"
+      runtime="$("$ROOT/scripts/prepare_measured_runtime.sh" "$pipeline")"
       pipeline_root="$runtime/source"
       ACGN_EXPERIMENT_JAR="$runtime/acgn-experiments.jar"
       ;;
     workspace) ;;
-    *) fail "unknown ACGN_PIPELINE '$pipeline' (expected v3.4 or workspace)" ;;
+    *) fail "unknown ACGN_PIPELINE '$pipeline' (expected v3.4, v3.5 or workspace)" ;;
   esac
 fi
 # Resolve caller paths before changing to the pipeline revision.
@@ -115,18 +119,17 @@ require_zero() {
 validate_ablation_manifest() {
   require_file "$1"
   require_text "${1%/*}/typed-slotted-port-egraph/manifest.json" "\"canonicalPipelineVersion\": \"$canonical_version\""
-  if [[ "$pipeline" == v3.4 ]]; then
-    python3 - "$1" "$pipeline_commit" <<'PY'
+  if "$measured"; then
+    python3 - "$1" "$producer_commit" "$source_sha256" "$pipeline" <<'PY'
 import json
 from pathlib import Path
 import sys
 
 path = Path(sys.argv[1])
 manifest = json.loads(path.read_bytes())
-expected_source = "12c816d426f56cd7f9515d5bd7273e3ac203c720b1b481f84859beb6056e0e8f"
 if (manifest["gitSha"] != sys.argv[2] or manifest["dirtyTree"] is not False
-        or manifest["javaSourceSha256"] != expected_source):
-    sys.exit(f"{path} does not identify the clean v3.4 pipeline")
+        or manifest["javaSourceSha256"] != sys.argv[3]):
+    sys.exit(f"{path} does not identify the clean {sys.argv[4]} pipeline")
 PY
   fi
 }
@@ -200,8 +203,10 @@ write_serial_summary() {
     printf -- '- Completed at: `%s`\n' "$(date --iso-8601=seconds)"
     printf -- '- Pipeline: `%s`\n' "$pipeline"
     printf -- '- Canonical pipeline version: `%s`\n' "$canonical_version"
-    if [[ "$pipeline" == v3.4 ]]; then
-      printf -- '- Measured source commit: `%s`\n' "$pipeline_commit"
+    printf -- '- Fast metric version: `%s`\n' "${fast_version:-unreported}"
+    printf -- '- Certified metric version: `%s`\n' "${certified_version:-unreported}"
+    if "$measured"; then
+      printf -- '- Measured source commit: `%s`\n' "$producer_commit"
     fi
     printf -- '- Experiment JAR SHA-256: `%s`\n' "$jar_sha256"
     printf -- '- Dataset: `%s`\n' "$DATASET"
@@ -233,7 +238,7 @@ write_serial_summary() {
   } > "$SERIAL_SUMMARY"
 }
 
-if [[ "$pipeline" != v3.4 ]]; then
+if ! "$measured"; then
   python3 "$ROOT/scripts/restore_java_artifacts.py"
 fi
 if [[ "$pipeline" == workspace ]]; then
@@ -250,19 +255,22 @@ if [[ "$pipeline" == workspace ]]; then
 fi
 export ACGN_EXPERIMENT_JAR
 classpath="$ACGN_EXPERIMENT_JAR:$pipeline_root/lib/*"
-canonical_version=$(javap -classpath "$classpath" -public -constants is.fivefivefive.CanDis.CanonicalAlloyPipeline |
-  sed -n 's/^[[:space:]]*public static final java.lang.String PIPELINE_VERSION = "\([^"]*\)";$/\1/p')
+loaded_constant() {
+  javap -classpath "$classpath" -public -constants "$1" |
+    sed -n "s/^[[:space:]]*public static final java.lang.String $2 = \"\(.*\)\";$/\1/p"
+}
+canonical_version=$(loaded_constant is.fivefivefive.CanDis.CanonicalAlloyPipeline PIPELINE_VERSION)
+fast_version=$(loaded_constant is.fivefivefive.CanDis.core.CanonicalDistance VERSION || true)
+certified_version=$(loaded_constant is.fivefivefive.CanDis.metric.QuotientRepairDistance VERSION || true)
 [[ -n "$canonical_version" ]] || fail "cannot identify the canonical pipeline in $ACGN_EXPERIMENT_JAR"
-if [[ "$pipeline" == v3.4 && "$canonical_version" != canonical-alloy-pipeline-v42-guarded-image-membership ]]; then
-  fail "unexpected canonical pipeline in the v3.4 runtime: $canonical_version"
+if "$measured"; then
+  [[ "$canonical_version" == "$canonical_pipeline_version" && "$fast_version" == "$fast_metric_version" &&
+     "$certified_version" == "$certified_metric_version" ]] || fail "unexpected engine versions in the $pipeline runtime"
 fi
 jar_sha256="$(sha256sum < "$ACGN_EXPERIMENT_JAR")"
 jar_sha256="${jar_sha256%% *}"
 cd -- "$pipeline_root"
-if [[ "$pipeline" == v3.4 ]]; then
-  pipeline_commit="$(git rev-parse HEAD)"
-fi
-stage "Using $pipeline pipeline ($canonical_version, JAR SHA-256 $jar_sha256)"
+stage "Using $pipeline pipeline ($canonical_version, $fast_version, $certified_version, JAR SHA-256 $jar_sha256)"
 
 stage "1/4 CanonicalBatchTest (diagnostic native-operation replay)"
 java -Xmx"$MAX_HEAP" -XX:+ExitOnOutOfMemoryError -cp "$classpath" \
