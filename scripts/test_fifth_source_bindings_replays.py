@@ -23,6 +23,17 @@ def observations():
 
 
 class SourceBindingsReplayTest(unittest.TestCase):
+    def test_pre_v35_normal_form_pin_is_rejected(self):
+        old = {
+            "shapeSha256": "3fb525f3c8a9397b851f40507f1ef5c38889d49d12c37c8592d0a12fc1ad7b18",
+            "bindingsSha256": "eba88168ebf1dee7db9560c841167f4796405c8779077256bc7bc0e9860a84ff",
+        }
+        for stale in (old, *({field: value} for field, value in old.items())):
+            changed = sources()
+            next(row for row in changed if row["object"] == "NormalForm").update(stale)
+            with self.subTest(stale=stale), self.assertRaises(Blocked):
+                r.validate_sources(changed)
+
     def test_pre_recursive_integer_adapter_pins_are_rejected(self):
         shape = "b583b8d4c87dc505d5391eafeffa3e2927c504dd29836a4a185481eb77f9e7c5"
         bindings = "c7e96284672950a308c81ed1e6741ba5b626e0988cf58aa2dc9854b290500fec"
