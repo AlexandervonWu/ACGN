@@ -17,14 +17,14 @@ from run_submission_container_closure import Blocked
 FIELDS = "fixture field value".split()
 SOURCE_FIELDS = "object owner shapeSha256 bindingsSha256".split()
 NAMESPACE = "ACGN.FifthFive.SourceReplay"
-# NormalForm includes the source quantifier identity and retained domain guards
-# from 1367164e. The retained certification graph remains the occurrence authority.
+# The co-scope comparison reads frozen declaration guards, parameters and body
+# occurrences. getCertificationMatrixEGraph still selects the retained source.
 PINS = {
     "CertificateVerificationScope": "96cbb043b0b01bba17d547f3048e1fb93b4c4cf53553a4840c4c783b763deea4 40e9edc6e7d3909ffa2a28b08367c3c0850a8d5bc50aacb0df43e6d69674af32",
     "CertificateVerifier": "3d6c3503df22ddfb41c12c61916d90ef9c40efaa31ef4079510e99c5fc949d04 bffa5b50b8e99dca4b4dd59288a0d4d0fd0253d3145cad4816913efa22e5f8b8",
     "DependentChainCertificate": "800b128e0f225b68f242d201009689bb5eeded3391250ef4259378dce034c35f 123b6c433070bf4455f1a888010e09bd51b45b584833ff884c6d71d48f0978e4",
     "EGraphNode": "24ad238ef89dce28dce6b2d2740d94b6dbe357d3c0cc0725a2028726db4f785d 68044007a526684922f867f9fd1793357cf3db1bced6eb55e1191712084b52c7",
-    "NormalForm": "5b412ade11bd3bb3dcc3f1fe3719b01320e4c6e561c261178221d1b9cc50c66e 336f920f44cb104f57734c35667f9633ad3b9cd2db6ff89c8973a83b159d12e1",
+    "NormalForm": "d3b378b0268394975cee61a6bd880157abd05e7c6387eb86bcfe1f0f3af8ce1a 2694672293c4ad54b3993e902958775f08ab5a22623a15822a4a1ba4360207fa",
     "StructuralKey": "62183e7e02a6c3cb416290405dea37ea44a00d9cfe662b74e1c04ccc7e91ba96 63f1e1524ff3c28e48a3991dccdbeeee7e9319f5b5bf47dc03523bfd8392386f",
     "TheoryAlloyAdapter": "89e33afd140ddd409f2650d21242d63879af171ac61b67e2009b52f71064756f bc3842ae59efb585a3b27fd0e02406f16f5db8e446ec51dd5844d437da2e3aaf",
 }

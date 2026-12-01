@@ -17,6 +17,11 @@ javac --release 17 -encoding UTF-8 -d "$classes" "${verifier_sources[@]}"
 python3 -B "$ROOT/scripts/proven-rules/tests/default_pipeline.py" "$classes"
 python3 -B "$ROOT/scripts/binder-multiplicity/test_dependent_graph_edits.py" \
   --classes "$classes" --output "$work/dependent-graph-oracle"
+# Each fixture replays the complete programs and checks all previous matches
+# against their frozen scores and ordered operations.
+for suite in test_fast_declaration_paths test_coscoped_stress test_rigid_scope test_temporal_imports; do
+  python3 -B "$ROOT/scripts/binder-multiplicity/$suite.py" --classes "$classes" --output "$work/$suite"
+done
 python3 -B "$ROOT/scripts/test_natural_slotted_coverage.py" "$classes"
 python3 -B "$ROOT/scripts/test_natural_slotted_retention.py" "$classes"
 python3 -B "$ROOT/scripts/test_native_operation_scan.py" --engine workspace \
@@ -55,6 +60,8 @@ tests=(
   is.fivefivefive.CanDis.CrossPhaseDeclarationPresentationTest
   is.fivefivefive.CanDis.GuardedDomainCarriersTest
   is.fivefivefive.CanDis.DependentDeclarationScopeTest
+  is.fivefivefive.CanDis.GroupedLocalCoScopeTest
+  is.fivefivefive.CanDis.CallOperandReplayTest
   is.fivefivefive.ACGN.learn.RewarderConcurrencyTest
   is.fivefivefive.CanDis.Section3AssuranceTraceabilityTest
   is.fivefivefive.CanDis.assurance.ContractDecompositionTest
@@ -140,6 +147,12 @@ done
   "$ROOT/docs/section3-repair-audit/formal/TemporalPhaseLocalBinding.lean"
 LEAN_PATH="$work${LEAN_PATH:+:$LEAN_PATH}" "${LEAN_BIN:-lean}" \
   "$ROOT/docs/distance-parity-20261107/CapabilitySourceScheduling.lean"
+
+for module in PaidDeclarationAlignment PaidImportedBinding GuardedDomainProjection \
+              DependentCoScope DependentCoScopeSelection DependentCoScopeGaps DependentCoScopePruning DependentCoScopeImports; do
+  LEAN_PATH="$work${LEAN_PATH:+:$LEAN_PATH}" "${LEAN_BIN:-lean}" -o "$work/$module.olean" \
+    "$ROOT/docs/distance-parity-20261107/$module.lean"
+done
 
 for test_class in "${tests[@]}"; do
   printf 'Running %s\n' "$test_class"

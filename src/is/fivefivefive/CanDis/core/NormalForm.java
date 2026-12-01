@@ -700,6 +700,20 @@ public class NormalForm {
         return false;
     }
 
+    /** Positional, unguarded parameter of the original predicate, outside its quantified prefix. */
+    boolean authenticFixedParameter(QuantiVar q, int ordinal) {
+        var original = comparisonSource();
+        if (!frozenForCertification || !original.frozenForCertification || !sameIdentities(params, original.params)
+                || ordinal < 0 || ordinal >= params.size() || params.get(ordinal) != q
+                || q.getDeclarationFrames().size() != 1) return false;
+        var frame = q.getDeclarationFrames().get(0);
+        return frame.parsedBinding != null && frame.signature != null
+                && frame.dependencies.isEmpty() && frame.disjointness == 0
+                && original.issuedDeclarationFrames.contains(frame)
+                && frame.matchesIssuedBinding(original, q, -1) && frame.sourceAliases.equals(q.getOriginalNames())
+                && (Boolean.FALSE.equals(original.issuedDomainLowerings.get(frame)) || issuedDomainEvidence(frame, false) != null);
+    }
+
     boolean authenticDeclarationFrame(DeclarationFrame frame) {
         var original = comparisonSource();
         int index = identityIndex(original.matrixQuantiVars, frame.variable);
@@ -718,7 +732,10 @@ public class NormalForm {
     }
 
     org.json.JSONObject retainedDeclarationDomainEvidence(DeclarationFrame frame, boolean allowRelationalUnion) {
-        if (!authenticDeclarationFrame(frame)) return null;
+        return authenticDeclarationFrame(frame) ? issuedDomainEvidence(frame, allowRelationalUnion) : null;
+    }
+
+    private org.json.JSONObject issuedDomainEvidence(DeclarationFrame frame, boolean allowRelationalUnion) {
         var original = comparisonSource();
         Boolean required = original.issuedDomainLowerings.get(frame);
         if (required == null) return null;
@@ -728,13 +745,15 @@ public class NormalForm {
         if (!required) return evidence.put("kind", "declaration-carrier");
         var origin = original.issuedDomainGuards.get(frame);
         if (origin == null || origin.frame != frame || !phasePath.equals(original.phasePath)
-                || original.issuedDomainContext == null || matrixEGraphRoot == null
-                || !original.issuedDomainContext.equals(domainContextKey(matrixEGraphRoot))) return null;
+                || original.issuedDomainContext == null || matrixEGraphRoot == null) return null;
+        var currentContext = domainContextKey(matrixEGraphRoot);
+        if (!original.issuedDomainContext.equals(currentContext)
+                && !(original.params.contains(frame.variable) && original.sameParameterConjunction(currentContext))) return null;
         var env = declarationGuardEnvironment();
         record Occurrence(EGraphNode node, String path) { }
         var pending = new java.util.ArrayDeque<Occurrence>();
         if (matrixEGraphRoot != null) pending.add(new Occurrence(matrixEGraphRoot, "root"));
-        Opcode expected = frame.quantifier == Quantifier.ALL ? Opcode.NOT_IN : Opcode.IN;
+        Opcode expected = declarationGuardOpcode(frame);
         org.json.JSONObject found = null;
         while (!pending.isEmpty()) {
             var occurrence = pending.removeFirst();
@@ -764,6 +783,34 @@ public class NormalForm {
         return env;
     }
 
+    /** The typed root conjoins its one source predicate and issued positive
+     * parameter guards. The predicate wrapper itself has no relational type. */
+    private boolean sameParameterConjunction(StructuralKey current) {
+        var before = issuedDomainContext;
+        if (!before.tag().equals("AND") || !current.tag().equals("AND") || !before.scalars().equals(current.scalars())
+                || !before.scalars().get(0).equals("BOOL")) return false;
+        var issuers = new java.util.HashSet<String>();
+        for (var parameter : params) for (var frame : parameter.getDeclarationFrames()) {
+            var guard = issuedDomainGuards.get(frame);
+            if (guard != null) issuers.add(Integer.toString(guard.index));
+        }
+        int predicates = 0;
+        for (var child : before.children()) {
+            if (child.tag().equals("source-expression") && child.scalars().get(1).equals("PREDICATE")
+                    && !child.scalars().get(0).equals("unissued")) predicates++;
+            else if (!child.tag().equals("issued-guard") || !child.scalars().get(1).equals("IN")
+                    || !issuers.remove(child.scalars().get(0))) return false;
+        }
+        return predicates == 1 && issuers.isEmpty()
+                && before.children().stream().sorted().toList().equals(current.children().stream().sorted().toList());
+    }
+
+    private static Opcode declarationGuardOpcode(DeclarationFrame frame) {
+        // Predicate parameters contribute positive conjuncts. An ALL binder's
+        // range is the premise of an implication and appears negated in NNF.
+        return frame.owner.params.contains(frame.variable) || frame.quantifier != Quantifier.ALL ? Opcode.IN : Opcode.NOT_IN;
+    }
+
     private boolean matchesDeclarationGuard(EGraphNode node, DeclarationFrame frame,
             Map<String, QuantiVar> env) {
         return matchesDeclarationGuard(node, frame, env, false);
@@ -771,7 +818,7 @@ public class NormalForm {
 
     private boolean matchesDeclarationGuard(EGraphNode node, DeclarationFrame frame,
             Map<String, QuantiVar> env, boolean allowRelationalUnion) {
-        Opcode expected = frame.quantifier == Quantifier.ALL ? Opcode.NOT_IN : Opcode.IN;
+        Opcode expected = declarationGuardOpcode(frame);
         if (node.getOpcode() != expected || node.getChildren().size() != 2) return false;
         var read = node.getChildren().get(0);
         var dependencies = new ArrayList<QuantiVar>();
@@ -1031,6 +1078,94 @@ public class NormalForm {
 
     private static StructuralKey declarationDomainKey(EGraphNode node, Map<String, QuantiVar> env,
             List<QuantiVar> dependencies) {
+        return declarationDomainKey(node, env, dependencies, null);
+    }
+
+    // Preserve every original body node and binder read. Only an authenticated
+    // declaration guard may be represented by its owner's original ordinal.
+    private record GuardedBody(StructuralKey body, List<Integer> reads) { }
+
+    boolean sameGuardedBody(NormalForm other) {
+        return guardedBody().equals(other.guardedBody());
+    }
+
+    /** The same ordered original body and a total, injective change of its read owners. */
+    boolean hasBijectivelyRenamedBody(NormalForm other) {
+        var a = bodyForRenaming();
+        var b = other.bodyForRenaming();
+        if (a == null || b == null || !a.body.equals(b.body) || a.reads.size() != b.reads.size()) return false;
+        int width = getMatrixQuantiVars().size();
+        if (width != other.getMatrixQuantiVars().size()) return false;
+        int[] target = new int[width];
+        java.util.Arrays.fill(target, -1);
+        boolean[] used = new boolean[width];
+        int paired = 0;
+        boolean moved = false;
+        for (int i = 0; i < a.reads.size(); i++) {
+            int x = a.reads.get(i), y = b.reads.get(i);
+            if (x < 0 || y < 0) return false;
+            if (target[x] == y) continue;
+            if (target[x] >= 0 || used[y]) return false;
+            target[x] = y;
+            used[y] = true;
+            paired++;
+            moved |= x != y;
+        }
+        return paired == width && moved;
+    }
+
+    private GuardedBody bodyForRenaming() {
+        var ordinals = new HashMap<String, Integer>();
+        var qs = getMatrixQuantiVars();
+        for (int i = 0; i < qs.size(); i++) ordinals.put(qs.get(i).getName(), i);
+        return bodyForRenaming(getMatrixEGraph(), ordinals, true, new int[]{4096});
+    }
+
+    // A stable order on differently shaped commutative children lets a read keep its branch when
+    // alpha-normalization changes operand order. Every repeated read must still agree on its owner.
+    private static GuardedBody bodyForRenaming(EGraphNode n, Map<String, Integer> ordinals, boolean root, int[] budget) {
+        if (--budget[0] < 0) return null;
+        var children = new ArrayList<GuardedBody>();
+        for (var child : n.getChildren()) {
+            var part = bodyForRenaming(child, ordinals, false, budget);
+            if (part == null) return null;
+            children.add(part);
+        }
+        if (n.isOrderInsensitive()) children.sort(Comparator.comparing(GuardedBody::body));
+        var reads = new ArrayList<Integer>();
+        String label;
+        if (n.getOpcode() == Opcode.VARIABLE) {
+            var slot = ordinals.get(n.getAlphaName());
+            if (slot == null) return null;
+            reads.add(slot);
+            label = "bound variable";
+        } else if (root && n.getOpcode() == Opcode.PREDICATE) label = "";
+        else if (n.getOpcode() == Opcode.CALL) label = CallMetadata.semanticKey(n);
+        else label = Objects.requireNonNullElse(firstNonEmpty(n.getSemanticIdentity(), n.getSourceName(), n.getSourceType()), "");
+        for (var child : children) reads.addAll(child.reads);
+        var scalars = List.of(label, n.getExactAlloyType() == null ? "" : n.getExactAlloyType().stableString(),
+                n.getSemanticProfile().fingerprint());
+        return new GuardedBody(StructuralKey.of(n.getOpcode().name(), scalars,
+                children.stream().map(GuardedBody::body).toList()), reads);
+    }
+
+    private GuardedBody guardedBody() {
+        var guards = new java.util.IdentityHashMap<EGraphNode, Integer>();
+        var variables = getMatrixQuantiVars();
+        for (Object entry : GuardedDomainCarriers.slots(this, true)) {
+            var slot = (org.json.JSONObject) entry;
+            if (slot.getString("kind").equals("matrix-membership"))
+                guards.put(GuardedDomainCarriers.guardAt(this, slot), slot.getInt("ordinal"));
+        }
+        var reads = new ArrayList<QuantiVar>();
+        var body = declarationDomainKey(getMatrixEGraph(), declarationGuardEnvironment(), reads, guards);
+        return new GuardedBody(body, reads.stream().map(variables::indexOf).toList());
+    }
+
+    private static StructuralKey declarationDomainKey(EGraphNode node, Map<String, QuantiVar> env,
+            List<QuantiVar> dependencies, Map<EGraphNode, Integer> guards) {
+        var owner = guards == null ? null : guards.get(node);
+        if (owner != null) return StructuralKey.of("issued-declaration-guard", List.of(owner.toString()), List.of());
         QuantiVar dependency = node.getOpcode() == Opcode.VARIABLE ? env.get(bindingKey(node)) : null;
         String label;
         if (dependency != null) {
@@ -1046,7 +1181,7 @@ public class NormalForm {
             if (label == null) label = "";
         }
         List<StructuralKey> children = new ArrayList<>();
-        for (EGraphNode child : node.getChildren()) children.add(declarationDomainKey(child, env, dependencies));
+        for (EGraphNode child : node.getChildren()) children.add(declarationDomainKey(child, env, dependencies, guards));
         return StructuralKey.of(node.getOpcode().name(), List.of(label,
                 node.getExactAlloyType() == null ? "" : node.getExactAlloyType().stableString(),
                 node.getSemanticProfile().fingerprint()), children);

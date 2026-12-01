@@ -213,7 +213,7 @@ python3 -B scripts/test_batch_parity_stop.py --classpath "$runtime_cp" \
 run_tests "${after_strict[@]}"
 if [[ $mode == --workspace ]]; then
     run_tests FlatPaidPresentationTest FlatGroupedMultiplicityTest TemporalMultiplicityPresentationTest \
-        CrossPhaseDeclarationPresentationTest GuardedDomainCarriersTest DependentDeclarationScopeTest
+        CrossPhaseDeclarationPresentationTest GuardedDomainCarriersTest DependentDeclarationScopeTest GroupedLocalCoScopeTest CallOperandReplayTest
     python3 -B scripts/binder-multiplicity/test_dependent_graph_edits.py \
         --classes "$classes" --output "$BUILD_DIR/dependent-graph-oracle"
 fi

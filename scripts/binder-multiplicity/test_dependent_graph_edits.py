@@ -1,7 +1,7 @@
 """Independent source oracle for edits to four dependent Alloy declarations."""
 import argparse
 from functools import cache
-from itertools import combinations
+from itertools import combinations, groupby, permutations, product
 import hashlib
 import json
 from pathlib import Path
@@ -59,12 +59,17 @@ def read_expression(expression):
         text = text.strip()
         if text.startswith("(") and text.endswith(")"):
             return term(text[1:-1])
-        for operator, label in ((" + ", "PLUS"), (" & ", "INTERSECT")):
+        for operator, label in (("+", "PLUS"), ("&", "INTERSECT")):
             if operator in text:
-                left, right = map(term, text.split(operator))
-                # The projected union/intersection orders its operands and
-                # contracts a repeated input to one copy.
-                return left if left == right else (label, *sorted((left, right)))
+                operands = list(dict.fromkeys(term(item) for item in text.split(operator)))
+                if len(operands) == 1:
+                    return operands[0]
+                # The pinned normalizer factors a common terminal join from a union.
+                if label == "PLUS" and all(t[0] == "JOIN" and t[2:] == operands[0][2:] for t in operands):
+                    return ("JOIN", ("PLUS", *(t[1] for t in operands)), *operands[0][2:])
+                return (label, *sorted(operands))
+        if "->" in text:
+            return ("ARROW", *(term(item) for item in text.split("->")))
         if "." in text:
             receiver, *fields = text.split(".")
             require(set(fields) <= {"r", "s"}, f"unexpected fields {fields}")
@@ -72,8 +77,8 @@ def read_expression(expression):
         require(text in names or text == "B", f"unknown variable or range {text}")
         return (text,)
 
-    for item in declarations.split(", "):
-        name, card, domain = re.fullmatch(r"(\w+): (one|set|some|lone) \((.+)\)", item).groups()
+    for item in declarations.split(","):
+        name, card, domain = re.fullmatch(r"(\w+):\s*(one|set|some|lone) \((.+)\)", item.strip()).groups()
         require(name not in names, "duplicate source binder")
         # B is a declared subset of A in the common Alloy fixture module.
         # Like the dependent ranges, it issues its own membership guard.
@@ -85,10 +90,27 @@ def read_expression(expression):
     for conjunct in body.split(" and "):
         if conjunct.startswith("some "):
             existentials.append(("SOME", term(conjunct[5:])))
+        elif conjunct.startswith("no "):
+            argument = term(conjunct[3:])
+            if argument[0] == "PLUS":
+                # The source body visits the individual variables in declaration order.
+                require(all(len(t) == 1 and t[0] in names for t in argument[1:]), "unexpected no-union operand")
+                existentials.extend(("NO", (name,)) for name in names if (name,) in argument[1:])
+            else:
+                existentials.append(("NO", argument))
+        elif " not in " in conjunct:
+            equalities.append(("NOT_IN", *(term(side) for side in conjunct.split(" not in "))))
+        elif " in " in conjunct:
+            equalities.append(("IN", *(term(side) for side in conjunct.split(" in "))))
         else:
             equalities.append(("EQUALS", *(term(side) for side in conjunct.split("="))))
-    matrix = (("OR", ("AND", *equalities, *existentials), *guards) if quantifier == "all"
-              else ("AND", *equalities, *guards, *existentials))
+    conjuncts = [*equalities, *existentials]
+    if quantifier == "some":
+        matrix = ("AND", *equalities, *guards, *existentials)
+    elif len(conjuncts) == 1:
+        matrix = ("OR", *guards, *conjuncts) if not equalities else ("OR", *conjuncts, *guards)
+    else:
+        matrix = ("OR", ("AND", *conjuncts), *guards)
     return tuple(names), tuple(cards), ("PREDICATE", matrix)
 
 
@@ -136,23 +158,67 @@ def declaration_paths(left, right):
     return paths
 
 
+@cache
+def source_orders(data):
+    names, cards, tree = data
+    identity = tuple(range(len(names)))
+    if set(cards) != {"one"}:
+        return (identity,)
+    # These flat, non-disjoint declarations each lower to the same carrier A.
+    # A subset or relation range stays attached to its variable as a matrix
+    # guard. A ONE declaration can exchange with other ONE declarations in its
+    # contiguous dependency level. Every range read must still follow its owner.
+    domains = {guard[1][0]: guard[2] for guard in tree[1][1:] if guard[0] in ("IN", "NOT_IN")}
+    levels = {}
+    for name in names:
+        reads = {label for _, label in tree_paths(domains.get(name, ("A",))) if label in names}
+        require(reads <= levels.keys(), "range reads a declaration outside its original scope")
+        levels[name] = 1 + max((levels[other] for other in reads), default=-1)
+    blocks = [tuple(indices) for _, indices in groupby(identity, key=lambda i: levels[names[i]])]
+    return tuple(tuple(i for block in order for i in block)
+                 for order in product(*(permutations(block) for block in blocks)))
+
+
 def minimum_by_declarations(left, right, *, only_minimum_q=False):
-    # Each monotone injection determines which declared variables may coincide
-    # at zero cost in the matrix. Every other original read costs a node update.
-    ln, lc, lt = read_expression(left)
-    rn, rc, rt = read_expression(right)
+    # A monotone injection in each legal presentation determines exactly which
+    # original variables may coincide at zero cost throughout the matrix.
+    left_data, right_data = read_expression(left), read_expression(right)
+    ln, lc, lt = left_data
+    rn, rc, rt = right_data
     require(set(ln).isdisjoint(rn), "fixtures need distinct original names on both sides")
+    # All allowed permutations preserve the multiplicity at each position.
     paths = declaration_paths(lc, rc)
     frontier = {}
     for q in ([min(paths)] if only_minimum_q else paths):
-        for links in paths[q]:
-            names = {ln[i]: rn[j] for i, j in links}
-            m = matrix_minimum(relabel(lt, names), rt)
-            if q not in frontier or m < frontier[q][0]:
-                frontier[q] = (m, [links])
-            elif m == frontier[q][0]:
-                frontier[q][1].append(links)
+        for lo, ro in product(source_orders(left_data), source_orders(right_data)):
+            for path in paths[q]:
+                links = tuple((lo[i], ro[j]) for i, j in path)
+                names = {ln[i]: rn[j] for i, j in links}
+                m = matrix_minimum(relabel(lt, names), rt)
+                if q not in frontier or m < frontier[q][0]:
+                    frontier[q] = (m, [links])
+                elif m == frontier[q][0] and links not in frontier[q][1]:
+                    frontier[q][1].append(links)
     return frontier
+
+
+@cache
+def source_lower_bound(left, right):
+    # For equal width, an unpaired delete and insert cost two;
+    # pairing them costs at most one. Thus any unrestricted minimum covers all
+    # owners. An independently replayed legal path attaining this lower
+    # bound also attains the minimum among the admitted presentations.
+    names, cards, matrix = left
+    targets, target_cards, target_matrix = right
+    require(len(names) == len(targets), "expected equal-width source scopes")
+    choices = {}
+    for order in permutations(range(len(targets))):
+        q = sum(cards[i] != target_cards[j] for i, j in enumerate(order))
+        links = dict(zip(names, (targets[j] for j in order)))
+        m = matrix_minimum(relabel(matrix, links), target_matrix)
+        choices.setdefault((q, m), set()).add(order)
+    q, m = min(choices)
+    return [q + m, 0, q, m], choices[q, m]
 
 
 def check_tied_gap_minimum():
@@ -172,17 +238,24 @@ def check_tied_gap_minimum():
         require(min(frontier) == 3 and frontier[3] == (7, [best]), "incorrect selection among minimum paths")
 
 
-def check_actions(actions, left, right, quantifier, source_labels, target_labels, links):
+def check_actions(actions, left, right, quantifier, source_labels, target_labels, links, *, projected=False):
     ln, lc, _ = left
     rn, rc, _ = right
-    require(actions[0] == dict(stage="declarationPermutation", source=list(range(len(lc))),
-                               target=list(range(len(rc))), cost=0), "reordered source declaration")
+    order = actions[0]
+    require(set(order) == {"stage", "source", "target", "cost"} and order["stage"] == "declarationPermutation"
+            and order["cost"] == 0, "invalid declaration representation step")
+    if projected:
+        require(order["source"] == list(range(len(ln))) and sorted(order["target"]) == list(range(len(rn))),
+                "illegal projected tuple permutation")
+    else:
+        require(tuple(order["source"]) in source_orders(left) and tuple(order["target"]) in source_orders(right),
+                "illegal source declaration permutation")
     declarations = [op for op in actions[1:] if op["stage"] == "declaration"]
     matrix = [op for op in actions[1:] if op["stage"] == "matrix"]
     require(actions[1:] == declarations + matrix, "interleaved declaration and matrix operations")
-    require([op["source"] for op in declarations if op["source"] is not None] == list(range(len(lc)))
-            and [op["target"] for op in declarations if op["target"] is not None] == list(range(len(rc))),
-            "declaration program consumed the wrong original slots")
+    require([op["source"] for op in declarations if op["source"] is not None] == order["source"]
+            and [op["target"] for op in declarations if op["target"] is not None] == order["target"],
+            "declaration program did not execute its original-slot permutation")
     require(tuple((op["source"], op["target"]) for op in declarations
                   if op["source"] is not None and op["target"] is not None) == links,
             "keep/update changed a source-selected binder link")
@@ -194,9 +267,12 @@ def check_actions(actions, left, right, quantifier, source_labels, target_labels
         require((i is not None or j is not None) and (op["kind"], op["cost"], op["sourceTuple"], op["targetTuple"])
                 == (kind, int(kind != "keep"), a, b), "misplaced original declaration operation")
 
+    return check_matrix_actions(matrix, source_labels, target_labels, {ln[i]: rn[j] for i, j in links})
+
+
+def check_matrix_actions(matrix, source_labels, target_labels, variable_map):
     by_path = {}
     covered = {"source": set(), "target": set()}
-    variable_map = {ln[i]: rn[j] for i, j in links}
     for op in matrix:
         a, b, kind = op["source"], op["target"], op["kind"]
         if kind == "node":
@@ -231,17 +307,67 @@ def check_actions(actions, left, right, quantifier, source_labels, target_labels
     return sum(op["cost"] for op in matrix)
 
 
+def verify_projected_guards(row, sides):
+    receipts = row["coScopedDeclarationDomains"]
+    order = row["coScopedPresentation"]
+    step = row["fastActions"][0]
+    require(order["sourcePhase"] == order["targetPhase"] == 0, "wrong scope issuer")
+    guards = {}
+    for side, (names, _, matrix) in zip(("source", "target"), sides):
+        require(order[side + "OriginalOrdinals"] == step[side], "declared coordinates differ from executed permutation")
+        slots = receipts[side]
+        require([s["ordinal"] for s in slots] == list(range(len(names))), "incomplete original domain coverage")
+        paths = {}
+        for i, tree in enumerate(matrix[1][1:]):
+            if tree[0] in ("NOT_IN", "IN") and tree[1][0] in names:
+                ordinal = names.index(tree[1][0])
+                if tree[0] == "NOT_IN" and matrix[1][0] != "OR":
+                    continue
+                require(ordinal not in paths, "ambiguous issued range in source oracle")
+                paths[ordinal] = (f"$/0/{i}", tree)
+        for i, slot in enumerate(slots):
+            if i not in paths:
+                require(slot["kind"] == "declaration-carrier" and slot["ownerOrdinals"] == [], "unissued matrix membership")
+                continue
+            path, guard = paths[i]
+            reads = [names.index(label) for _, label in tree_paths(guard[2]) if label in names]
+            require(all(j < i for j in reads), "source range reads outside its lexical prefix")
+            require(slot["kind"] == "matrix-membership" and slot["issuer"] == i and slot["opcode"] == guard[0]
+                    and slot["ownerOrdinals"] == reads and slot["occurrence"] > 0, "changed co-scope guard or owner")
+            guards[side, i] = (path, reads, slot["occurrence"])
+    seen = set()
+    for cell in row["guardedCarrierMatrixActions"]:
+        key = (cell["side"], cell["ordinal"])
+        require(key in guards and key not in seen, "foreign or repeated guard action")
+        seen.add(key)
+        path, reads, occurrence = guards[key]
+        require((cell["matrixPath"], cell["ownerOrdinals"], cell["occurrence"]) == (path, reads, occurrence),
+                "matrix guard differs from original owner")
+        for arm in ("fast", "certified"):
+            action = row[arm + "Actions"][cell[arm + "Action"]]
+            address = action[cell["side"]]
+            require(action["stage"] == "matrix" and address is not None and
+                    (address == path or action["kind"] in ("insert", "delete") and path.startswith(address + "/")),
+                    "matrix action does not execute issued guard")
+    require(seen == set(guards), "unexecuted source guard")
+
+
 def verify_source_actions(expressions, row, *, require_unique=False):
     left, right = (expressions[row[key]] for key in ("a", "b"))
     left_data, right_data = read_expression(left), read_expression(right)
-    frontier = minimum_by_declarations(left, right, only_minimum_q=True)
-    # CanDis charges the minimum declaration path first, then minimizes the
-    # matrix cost among programs that replay that path on the same owner map.
-    q = min(frontier)
-    m, choices = frontier[q]
+    projected = "coScopedDeclarationDomains" in row
+    if projected:
+        verify_projected_guards(row, (left_data, right_data))
+        expected, orders = source_lower_bound(left_data, right_data)
+        q, m = expected[2:]
+        choices = {tuple(enumerate(order)) for order in orders}
+    else:
+        frontier = minimum_by_declarations(left, right, only_minimum_q=True)
+        q = min(frontier)
+        m, choices = frontier[q]
+        expected = [q + m, 0, q, m]
     if require_unique:
         require(len(choices) == 1, "fixture no longer has a unique minimum declaration/owner witness")
-    expected = [q + m, 0, q, m]
     for key in ("fast", "certified", "fastReplay", "certifiedReplay"):
         require(row[key] == expected, f"{key} {row[key]} differs from source oracle {expected}")
     require(row["status"] == "MATCHED" and row["reason"] == "CHECKED_NATIVE_ACTIONS_EQUAL"
@@ -255,7 +381,7 @@ def verify_source_actions(expressions, row, *, require_unique=False):
     quantifier = left.split(" ", 1)[0].upper()
     require(right.startswith(quantifier.lower() + " "), "quantifier changed outside fixture scope")
     labels = [dict(tree_paths(data[2])) for data in (left_data, right_data)]
-    cost = check_actions(row["fastActions"], left_data, right_data, quantifier, *labels, links)
+    cost = check_actions(row["fastActions"], left_data, right_data, quantifier, *labels, links, projected=projected)
     require(cost == m, f"selected program did not replay minimum source matrix charge {m}")
     return expected, links
 

@@ -1,12 +1,26 @@
 # Binder multiplicity regression
 
-The workspace compares Fast metric v46 and Certified repair metric v31. Both score from their own representations. For a native match, the checker replays both selected programs, binds their costs to the independently computed scalar components and compares their actions in original binder coordinates. Temporal actions use the existing ordered block comparison.
+The workspace compares Fast metric v49 and Certified repair metric v33. The published v3.5 results below were measured with v46/v31. Both score from their own representations. For a native match, the checker replays both selected programs, binds their costs to the independently computed scalar components and compares their actions in original binder coordinates. Temporal actions use the existing ordered block comparison.
 
 ## Results
 
 The measured v3.5 engines replayed matching ordered native edits on 1,894,168 of 1,894,168 ranked student-to-reference pairs. The synthetic comparisons below exercise additional binder and range patterns. [Full-corpus results](../experimental-results/v3.5/README.md#native-replay) · [Synthetic results by graph shape](../experimental-results/v3.5/focused/graph-neighborhood.json) · [Why the widened rule changed zero natural ranking scores](../experimental-results/v3.5/binder-ranking/README.md)
 
 All **3,876 directed comparisons** in the 360-predicate synthetic cohort replay as `MATCHED` and retain both engines’ v43/v28 component scores and ordered programs. The separate wider cohort now has **384 of 384 native matches**. The 340 prior matches retained their scores and programs, and all 44 former disagreements gained a source-checked replay. Fast’s score decreased on all 44 and Certified’s decreased on four.
+
+### Dependent declaration replay in v49/v33
+
+Both engines now replay the same ordered edits on all 720 graph comparisons. All 600 previous v48/v32 matches retain their four score components and both ordered programs. The other 120 directions gain verified traces, including all 52 previously unequal scores. The separate range holdout has 128 matches, including all 32 comparisons between directly nested and flat or nested scopes. Its 32 previous matches retain their scores and edits.
+
+The temporal-import regression includes 480 directed comparisons with a restricted range `A-B` and 614 with wider prefixes. Fast v48 and Certified v32 matched on 400 restricted-range comparisons and 320 wider comparisons. They disagreed on ordered blocks in the remaining 80 and 294 comparisons respectively. Of these, 16 and 226 also differed in their score components. Fast v49 and Certified v33 matched in all 1,094 directions. The verifier reproduced both complete ordered programs and all four score components for each of the 720 prior matches. [Frozen Alloy expressions](../../scripts/binder-multiplicity/temporal-import-endpoints.json) · [Per-pair v48/v32 scores and program hashes](../../scripts/binder-multiplicity/temporal-import-v48.tsv)
+
+For a homogeneous `all` or `some` prefix, each dependent declaration keeps its original range guard and the exact earlier occurrences the range reads. The native engines can present this guarded tuple in different coordinate orders while keeping each guard attached to its issuer. They first minimize declaration edits, then independently evaluate matrix edits for each eligible mapping. Original ordinals break ties. If the retained widths differ, the unmatched declarations pay explicit insertions or deletions. The checker ties the selected mapping to each native declaration and matrix program and to the original typed scopes. An imported temporal read must use the issuing phase’s paid correspondence.
+
+Lean proves that this projection preserves the meaning of arbitrary-width dependent universal and existential scopes, including directly nested same-kind quantifiers. The selection proofs cover original-slot permutations, injections between unequal widths, paid gaps and the declaration-cost pruning rule. For registered binder reads, name-based and index-based lookup produce the same ordered update charges under any fixed partial map. The import proof characterizes the complete ordered list of descendant reads under the issuer-selected permutation and proves that deleted and inserted slots cannot acquire an inherited link. A substituted origin anywhere in the list fails replay. Equality of the independent Java matrix implementations on every Alloy input is a separate obligation. [Scope semantics](DependentCoScope.lean) · [Selection](DependentCoScopeSelection.lean) · [Unequal widths](DependentCoScopeGaps.lean) · [Pruning](DependentCoScopePruning.lean) · [Temporal imports](DependentCoScopeImports.lean)
+
+The executable search has explicit time, size and receipt budgets. The arbitrary-width theorems describe the modeled scope and edit rules. A Java replay result requires two executed native traces on the actual input.
+
+### Earlier checkpoints
 
 At the v42/v27 checkpoint, 572 comparisons gained a checked replay in three groups.
 
@@ -33,11 +47,11 @@ Eight directed comparisons in the v44/v29 follow-up had different scores across 
 
 The rotation illustrates the order in which CanDis chooses edits. It first minimizes declaration cost in original slot order. Deleting source slot 0 and inserting target slot 3 leaves three zero-cost pairs, `1→0`, `2→1`, and `3→2`. Replaying the matrix with those links costs eight. Four positional updates would leave the matrix unchanged, but their declaration cost exceeds the minimum of two. The regression oracle enumerates all 70 order-preserving partial mappings per direction and checks both native programs against the original reads, fields and guard owners.
 
-#### Escalated tests
+#### Escalated tests at the v45/v30 checkpoint
 
 The 720 directed graph comparisons include 160 v44/v29 native matches. Every one retained its score components and both ordered programs. Twenty-four of those matches also gained certificates tying the selected guard edits to the original declarations. Of the 560 prior refusals, 432 now have checked native programs. The number of unequal scores fell from 324 to 60. Both engines had previously agreed on 168 of the newly checkable cases. Replaying the original slots lowered 72 of those scores and raised 16.
 
-The 128 remaining refusals comprise 48 comparisons with distinct source roots, 40 with indistinguishable siblings and 40 with indistinguishable siblings before a range change. In those three groups, respectively 20, 16 and 24 still have different scores. For example, `x: A` and `y: B` with `B in A` have different source domains but share a lowered carrier. Even with these two roots fixed, exchanging two children can tie editing their two range reads. The current guard evidence does not uniquely identify the owners for that comparison.
+The 128 refusals at that checkpoint comprised 48 comparisons with distinct source roots, 40 with indistinguishable siblings and 40 with indistinguishable siblings before a range change. In those three groups, respectively 20, 16 and 24 still have different scores. For example, `x: A` and `y: B` with `B in A` have different source domains but share a lowered carrier. Even with these two roots fixed, exchanging two children can tie editing their two range reads. The v45/v30 guard evidence did not uniquely identify the owners for that comparison.
 
 Additional tests exercised 112 rotations of four- and five-binder graphs and 40 rotations of six-binder graphs. All 44 prior matches survived in the 112-case grid, another 44 matched, and six score disagreements remained on indistinguishable siblings. All 40 six-binder directions gained native matches. In 26 directions, declaration-minimal paths had different matrix costs, and the engines selected the lower one.
 
@@ -80,7 +94,7 @@ The scorer can compare the original slot order when both endpoints retain the sa
 
 On the accepted build, all 138 comparisons across 12 complete published ranking pools reproduced the measured v3.4 scores and native programs (95 flat, 43 temporal). All eight pools with a tie for nearest reference kept the same tied references. Running both builds took 28 seconds.
 
-Two additional synthetic grids tested the limits of the change. In 480 two-binder comparisons with a retained range difference, 312 old mismatches gained a checked replay, 88 prior matches survived, and 80 old mismatches remained. Eight prior matches took a cheaper program. In 614 comparisons around the three-binder rule, 276 old mismatches gained a checked replay, 44 prior matches survived, and 294 old mismatches remained. Eighteen prior matches took a cheaper program. Neither grid introduced a score disagreement or changed a prior matched program at equal cost.
+At the v43/v28 checkpoint, two additional synthetic grids tested the limits of that change. In 480 two-binder comparisons with a retained range difference, 312 old mismatches gained a checked replay, 88 prior matches survived, and 80 old mismatches remained. Eight prior matches took a cheaper program. In 614 comparisons around the three-binder rule, 276 old mismatches gained a checked replay, 44 prior matches survived, and 294 old mismatches remained. Eighteen prior matches took a cheaper program. Neither grid introduced a score disagreement or changed a prior matched program at equal cost.
 
 ### Earlier scores and independent controls
 
@@ -100,7 +114,7 @@ At that checkpoint the published ranking study used the frozen v3.4 JAR. The wor
 - **Dependent domains.** In `all x: set A, y: lone x | x.r = y`, changing `y` to `set x` costs one in either direction. Position-preserving updates retain the chain of original domain owners. Swapping which cardinality belongs to `x` and `y` costs two, even when the sorted lists of cardinalities coincide.
 - **Rigid quantifiers and retained locals.** A paid comparison can examine the two declaration orders of an independent adjacent pair. An intervening `one` or `lone` keeps its original position. The tests exercise changes on both sides of a barrier and reject orders that cross the barrier or substitute a different domain.
 - **Grouped and disjoint declarations.** Each emitted binder carries its own charge. Changing `y` in `all disj x,z: one A, y: one A` to `set A` costs one. Changing the shared declaration of `x,z` to `set A` costs two. Their disjointness and the matrix guard remain part of the comparison.
-- **Temporal owners.** Two independent binders can use an alternative paid alignment in their issuing phase when both endpoints preserve the same temporal topology and inherited references. Tests exercise `after`, nested phases and branches, and reject a substituted owner or receipt.
+- **Temporal owners.** An independent or guarded declaration prefix can reuse its issuing phase’s paid alignment wherever descendants import the same original binders. Tests exercise `after`, nested phases and branches, and reject a substituted owner or receipt.
 
 ## Dependent-domain example
 
@@ -116,17 +130,19 @@ Both directions cost four in the workspace, with two declaration updates and two
 
 ## Run a focused regression
 
-For a binder change, start with the seven Java tests and the independent eight-comparison source oracle. They exercise flat, grouped and temporal declarations, guarded domains, dependent declaration graphs, minimum-cost multiplicity edits, and damaged native programs. The command checks the pinned libraries, compiles the workspace once and stops at the first failure. Use a fresh output directory, or omit the path to create one under the system temporary directory.
+For a binder change, run the focused Java tests, the independent eight-comparison source oracle and the Fast declaration-path regression. The last test replays all 32 directed cases that lacked a Fast declaration path in v3.5. For the eight directions where recovering a path widened the score gap, it enumerates source binder maps and checks both engines’ scores and ordered matrix edits against the minimum. It also rejects altered declaration evidence and checks the exact programs of nearby cases that already matched. The command checks the pinned libraries, compiles the workspace once and stops at the first failure. Use a fresh output directory, or omit the path to create one under the system temporary directory.
 
 ```sh
 scripts/run_focused_binder_regression.sh /tmp/acgn-binders-quick
 ```
 
+The eight score regressions involve four pairs tested in both directions. In two pairs, sorting the declarations by multiplicity made Certified charge four reads in an unchanged predicate body. Replaying the original declaration order costs five in both engines. In the other two pairs, Fast’s lexical order paired the wrong owners across dependent ranges. Exchanging the two projected singleton coordinates keeps every predicate-body edit and saves four range-guard edits, giving scores of 13 and 14. Each engine replays its full program. All eight directions now replay as `MATCHED`. The 54-direction path suite checks the recovered paths, both engines’ original-slot programs and forged receipts.
+
 The output directory contains a log for each test, its elapsed time in `timing.tsv`, the native comparison receipts, the graph oracle’s results and the compiled classes. Reuse those classes for the following checks.
 
 - The ranking sample covers all 138 student-to-reference comparisons in 12 selected v3.4 pools, including 95 flat and 43 temporal replays. The sampled submissions are distinct from the historical replay controls. The runner reads the original ranking and native ledgers from Git commit `9551f35d`.
 - The wider cohort contains 384 distinct directed comparisons across 15 families. It checks both engines' full ordered programs on the 304 previous matches and the 36 repaired comparisons. For the 36, it independently derives the declaration charge from the Alloy multiplicities, checks which original slots each program links, and requires zero temporal and matrix cost. An unchanged body keeps its slots. In the reversed three-binder body, the all-`one` endpoint exchanges `x` and `y`. For the 44 repaired chain and fork comparisons it derives charges for declaration changes and original body reads, and checks both ordered programs against the source.
-- The 720-comparison graph neighborhood varies source ranges, multiplicities, bodies, and universal or existential quantifiers. It records both engines’ scores and checks the 160 native programs that already matched in v44/v29. It also checks reverse directions and flags any new score disagreement.
+- The 720-comparison graph neighborhood varies source ranges, multiplicities, bodies, and universal or existential quantifiers. It requires equal scores and checked ordered edits in all 720 directions. It also verifies the score and program fingerprints of the 600 v48/v32 matches, the 592 enrolled by v3.5 and the 160 that already matched in v44/v29.
 - The escalated natural sample selects a separate complete ranking for every model and error category by hashing submission paths. It covers 1,725 comparisons in 51 pools across all 17 models. For published temporal receipts with process-local variable numbers, the verifier checks the complete program and both source-owner tables against the archived capture, then reconstructs the literal published commitment.
 - The original synthetic cohort covers 3,876 directed comparisons. It took 5 minutes 32 seconds with three workers on the accepted build while other regressions ran.
 
@@ -139,6 +155,10 @@ python3 -B scripts/verify_binder_multiplicity_cohort.py \
   --classes /tmp/acgn-binders-quick/classes --output /tmp/acgn-binder-cohort
 python3 -B scripts/binder-multiplicity/test_graph_neighborhood.py \
   --classes /tmp/acgn-binders-quick/classes --output /tmp/acgn-graph-neighborhood
+python3 -B scripts/binder-multiplicity/test_coscoped_stress.py \
+  --classes /tmp/acgn-binders-quick/classes --output /tmp/acgn-binder-stress
+python3 -B scripts/binder-multiplicity/test_temporal_imports.py \
+  --classes /tmp/acgn-binders-quick/classes --output /tmp/acgn-temporal-imports
 python3 -B scripts/verify_focused_ranking.py --escalated \
   --classes /tmp/acgn-binders-quick/classes --output /tmp/acgn-ranking-escalated
 ```

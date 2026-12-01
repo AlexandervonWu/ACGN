@@ -236,25 +236,28 @@ def check_domain_guard(pair, row):
                 and guard["matrixPath"].startswith(path + "/")), "guard outside its selected matrix action")
 
 
+def normalize_operation_lineages(operation, ordinals):
+    # JVM-wide allocation numbers differ between runs. Preserve every equality
+    # of occurrence references across the ordered program and both endpoints.
+    for side in ("before", "after"):
+        node = operation.get(side)
+        if not isinstance(node, dict) or "nativeEvidence" not in node:
+            continue
+        evidence = json.loads(node["nativeEvidence"])
+        for field in ("sourceOccurrenceLineage", "certificationOccurrenceLineage"):
+            if field in evidence:
+                lineage = evidence[field]
+                require(type(lineage) is int, f"invalid {field}")
+                if lineage > 0:
+                    evidence[field] = ordinals.setdefault(lineage, len(ordinals) + 1)
+        node["nativeEvidence"] = evidence
+
+
 def stable_block_evidence(blocks, ordinals):
-    # These two positive lineage numbers come from a JVM-wide allocator. Keep
-    # every occurrence relationship across endpoints and both arms, assigning
-    # a stable number on its first visit in native block and entry order.
     blocks = deepcopy(blocks)
     for block in blocks:
         for entry in block["entries"]:
-            for side in ("before", "after"):
-                node = entry["payload"].get(side)
-                if not isinstance(node, dict) or "nativeEvidence" not in node:
-                    continue
-                evidence = json.loads(node["nativeEvidence"])
-                for field in ("sourceOccurrenceLineage", "certificationOccurrenceLineage"):
-                    if field in evidence:
-                        lineage = evidence[field]
-                        require(type(lineage) is int, f"invalid {field}")
-                        if lineage > 0:
-                            evidence[field] = ordinals.setdefault(lineage, len(ordinals) + 1)
-                node["nativeEvidence"] = evidence
+            normalize_operation_lineages(entry["payload"], ordinals)
     return blocks
 
 
@@ -566,7 +569,7 @@ def validate(directory, pairs, markers, expected_scores):
           f"New programs SHA-256 {newly_matched.hexdigest()}. Native outcomes {dict(statuses)}")
 
 
-def run(output, classes, workers, endpoints, pairs, *, wider=False):
+def run(output, classes, workers, endpoints, pairs, *, wider=False, probe_option=None):
     output.mkdir(parents=True, exist_ok=False)
     (output / "endpoints.json").write_bytes(endpoints)
     (output / "pairs.tsv").write_bytes(pair_bytes(pairs))
@@ -582,6 +585,8 @@ def run(output, classes, workers, endpoints, pairs, *, wider=False):
     subprocess.run(["javac", "--release", "17", "-cp", classpath, "-d", probe,
                     FIXTURES / "BinderMultiplicityProbe.java"], cwd=ROOT, check=True)
     classpath = os.pathsep.join((str(probe), classpath))
+    if wider:
+        probe_option = "--dependency-witnesses"
 
     def shard(i):
         jobs = output / f"jobs-{i:02}.tsv"
@@ -591,7 +596,7 @@ def run(output, classes, workers, endpoints, pairs, *, wider=False):
             subprocess.run(["java", "-Xms48m", "-Xmx650m", "-XX:+UseSerialGC", "-XX:ActiveProcessorCount=2",
                             "-cp", classpath, "is.fivefivefive.CanDis.BinderMultiplicityProbe",
                             output / "endpoints.json", jobs, output / f"rows-{i:02}.jsonl",
-                            *(["--dependency-witnesses"] if wider else [])],
+                            *([probe_option] if probe_option else [])],
                            cwd=ROOT, check=True, stdout=log, stderr=subprocess.STDOUT)
 
     with ThreadPoolExecutor(max_workers=workers) as pool:

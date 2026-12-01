@@ -39,7 +39,7 @@ run_stage compile javac -J-Xmx512m --release 17 -encoding UTF-8 -cp "$PWD/lib/*"
 sha256sum --quiet -c "$work/sources.sha256"
 
 tests=(NativeOperationComparisonTest FlatPaidPresentationTest FlatGroupedMultiplicityTest
-       TemporalMultiplicityPresentationTest CrossPhaseDeclarationPresentationTest GuardedDomainCarriersTest DependentDeclarationScopeTest)
+       TemporalMultiplicityPresentationTest CrossPhaseDeclarationPresentationTest GuardedDomainCarriersTest DependentDeclarationScopeTest GroupedLocalCoScopeTest CallOperandReplayTest)
 for test in "${tests[@]}"; do
     args=()
     if [[ $test == NativeOperationComparisonTest ]]; then args+=("$work/native-receipts"); fi
@@ -48,4 +48,6 @@ for test in "${tests[@]}"; do
 done
 run_stage dependent-graph-oracle python3 -B scripts/binder-multiplicity/test_dependent_graph_edits.py \
     --classes "$work/classes" --output "$work/dependent-graph-oracle"
-echo "Passed ${#tests[@]} focused Java tests and the dependent-graph oracle in ${SECONDS}s. Classes: $work/classes"
+run_stage fast-declaration-paths python3 -B scripts/binder-multiplicity/test_fast_declaration_paths.py \
+    --classes "$work/classes" --output "$work/fast-declaration-paths"
+echo "Passed ${#tests[@]} focused Java tests, the graph oracle and Fast declaration-path regression in ${SECONDS}s. Classes: $work/classes"

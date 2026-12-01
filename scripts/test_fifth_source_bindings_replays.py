@@ -101,6 +101,14 @@ class SourceBindingsReplayTest(unittest.TestCase):
                         Blocked, "source-bindings: source pin/census"):
                     r.validate_sources(changed)
 
+    def test_pre_coscope_normal_form_is_rejected(self):
+        shape, bindings = "5b412ade11bd3bb3dcc3f1fe3719b01320e4c6e561c261178221d1b9cc50c66e 336f920f44cb104f57734c35667f9633ad3b9cd2db6ff89c8973a83b159d12e1".split()
+        for key, stale in (("shapeSha256", shape), ("bindingsSha256", bindings)):
+            changed = sources()
+            next(row for row in changed if row["object"] == "NormalForm")[key] = stale
+            with self.subTest(field=key), self.assertRaisesRegex(Blocked, "source-bindings: source pin/census"):
+                r.validate_sources(changed)
+
     def test_pre_binding_origin_source_pins_are_rejected(self):
         previous = {
             "EGraphNode": ("6069b147c740722ba39abe8611649937c9845caa49e3db62375ec79f38b4de48", "fd1a2f18477610ca7818fa84c60bf0ef1a68c97095a362c9293e34d9841f6e0a"),

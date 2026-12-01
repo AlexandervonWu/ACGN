@@ -100,15 +100,27 @@ public final class LocalOwnerTraceTest {
                 "typed-fast-distance-v42-source-checked-binder-replay",
                 "typed-fast-distance-v43-temporal-declaration-presentations",
                 "typed-fast-distance-v44-dependent-declaration-scope",
-                "typed-fast-distance-v45-dependent-range-edits").contains(a.getString("metricVersion"))
-                && b.getString("metricVersion").equals("typed-fast-distance-v46-source-ordered-wide-binders");
+                "typed-fast-distance-v45-dependent-range-edits",
+                "typed-fast-distance-v46-source-ordered-wide-binders").contains(a.getString("metricVersion"))
+                && List.of("typed-fast-distance-v46-source-ordered-wide-binders",
+                        "typed-fast-distance-v47-minimum-declaration-paths",
+                        "typed-fast-distance-v48-guarded-singleton-presentations",
+                        "typed-fast-distance-v49-guarded-co-scopes").contains(b.getString("metricVersion"))
+                || List.of("typed-fast-distance-v47-minimum-declaration-paths",
+                        "typed-fast-distance-v48-guarded-singleton-presentations").contains(a.getString("metricVersion"))
+                && List.of("typed-fast-distance-v48-guarded-singleton-presentations",
+                        "typed-fast-distance-v49-guarded-co-scopes").contains(b.getString("metricVersion"));
         boolean certifiedBinderUpdate = List.of("certified-fast-rewrite-repair-distance-v25-retained-phase-representation",
                 "certified-fast-rewrite-repair-distance-v26-source-binder-presentations",
                 "certified-fast-rewrite-repair-distance-v27-source-checked-binder-replay",
                 "certified-fast-rewrite-repair-distance-v28-temporal-declaration-presentations",
                 "certified-fast-rewrite-repair-distance-v29-dependent-declaration-scope",
-                "certified-fast-rewrite-repair-distance-v30-dependent-range-edits").contains(a.getString("metricVersion"))
-                && b.getString("metricVersion").equals("certified-fast-rewrite-repair-distance-v31-source-ordered-wide-binders");
+                "certified-fast-rewrite-repair-distance-v30-dependent-range-edits",
+                "certified-fast-rewrite-repair-distance-v31-source-ordered-wide-binders",
+                "certified-fast-rewrite-repair-distance-v32-uniform-dependent-presentations").contains(a.getString("metricVersion"))
+                && List.of("certified-fast-rewrite-repair-distance-v31-source-ordered-wide-binders",
+                        "certified-fast-rewrite-repair-distance-v32-uniform-dependent-presentations",
+                        "certified-fast-rewrite-repair-distance-v33-guarded-co-scopes").contains(b.getString("metricVersion"));
         if (fastBinderUpdate || certifiedBinderUpdate) a.put("metricVersion", b.getString("metricVersion"));
         if(!a.getString("metricVersion").equals(b.getString("metricVersion"))) {
             check(List.of("certified-fast-rewrite-repair-distance-v18-retained-native-decisions",
@@ -124,7 +136,9 @@ public final class LocalOwnerTraceTest {
                             "certified-fast-rewrite-repair-distance-v28-temporal-declaration-presentations",
                             "certified-fast-rewrite-repair-distance-v29-dependent-declaration-scope",
                             "certified-fast-rewrite-repair-distance-v30-dependent-range-edits",
-                            "certified-fast-rewrite-repair-distance-v31-source-ordered-wide-binders").contains(b.getString("metricVersion")),
+                            "certified-fast-rewrite-repair-distance-v31-source-ordered-wide-binders",
+                            "certified-fast-rewrite-repair-distance-v32-uniform-dependent-presentations",
+                        "certified-fast-rewrite-repair-distance-v33-guarded-co-scopes").contains(b.getString("metricVersion")),
                     "explicit certified metric version transition");
             a.put("metricVersion",b.getString("metricVersion"));
         }

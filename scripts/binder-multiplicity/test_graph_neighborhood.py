@@ -1,6 +1,7 @@
 """Escalate binder regressions across declaration ranges, multiplicities and body edits."""
 import argparse
 from collections import Counter
+from copy import deepcopy
 from hashlib import sha256
 from itertools import product
 import json
@@ -41,6 +42,11 @@ ENROLLED_FAMILIES = {
     "unionSwap", "repeatedUnionInput", "changeUnionOp", "addProjection", "threeBinder", "threeBinderUnchanged",
 }
 ENROLLED_PROGRAMS_SHA = "e885bd536ba5fc85fb5211b1966b6333286267907f5f6d30527579d7f1347e12"
+V48_ADDITIONAL_MATCHES = {frozenset(pair) for pair in (
+    ("2d6f706239e0", "561be94d6d40"), ("31c4d651c471", "c23a78a0a805"),
+    ("561be94d6d40", "71d6fecb3faa"), ("c23a78a0a805", "a9e027bc3beb"),
+)}
+V48_PROGRAMS_SHA = "0b270668b94fe0a539383c4c67f055c533682dc1940acf9e85e07d11b7fe3272"
 PRIOR_PROGRAMS_SHA = "6a7306b1d1779914875701851444adf4fdec1f26155614bcbc3e327c5c9b5479"
 
 
@@ -70,6 +76,37 @@ def cohort():
     return data, families
 
 
+def reject_permutation_tampering(expressions, row, side):
+    def rejected(changed, reason):
+        try:
+            verify_source_actions(expressions, changed)
+        except ValueError as error:
+            require(str(error) == reason, f"unexpected rejection of altered graph row: {error}")
+            return
+        raise ValueError(f"source oracle accepted altered evidence: {reason}")
+
+    illegal_order, unexecuted_order, wrong_charge = (deepcopy(row) for _ in range(3))
+    has_paid_node = any(op.get("kind") == "node" and op["cost"] == 1 for op in row["fastActions"])
+    for arm in ("fastActions", "certifiedActions"):
+        # Reverse all levels so consumers precede their original range owners.
+        illegal_order[arm][0][side].reverse()
+        # Present a legal identity order, leaving the executed binder links intact.
+        order = unexecuted_order[arm][0][side]
+        order[:] = range(len(order))
+        # Transfer a real unit to the matrix root. The component totals, owner
+        # mapping and agreement of the two edited arms survive the substitution.
+        if has_paid_node:
+            nodes = [op for op in wrong_charge[arm] if op.get("kind") == "node"]
+            paid = next(op for op in nodes if op["cost"] == 1)
+            root = next(op for op in nodes if op["source"] == "$" and op["target"] == "$")
+            require(root["cost"] == 0, "unexpected source predicate root charge")
+            root["cost"], paid["cost"] = 1, 0
+    rejected(illegal_order, "illegal source declaration permutation")
+    rejected(unexecuted_order, "declaration program did not execute its original-slot permutation")
+    if has_paid_node:
+        rejected(wrong_charge, "wrong original matrix update charge")
+
+
 def verify(directory, families):
     expressions = json.loads((directory / "endpoints.json").read_bytes())
     pairs = sorted(families)
@@ -81,7 +118,7 @@ def verify(directory, families):
     require(set(previous) == set(pairs), "v44/v29 baseline does not cover this neighborhood")
     rows = dict(checked_rows(directory, pairs, ENDPOINTS_SHA, sha256(pair_bytes(pairs)).hexdigest()))
     totals, by_family, prior_programs, versions = Counter(), {}, sha256(), set()
-    enrolled_programs = sha256()
+    enrolled_programs, v48_programs = sha256(), sha256()
     for pair in pairs:
         row = rows[pair]
         old_status, old_fast, old_cert = previous[pair]
@@ -97,11 +134,27 @@ def verify(directory, families):
             require(row["status"] == "MATCHED", f"lost enrolled native match {pair}")
             enrolled_programs.update(native_program(pair, row))
             enrolled_programs.update(bytes(fast))
+        if enrolled or frozenset(pair) in V48_ADDITIONAL_MATCHES:
+            v48_programs.update(native_program(pair, row) + bytes(fast))
         equal = fast == certified
         require(equal or old_fast != old_cert, f"new score disagreement {pair}")
         if row["status"] == "MATCHED":
             validate_row(row, None)
             verify_source_actions(expressions, row)
+            permutation = row["fastActions"][0]
+            if "coScopedDeclarationDomains" in row:
+                forged = deepcopy(row)
+                guard = next(g for g in forged["coScopedDeclarationDomains"]["source"] if g["ownerOrdinals"])
+                guard["ownerOrdinals"][0] = guard["ordinal"]
+                try:
+                    verify_source_actions(expressions, forged)
+                except ValueError as error:
+                    require(str(error) == "changed co-scope guard or owner", "unexpected rejection of substituted owner")
+                else:
+                    raise ValueError("accepted substituted co-scope guard owner")
+            for side in ("source", "target"):
+                if "coScopedDeclarationDomains" not in row and permutation[side] != list(range(len(permutation[side]))):
+                    reject_permutation_tampering(expressions, row, side)
         if old_status == "MATCHED":
             require(row["status"] == old_status and fast == json.loads(old_fast) and certified == json.loads(old_cert),
                     f"previous native match or score changed {pair}")
@@ -111,9 +164,11 @@ def verify(directory, families):
                          previouslyUnequal=int(old_fast != old_cert), unequal=int(not equal))
         totals.update(counts)
         by_family.setdefault(families[pair], Counter()).update(counts)
+    require(v48_programs.hexdigest() == V48_PROGRAMS_SHA, "previous 600 v48 scores or ordered edits changed")
     require(prior_programs.hexdigest() == PRIOR_PROGRAMS_SHA, "previously matched ordered programs changed")
     require(totals["enrolled"] == 592 and enrolled_programs.hexdigest() == ENROLLED_PROGRAMS_SHA,
             "enrolled original scores or ordered native programs changed")
+    require(totals["matched"] == len(pairs) and totals["unequal"] == 0, f"unresolved graph replay: {totals}")
     require(len(versions) == 1, "mixed engine versions")
     report = dict(totals=totals, families=by_family, versions=sorted(versions),
                   priorProgramsSha256=prior_programs.hexdigest(), enrolledProgramsSha256=enrolled_programs.hexdigest())

@@ -30,12 +30,13 @@ def main():
     parameterized.write_text("sig A { r: set A }\n"
                              "pred inv[x: A] { some x.r }\n"
                              "pred invc[x: A] { no x.r }\n")
-    expected_refusals = {"parameterized": "PARAMETER_OR_IMPORTED_SCOPE_UNSUPPORTED"}
-    expected_metric = "typed-fast-distance-v46-source-ordered-wide-binders"
-    expected_quotient = "certified-fast-rewrite-repair-distance-v31-source-ordered-wide-binders"
+    expected_refusals = {}
+    expected_metric = "typed-fast-distance-v49-guarded-co-scopes"
+    expected_quotient = "certified-fast-rewrite-repair-distance-v33-guarded-co-scopes"
     if args.engine == "measured-v34":
         expected_quotient = "certified-fast-rewrite-repair-distance-v25-retained-phase-representation"
         expected_metric = "typed-fast-distance-v38-selected-temporal-references"
+        expected_refusals["parameterized"] = "PARAMETER_OR_IMPORTED_SCOPE_UNSUPPORTED"
         expected_refusals["mixed-multiplicity"] = "MIXED_MULTIPLICITY_ORDER_UNSUPPORTED"
     cases = [
         ("sase", root / "classified-data/classroom_fol/both/SASEHD8jPo2HgsuoJ_inv14.als"),
@@ -103,12 +104,13 @@ def main():
             assert row["success"] and row["nativeOperationStatus"] == "MATCHED", (label, row)
             assert row["nativeOperationReason"] == "CHECKED_NATIVE_ACTIONS_EQUAL"
             assert coverage["matched"] == 1 and not coverage["uncheckedReasons"]
-            if label == "mixed-multiplicity":
+            if label in ("mixed-multiplicity", "parameterized"):
                 certified = [row[key] for key in ("distance", "quotientTemporalDistance",
                                                   "quotientQuantifierDistance", "quotientMatrixDistance")]
                 fast = [row[key] for key in ("legacyCanonicalDistance", "legacyTemporalDistance",
                                              "legacyQuantifierDistance", "legacyMatrixDistance")]
-                assert certified == fast == [13, 0, 2, 11]
+                expected = [13, 0, 2, 11] if label == "mixed-multiplicity" else [1, 0, 0, 1]
+                assert certified == fast == expected
             assert not (output / "parity-incident.json").exists()
             assert not (output / "diagnostic-operations-distances.partial.json").exists()
         inventory = {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in output.iterdir() if p.is_file()}

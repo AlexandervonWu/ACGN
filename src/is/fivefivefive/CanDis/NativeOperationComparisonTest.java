@@ -7,7 +7,9 @@ import edu.mit.csail.sdg.alloy4.A4Reporter;
 import edu.mit.csail.sdg.parser.CompUtil;
 import is.fivefivefive.ACGN.util.GlobalVariables;
 import is.fivefivefive.ACGN.visitor.MASGVisitor;
+import is.fivefivefive.CanDis.core.FixedParameterContext;
 import is.fivefivefive.CanDis.core.QuantiVar;
+import is.fivefivefive.CanDis.metric.DeclarationReplay;
 import is.fivefivefive.CanDis.metric.PhaseReplay;
 import parser.ast.nodes.ModelUnit;
 
@@ -174,7 +176,7 @@ public final class NativeOperationComparisonTest {
         return result;
     }
 
-    private static void mixedBinderBudget() throws Exception {
+    private static void mixedBinderBudget(boolean measured) throws Exception {
         var pair = pair("sig A, B, C, D, E, F, G {} sig S { r: A->B->C->D->E->F->G } "
                 + "pred inv { all a:set A, b:B, c:C, d:D, e:E, f:F, g:G | a->b->c->d->e->f->g in S.r } "
                 + "pred invc { some S }", "inv", "invc");
@@ -186,8 +188,148 @@ public final class NativeOperationComparisonTest {
         check(pair.right.normalizedForms().get(0).getMatrixQuantiVars().isEmpty(), "the opposite endpoint is binder-free");
         for (var p : List.of(pair, new Pair(pair.right, pair.left, pair.exactRight, pair.exactLeft))) {
             var result = compare(p);
-            check(result.status() == NativeOperationComparison.Status.UNCHECKABLE && result.reason().equals("BINDER_BUDGET"),
-                    "the seven-binder endpoint reports its budget in either direction: " + result.reason());
+            if (measured) {
+                check(result.status() == NativeOperationComparison.Status.UNCHECKABLE && result.reason().equals("BINDER_BUDGET"),
+                        "historical seven-binder replay boundary");
+            } else {
+                var actions = checkedMixedActions(p, result);
+                int charged = 0;
+                for (Object value : actions) {
+                    var op = (JSONObject) value;
+                    if (!op.getString("stage").equals("declaration")) continue;
+                    check(op.getInt("cost") == 1 && op.isNull(p == pair ? "target" : "source"), "unpaired original slot");
+                    charged++;
+                }
+                check(charged == 7 && result.evidence().getJSONObject("diagnostic").getJSONObject("fast").getInt("distance") == 19,
+                        "all seven original insertions or deletions execute");
+            }
+        }
+    }
+
+    private static void oneSidedParameters() throws Exception {
+        var pair = pair("sig A { r: set A } pred p[z:A,w:A] {z in w.r} pred q {some A}", "p", "q");
+        for (var direction : List.of(pair, new Pair(pair.right, pair.left, pair.exactRight, pair.exactLeft))) {
+            var result = compare(direction);
+            var actions = checkedMixedActions(direction, result);
+            var report = result.evidence().getJSONObject("diagnostic");
+            boolean deleting = direction == pair;
+            var descriptions = CanonicalRepairTraces.fast(direction.left, direction.right).paidDescriptions();
+            check(descriptions.stream().filter(text -> text.startsWith("parameter: ")).count() == 2,
+                    "both paid parameter edits appear in Fast descriptions");
+            for (int i = 0; i < 2; i++) {
+                var action = actions.getJSONObject(i);
+                check(action.getString("role").equals("parameter") && action.getInt("cost") == 1
+                        && action.getString("kind").equals(deleting ? "delete" : "insert")
+                        && action.getInt(deleting ? "source" : "target") == i
+                        && action.isNull(deleting ? "target" : "source"), "paid original parameter occurrence in order");
+            }
+            for (String arm : List.of("fast", "certified")) {
+                var original = report.getJSONObject(arm);
+                check(original.getInt("distance") == 7 && original.getInt("quantifierDistance") == 2
+                        && original.getInt("matrixDistance") == 5, "all parameter gaps paid exactly once");
+                var altered = copy(report);
+                var trace = altered.getJSONObject(arm);
+                var edits = arm.equals("fast") ? trace.getJSONObject("nativeParameterProgram")
+                        : trace.getJSONArray("nativeDeclarationPrograms").getJSONObject(0);
+                edits.getJSONArray("operations").getJSONObject(0).put("cost", 0);
+                invalid(direction, altered, "uncharged original parameter");
+            }
+        }
+    }
+
+    private static void editedParameterLists() throws Exception {
+        record Example(String declarations, String source, String target, int quantifiers, int matrix) {}
+        var examples = List.of(
+                new Example("sig A {r:set A}", "p[z:A] {some z.r}", "q[z:A,w:A] {z in w.r}", 1, 2),
+                new Example("sig A {}", "p[a:A,b:A] {some A}", "q[c:A,d:A,e:A,f:A] {some A}", 2, 0),
+                new Example("sig A {r:set A}", "p[a,b:A] {some a.r}", "q[c,d,e:A] {some e.r}", 1, 1),
+                new Example("sig A {r:set A}", "p[a:A,b:A] {all x:A,y:A | a in x.r and b in y.r}",
+                        "q[c:A,d:A,e:A] {all x:A,y:A | e in x.r and c in y.r}", 1, 0),
+                new Example("sig A {r:set A} sig B in A {}", "p[a:A] {some a}",
+                        "q[a,b:A,c:B,d:B] {b in c.r}", 3, 12),
+                new Example("sig A {r:set A} sig B {s:set B}", "p[a:A,b:B] {some b.s}",
+                        "q[u:B,v:A,w:B] {some u.s}", 1, 1),
+                new Example("sig A {} sig B {}", "p[a:A] {some a}", "q[b:B] {some b}", 1, 0),
+                new Example("sig A {r:set A}", "p[a:A,b:A] {all x:A | a in x.r}",
+                        "q[a:A,b:A] {all x:A | b in x.r}", 0, 1),
+                new Example("sig A {r:set A}", "p[a:A,b:A] {all x:A,y:A | a in x.r and b in y.r}",
+                        "q[c:A,e:A] {all x:A,y:A | e in x.r and c in y.r}", 0, 0),
+                new Example("sig A {r:set A}", "p[a:A,b:A] {all x:A | a in x.r}",
+                        "q[a:A,b:A] {all x:A,y:A | a in x.r and b in y.r}", 1, 11));
+        for (var example : examples) {
+            var pair = pair(example.declarations() + " pred " + example.source() + " pred " + example.target(), "p", "q");
+            for (var direction : List.of(pair, new Pair(pair.right, pair.left, pair.exactRight, pair.exactLeft))) {
+                var result = compare(direction);
+                var actions = checkedMixedActions(direction, result);
+                var report = result.evidence().getJSONObject("diagnostic");
+                for (String arm : List.of("fast", "certified")) {
+                    var numeric = report.getJSONObject(arm);
+                    check(numeric.getInt("quantifierDistance") == example.quantifiers()
+                            && numeric.getInt("matrixDistance") == example.matrix(), "exact parameter and matrix costs");
+                }
+                if (example == examples.get(0)) {
+                    boolean forward = direction == pair;
+                    var retained = actions.getJSONObject(1);
+                    check(retained.getString("kind").equals("keep") && retained.getInt("source") == (forward ? 0 : 1)
+                            && retained.getInt("target") == (forward ? 1 : 0), "retained live parameter follows its actual matrix use");
+                    var alternative = List.of(new DeclarationReplay.Move(0, 0), new DeclarationReplay.Move(forward ? -1 : 1, forward ? 1 : -1));
+                    var otherMinimum = DeclarationReplay.captureSelected(
+                            FixedParameterContext.atoms(direction.left.normalizedForms().get(0)),
+                            FixedParameterContext.atoms(direction.right.normalizedForms().get(0)), alternative, 1);
+                    var altered = copy(report);
+                    altered.getJSONObject("fast").put("nativeParameterProgram", otherMinimum);
+                    invalid(direction, altered, "alternative minimum parameter path silently remaps an unmatched read");
+                    var trace = CanonicalRepairTraces.fast(direction.left, direction.right);
+                    var wire = trace.json().put("nativeParameterProgram", otherMinimum);
+                    for (Object item : wire.getJSONArray("orderedNativeOperations")) {
+                        var step = (JSONObject) item;
+                        String path = step.getString("payloadPath");
+                        if (path.startsWith("/nativeParameterProgram/operations/")) {
+                            int index = Integer.parseInt(path.substring(path.lastIndexOf('/') + 1));
+                            step.put("cost", otherMinimum.getJSONArray("operations").getJSONObject(index).getInt("cost"));
+                        }
+                    }
+                    try {
+                        trace.replay(wire);
+                        throw new AssertionError("Fast accepted a different minimum parameter path");
+                    } catch (IllegalArgumentException expected) {
+                        check(expected.getMessage().contains("parameter"), "Fast rejects substituted original parameter steps");
+                    }
+                }
+            }
+        }
+    }
+
+    private static void deepRelationalEdit() throws Exception {
+        var fields = java.util.stream.IntStream.rangeClosed(0, 52).mapToObj(i -> "r" + i).toList();
+        String expression = fields.get(52);
+        for (int i = 51; i >= 0; i--) {
+            expression = fields.get(i) + (i % 2 == 0 ? " - (" : " + (") + expression + ")";
+        }
+        String model = "sig A { " + String.join(",", fields) + ": set A } pred p { some ("
+                + expression + ") } pred q { some r0 }";
+        var pair = pair(model, "p", "q");
+        for (var direction : List.of(pair, new Pair(pair.right, pair.left, pair.exactRight, pair.exactLeft))) {
+            var result = compare(direction);
+            checkedMixedActions(direction, result);
+            for (String arm : List.of("fast", "certified"))
+                check(result.evidence().getJSONObject("diagnostic").getJSONObject(arm).getInt("matrixDistance") == 104,
+                        "Selected deep relational subtree charge");
+        }
+    }
+
+    private static void wideConjunction() throws Exception {
+        var names = java.util.stream.IntStream.range(0, 65).mapToObj(i -> "f" + i).toList();
+        String model = "sig A { " + String.join(",", names) + ": set A } pred p { "
+                + String.join(" and ", names.stream().map(n -> "some " + n).toList()) + " } pred q { some f0 }";
+        var pair = pair(model, "p", "q");
+        for (var direction : List.of(pair, new Pair(pair.right, pair.left, pair.exactRight, pair.exactLeft))) {
+            var result = compare(direction);
+            var actions = checkedMixedActions(direction, result);
+            var report = result.evidence().getJSONObject("diagnostic");
+            for (String arm : List.of("fast", "certified"))
+                check(report.getJSONObject(arm).getInt("matrixDistance") == 131, "cost of the wide conjunction");
+            check(actions.length() > 65, "wide conjunction retains the operations on its actual children");
         }
     }
 
@@ -360,9 +502,19 @@ public final class NativeOperationComparisonTest {
         // An edit of this owner cannot reuse the zero-cost keep path.
         var changed = pair(domains + renamed.replace("c:one b.r", "c:one a.r") + "a.r = b and b.s = c }", "inv", "invc");
         for (var p : List.of(changed, new Pair(changed.right, changed.left, changed.exactRight, changed.exactLeft))) {
-            var rejected = compare(p);
-            check(rejected.status() == NativeOperationComparison.Status.UNCHECKABLE
-                    && rejected.reason().equals("MIXED_MULTIPLICITY_ORDER_UNSUPPORTED"), "crossed predecessor on an unpaid chain");
+            var result = compare(p);
+            if (measured) {
+                check(result.status() == NativeOperationComparison.Status.UNCHECKABLE
+                        && result.reason().equals("MIXED_MULTIPLICITY_ORDER_UNSUPPORTED"), "published predecessor boundary");
+            } else {
+                var steps = checkedMixedActions(p, result);
+                var paid = new ArrayList<JSONObject>();
+                for (Object value : steps) if (((JSONObject) value).getInt("cost") != 0) paid.add((JSONObject) value);
+                check(paid.size() == 1 && paid.get(0).getString("stage").equals("matrix")
+                        && paid.get(0).getInt("cost") == 1, "one original predecessor read changed on an unpaid chain");
+                check(result.evidence().getJSONArray("guardedCarrierMatrixActions").length() == 4,
+                        "both engines covered the two issued guards on each endpoint");
+            }
         }
     }
 
@@ -516,7 +668,13 @@ public final class NativeOperationComparisonTest {
         paidMixedSwap(root, args.length == 2);
         dependentMixedPair(root, args.length == 2);
         dependentCardinalityEdit(root, args.length == 2);
-        mixedBinderBudget();
+        mixedBinderBudget(args.length == 2);
+        if (args.length == 1) {
+            wideConjunction();
+            deepRelationalEdit();
+            oneSidedParameters();
+            editedParameterLists();
+        }
         try { NativeOperationComparison.uniqueOccurrence(List.of("same","same"),"same",Set.of());throw new AssertionError("Ambiguous occurrence matched"); }
         catch(RuntimeException expected){check(expected.getMessage().equals("AMBIGUOUS_OCCURRENCE_BIJECTION"),"ambiguity has explicit unchecked reason");}
         check(NativeOperationComparison.uniqueOccurrence(List.of("other","same"),"same",Set.of())==1,"unique occurrence bridge");
