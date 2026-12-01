@@ -195,7 +195,7 @@ public final class CanonicalAlloyPipeline {
         requirePrepared(left, right);
         QuotientRepairDistance.Result result = QuotientRepairDistance.evaluate(
                 left.repairView, right.repairView);
-        if (left.equivalentTo(right) != (result.distance() == 0)) {
+        if (left.sameRepairEndpoint(right) != (result.distance() == 0)) {
             throw new IllegalStateException(
                     "Repair-view and canonical-observation equality disagree");
         }
@@ -621,7 +621,12 @@ public final class CanonicalAlloyPipeline {
                 return false;
             }
             requirePrepared(this, other);
-            return observation.equivalentTo(other.observation) && repairView.hasSameParameterSignature(other.repairView);
+            return observation.equivalentTo(other.observation);
+        }
+
+        /** Zero-repair equality includes the ordered external predicate signature. */
+        private boolean sameRepairEndpoint(Prepared other) {
+            return equivalentTo(other) && repairView.hasSameParameterSignature(other.repairView);
         }
     }
 }

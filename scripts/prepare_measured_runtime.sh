@@ -90,9 +90,14 @@ else
   if [[ $# == 2 ]]; then
     cp -- "$local_jar" "$temporary/acgn-experiments.jar"
   else
-    curl --fail --location --silent --show-error --proto '=https' --retry 3 \
-      --output "$temporary/acgn-experiments.jar" \
-      "https://github.com/AlexandervonWu/ACGN/releases/download/$version/acgn-experiments.jar"
+    asset="https://github.com/AlexandervonWu/ACGN/releases/download/$version/acgn-experiments.jar"
+    options=(--fail --location --silent --show-error --proto '=https' --retry 3
+             --output "$temporary/acgn-experiments.jar")
+    # GitHub can cache an expired signed asset redirect (HTTP 618).
+    if ! code=$(curl "${options[@]}" --write-out '%{http_code}' "$asset"); then
+      [[ $code == 618 ]] || fail "release asset download failed (HTTP $code)"
+      curl "${options[@]}" "$asset?refresh=$(date +%s%N)"
+    fi
   fi
   check_jar "$temporary/acgn-experiments.jar"
   source="$temporary/source"

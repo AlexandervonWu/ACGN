@@ -7,7 +7,6 @@ import edu.mit.csail.sdg.alloy4.A4Reporter;
 import edu.mit.csail.sdg.parser.CompUtil;
 import is.fivefivefive.ACGN.util.GlobalVariables;
 import is.fivefivefive.ACGN.visitor.MASGVisitor;
-import is.fivefivefive.CanDis.core.FixedParameterContext;
 import is.fivefivefive.CanDis.core.QuantiVar;
 import is.fivefivefive.CanDis.metric.DeclarationReplay;
 import is.fivefivefive.CanDis.metric.PhaseReplay;
@@ -237,6 +236,16 @@ public final class NativeOperationComparisonTest {
         }
     }
 
+    private static List<DeclarationReplay.Atom> serializedAtoms(JSONArray rows) {
+        var atoms = new ArrayList<DeclarationReplay.Atom>();
+        for (Object raw : rows) {
+            var row = (JSONObject) raw;
+            var tuple = row.getJSONArray("tuple").toList().stream().map(String.class::cast).toList();
+            atoms.add(new DeclarationReplay.Atom(row.getString("occurrence"), tuple, row.getString("admission")));
+        }
+        return atoms;
+    }
+
     private static void editedParameterLists() throws Exception {
         record Example(String declarations, String source, String target, int quantifiers, int matrix) {}
         var examples = List.of(
@@ -259,9 +268,13 @@ public final class NativeOperationComparisonTest {
         for (var example : examples) {
             var pair = pair(example.declarations() + " pred " + example.source() + " pred " + example.target(), "p", "q");
             for (var direction : List.of(pair, new Pair(pair.right, pair.left, pair.exactRight, pair.exactLeft))) {
+                if (example.source().endsWith("{some A}") && example.target().endsWith("{some A}")) {
+                    check(direction.exactLeft.equivalentTo(direction.exactRight),
+                            "Identical constant bodies keep their canonical equality across unused signatures");
+                }
                 var scalar = CanonicalAlloyPipeline.distanceEvaluation(direction.exactLeft, direction.exactRight);
                 check(scalar.distance() == Canonical.distance(direction.left, direction.right)
-                        && direction.exactLeft.equivalentTo(direction.exactRight) == (scalar.distance() == 0),
+                        && scalar.distance() == example.quantifiers() + example.matrix(),
                         "Public scalar and predicate equality must include the original signature");
                 var result = compare(direction);
                 var actions = checkedMixedActions(direction, result);
@@ -277,9 +290,9 @@ public final class NativeOperationComparisonTest {
                     check(retained.getString("kind").equals("keep") && retained.getInt("source") == (forward ? 0 : 1)
                             && retained.getInt("target") == (forward ? 1 : 0), "retained live parameter follows its actual matrix use");
                     var alternative = List.of(new DeclarationReplay.Move(0, 0), new DeclarationReplay.Move(forward ? -1 : 1, forward ? 1 : -1));
-                    var otherMinimum = DeclarationReplay.captureSelected(
-                            FixedParameterContext.atoms(direction.left.normalizedForms().get(0)),
-                            FixedParameterContext.atoms(direction.right.normalizedForms().get(0)), alternative, 1);
+                    var parameters = report.getJSONObject("fast").getJSONObject("nativeParameterProgram");
+                    var otherMinimum = DeclarationReplay.captureSelected(serializedAtoms(parameters.getJSONArray("source")),
+                            serializedAtoms(parameters.getJSONArray("target")), alternative, 1);
                     var altered = copy(report);
                     altered.getJSONObject("fast").put("nativeParameterProgram", otherMinimum);
                     invalid(direction, altered, "alternative minimum parameter path silently remaps an unmatched read");
