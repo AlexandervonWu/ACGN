@@ -259,6 +259,10 @@ public final class NativeOperationComparisonTest {
         for (var example : examples) {
             var pair = pair(example.declarations() + " pred " + example.source() + " pred " + example.target(), "p", "q");
             for (var direction : List.of(pair, new Pair(pair.right, pair.left, pair.exactRight, pair.exactLeft))) {
+                var scalar = CanonicalAlloyPipeline.distanceEvaluation(direction.exactLeft, direction.exactRight);
+                check(scalar.distance() == Canonical.distance(direction.left, direction.right)
+                        && direction.exactLeft.equivalentTo(direction.exactRight) == (scalar.distance() == 0),
+                        "Public scalar and predicate equality must include the original signature");
                 var result = compare(direction);
                 var actions = checkedMixedActions(direction, result);
                 var report = result.evidence().getJSONObject("diagnostic");

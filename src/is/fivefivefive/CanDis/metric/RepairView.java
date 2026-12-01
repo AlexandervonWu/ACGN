@@ -773,7 +773,8 @@ public final class RepairView {
         return producerObservationDigest;
     }
 
-    boolean hasSameParameterSignature(RepairView other) {
+    /** Original positional parameter types and multiplicities, including unused parameters. */
+    public boolean hasSameParameterSignature(RepairView other) {
         if (parameterSignature.size() != other.parameterSignature.size()) return false;
         for (int i = 0; i < parameterSignature.size(); i++) {
             var a = parameterSignature.get(i);

@@ -195,8 +195,7 @@ public final class CanonicalAlloyPipeline {
         requirePrepared(left, right);
         QuotientRepairDistance.Result result = QuotientRepairDistance.evaluate(
                 left.repairView, right.repairView);
-        if (left.observation.equivalentTo(right.observation)
-                != (result.distance() == 0)) {
+        if (left.equivalentTo(right) != (result.distance() == 0)) {
             throw new IllegalStateException(
                     "Repair-view and canonical-observation equality disagree");
         }
@@ -345,7 +344,9 @@ public final class CanonicalAlloyPipeline {
                         "Zero repair distance lacks independently replayed equality: "
                                 + pair.code() + ": " + pair.detail());
             }
-            if (metric.distance() != 0 && pair.verified()) {
+            // The standalone PAIR evidence observes the bodies. An edit to an unused
+            // predicate parameter can leave those bodies equal at positive repair cost.
+            if (metric.distance() != 0 && pair.verified() && left.repairView.hasSameParameterSignature(right.repairView)) {
                 throw new IllegalStateException(
                         "Independent replay proves one kernel but the repair distance is nonzero");
             }
@@ -620,7 +621,7 @@ public final class CanonicalAlloyPipeline {
                 return false;
             }
             requirePrepared(this, other);
-            return observation.equivalentTo(other.observation);
+            return observation.equivalentTo(other.observation) && repairView.hasSameParameterSignature(other.repairView);
         }
     }
 }
