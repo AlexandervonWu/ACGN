@@ -160,9 +160,9 @@ if [[ $mode == --measured-v34 ]]; then
         name=${entry%% *}
         source_path="src/is/fivefivefive/CanDis/${name//.//}.java"
         case "$name" in
-            # The workspace self-tests also require the later projection snapshot
-            # and typed owner-partition contracts. Test each engine's own contract.
-            CanonicalAlloyPipelineTest|metric.QuotientRepairDistanceTest)
+            # Use the producer's tests for its projection, typed owner partitions
+            # and grouped permutation admission signature.
+            CanonicalAlloyPipelineTest|metric.QuotientRepairDistanceTest|GroupedPaidOrbitReplayTest|SeparatePrefixOrbitReplayTest)
                 sources+=("$runtime/source/$source_path") ;;
             *) sources+=("$ROOT/$source_path") ;;
         esac
