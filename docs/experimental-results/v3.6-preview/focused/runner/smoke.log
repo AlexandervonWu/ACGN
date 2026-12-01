@@ -1,0 +1,155 @@
+
+[2026-12-01T02:34:46-06:00] Serial experiment output index: /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/experiment_results_summary.md
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=1 -XX:+UseSerialGC
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=1 -XX:+UseSerialGC
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=1 -XX:+UseSerialGC
+
+[2026-12-01T02:34:47-06:00] Using v3.6-preview pipeline (canonical-alloy-pipeline-v42-guarded-image-membership, typed-fast-distance-v49-guarded-co-scopes, certified-fast-rewrite-repair-distance-v33-guarded-co-scopes, JAR SHA-256 4e02133f91e5ad398a3f4f2a411e5f514f3faaa8512325a39fc82492855c0fea)
+
+[2026-12-01T02:34:47-06:00] 1/4 CanonicalBatchTest (diagnostic native-operation replay)
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=1 -XX:+UseSerialGC
+CanonicalBatchTest: processing 2 files with 2 workers and at most 8 tasks in flight; memory-intensive concurrency 2.
+CanonicalBatchTest: 1/2 complete (50.0%), 0.38 files/s, ETA 0m 03s.
+CanonicalBatchTest: 2/2 complete (100.0%), 0.57 files/s, ETA 0m 00s.
+Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/distance_results/diagnostic-operations-distances.json
+Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/distance_results/diagnostic-operations-summary.md
+
+[2026-12-01T02:34:51-06:00] 2/4 Alloy4FunAugmenter
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=1 -XX:+UseSerialGC
+[Alloy4FunAugmenter] Parsing 2 Alloy models...
+Alloy4FunAugmenter/parse: processing 2 files with 2 workers, 2 canonical builders, and at most 8 tasks in flight.
+Alloy4FunAugmenter/parse: 1/2 complete (50.0%), 4.02 files/s, ETA 0m 00s.
+Alloy4FunAugmenter/parse: 2/2 complete (100.0%), 1.93 files/s, ETA 0m 00s.
+Alloy4FunAugmenter/parse-retry: processing 0 files.
+Alloy4FunAugmenter/parse-retry: 0/0 complete (100.0%), 0.00 files/s, ETA 0m 00s.
+[Alloy4FunAugmenter] Parsing Alloy models completed in 1.058 s
+[Alloy4FunAugmenter] Excluded 0 AST-identical student/oracle pairs before pool construction; considering 2 models.
+[Alloy4FunAugmenter] Building correct-reference pools...
+Alloy4FunAugmenter/reference-pools: processing 1 groups.
+Alloy4FunAugmenter/reference-pools: 1/1 complete (100.0%), 3290.73 groups/s, ETA 0m 00s.
+[Alloy4FunAugmenter] Building correct-reference pools completed in 0.001 s
+[Alloy4FunAugmenter] Writing augmented correct pools...
+Alloy4FunAugmenter/write-pools: processing 1 groups.
+Alloy4FunAugmenter/write-pools: 1/1 complete (100.0%), 922.03 groups/s, ETA 0m 00s.
+[Alloy4FunAugmenter] Writing augmented correct pools completed in 0.001 s
+[Alloy4FunAugmenter] Comparing canonically equivalent correct pairs...
+Alloy4FunAugmenter/correct-pairs: processing 2 tasks with 2 workers.
+Alloy4FunAugmenter/correct-pairs: 1/2 complete (50.0%), 3291.72 tasks/s, ETA 0m 00s.
+Alloy4FunAugmenter/correct-pairs: 2/2 complete (100.0%), 52.16 tasks/s, ETA 0m 00s.
+[Alloy4FunAugmenter] Comparing canonically equivalent correct pairs completed in 0.206 s
+[Alloy4FunAugmenter] Ranking workload: 1 incorrect predicates, 1 unique representations, 2 logical comparisons, 2 potential deduplicated comparisons, 0 AST-identical comparisons skipped.
+[Alloy4FunAugmenter] Ranking incorrect predicates...
+Alloy4FunAugmenter/ranking: processing 1 tasks with 2 workers and 2 canonical builders.
+Alloy4FunAugmenter/ranking: 1/1 complete (100.0%), 4.83 tasks/s, ETA 0m 00s.
+[Alloy4FunAugmenter] Ranking incorrect predicates completed in 0.213 s
+[Alloy4FunAugmenter] Computing rewards...
+Alloy4FunAugmenter/rewards: processing 1 predicates with 2 memory-bounded workers (requested 2).
+Alloy4FunAugmenter/rewards: 1/1 complete (100.0%), 1.69 predicates/s, ETA 0m 00s.
+[Alloy4FunAugmenter] Computing rewards completed in 0.594 s
+[Alloy4FunAugmenter] Writing reports and plots...
+[Alloy4FunAugmenter] Writing reports and plots completed in 0.079 s
+Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented
+Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/parse_retries.csv
+Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/ast_identical_predicate_pairs.csv
+Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/incorrect_nearest_zero_distances.csv
+Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/index.json
+Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/correct_ast_diff_canonical_equiv.json
+Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/correct_ast_diff_fast_rewrite_equiv.json
+Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/summary.md
+Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/canonical_reward_points.csv
+Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/canonical_distance_vs_reward_error_raw.svg
+Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/canonical_distance_vs_reward_error_log.svg
+Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/relative_repair_coverage_comparison.svg
+Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/raw_edit_repair_coverage_ast_canonical.svg
+Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/plot_canonical_rewards.py
+
+[2026-12-01T02:34:53-06:00] 3/4 Seven-arm ablation
+Verified 8 Java dependencies and build artifacts.
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=1 -XX:+UseSerialGC
+EGraphAblationSuite/arms: processing 7 arms in isolated JVMs.
+Running raw-egraph...
+EGraphAblationSuite/arms: 1/7 complete (14.3%), 2.17 arms/s, ETA 0m 03s.
+Running raw-egraph-debruijn...
+EGraphAblationSuite/arms: 2/7 complete (28.6%), 2.12 arms/s, ETA 0m 02s.
+Running java-egglog...
+EGraphAblationSuite/arms: 3/7 complete (42.9%), 2.12 arms/s, ETA 0m 02s.
+Running java-egglog-debruijn...
+EGraphAblationSuite/arms: 4/7 complete (57.1%), 2.13 arms/s, ETA 0m 01s.
+Running slotted-egraph...
+EGraphAblationSuite/arms: 5/7 complete (71.4%), 2.11 arms/s, ETA 0m 01s.
+Running canonical...
+EGraphAblationSuite/arms: 6/7 complete (85.7%), 1.99 arms/s, ETA 0m 01s.
+Running typed-slotted-port-egraph...
+EGraphAblationSuite/arms: 7/7 complete (100.0%), 1.61 arms/s, ETA 0m 00s.
+Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/egraph_ablation/comparison.json
+Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/egraph_ablation/minimum_distances.csv
+Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/egraph_ablation/equivalence_disagreements.csv
+Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/egraph_ablation/canonical_only_vs_slotted.md
+Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/egraph_ablation/summary.md
+Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/egraph_ablation/run-manifest.json
+
+[2026-12-01T02:34:58-06:00] 4/4 Capability study
+Verified 8 Java dependencies and build artifacts.
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=1 -XX:+UseSerialGC
+CapabilityBenchmark/generate: processing 11 accepted pairs rejected attempts do not advance completion.
+CapabilityBenchmark/generate: 1/11 complete (9.1%), 10.86 accepted pairs/s, ETA 0m 01s.
+CapabilityBenchmark/generate: 2/11 complete (18.2%), 14.77 accepted pairs/s, ETA 0m 01s.
+CapabilityBenchmark/generate: 3/11 complete (27.3%), 17.68 accepted pairs/s, ETA 0m 00s.
+CapabilityBenchmark/generate: 4/11 complete (36.4%), 19.47 accepted pairs/s, ETA 0m 00s.
+CapabilityBenchmark/generate: 5/11 complete (45.5%), 21.71 accepted pairs/s, ETA 0m 00s.
+CapabilityBenchmark/generate: 6/11 complete (54.5%), 23.55 accepted pairs/s, ETA 0m 00s.
+CapabilityBenchmark/generate: 7/11 complete (63.6%), 24.37 accepted pairs/s, ETA 0m 00s.
+CapabilityBenchmark/generate: 8/11 complete (72.7%), 25.83 accepted pairs/s, ETA 0m 00s.
+CapabilityBenchmark/generate: 9/11 complete (81.8%), 26.78 accepted pairs/s, ETA 0m 00s.
+CapabilityBenchmark/generate: 10/11 complete (90.9%), 27.36 accepted pairs/s, ETA 0m 00s.
+CapabilityBenchmark/generate: 11/11 complete (100.0%), 28.29 accepted pairs/s, ETA 0m 00s.
+Generated 11 valid nontrivial pairs from 1 real Alloy4Fun seeds (seed=55520260811).
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=1 -XX:+UseSerialGC
+CapabilitySoundnessCheck: processing 11 checks.
+CapabilitySoundnessCheck: 1/11 complete (9.1%), 1.37 checks/s, ETA 0m 07s.
+CapabilitySoundnessCheck: 2/11 complete (18.2%), 2.03 checks/s, ETA 0m 04s.
+CapabilitySoundnessCheck: 3/11 complete (27.3%), 2.49 checks/s, ETA 0m 03s.
+CapabilitySoundnessCheck: 4/11 complete (36.4%), 2.73 checks/s, ETA 0m 03s.
+CapabilitySoundnessCheck: 5/11 complete (45.5%), 3.05 checks/s, ETA 0m 02s.
+CapabilitySoundnessCheck: 6/11 complete (54.5%), 3.38 checks/s, ETA 0m 01s.
+CapabilitySoundnessCheck: 7/11 complete (63.6%), 3.60 checks/s, ETA 0m 01s.
+CapabilitySoundnessCheck: 8/11 complete (72.7%), 3.91 checks/s, ETA 0m 01s.
+CapabilitySoundnessCheck: 9/11 complete (81.8%), 4.18 checks/s, ETA 0m 00s.
+CapabilitySoundnessCheck: 10/11 complete (90.9%), 4.44 checks/s, ETA 0m 00s.
+CapabilitySoundnessCheck: 11/11 complete (100.0%), 3.55 checks/s, ETA 0m 00s.
+Bounded capability soundness: 11 checks, 0 failures.
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=1 -XX:+UseSerialGC
+EGraphAblationSuite/arms: processing 7 arms in isolated JVMs.
+Running raw-egraph...
+EGraphAblationSuite/arms: 1/7 complete (14.3%), 1.37 arms/s, ETA 0m 04s.
+Running raw-egraph-debruijn...
+EGraphAblationSuite/arms: 2/7 complete (28.6%), 1.43 arms/s, ETA 0m 03s.
+Running java-egglog...
+EGraphAblationSuite/arms: 3/7 complete (42.9%), 1.42 arms/s, ETA 0m 03s.
+Running java-egglog-debruijn...
+EGraphAblationSuite/arms: 4/7 complete (57.1%), 1.39 arms/s, ETA 0m 02s.
+Running slotted-egraph...
+EGraphAblationSuite/arms: 5/7 complete (71.4%), 1.33 arms/s, ETA 0m 01s.
+Running canonical...
+EGraphAblationSuite/arms: 6/7 complete (85.7%), 1.21 arms/s, ETA 0m 01s.
+Running typed-slotted-port-egraph...
+EGraphAblationSuite/arms: 7/7 complete (100.0%), 0.87 arms/s, ETA 0m 00s.
+Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/capability_benchmark/arms/comparison.json
+Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/capability_benchmark/arms/minimum_distances.csv
+Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/capability_benchmark/arms/equivalence_disagreements.csv
+Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/capability_benchmark/arms/canonical_only_vs_slotted.md
+Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/capability_benchmark/arms/summary.md
+Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/capability_benchmark/arms/run-manifest.json
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=1 -XX:+UseSerialGC
+CapabilityBenchmark/report-arms: processing 7 arms.
+CapabilityBenchmark/report-arms: 1/7 complete (14.3%), 55.77 arms/s, ETA 0m 00s.
+CapabilityBenchmark/report-arms: 2/7 complete (28.6%), 100.06 arms/s, ETA 0m 00s.
+CapabilityBenchmark/report-arms: 3/7 complete (42.9%), 142.07 arms/s, ETA 0m 00s.
+CapabilityBenchmark/report-arms: 4/7 complete (57.1%), 178.23 arms/s, ETA 0m 00s.
+CapabilityBenchmark/report-arms: 5/7 complete (71.4%), 209.26 arms/s, ETA 0m 00s.
+CapabilityBenchmark/report-arms: 6/7 complete (85.7%), 243.55 arms/s, ETA 0m 00s.
+CapabilityBenchmark/report-arms: 7/7 complete (100.0%), 240.94 arms/s, ETA 0m 00s.
+Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/capability_benchmark/REPORT.md
+
+[2026-12-01T02:35:10-06:00] All four experiment stages completed; wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/experiment_results_summary.md
+Verified both scores of 14, native replay and both seven-arm studies for v3.6-preview

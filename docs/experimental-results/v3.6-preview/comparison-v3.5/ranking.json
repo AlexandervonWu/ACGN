@@ -1,0 +1,50 @@
+{
+  "changedBestScore": 0,
+  "changedNearestReferenceSets": 0,
+  "changedScores": 0,
+  "changesSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "comparisons": 1894168,
+  "current": {
+    "commit": "8361da8fe97a4efcc0d932bf553b43f8466f7a26",
+    "jarSha256": "4e02133f91e5ad398a3f4f2a411e5f514f3faaa8512325a39fc82492855c0fea",
+    "runId": "533bfce3-0609-4236-8ebf-f3937a1a6b0b"
+  },
+  "currentScoresSha256": "66cfcfa5f4897a04efdaedac69eaba03f497cac0d12b11fd828d51163dcf23f8",
+  "exhaustiveNativeRankingReplay": "NOT_RUN",
+  "natural": {
+    "ablation": {
+      "afterSha256": "08be50ff4a226bedec6bdd0bbc786a108ce52473601b2a75fe6420f66d20612b",
+      "beforeSha256": "89865c732d885ae9ad2b3f5ac4b2350ff19cb25a5be5ffdb03145dba321e48bb",
+      "changedByField": {},
+      "changedPairs": 0,
+      "changesSha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "compared": 61598
+    },
+    "references": {
+      "afterSha256": "9de6e26ca397a7a1e55f894a8bd79b48f636cd34ae31d78da12ea5b1c06a29b9",
+      "beforeSha256": "f5551ce7094ac6d8dbe205f39a6ef819c228afd1e15f8317ef5b71f8bdd4a85f",
+      "changedByField": {},
+      "changedPairs": 0,
+      "changesSha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "compared": 132032
+    },
+    "students": {
+      "afterSha256": "84c8bcdeab73dd11626c6fafbb0decccc745acba7017c9614c8554ea05d114b7",
+      "beforeSha256": "af75a67eeee43673e09b25856bea524c84b548f0691734ed09e7d0262dd76f23",
+      "changedByField": {},
+      "changedPairs": 0,
+      "changesSha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "compared": 61598
+    }
+  },
+  "prior": {
+    "commit": "b35202f2d84f64f12f9bc03e1992265304151d40",
+    "jarSha256": "039197415999c9265a818c9311e72adf9b1bfd98881fe8f62c3588f4438341e8",
+    "runId": "c98d6d3d-b818-4aea-80b7-d2b2732d77ac"
+  },
+  "priorScoresSha256": "29f8dde2fc162d19e019a2cfd56fef91a0431fff8e378d9957ce899633c18f7b",
+  "referenceCatalogSha256": "a135caa38f3c6720fb5c00581fe4a72808068081c6e2a2d7b4f4e44ed3e51524",
+  "status": "VERIFIED",
+  "submissions": 42386,
+  "submissionsWithChangedScores": 0
+}

@@ -1,0 +1,26 @@
+{
+  "ablation": {
+    "afterSha256": "08be50ff4a226bedec6bdd0bbc786a108ce52473601b2a75fe6420f66d20612b",
+    "beforeSha256": "89865c732d885ae9ad2b3f5ac4b2350ff19cb25a5be5ffdb03145dba321e48bb",
+    "changedByField": {},
+    "changedPairs": 0,
+    "changesSha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+    "compared": 61598
+  },
+  "references": {
+    "afterSha256": "9de6e26ca397a7a1e55f894a8bd79b48f636cd34ae31d78da12ea5b1c06a29b9",
+    "beforeSha256": "f5551ce7094ac6d8dbe205f39a6ef819c228afd1e15f8317ef5b71f8bdd4a85f",
+    "changedByField": {},
+    "changedPairs": 0,
+    "changesSha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+    "compared": 132032
+  },
+  "students": {
+    "afterSha256": "84c8bcdeab73dd11626c6fafbb0decccc745acba7017c9614c8554ea05d114b7",
+    "beforeSha256": "af75a67eeee43673e09b25856bea524c84b548f0691734ed09e7d0262dd76f23",
+    "changedByField": {},
+    "changedPairs": 0,
+    "changesSha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+    "compared": 61598
+  }
+}

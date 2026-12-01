@@ -1,0 +1,144 @@
+{
+  "completedAt": "2026-12-01T10:51:46.693081Z",
+  "configuration": {
+    "capabilityTarget": 500,
+    "heap": "8g",
+    "limit": 0,
+    "rewardPool": 100,
+    "seed": 55520260811,
+    "workers": 16
+  },
+  "dataset": {
+    "byteCount": 30141317,
+    "fileCount": 66080,
+    "root": "/home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/producer-source/classified-data",
+    "sha256": "d6741fbf4c4a9b3714d012d068f84cc918052f1f55211bf4d0443b990736a689"
+  },
+  "dependencies": [
+    {
+      "path": "lib/AlloyASG-Release.jar",
+      "sha256": "fe672d7e54b75ce2e68fd512a3e0aa11f58cd8694b6b02b8da9606958a4847c4",
+      "sizeBytes": 85380
+    },
+    {
+      "path": "lib/AlloyASG.jar",
+      "sha256": "5adc247bae551739bb61db848eb8ba6ee3292300f126e2b286c3a298a22c9dc6",
+      "sizeBytes": 42535
+    },
+    {
+      "path": "lib/AlloyParser.jar",
+      "sha256": "be040bcd26ddcf042bb629f9c2a8c56e2f8bca0c829281c5cc0d07a047474fe3",
+      "sizeBytes": 121873
+    },
+    {
+      "path": "lib/alloy.jar",
+      "sha256": "8a8746b89d95f28762903c9acbd2bee8aca5014fe49a522b7184ba32ffcc5b58",
+      "sizeBytes": 20971507
+    },
+    {
+      "path": "lib/commons-cli-1.11.0.jar",
+      "sha256": "8f7f8605d68e15bf32db61ec94eac6fdafc51b1bdbe1e0e0802b57d23f387792",
+      "sizeBytes": 110167
+    },
+    {
+      "path": "lib/json-java.jar",
+      "sha256": "7dd2de1533e766e2b6c07d8194da85145ad313a167a4760050f5c9b6839604fe",
+      "sizeBytes": 89800
+    },
+    {
+      "path": "lib/slf4j-api-2.0.20.jar",
+      "sha256": "7e1446499b359675d8aabe6af2de86b85e72ae8a2a932c0b40d0e5ba57097439",
+      "sizeBytes": 70255
+    },
+    {
+      "path": "lib/slf4j-simple-2.0.20.jar",
+      "sha256": "8e701404786a4f87219d39d4853c86dfe4e86ae99376a39749df6c08e75022e0",
+      "sizeBytes": 15705
+    }
+  ],
+  "experimentJar": {
+    "path": "/home/augustus/.local/state/acgn-experiments/v3.6-preview-headline-8361da8fe97a/headline/run/artifacts/build/acgn-experiments.jar",
+    "sha256": "4e02133f91e5ad398a3f4f2a411e5f514f3faaa8512325a39fc82492855c0fea",
+    "sizeBytes": 5251799
+  },
+  "fullManifestVerified": true,
+  "git": {
+    "commit": "8361da8fe97a4efcc0d932bf553b43f8466f7a26",
+    "dirty": false
+  },
+  "identitySha256": "3c278ce4420b7fee56154c6c0796df8efb4c587dcfe369aee6e6547abcee0466",
+  "manifestSha256": "5c61d98e7f8a117a948bf62605880256d7bdb63d087b69952e9d0d6372379690",
+  "runId": "533bfce3-0609-4236-8ebf-f3937a1a6b0b",
+  "runtime": {
+    "cpu": "x86_64",
+    "host": "augustus-x870e",
+    "java": "Picked up JAVA_TOOL_OPTIONS: -Xmx1g -XX:ActiveProcessorCount=16 -Djava.io.tmpdir=/home/augustus/.local/state/acgn-experiments/v3.6-preview-headline-8361da8fe97a/headline/run/tmp\nopenjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment (build 17.0.21.1+2-1-24.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.21.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)",
+    "logicalProcessors": 32,
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+  },
+  "source": {
+    "byteCount": 9946221,
+    "fileCount": 650,
+    "sha256": "f610ae54dcfa9de2c94c02ec66d84135fd0795f8f356b3b5b2e1ddc9eed22668"
+  },
+  "stages": [
+    {
+      "commandSha256": "1144ddde772b67e0f088b8e2d5d3666df349f2d84b733b737387ce03460a5ad9",
+      "name": "historical-native-controls",
+      "recordedAt": "2026-12-01T08:36:55.483180Z"
+    },
+    {
+      "commandSha256": "38d8098776796ad1bf5c2ae87333343738678ff32675707b934c06f6b078ab84",
+      "name": "canonical-batch",
+      "recordedAt": "2026-12-01T08:59:56.005050Z"
+    },
+    {
+      "commandSha256": "8cdaf3c593de8163a7357cb2f96c6fedd7a437cf3383f3ab96cceb15d51eb84c",
+      "name": "augmenter",
+      "recordedAt": "2026-12-01T09:12:48.853499Z"
+    },
+    {
+      "commandSha256": "cd1629604e75470a590ca780a8fab606d1e2dd5ab987823e4acae3e2345c82a3",
+      "name": "rank-score-parity",
+      "recordedAt": "2026-12-01T09:13:03.765200Z"
+    },
+    {
+      "commandSha256": "df2ed376b7937a7c1c4a68c5ea8f4ee6986db09d00055d09c3bc72367133efe8",
+      "name": "historical-rank-witnesses",
+      "recordedAt": "2026-12-01T09:18:49.813229Z"
+    },
+    {
+      "commandSha256": "a9606ecd14ebfc3867e33a67de216968bca691024e5fe94a4db8984cadbe9d4b",
+      "name": "semantic",
+      "recordedAt": "2026-12-01T09:27:44.935507Z"
+    },
+    {
+      "commandSha256": "f324a9953b79ecc2f9b5cfd25c656234350a3ec1dde7ad953b3a31e853933a6a",
+      "name": "capability-report",
+      "recordedAt": "2026-12-01T09:28:57.278612Z"
+    },
+    {
+      "commandSha256": "db446c6659256883fba567a1e35ed133a9bedbc3c216a5caa072c0f60fb1b880",
+      "name": "slot-typing-natural",
+      "recordedAt": "2026-12-01T09:29:47.303079Z"
+    },
+    {
+      "commandSha256": "7f63499bbe2e7f4737e860477e37c63c8db1de568c8692452a69cef8444d05d6",
+      "name": "historical-coverage",
+      "recordedAt": "2026-12-01T09:30:45.311790Z"
+    },
+    {
+      "commandSha256": "b2cbe77a0eb4ef544485f53a67aef9dfd7a20437949c01095aca0601ed9430f8",
+      "name": "slot-typing-synthetic",
+      "recordedAt": "2026-12-01T10:50:56.934934Z"
+    },
+    {
+      "commandSha256": "f9c0ed7c7f3232251c5f596524c60f9f997a835f464504df5e61d11867dc3453",
+      "name": "synthetic-figures",
+      "recordedAt": "2026-12-01T10:51:06.680372Z"
+    }
+  ],
+  "startedAt": "2026-12-01T08:36:43.528152Z",
+  "status": "complete"
+}

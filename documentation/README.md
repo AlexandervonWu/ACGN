@@ -4,6 +4,8 @@
 
 This guide covers the CanDis v3.5 experiment runner, output files and Java APIs. [Measured results](../README.md#measured-results) · [v3.5 evidence and verification](../docs/experimental-results/v3.5/README.md)
 
+For the v3.6 preview, run `ACGN_PIPELINE=v3.6-preview ./scripts/run_experiments_serial.sh`. This selects the measured v42 canonical pipeline, v49 Fast metric and v33 Certified metric. The preview report includes instructions for reproducing the five-stage study and checking its evidence. [v3.6-preview experiment](../docs/experimental-results/v3.6-preview/README.md)
+
 ## Run the pinned v3.5 experiment
 
 From the repository root on Linux (requiring Bash, JDK 17, Git, `curl`, Python 3, `flock`, and GNU `time`), run:
@@ -30,7 +32,7 @@ Common environment overrides:
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `ACGN_RUN_ROOT` | fresh dir under `$XDG_STATE_HOME/acgn-experiments` | Output directory for all four stages and the run index |
-| `ACGN_PIPELINE` | `v3.5` | Select `v3.4` to reproduce the previous release or `workspace` to test local source edits |
+| `ACGN_PIPELINE` | `v3.5` | Select a measured release (`v3.4`, `v3.5` or `v3.6-preview`) or `workspace` to test local source edits |
 | `ACGN_EXPERIMENT_JAR` | cached v3.5 JAR | Run an explicit JAR with this checkout's `lib/*` |
 | `LIMIT` | unset (full corpus) | Positive maximum number of natural files to process |
 | `CAPABILITY_TARGET` | `500` | Pairs generated per capability family (11 families total) |
@@ -40,7 +42,7 @@ Common environment overrides:
 | `DATASET` | `classified-data` | Path to a classified Alloy corpus |
 | `SEED` | `55520260811` | PRNG seed for deterministic benchmark generation |
 
-The five-stage study includes the matched natural slot-typing ablation and 1,080 timed synthetic trials. A separate native census checks all 1,894,168 ranked pairs. [Study commands](../docs/experimental-results/v3.5/headline/planned-commands.txt) · [Native replay](../docs/experimental-results/v3.5/README.md#native-replay)
+Both five-stage studies include the natural slot-typing ablation and 1,080 timed synthetic trials. The v3.5 release also includes a separate native census of all 1,894,168 ranked pairs. [v3.5 study commands](../docs/experimental-results/v3.5/headline/planned-commands.txt) · [v3.5 native replay](../docs/experimental-results/v3.5/README.md#native-replay) · [v3.6-preview coverage](../docs/experimental-results/v3.6-preview/README.md)
 
 ## Reading a Run Directory
 

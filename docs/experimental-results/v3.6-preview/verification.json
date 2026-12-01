@@ -1,0 +1,38 @@
+{
+  "exhaustiveNativeRankingReplay": "NOT_RUN",
+  "focused": {
+    "auxiliary": {
+      "historical": 938,
+      "synthetic": 1480
+    },
+    "graphSupplement": 954,
+    "javaStages": 13,
+    "leanModules": 10,
+    "nativeComparisonsByCohort": {
+      "natural-138": 138,
+      "natural-1725": 1725,
+      "neighborhood": 720,
+      "original": 3876,
+      "parameter-audit": 301,
+      "range-holdout": 128,
+      "six-rotations": 40,
+      "temporal-imports": 1094,
+      "wider": 384
+    }
+  },
+  "headlineInventoryEntries": 90,
+  "identity": {
+    "commit": "8361da8fe97a4efcc0d932bf553b43f8466f7a26",
+    "jarSha256": "4e02133f91e5ad398a3f4f2a411e5f514f3faaa8512325a39fc82492855c0fea",
+    "runId": "533bfce3-0609-4236-8ebf-f3937a1a6b0b"
+  },
+  "manifestSha256": "5c61d98e7f8a117a948bf62605880256d7bdb63d087b69952e9d0d6372379690",
+  "scalarComparisonWithV35": {
+    "changedBestScore": 0,
+    "changedNearestReferenceSets": 0,
+    "changedScores": 0,
+    "comparisons": 1894168,
+    "submissions": 42386,
+    "submissionsWithChangedScores": 0
+  }
+}

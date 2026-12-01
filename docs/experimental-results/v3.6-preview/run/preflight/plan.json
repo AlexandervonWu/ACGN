@@ -1,0 +1,59 @@
+{
+  "edition": "v3.6-preview",
+  "historical": {
+    "allHistoricalCoverage": true,
+    "fullRankingScalarComparisons": 1894168,
+    "nativeCommands": {
+      "SAT": 105,
+      "UNSAT": 1234
+    },
+    "newSlottedPoolReplay": true,
+    "paidNativeHistoricalDirections": 938
+  },
+  "natural": {
+    "comparisons": 61598,
+    "diagnosticNativeOperations": true,
+    "files": 66080,
+    "heap": "8g",
+    "rewardPool": 100,
+    "seed": 55520260811,
+    "workers": 16
+  },
+  "priorScalarComparison": "v3.5",
+  "recovery": "Single writer and immutable clean source. On unsolicited reboot preserve incomplete attempt in interrupted/<boot> and rerun fresh. Completed stage or gate failures are not reused as new evidence.",
+  "resourceGuard": {
+    "heartbeatSeconds": 1800,
+    "hostMinimumAvailableGiB": 6,
+    "minimumInternalDiskGiB": 10,
+    "minimumRunDiskGiB": 32,
+    "serviceMemoryHighGiB": 10,
+    "serviceMemoryMaxGiB": 12,
+    "serviceSwapMax": 0,
+    "startupAvailableGiB": 18
+  },
+  "schema": "acgn-v36-preview-five-stage-schedule-v1",
+  "separateExhaustiveNativeRankingReplay": false,
+  "stages": [
+    "CanonicalBatchTest plus full candidate-binary SAT/UNSAT archived native controls",
+    "Alloy4FunAugmenter plus all positive rank score pairs and both directions of the 469-pair floor",
+    "Seven natural ablation arms plus bounded semantic checks",
+    "Eleven capability families with 500 positives per family, each evaluated by all seven arms",
+    "Natural two-arm typed/untyped slot study then complete synthetic slot-typing grid"
+  ],
+  "synthetic": {
+    "cells": 54,
+    "generateFigures": true,
+    "heap": "768m",
+    "pairs": 270,
+    "predicates": 540,
+    "seed": 20261107,
+    "source": "synthetic-data/slot-typing-grid",
+    "successStates": [
+      "SUCCESS",
+      "TIMEOUT"
+    ],
+    "timedComparisons": 1080,
+    "timeoutSecondsPerPredicatePerArm": 300,
+    "workers": 8
+  }
+}

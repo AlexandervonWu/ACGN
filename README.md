@@ -14,6 +14,8 @@ On Linux with JDK 17, Python 3, Git and Bash, run the four core stages from the 
 
 The default runner uses the measured v3.5 JAR from `b35202f2` and checks its SHA-256 before execution. The canonical pipeline is v42, with Fast distance v46 and Certified repair distance v31. Set `ACGN_PIPELINE=workspace` to test your source edits or `ACGN_PIPELINE=v3.4` to reproduce the previous release. [Runner options and dependencies](documentation/README.md) · [Five-stage study and exhaustive replay](docs/experimental-results/v3.5/README.md)
 
+Select `ACGN_PIPELINE=v3.6-preview` to run the preview with dependent-binder alignment. Across 181 correct-reference pools, both preview engines reduced **4,496 distinct ASTs to 1,816 structural forms** (59.6% fewer). Adding verified fixed-command matches gave 1,743 command-scoped components. [v3.6-preview results](docs/experimental-results/v3.6-preview/README.md)
+
 <a id="measured-results"></a>
 
 ## Measured results · v3.5

@@ -1,0 +1,30 @@
+{
+  "checks": 743,
+  "cases": [
+    {
+      "source": "SASEHD8jPo2HgsuoJ_inv14",
+      "direction": 0,
+      "status": "MATCHED"
+    },
+    {
+      "source": "SASEHD8jPo2HgsuoJ_inv14",
+      "direction": 1,
+      "status": "MATCHED"
+    },
+    {
+      "source": "JoNXaXfKNJzGh3BFa_inv12",
+      "direction": 0,
+      "status": "MATCHED"
+    },
+    {
+      "source": "JoNXaXfKNJzGh3BFa_inv12",
+      "direction": 1,
+      "status": "MATCHED"
+    },
+    {
+      "syntheticReorderingUsed": true,
+      "reducedCapturedStatus": "MATCHED"
+    }
+  ],
+  "certificationStatus": "BLOCKED"
+}

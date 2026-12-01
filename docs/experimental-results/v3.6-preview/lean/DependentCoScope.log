@@ -1,0 +1,8 @@
+'DependentCoScope.grouped_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DependentCoScope.local_unique_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DependentCoScope.directly_nested_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DependentCoScope.relation_domain_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DependentCoScope.all_original_slots' depends on axioms: [propext, Quot.sound]
+'DependentCoScope.original_reads_earlier' depends on axioms: [propext, Quot.sound]
+'DependentCoScope.flatten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DependentCoScope.projected_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]

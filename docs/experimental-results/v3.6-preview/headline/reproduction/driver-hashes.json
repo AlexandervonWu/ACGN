@@ -1,0 +1,18 @@
+{
+  "check-ranking-scores.py": "79c22d10697b65adf4607ba1299c919a80576286c895f5894929aad0fbdee265",
+  "compare_v35.py": "ddcab83b8153a4439495d496d30cdf162d2b0e684940f7da0ec934d3541b6f85",
+  "export/classroom_example.py": "5d48a356b544eec336d28dea10d814de3dc8e680dafed6a2322de0f4658dbca4",
+  "export/compare_releases.py": "156e8a5f2e7bc6bfdd81134bd919d2ca71de4acfdc3c36f21db1539254994901",
+  "export/stage_headline.py": "aff43a54f94058d472f0563f7d7001adc7727ddeed58adefc617387ef0d2a1a7",
+  "export/verify_headline.py": "dbc9a4a421a422d338dd2b9119643c370b941a23a480f43e1a0e212804d79890",
+  "launch-service.sh": "d9fd5ab8a884676f2c3d46e84d92900deb6b1fb1bd895dec47bf8974cb3a03cb",
+  "postrun.py": "baee7b8d472e583a03bb35cafb007d4b0ce68ccf70c35c300061021da10e7000",
+  "preflight/candidate.commit": "8cd89e6ac36d8e3f9cd395e3dcd0a2f26bce0d570afa9c3d9cd5a060ecb8a7ba",
+  "preflight/candidate.jar.sha256": "bc2a23e746dfb9af56b74b71a9ca94704dea23218fab0b4903eaafc396b51c16",
+  "preflight/plan.json": "c7af2e179a66adc9fe3ed16334da9043696721bb9ae8d012efc650e1837d18fc",
+  "preflight/v35-inputs.json": "c764994ddd28dbfd11803512777d42c9468f39a7124a3c62567108e920d7f853",
+  "replay-controls.py": "b18564fc7d68e70ef1c6b371ad1a32d4ce0121cfef63105b015a0413f80c5bb8",
+  "run-once.py": "4a763cc20b5c44d87f4e0d66fece773d6bfd843bea04547cee2e2b241e1cab2b",
+  "start.sh": "7a62b23e8d6049496f28b279e5ef49e353e5de392dae2f65447c3dae43eb1f18",
+  "supervisor.py": "f4a296568080cfc09c0eaa22d36d49d48896b9dc6b29df2ff5efea9fd8bc13b7"
+}

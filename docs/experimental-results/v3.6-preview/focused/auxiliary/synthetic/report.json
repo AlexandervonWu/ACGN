@@ -1,0 +1,242 @@
+{
+  "oldSnapshot": "/tmp/acgn-final-controls.0usf4m2b/accepted",
+  "classIdentity": [
+    1627,
+    "0af25f5df6499f63d363e2fe52f88813ce9e4be1a603341b2b1139c8b6df3152"
+  ],
+  "version": "public static final java.lang.String VERSION = \"typed-fast-distance-v49-guarded-co-scopes\";\n",
+  "cohort": 1480,
+  "states": [
+    [
+      [
+        "MATCHED",
+        "CHECKED_NATIVE_ACTIONS_EQUAL"
+      ],
+      1480
+    ]
+  ],
+  "transitions": [
+    [
+      [
+        "MATCHED",
+        "MATCHED"
+      ],
+      1462
+    ],
+    [
+      [
+        "UNCHECKABLE",
+        "MATCHED"
+      ],
+      18
+    ]
+  ],
+  "costs": {
+    "FastComponentsChanged": 0,
+    "CertifiedComponentsChanged": 0,
+    "ComponentsDifferent": 0,
+    "PreviouslyMatched": 1462
+  },
+  "previouslyMatchedRowsWithChangedPrograms": [],
+  "errors": [],
+  "changedRows": [
+    {
+      "a": "all_LL_left_xy",
+      "b": "all_LL_right_xy",
+      "differentFields": [
+        "actions",
+        "certifiedActions",
+        "fastActions",
+        "reason",
+        "status"
+      ]
+    },
+    {
+      "a": "all_LL_right_xy",
+      "b": "all_LL_left_xy",
+      "differentFields": [
+        "actions",
+        "certifiedActions",
+        "fastActions",
+        "reason",
+        "status"
+      ]
+    },
+    {
+      "a": "all_LL_right_xy",
+      "b": "all_LL_right_yx",
+      "differentFields": [
+        "actions",
+        "certifiedActions",
+        "fastActions",
+        "reason",
+        "status"
+      ]
+    },
+    {
+      "a": "all_LL_right_yx",
+      "b": "all_LL_right_xy",
+      "differentFields": [
+        "actions",
+        "certifiedActions",
+        "fastActions",
+        "reason",
+        "status"
+      ]
+    },
+    {
+      "a": "all_SS_left_xy",
+      "b": "all_SS_right_xy",
+      "differentFields": [
+        "actions",
+        "certifiedActions",
+        "fastActions",
+        "reason",
+        "status"
+      ]
+    },
+    {
+      "a": "all_SS_right_xy",
+      "b": "all_SS_left_xy",
+      "differentFields": [
+        "actions",
+        "certifiedActions",
+        "fastActions",
+        "reason",
+        "status"
+      ]
+    },
+    {
+      "a": "all_SS_right_xy",
+      "b": "all_SS_right_yx",
+      "differentFields": [
+        "actions",
+        "certifiedActions",
+        "fastActions",
+        "reason",
+        "status"
+      ]
+    },
+    {
+      "a": "all_SS_right_yx",
+      "b": "all_SS_right_xy",
+      "differentFields": [
+        "actions",
+        "certifiedActions",
+        "fastActions",
+        "reason",
+        "status"
+      ]
+    },
+    {
+      "a": "all_TT_left_xy",
+      "b": "all_TT_right_xy",
+      "differentFields": [
+        "actions",
+        "certifiedActions",
+        "fastActions",
+        "reason",
+        "status"
+      ]
+    },
+    {
+      "a": "all_TT_right_xy",
+      "b": "all_TT_left_xy",
+      "differentFields": [
+        "actions",
+        "certifiedActions",
+        "fastActions",
+        "reason",
+        "status"
+      ]
+    },
+    {
+      "a": "all_TT_right_xy",
+      "b": "all_TT_right_yx",
+      "differentFields": [
+        "actions",
+        "certifiedActions",
+        "fastActions",
+        "reason",
+        "status"
+      ]
+    },
+    {
+      "a": "all_TT_right_yx",
+      "b": "all_TT_right_xy",
+      "differentFields": [
+        "actions",
+        "certifiedActions",
+        "fastActions",
+        "reason",
+        "status"
+      ]
+    },
+    {
+      "a": "some_LL_eq_xy",
+      "b": "some_LL_eq_yx",
+      "differentFields": [
+        "actions",
+        "certifiedActions",
+        "fastActions",
+        "reason",
+        "status"
+      ]
+    },
+    {
+      "a": "some_LL_eq_yx",
+      "b": "some_LL_eq_xy",
+      "differentFields": [
+        "actions",
+        "certifiedActions",
+        "fastActions",
+        "reason",
+        "status"
+      ]
+    },
+    {
+      "a": "some_SS_eq_xy",
+      "b": "some_SS_eq_yx",
+      "differentFields": [
+        "actions",
+        "certifiedActions",
+        "fastActions",
+        "reason",
+        "status"
+      ]
+    },
+    {
+      "a": "some_SS_eq_yx",
+      "b": "some_SS_eq_xy",
+      "differentFields": [
+        "actions",
+        "certifiedActions",
+        "fastActions",
+        "reason",
+        "status"
+      ]
+    },
+    {
+      "a": "some_TT_eq_xy",
+      "b": "some_TT_eq_yx",
+      "differentFields": [
+        "actions",
+        "certifiedActions",
+        "fastActions",
+        "reason",
+        "status"
+      ]
+    },
+    {
+      "a": "some_TT_eq_yx",
+      "b": "some_TT_eq_xy",
+      "differentFields": [
+        "actions",
+        "certifiedActions",
+        "fastActions",
+        "reason",
+        "status"
+      ]
+    }
+  ]
+}

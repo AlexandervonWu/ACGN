@@ -1,0 +1,8 @@
+edge.left	edge.right
+edge.right	edge.left
+unionedge.left	unionedge.right
+unionedge.right	unionedge.left
+relation.left	relation.right
+relation.right	relation.left
+gap.left	gap.right
+gap.right	gap.left

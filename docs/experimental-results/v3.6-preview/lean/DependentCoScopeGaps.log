@@ -1,0 +1,6 @@
+'DependentCoScopeGaps.registered_read_program' depends on axioms: [propext, Quot.sound]
+'DependentCoScopeGaps.rows_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DependentCoScopeGaps.injective_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DependentCoScopeGaps.required_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DependentCoScopeGaps.endpoint_projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DependentCoScopeGaps.canonical_gapped_total' depends on axioms: [propext, Classical.choice, Quot.sound]

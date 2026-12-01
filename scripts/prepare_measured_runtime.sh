@@ -4,8 +4,8 @@ set -euo pipefail
 repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
 version=${1:-}
 case $version in
-  v3.4|v3.5) ;;
-  *) printf 'Usage: %s {v3.4|v3.5} [measured-jar]\n' "$0" >&2; exit 2 ;;
+  v3.4|v3.5|v3.6-preview) ;;
+  *) printf 'Usage: %s {v3.4|v3.5|v3.6-preview} [measured-jar]\n' "$0" >&2; exit 2 ;;
 esac
 source "$repo/scripts/pipelines/$version.env"
 sparse_paths=(
@@ -13,7 +13,7 @@ sparse_paths=(
   '/scripts/run_egraph_ablation.sh' '/scripts/run_capability_benchmark.sh'
   '/scripts/testdata/natural-slotted-zero-paths.txt'
 )
-if [[ $version == v3.5 ]]; then
+if [[ $version != v3.4 ]]; then
   sparse_paths+=('/scripts/restore_java_artifacts.py')
 fi
 
@@ -44,7 +44,7 @@ check_runtime() {
   [[ -d "$source/src" && -d "$source/classified-data" &&
      -x "$source/scripts/run_egraph_ablation.sh" && -x "$source/scripts/run_capability_benchmark.sh" &&
      -s "$source/scripts/testdata/natural-slotted-zero-paths.txt" ]] || fail "incomplete cached checkout at $source"
-  [[ $version != v3.5 || -f "$source/scripts/restore_java_artifacts.py" ]] || fail "missing dependency verifier at $source"
+  [[ $version == v3.4 || -f "$source/scripts/restore_java_artifacts.py" ]] || fail "missing dependency verifier at $source"
   state=$(git -C "$source" status --porcelain=v1 --untracked-files=all --ignored=matching)
   [[ -z "$state" ]] || fail "cached checkout contains changes at $source"$'\n'"$state"
   python3 - "$source/lib" "$dependency_manifest_sha256" "$version" <<'PY'
@@ -67,7 +67,7 @@ for name, record in expected.items():
 PY
 }
 
-[[ $# -le 2 ]] || fail "usage: $0 {v3.4|v3.5} [measured-jar]"
+[[ $# -le 2 ]] || fail "usage: $0 {v3.4|v3.5|v3.6-preview} [measured-jar]"
 if [[ $# == 2 ]]; then
   local_jar=$(realpath -e -- "$2") || fail "missing measured JAR at $2"
   check_jar "$local_jar"

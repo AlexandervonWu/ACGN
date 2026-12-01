@@ -1,0 +1,7 @@
+'DependentCoScopeSelection.execution_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DependentCoScopeSelection.selected_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DependentCoScopeSelection.canonical_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DependentCoScopeSelection.complete_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DependentCoScopeSelection.program_replays' depends on axioms: [propext, Quot.sound]
+'DependentCoScopeSelection.rank_injective' depends on axioms: [propext]
+'DependentCoScopeSelection.selection_independent' depends on axioms: [propext, Classical.choice, Quot.sound]

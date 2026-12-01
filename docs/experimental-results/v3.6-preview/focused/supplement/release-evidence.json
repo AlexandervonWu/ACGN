@@ -1,0 +1,107 @@
+{
+  "currentMatched": 954,
+  "currentScoreDisagreements": 0,
+  "directedSourcePairs": 954,
+  "enrollment": {
+    "exists": 18,
+    "graph": 40,
+    "live-graph": 40,
+    "offgrid": 512,
+    "renamed-32": 32,
+    "rigid": 60,
+    "rotations-112": 112,
+    "siblings": 116,
+    "uniform": 24
+  },
+  "evidenceSha256": {
+    "holdouts/exists/endpoints.json": "8180acb57ae6c91eb99be1649efad3025f6a0cbe9b37b24b36380e6801ba0686",
+    "holdouts/exists/pairs.tsv": "d5ae18f0a6f774a129c3a06fcab4469d3d02180bb99580f69c381e7d81befe1f",
+    "holdouts/exists/rows-00.jsonl": "8eee62932eb6dc740f8dbbec1fe991e9d23b48cf53786cb922feeb0450cd77db",
+    "holdouts/graph/endpoints.json": "3a1a5ddece33401d8fe7f8c34c8f452f4cf95ea04c66d38380ec0e4ed41f6119",
+    "holdouts/graph/pairs.tsv": "926fd45092d97ccac99d9b0bb4c2a9a13bb5b9cba2b21d12b26977ec3762424b",
+    "holdouts/graph/rows-00.jsonl": "40d663a0632b715e36933323190068e2221b82c0c9a3a6bc69c84e0d23590c0e",
+    "holdouts/live-graph/endpoints.json": "1ff4b89a0a04f3b0151391a15b27d6764788fb3a32b5e2e2646fdf4f4ce87ad7",
+    "holdouts/live-graph/pairs.tsv": "926fd45092d97ccac99d9b0bb4c2a9a13bb5b9cba2b21d12b26977ec3762424b",
+    "holdouts/live-graph/rows-00.jsonl": "9d14181d620e2b8b8017bd43a032b72a83c8585accac04b57a362f4174c9954f",
+    "holdouts/renamed-32/endpoints.json": "4bba2ab555a3e2cc553220cf67f6d6f6dff6b02016683e137514b5126b6ed4c7",
+    "holdouts/renamed-32/pairs.tsv": "77f5f4c3c4cb621fd63de46f547d8b05f4ffedb8b8bc6c7b6fa9374b4a215665",
+    "holdouts/renamed-32/rows-00.jsonl": "47b2db4e3dbb5c4d173b2deb03a227195d3054b4238c28bff4c50be761666504",
+    "holdouts/rotations-112/endpoints.json": "dcb38ff1a3c40c324416c826abb5c92270e031be189ab80a91b505382f46918e",
+    "holdouts/rotations-112/pairs.tsv": "1f4ed38a6974781c7b5075522ad78a601c9692a404f31814b802f0ffcaefd0c1",
+    "holdouts/rotations-112/rows-00.jsonl": "27b6d7c6fe11916c217407de5a440c77025f12f631177d322e06967b49cd562b",
+    "holdouts/rotations-112/rows-01.jsonl": "45ec717a8d4a5012e05cefc7573e44120c15db22046db0429944170943022bd8",
+    "holdouts/siblings/endpoints.json": "febd0abc849116d8cb86f254425ac32c5eb2fe1a31c911b81f91f8082e228162",
+    "holdouts/siblings/pairs.tsv": "a4f08851d86e3b198dc1c21a8f66972bc54874516ed04db7364284bbd3b5cb3d",
+    "holdouts/siblings/rows-00.jsonl": "404bf65f32e7aadc8720b5ebd9798d479f0ad43cf82945f62b51555974aaac79",
+    "holdouts/siblings/rows-01.jsonl": "47611023b215390d4c0600c3451d36aa2b88fb7791f08885619fd613c7222bf3",
+    "holdouts/uniform/endpoints.json": "dc1621f9065eb8235e9f4925775f3533d22e120df6395c3b7709b3ffe88bba55",
+    "holdouts/uniform/pairs.tsv": "fb5b5984502f8554a6a1814b90eadad5a1476444be2d2c4c3fcf9679565c2dad",
+    "holdouts/uniform/rows-00.jsonl": "b11c707584d8a4d708311961cb2595a72b7e896e0674969839fc6afdc1042243",
+    "offgrid/endpoints.json": "b766cdab08f3bfee48a216f22bc23c0141a85530bc4d1bf04dbaa4d9fd8e24ff",
+    "offgrid/pairs.tsv": "29c11eee3695b2cd60a30ef18cd9dacf7ccb8252663cc739c09d372b32b0e0e3",
+    "offgrid/rows-00.jsonl": "15a7367f68de280bbb49b52ca3f627eca7115e0406c27528252901e2eda24dde",
+    "offgrid/rows-01.jsonl": "0169b791414f97c335177976daece7343924e8067bf0b8325e05cfae1427fe7c",
+    "offgrid/rows-02.jsonl": "67d0d30f48d170fbcc7ee88075b49ce8348b1a50427044b651ae3dbf57fcfbf1",
+    "offgrid/rows-03.jsonl": "156321b486faeffaed923532d69968e5af7749f838dbf127c1deac87d7f7d1d3",
+    "offgrid/rows-04.jsonl": "138e30ce0785809ad98b8a059c555432545799e419c2ce115aa0a6268c1bc938",
+    "offgrid/rows-05.jsonl": "f32fbbdbab40af30da18a5c77fe9bbcff78fb94b8758cce024eb7f208c260eb9",
+    "rigid/endpoints.json": "d36b0d7e2f615f307a33281311b3088405ba2dc6eb90d5fe6eca7df3b6d7c87e",
+    "rigid/pairs.tsv": "ae068a3e01fc5003c128ed857fe95f9fcc814f12a597acf9a346069609cec024",
+    "rigid/rows-00.jsonl": "cf00c23bf7da914031f1b1f43250dea3e6518a8127e3cc6499a2473696503dfa"
+  },
+  "frozenBinary": {
+    "classCount": 1627,
+    "jar": "/home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/frozen/acgn-experiments.jar",
+    "producerCommit": "8361da8fe97a4efcc0d932bf553b43f8466f7a26",
+    "sha256": "4e02133f91e5ad398a3f4f2a411e5f514f3faaa8512325a39fc82492855c0fea"
+  },
+  "previousMatchedWithUnchangedScoresAndOrderedEdits": 516,
+  "previousScoreDisagreements": 188,
+  "recoveredNonmatching": 438,
+  "scopes": {
+    "graphHoldouts": {
+      "currentScalarDisagreements": 0,
+      "directions": 382,
+      "matched": 382,
+      "previousScalarDisagreements": 14,
+      "previouslyUnmatched": 102,
+      "priorMatchedPreserved": 280
+    },
+    "offgrid": {
+      "matched": 512,
+      "preservedMatches": 208,
+      "scoreDisagreements": 0,
+      "v48ScoreDisagreements": 158,
+      "v48Statuses": {
+        "INVALID_REPLAY": 8,
+        "MATCHED": 208,
+        "MISMATCH": 2,
+        "UNCHECKABLE": 294
+      },
+      "versions": [
+        [
+          "typed-fast-distance-v49-guarded-co-scopes",
+          "certified-fast-rewrite-repair-distance-v33-guarded-co-scopes"
+        ]
+      ]
+    },
+    "rigid": {
+      "matched": 60,
+      "oldProgramsSha256": "15e5c0795cb5c7a2c2057d1578b22fd8657549210d4de51f312c07b2e556112d",
+      "preservedMatches": 28,
+      "recoveredUnpaidRenamings": 16,
+      "repairedPaidPaths": 16,
+      "scoreDisagreements": 0
+    }
+  },
+  "sourceOracles": {
+    "newSiblingDirections": 22,
+    "rigidControls": 60,
+    "rotationsAndRenamings": 144
+  },
+  "status": "VERIFIED",
+  "tamperChecks": {
+    "FlatGroupedMultiplicityTest": "FlatGroupedMultiplicityTest: 254 checks passed",
+    "GroupedLocalCoScopeTest": "GroupedLocalCoScopeTest passed"
+  }
+}

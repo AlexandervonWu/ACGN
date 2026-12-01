@@ -1,0 +1,31 @@
+{
+  "status": "VERIFIED",
+  "pipeline": "v3.6-preview",
+  "pins": {
+    "producer_commit": "8361da8fe97a4efcc0d932bf553b43f8466f7a26",
+    "jar_sha256": "4e02133f91e5ad398a3f4f2a411e5f514f3faaa8512325a39fc82492855c0fea",
+    "source_sha256": "f610ae54dcfa9de2c94c02ec66d84135fd0795f8f356b3b5b2e1ddc9eed22668",
+    "dependency_manifest_sha256": "f322366cf73dcd8ba1b65fe585c5748ae2007e65b893a75ee830bcf03be0a4a8",
+    "canonical_pipeline_version": "canonical-alloy-pipeline-v42-guarded-image-membership",
+    "fast_metric_version": "typed-fast-distance-v49-guarded-co-scopes",
+    "certified_metric_version": "certified-fast-rewrite-repair-distance-v33-guarded-co-scopes",
+    "javaSourceFiles": 650,
+    "manifestSha256": "02f0a2072495e00b9f8ae32fa96a87c5a4585b7d683bd3f942de9248c4144086"
+  },
+  "attemptedNative": 2,
+  "matchedNative": 2,
+  "scores": {
+    "legacyCanonicalRanking": [
+      14
+    ],
+    "canonicalRanking": [
+      14
+    ]
+  },
+  "arms": {
+    "natural": 7,
+    "capability": 7
+  },
+  "workingDefault": "v3.5",
+  "smokeLogSha256": "1d3471b53dc53bd98b6660815395d195ca8024accfaec6f158559cbded703847"
+}

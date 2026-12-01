@@ -1,0 +1,6 @@
+'DependentCoScopePruning.preserves_all_minimum_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DependentCoScopePruning.row_pruning_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DependentCoScopePruning.diagonal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DependentCoScopePruning.delete_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DependentCoScopePruning.pruning_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DependentCoScopePruning.attained_for_order' depends on axioms: [propext, Classical.choice, Quot.sound]

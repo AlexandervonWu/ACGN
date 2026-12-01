@@ -1,0 +1,44 @@
+{
+  "exists": {
+    "directions": 18,
+    "endpoints": "8180acb57ae6c91eb99be1649efad3025f6a0cbe9b37b24b36380e6801ba0686",
+    "pairs": "d5ae18f0a6f774a129c3a06fcab4469d3d02180bb99580f69c381e7d81befe1f",
+    "prior": "d47b498b9008b8c623859c38847616e06c4b3b0657a8164e54f1e76cc40789b4"
+  },
+  "graph": {
+    "directions": 40,
+    "endpoints": "3a1a5ddece33401d8fe7f8c34c8f452f4cf95ea04c66d38380ec0e4ed41f6119",
+    "pairs": "926fd45092d97ccac99d9b0bb4c2a9a13bb5b9cba2b21d12b26977ec3762424b",
+    "prior": "21051276b284b4f4cc2d6edade1ab7328590510a02d57332426994ba40d100f3"
+  },
+  "live-graph": {
+    "directions": 40,
+    "endpoints": "1ff4b89a0a04f3b0151391a15b27d6764788fb3a32b5e2e2646fdf4f4ce87ad7",
+    "pairs": "926fd45092d97ccac99d9b0bb4c2a9a13bb5b9cba2b21d12b26977ec3762424b",
+    "prior": "056b7133e88a36a9b81eac747ca606791a29c0a728d42175eca45e0a353b625a"
+  },
+  "renamed-32": {
+    "directions": 32,
+    "endpoints": "4bba2ab555a3e2cc553220cf67f6d6f6dff6b02016683e137514b5126b6ed4c7",
+    "pairs": "77f5f4c3c4cb621fd63de46f547d8b05f4ffedb8b8bc6c7b6fa9374b4a215665",
+    "prior": "9d1dc02a2f209a27c004ff8e51bfbfaf269a8823d43385b4873111addcf8e3b2"
+  },
+  "rotations-112": {
+    "directions": 112,
+    "endpoints": "dcb38ff1a3c40c324416c826abb5c92270e031be189ab80a91b505382f46918e",
+    "pairs": "1f4ed38a6974781c7b5075522ad78a601c9692a404f31814b802f0ffcaefd0c1",
+    "prior": "489627874f8f999d5c3e3f8cb0a1c1f8378d0c456ab8ea34e6d5572c27229ad0"
+  },
+  "siblings": {
+    "directions": 116,
+    "endpoints": "febd0abc849116d8cb86f254425ac32c5eb2fe1a31c911b81f91f8082e228162",
+    "pairs": "a4f08851d86e3b198dc1c21a8f66972bc54874516ed04db7364284bbd3b5cb3d",
+    "prior": "de4585acfd2bbdbe5e50b89f9cd03db3fdbc96754265aff1e28e679cd5cc2ed8"
+  },
+  "uniform": {
+    "directions": 24,
+    "endpoints": "dc1621f9065eb8235e9f4925775f3533d22e120df6395c3b7709b3ffe88bba55",
+    "pairs": "fb5b5984502f8554a6a1814b90eadad5a1476444be2d2c4c3fcf9679565c2dad",
+    "prior": "28d3cca55f63c10d4b36acd4a5df34dbd39b0855ba12db5917b009f27b4e912e"
+  }
+}

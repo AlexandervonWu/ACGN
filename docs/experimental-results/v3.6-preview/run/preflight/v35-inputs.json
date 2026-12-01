@@ -1,0 +1,8 @@
+{
+  "ablation-distances.csv.gz": "89865c732d885ae9ad2b3f5ac4b2350ff19cb25a5be5ffdb03145dba321e48bb",
+  "correct-pool-pairs.jsonl.gz": "f5551ce7094ac6d8dbe205f39a6ef819c228afd1e15f8317ef5b71f8bdd4a85f",
+  "inputs/references.jsonl.gz": "a135caa38f3c6720fb5c00581fe4a72808068081c6e2a2d7b4f4e44ed3e51524",
+  "paired-comparisons.jsonl.gz": "af75a67eeee43673e09b25856bea524c84b548f0691734ed09e7d0262dd76f23",
+  "ranking-scores.jsonl.gz": "29f8dde2fc162d19e019a2cfd56fef91a0431fff8e378d9957ce899633c18f7b",
+  "run-receipt.json": "7169a90996c75141366285b3c23c0ed53d3861e20f448fa2c101fcbef774e879"
+}

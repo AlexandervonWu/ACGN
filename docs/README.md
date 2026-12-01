@@ -1,5 +1,7 @@
 # CanDis Documentation Index
 
+The v3.6 preview adds alignment for co-scoped dependent declarations. The preview report includes the new five-stage run, every scalar ranking comparison against v3.5, the focused replay results and the scope of the Lean proofs. [v3.6-preview results](experimental-results/v3.6-preview/README.md)
+
 The v3.5 study measured source `b35202f2` on 66,080 classified Alloy4Fun files. It includes the five-stage run `c98d6d3d-b818-4aea-80b7-d2b2732d77ac`, synthetic grid `b8744567-6ad3-467a-866e-6272fbaf4c52` and native census `5f7c348f-ad40-4f9a-bf08-246ff798c783`. [Quickstart and headline results](../README.md#measured-results)
 
 - [v3.5 experiment report and verification](experimental-results/v3.5/README.md) · [Machine-readable results](experimental-results/v3.5/headlines.json) · [SHA-256 checksums](experimental-results/v3.5/SHA256SUMS)

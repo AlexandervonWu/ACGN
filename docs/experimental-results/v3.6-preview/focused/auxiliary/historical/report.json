@@ -1,0 +1,51 @@
+{
+  "source": {
+    "classSnapshot": "/home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/frozen/classes",
+    "classFiles": 1627,
+    "classTreeSha256": "0af25f5df6499f63d363e2fe52f88813ce9e4be1a603341b2b1139c8b6df3152",
+    "classTreeShaAlgorithm": "SHA256 of sorted SHA256, two spaces, relative .class path, newline; order by relative path",
+    "sourceFilesChecked": 271,
+    "driverAndCheckerCommit": "9fadcfbc974813d947cd1a4991b407d6d638116e",
+    "originalLedgersCommit": "9551f35d0f011ef1ac2c6382eaf32574d1322ff8",
+    "dependencies": {
+      "AlloyASG-Release.jar": "fe672d7e54b75ce2e68fd512a3e0aa11f58cd8694b6b02b8da9606958a4847c4",
+      "AlloyASG.jar": "5adc247bae551739bb61db848eb8ba6ee3292300f126e2b286c3a298a22c9dc6",
+      "AlloyParser.jar": "be040bcd26ddcf042bb629f9c2a8c56e2f8bca0c829281c5cc0d07a047474fe3",
+      "alloy.jar": "8a8746b89d95f28762903c9acbd2bee8aca5014fe49a522b7184ba32ffcc5b58",
+      "commons-cli-1.11.0.jar": "8f7f8605d68e15bf32db61ec94eac6fdafc51b1bdbe1e0e0802b57d23f387792",
+      "json-java.jar": "7dd2de1533e766e2b6c07d8194da85145ad313a167a4760050f5c9b6839604fe",
+      "slf4j-api-2.0.20.jar": "7e1446499b359675d8aabe6af2de86b85e72ae8a2a932c0b40d0e5ba57097439",
+      "slf4j-simple-2.0.20.jar": "8e701404786a4f87219d39d4853c86dfe4e86ae99376a39749df6c08e75022e0"
+    },
+    "workspaceBase": "b5c8a168b64fbd2e078daadee9888a2465b2d95c"
+  },
+  "fastMetric": "public static final java.lang.String VERSION = \"typed-fast-distance-v49-guarded-co-scopes\";",
+  "workerHeapMiB": 700,
+  "workerExitCodes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "inputSha256": "05395007a5a246650f8ed03603f7ce920d4f52f06ef0eef08a434b942a21cc04",
+  "driverSha256": "0b936c3f0eaf710199114bde6ab8f72e2e891550bd0075f0a915b3268aa0e177",
+  "rawResultCheckerSha256": "59a45486abfe080ff54454f7c24adce90df9a909c1ecef57b44e2305d1824e6e",
+  "publishedOutputSha256": "c9c964ea10447d98426b23fbbe0714f2eae4dd477801009a6f1bede5fbbeb5d2",
+  "currentOutputSha256": "c9c964ea10447d98426b23fbbe0714f2eae4dd477801009a6f1bede5fbbeb5d2",
+  "pairs": 469,
+  "directions": 938,
+  "directionCounts": {
+    "forward": 469,
+    "reverse": 469
+  },
+  "checkedNativeMatches": 938,
+  "modes": {
+    "FLAT_ACTIONS": 928,
+    "TEMPORAL_BLOCK_EFFECTS": 10
+  },
+  "publishedRowDifferences": 0,
+  "failures": [],
+  "differences": [],
+  "equalBytes": true,
+  "finishedUtc": "2026-12-01T08:28:39.365657+00:00"
+}

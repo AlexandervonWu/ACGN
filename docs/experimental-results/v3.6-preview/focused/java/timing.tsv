@@ -1,0 +1,14 @@
+stage	status	seconds
+dependencies	PASS	0
+compile	PASS	20
+NativeOperationComparisonTest	PASS	99
+FlatPaidPresentationTest	PASS	10
+FlatGroupedMultiplicityTest	PASS	42
+TemporalMultiplicityPresentationTest	PASS	22
+CrossPhaseDeclarationPresentationTest	PASS	5
+GuardedDomainCarriersTest	PASS	23
+DependentDeclarationScopeTest	PASS	630
+GroupedLocalCoScopeTest	PASS	9
+CallOperandReplayTest	PASS	1
+dependent-graph-oracle	PASS	23
+fast-declaration-paths	PASS	45

@@ -1,0 +1,13 @@
+{
+  "edition": "v3.6-preview",
+  "exhaustiveNativeRankingReplay": "NOT_RUN",
+  "formalEvidence": "Lean 4.35.0 checks the included model and selection lemmas. The submitted Java implementation, Alloy frontend and observed test coverage have separate evidence.",
+  "fullRankingScalarComparisons": 1894168,
+  "incorrectSubmissions": 42386,
+  "nativeEvidence": "Finite native checks cover the enrolled student pairs, measured ranking controls and focused suites. Some suites overlap. The complete ranking ledger records two scalar engine scores per enrolled pair.",
+  "producer": {
+    "commit": "8361da8fe97a4efcc0d932bf553b43f8466f7a26",
+    "jarSha256": "4e02133f91e5ad398a3f4f2a411e5f514f3faaa8512325a39fc82492855c0fea",
+    "runId": "533bfce3-0609-4236-8ebf-f3937a1a6b0b"
+  }
+}

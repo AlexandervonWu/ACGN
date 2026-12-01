@@ -1,0 +1,46 @@
+[
+  {
+    "baseline": "v48",
+    "rows": 128,
+    "counts": {
+      "oldDisagreements": 24,
+      "newDisagreements": 0,
+      "gapsNarrowed": 24,
+      "gapsWidened": 0,
+      "priorMatches": 32
+    },
+    "transitions": {
+      "MATCHED -> MATCHED": 32,
+      "UNCHECKABLE -> MATCHED": 96
+    },
+    "newUnequalPairs": [],
+    "widened": [],
+    "changesToPreviousMatches": [],
+    "rawEditDifferencesOnMatches": [],
+    "oldMatchedProgramSHA256": "405755971704741f32c246fc169d89b8e8442fcf4b43f761b9fd10cb80084566",
+    "newMatchedProgramSHA256": "405755971704741f32c246fc169d89b8e8442fcf4b43f761b9fd10cb80084566",
+    "otherStatuses": []
+  },
+  {
+    "baseline": "v3.5",
+    "rows": 128,
+    "counts": {
+      "oldDisagreements": 56,
+      "newDisagreements": 0,
+      "gapsNarrowed": 56,
+      "gapsWidened": 0,
+      "priorMatches": 32
+    },
+    "transitions": {
+      "MATCHED -> MATCHED": 32,
+      "UNCHECKABLE -> MATCHED": 96
+    },
+    "newUnequalPairs": [],
+    "widened": [],
+    "changesToPreviousMatches": [],
+    "rawEditDifferencesOnMatches": [],
+    "oldMatchedProgramSHA256": "405755971704741f32c246fc169d89b8e8442fcf4b43f761b9fd10cb80084566",
+    "newMatchedProgramSHA256": "405755971704741f32c246fc169d89b8e8442fcf4b43f761b9fd10cb80084566",
+    "otherStatuses": []
+  }
+]

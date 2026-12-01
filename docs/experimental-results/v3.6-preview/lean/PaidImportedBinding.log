@@ -1,0 +1,5 @@
+'PaidImportedBinding.selected_paid_update_transports_exact_import' depends on axioms: [propext, Quot.sound]
+'PaidImportedBinding.substituted_declaration_rejected' depends on axioms: [propext]
+'PaidImportedBinding.substituted_origin_rejected' depends on axioms: [propext]
+'PaidImportedBinding.unchanged_declaration_cannot_fabricate_payment' depends on axioms: [propext, Quot.sound]
+'PaidImportedBinding.paid_import_read_sound' depends on axioms: [propext, Quot.sound]

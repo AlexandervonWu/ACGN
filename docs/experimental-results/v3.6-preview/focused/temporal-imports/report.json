@@ -1,0 +1,28 @@
+{
+  "failures": {},
+  "families": {
+    "restrictedRange": {
+      "directions": 480,
+      "matched": 480,
+      "preservedMatches": 400,
+      "scoreDisagreements": 0,
+      "v48Matched": 400,
+      "v48ScoreDisagreements": 16
+    },
+    "wide": {
+      "directions": 614,
+      "matched": 614,
+      "preservedMatches": 320,
+      "scoreDisagreements": 0,
+      "v48Matched": 320,
+      "v48ScoreDisagreements": 226
+    }
+  },
+  "firstFailure": {},
+  "versions": [
+    [
+      "typed-fast-distance-v49-guarded-co-scopes",
+      "certified-fast-rewrite-repair-distance-v33-guarded-co-scopes"
+    ]
+  ]
+}

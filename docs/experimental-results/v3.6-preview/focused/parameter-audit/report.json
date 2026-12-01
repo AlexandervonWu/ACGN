@@ -1,0 +1,67 @@
+{
+  "flat289": {
+    "directions": 289,
+    "finalOrderedProgramsSha256": "5633abcf82393c735c26345b36bad5ce7e63d10d5e8640ffda88666e1092674f",
+    "matched": 289,
+    "prior": {
+      "matchingCompleteNativeTracesIncludingNumericWrapperFailures": 281,
+      "numericAndTraceStatuses": {
+        "MATCHED": 275,
+        "MISMATCH": 8,
+        "NATIVE_EXCEPTION": 6
+      },
+      "preservedScoreVectorsAndBothOrderedPrograms": 281
+    },
+    "scoreDisagreements": 0,
+    "v48": {
+      "matchingCompleteNativeTracesIncludingNumericWrapperFailures": 0,
+      "numericAndTraceStatuses": {
+        "NATIVE_EXCEPTION": 6,
+        "UNCHECKABLE": 283
+      },
+      "preservedScoreVectorsAndBothOrderedPrograms": 0
+    }
+  },
+  "independentTypes": {
+    "directions": 4,
+    "finalOrderedProgramsSha256": "c87212486399fb5b7a373c3d3c37e6ab357a125423bea7c9a2fc6fd197a45b3c",
+    "matched": 4,
+    "prior": {
+      "matchingCompleteNativeTracesIncludingNumericWrapperFailures": 4,
+      "numericAndTraceStatuses": {
+        "MATCHED": 2,
+        "NATIVE_EXCEPTION": 2
+      },
+      "preservedScoreVectorsAndBothOrderedPrograms": 4
+    },
+    "scoreDisagreements": 0,
+    "v48": {
+      "matchingCompleteNativeTracesIncludingNumericWrapperFailures": 0,
+      "numericAndTraceStatuses": {
+        "NATIVE_EXCEPTION": 2,
+        "UNCHECKABLE": 2
+      },
+      "preservedScoreVectorsAndBothOrderedPrograms": 0
+    }
+  },
+  "wholePredicate": {
+    "directions": 8,
+    "finalOrderedProgramsSha256": "39adb7346f534799dc359e8d1a8ec5798d0d39413d1337f7810506deae4abca0",
+    "matched": 8,
+    "prior": {
+      "matchingCompleteNativeTracesIncludingNumericWrapperFailures": 8,
+      "numericAndTraceStatuses": {
+        "MATCHED": 8
+      },
+      "preservedScoreVectorsAndBothOrderedPrograms": 8
+    },
+    "scoreDisagreements": 0,
+    "v48": {
+      "matchingCompleteNativeTracesIncludingNumericWrapperFailures": 0,
+      "numericAndTraceStatuses": {
+        "UNCHECKABLE": 8
+      },
+      "preservedScoreVectorsAndBothOrderedPrograms": 0
+    }
+  }
+}

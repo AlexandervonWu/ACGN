@@ -1,0 +1,32 @@
+{
+  "commit": "8361da8fe97a4efcc0d932bf553b43f8466f7a26",
+  "datasetTrees": {
+    "classified-data": "7c70211db739ab913d78b030d11d90b58c57df6c",
+    "lib": "a6c234e0069894af84ed0d4d591632d61bd03b0d",
+    "synthetic-data/slot-typing-grid": "2627b069f2e48599dff1d941dfdd771b8027cc37"
+  },
+  "edition": "v3.6-preview",
+  "headSource": "/home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/producer-source",
+  "inputCheck": "VERIFIED",
+  "jarSha256": "4e02133f91e5ad398a3f4f2a411e5f514f3faaa8512325a39fc82492855c0fea",
+  "preparedAt": "2026-12-01T08:21:06.334677+00:00",
+  "registeredHistoryFiles": 57,
+  "resources": {
+    "at": "2026-12-01T08:21:05.815404+00:00",
+    "hostMemAvailableGiB": 14.437,
+    "launchResourcesMet": false,
+    "runFreeGiB": 189.073,
+    "sourceFreeGiB": 189.073
+  },
+  "runDirectory": "/home/augustus/.local/state/acgn-experiments/v3.6-preview-headline-8361da8fe97a",
+  "separateExhaustiveNativeRankingReplay": false,
+  "v35ArchiveCommit": "e618529d7105c8bc0af148062a0972f0f46931e6",
+  "v35Inputs": {
+    "ablation-distances.csv.gz": "89865c732d885ae9ad2b3f5ac4b2350ff19cb25a5be5ffdb03145dba321e48bb",
+    "correct-pool-pairs.jsonl.gz": "f5551ce7094ac6d8dbe205f39a6ef819c228afd1e15f8317ef5b71f8bdd4a85f",
+    "inputs/references.jsonl.gz": "a135caa38f3c6720fb5c00581fe4a72808068081c6e2a2d7b4f4e44ed3e51524",
+    "paired-comparisons.jsonl.gz": "af75a67eeee43673e09b25856bea524c84b548f0691734ed09e7d0262dd76f23",
+    "ranking-scores.jsonl.gz": "29f8dde2fc162d19e019a2cfd56fef91a0431fff8e378d9957ce899633c18f7b",
+    "run-receipt.json": "7169a90996c75141366285b3c23c0ed53d3861e20f448fa2c101fcbef774e879"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "fork40.left": "some p0: one (A), p1: set (p0.r), p2: one (p0.s), p3: set (p1.r) | p3.s = p0 and some p0.r and some p1.r and some p2.r and some p3.r",
+  "fork40.right": "some q0: lone (A), q1: some (q0.r), q2: lone (q0.s), q3: some (q1.r) | q3.s = q0 and some q0.r and some q1.r and some q2.r and some q3.r",
+  "fork41.left": "some p0: one (A), p1: set (p0.r), p2: one (p0.s), p3: set (p1.r) | p3.s = p0 and some p0.r and some p1.r and some p2.r and some p3.r",
+  "fork41.right": "some q0: lone (A), q1: some (q0.r), q2: lone (q0.s), q3: some (q1.r) | q3.s = q1 and some q0.r and some q1.r and some q2.r and some q3.r",
+  "diamond0.left": "some p0: one (A), p1: set (p0.r), p2: one (p0.s), p3: set (p1 + p2) | p3.s = p0 and some p0.r and some p1.r and some p2.r and some p3.r",
+  "diamond0.right": "some q0: lone (A), q1: some (q0.r), q2: lone (q0.s), q3: some (q1 + q2) | q3.s = q0 and some q0.r and some q1.r and some q2.r and some q3.r",
+  "diamond1.left": "some p0: one (A), p1: set (p0.r), p2: one (p0.s), p3: set (p1 + p2) | p3.s = p0 and some p0.r and some p1.r and some p2.r and some p3.r",
+  "diamond1.right": "some q0: lone (A), q1: some (q0.r), q2: lone (q0.s), q3: some (q1 + q2) | q3.s = q1 and some q0.r and some q1.r and some q2.r and some q3.r",
+  "tworoot0.left": "some p0: one (A), p1: set (B), p2: one (p0.r), p3: set (p1.s) | p3.s = p0 and some p0.r and some p1.r and some p2.r and some p3.r",
+  "tworoot0.right": "some q0: lone (A), q1: some (B), q2: lone (q0.r), q3: some (q1.s) | q3.s = q0 and some q0.r and some q1.r and some q2.r and some q3.r",
+  "tworoot1.left": "some p0: one (A), p1: set (B), p2: one (p0.r), p3: set (p1.s) | p3.s = p0 and some p0.r and some p1.r and some p2.r and some p3.r",
+  "tworoot1.right": "some q0: lone (A), q1: some (B), q2: lone (q0.r), q3: some (q1.s) | q3.s = q1 and some q0.r and some q1.r and some q2.r and some q3.r",
+  "ambiguous0.left": "some p0: one (A), p1: set (p0), p2: one (p0), p3: set (p0.r) | p3.s = p0 and some p0.r and some p1.r and some p2.r and some p3.r",
+  "ambiguous0.right": "some q0: lone (A), q1: some (q0), q2: lone (q0), q3: some (q0.r) | q3.s = q0 and some q0.r and some q1.r and some q2.r and some q3.r",
+  "ambiguous1.left": "some p0: one (A), p1: set (p0), p2: one (p0), p3: set (p0.r) | p3.s = p0 and some p0.r and some p1.r and some p2.r and some p3.r",
+  "ambiguous1.right": "some q0: lone (A), q1: some (q0), q2: lone (q0), q3: some (q0.r) | q3.s = q1 and some q0.r and some q1.r and some q2.r and some q3.r",
+  "gap.left": "some p0: one (A), p1: set (p0.r), p2: lone (p0.s), p3: one (p1.r) | p3.s = p0 and some p0.r and some p1.r and some p2.r and some p3.r",
+  "gap.right": "some q0: set (A), q1: lone (q0.r), q2: one (q0.s), q3: set (q1.r) | q3.s = q0 and some q0.r and some q1.r and some q2.r and some q3.r"
+}

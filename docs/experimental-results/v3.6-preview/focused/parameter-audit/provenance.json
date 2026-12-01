@@ -1,0 +1,16 @@
+{
+  "candidate-01/frozen/classes.sha256": "34ad42bc25693c2f195200f6f47f9968abac3babddc0a4ff6cb8567dfbe30b62",
+  "preview/frozen/classes.sha256": "5d577597e678976a109b6f33513015c6ae62839abe8828f7a32a794e5a1384fa",
+  "preview/parameter-audit/ParameterScanProbe.java": "2fe92de51124407d5ea17174518a826d83963e60f75b0cffb095f47efb5a9ab8",
+  "preview/parameter-audit/endpoints.json": "3cfe07cd7054fc4e0b2432342ee9ceb85a5664cbd42a72881f6a172d87d5bb54",
+  "preview/parameter-audit/families.json": "ae5f0402ec21e9daa0b2d44f2b690caefd94063f1abfe3317afedb6af9b361db",
+  "preview/parameter-audit/pairs.tsv": "f0aed5c9f6786abc28759ba1c3e7d15d6fb2578358a8cb2333e3b9ad71eb539e",
+  "preview/parameter-audit/report.json": "0923999ee3c219873b01d96c96955acdf1048c9bf496e05691e4da38dcced5ec",
+  "preview/parameter-audit/rows.jsonl": "a7313352db408e161cbc3712b510048a4b062453d20debe92fc51631b37c4f0d",
+  "verified/flat-parameters/ParameterTraceProbe.java": "484d8200ba630b74dff5c106b2742210d23ccef6f4c8d30121ba2c1bbec2a0e2",
+  "verified/flat-parameters/prior/rows.jsonl": "9d7f40852ec915b7b359c08474f83ca922e1aaccd1650baf21edfcb4f4e97c9f",
+  "verified/flat-parameters/prior/trace-only.jsonl": "4670b107609d988ce59e54a3355307d03e9264356859f87c8b89e6b55143aac2",
+  "verified/flat-parameters/v48/rows.jsonl": "963b67eaee4131312eb73a9d07d347b4946c24e248bd394dad300c6934e363bc",
+  "verified/flat-parameters/v48/trace-only.jsonl": "b3ecb8cea06d4555b364968794e2fc72a46b5f99b03397b81e3a288443e4cf4f",
+  "verified/flat-parameters/verify.py": "5f83627be93d9c1dd0ff5478aed2fc1d873a8c3d3520ad1008eb3f4d4f3aae89"
+}

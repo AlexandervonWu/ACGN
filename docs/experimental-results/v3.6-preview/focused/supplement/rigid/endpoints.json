@@ -1,0 +1,14 @@
+{
+  "head00": "one y:A | all x:set A,z:set A | x.r=y and z.r=x",
+  "head01": "one y:A | all x:set A,z:set A | z.r=y and x.r=z",
+  "head02": "one y:A | all x:set A,z:set A | x.s=y and z.r=x",
+  "head10": "lone y:A | all x:set A,z:set A | x.r=y and z.r=x",
+  "head11": "lone y:A | all x:set A,z:set A | z.r=y and x.r=z",
+  "head12": "lone y:A | all x:set A,z:set A | x.s=y and z.r=x",
+  "inner00": "all x:set A,y:set A | lone z:A | all w:one A | x.r=y and w.s=z",
+  "inner01": "all x:set A,y:set A | lone z:A | all w:one A | y.r=x and w.s=z",
+  "inner02": "all x:set A,y:set A | lone z:A | all w:one A | x.s=y and w.s=z",
+  "inner10": "all x:set A,y:set A | lone z:A | all w:set A | x.r=y and w.s=z",
+  "inner11": "all x:set A,y:set A | lone z:A | all w:set A | y.r=x and w.s=z",
+  "inner12": "all x:set A,y:set A | lone z:A | all w:set A | x.s=y and w.s=z"
+}

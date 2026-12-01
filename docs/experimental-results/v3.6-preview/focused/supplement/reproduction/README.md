@@ -1,0 +1,5 @@
+# Additional graph-scope holdouts
+
+This bundle fixes the exact 382 directed pairs in the sibling, graph, live graph, existential, uniform, rotated and renamed suites. The endpoints contain original Alloy declarations, and pairs.tsv fixes direction. The v48 ledgers contain the two scalar component vectors, replay status and, for each of 280 existing matches, the original SHA-256 of the ordered native program. For the 144 rotated and renamed cases and the 22 newly projectable sibling directions, the verifier also reconstructs the minimum declaration and matrix charges and replays the ordered actions against the supplied Alloy. The verifier checks every vector, both engines' ordered edits, exact enrollment and reverse-direction scores.
+
+Run from the measured CanDis checkout with python3 -B replay.py --repo PATH_TO_CANDIS --classes COMPILED_CLASSES --output NEW_OUTPUT_DIRECTORY. This executes one Java worker. For comparison to archived raw captures, --captured PATH_TO_CAPTURE can replace --classes and --output. The 60 rigid and 512 off-grid controls are separately reproducible using the repository's test_rigid_scope.py and test_coscoped_stress.py.

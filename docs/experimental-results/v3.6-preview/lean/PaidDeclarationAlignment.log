@@ -1,0 +1,5 @@
+'PaidDeclarationAlignment.paid_diagonal_carries_exact_link' depends on axioms: [propext, Quot.sound]
+'PaidDeclarationAlignment.zero_diagonal_not_paid' depends on axioms: [propext, Quot.sound]
+'PaidDeclarationAlignment.wrong_source_rejected' depends on axioms: [propext]
+'PaidDeclarationAlignment.deletion_not_a_link' depends on axioms: [propext]
+'PaidDeclarationAlignment.paid_cost_positive' does not depend on any axioms
