@@ -8,6 +8,7 @@ import subprocess
 
 
 ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_PIPELINE = "v3.6"
 STUDENT = "coursesOld/both/4Na3Kyrvzbptnqhhu_inv10.als"
 REFERENCE = "coursesOld/correct/AngG4RJCPYrN4n4kr_inv10.als"
 
@@ -56,22 +57,22 @@ def verify(run, pipeline, commit, release):
 def reject_wrong_jar(work, env):
     forged = work / "wrong.jar"
     forged.write_bytes(b"incorrect artifact")
-    prepared = subprocess.run([ROOT / "scripts/prepare_measured_runtime.sh", "v3.5", forged], env=env,
+    prepared = subprocess.run([ROOT / "scripts/prepare_measured_runtime.sh", DEFAULT_PIPELINE, forged], env=env,
                               capture_output=True, text=True)
     assert prepared.returncode != 0 and "measured JAR checksum differs" in prepared.stderr, prepared.stderr
 
     # The ordinary launcher also checks the JAR when reusing the default release cache.
     cache = work / "invalid-cache"
-    runtime = cache / "acgn" / f"v3.5-{pins('v3.5')['producer_commit']}"
+    runtime = cache / "acgn" / f"{DEFAULT_PIPELINE}-{pins(DEFAULT_PIPELINE)['producer_commit']}"
     runtime.mkdir(parents=True)
     shutil.copyfile(forged, runtime / "acgn-experiments.jar")
     checked = subprocess.run([ROOT / "scripts/run_experiments_serial.sh"],
                              env={**env, "XDG_CACHE_HOME": str(cache)}, capture_output=True, text=True)
-    error = "Cannot prepare CanDis v3.5 runtime: measured JAR checksum differs"
+    error = f"Cannot prepare CanDis {DEFAULT_PIPELINE} runtime: measured JAR checksum differs"
     assert checked.returncode != 0 and error in checked.stderr, checked.stderr
 
 
-def main(work, pipelines=("v3.4", "workspace"), check_pins=False):
+def main(work, pipelines=("v3.4", "workspace"), check_pins=False, prepublication=False):
     work.mkdir(parents=True, exist_ok=False)
     dataset = work / "classified-data"
     for relative in (STUDENT, REFERENCE):
@@ -87,11 +88,17 @@ def main(work, pipelines=("v3.4", "workspace"), check_pins=False):
     workspace_commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     if check_pins:
         reject_wrong_jar(work, env)
+    if prepublication:
+        # Both releases use the same measured JAR. Seed a fresh cache before exercising the default launcher.
+        env["XDG_CACHE_HOME"] = str(work / "cache")
+        prepare = ROOT / "scripts/prepare_measured_runtime.sh"
+        preview = subprocess.check_output([prepare, "v3.6-preview"], env=env, text=True).strip()
+        subprocess.run([prepare, DEFAULT_PIPELINE, Path(preview) / "acgn-experiments.jar"], env=env, check=True)
     for pipeline in pipelines:
         release = None if pipeline == "workspace" else pins(pipeline)
         run = work / pipeline
         run_env = {**env, "ACGN_RUN_ROOT": str(run)}
-        if pipeline != "v3.5":
+        if pipeline != DEFAULT_PIPELINE:
             run_env["ACGN_PIPELINE"] = pipeline
         subprocess.run([ROOT / "scripts/run_experiments_serial.sh"], cwd=ROOT, env=run_env, check=True)
         verify(run, pipeline, release["producer_commit"] if release else workspace_commit, release)
@@ -102,6 +109,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("work", type=Path)
     parser.add_argument("--prepublication", action="store_true",
-                        help="validate default selection and rejection, then run the published v3.4 JAR and current workspace")
+                        help="seed the v3.6 runtime from the published preview, then run the default, v3.4 and workspace")
     args = parser.parse_args()
-    main(args.work.resolve(), ("v3.4", "workspace") if args.prepublication else ("v3.5",), check_pins=True)
+    pipelines = (DEFAULT_PIPELINE, "v3.4", "workspace") if args.prepublication else (DEFAULT_PIPELINE,)
+    main(args.work.resolve(), pipelines, check_pins=True, prepublication=args.prepublication)

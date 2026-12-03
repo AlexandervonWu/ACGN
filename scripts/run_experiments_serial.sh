@@ -8,7 +8,7 @@ set -euo pipefail
 #   ACGN_RUN_ROOT, DATASET, DISTANCE_OUTPUT, AUGMENTED_OUTPUT, ABLATION_OUTPUT,
 #   CAPABILITY_OUTPUT, SERIAL_SUMMARY, THREADS, MAX_HEAP,
 #   CAPABILITY_TARGET, SEED, LIMIT, REWARD_POOL.
-#   The default uses measured CanDis v3.5. Set ACGN_PIPELINE to v3.4,
+#   The default uses measured CanDis v3.6. Set ACGN_PIPELINE to v3.4, v3.5,
 #   v3.6-preview or workspace to select another release or build local sources.
 #   ACGN_EXPERIMENT_JAR selects a caller-provided JAR.
 # Rewarder uses 100 instances by default for the first two stages. Set
@@ -63,9 +63,9 @@ if [[ -n "${ACGN_EXPERIMENT_JAR:-}" ]]; then
   ACGN_EXPERIMENT_JAR="$(realpath -e -- "$ACGN_EXPERIMENT_JAR")"
   pipeline="custom JAR"
 else
-  pipeline="${ACGN_PIPELINE:-v3.5}"
+  pipeline="${ACGN_PIPELINE:-v3.6}"
   case "$pipeline" in
-    v3.4|v3.5|v3.6-preview)
+    v3.4|v3.5|v3.6-preview|v3.6)
       measured=true
       source "$ROOT/scripts/pipelines/$pipeline.env"
       runtime="$("$ROOT/scripts/prepare_measured_runtime.sh" "$pipeline")"
@@ -73,7 +73,7 @@ else
       ACGN_EXPERIMENT_JAR="$runtime/acgn-experiments.jar"
       ;;
     workspace) ;;
-    *) fail "unknown ACGN_PIPELINE '$pipeline' (expected v3.4, v3.5, v3.6-preview or workspace)" ;;
+    *) fail "unknown ACGN_PIPELINE '$pipeline' (expected v3.4, v3.5, v3.6-preview, v3.6 or workspace)" ;;
   esac
 fi
 # Resolve caller paths before changing to the pipeline revision.
