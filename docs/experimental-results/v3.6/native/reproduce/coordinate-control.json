@@ -1,0 +1,15 @@
+{
+  "blocks": 4,
+  "changedEditRejected": true,
+  "coldProgramSha256": "ec8d15acac4369bdd6d717dbb50dda75d7ee407c13af14fda88f123d9f35a1bf",
+  "coldToWarm": 350,
+  "measuredJarSha256": "4e02133f91e5ad398a3f4f2a411e5f514f3faaa8512325a39fc82492855c0fea",
+  "ordinal": 47,
+  "reference": "classroom_fol/correct/xkhmQuxwznG5w6qfc_inv4.als",
+  "score": 24,
+  "shard": "shard-0023",
+  "status": "VERIFIED",
+  "submission": "classroom_fol/both/4J8sS2Kr8KrhgsN6R_inv4.als",
+  "warmProgramSha256": "1affd4e056a8a602aef8b4691bcc153495f3617ececacdc73796a5b38f6a757d",
+  "warmToCold": -350
+}

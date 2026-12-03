@@ -1,0 +1,105 @@
+{
+  "edition": "v3.6",
+  "headline": {
+    "manifestSha256": "5c61d98e7f8a117a948bf62605880256d7bdb63d087b69952e9d0d6372379690",
+    "previewInventorySha256": "931a6f470e9a59fd4a8b932ff9cf2e7ab325eb33a10cc1fa506c0c3369336ca8",
+    "runId": "533bfce3-0609-4236-8ebf-f3937a1a6b0b"
+  },
+  "native": {
+    "astIdenticalExclusions": 21,
+    "certifiedPublishedScoreChanges": 0,
+    "checked": 1894168,
+    "compared": 1894168,
+    "fastCertifiedScoreDisagreements": 0,
+    "fastPublishedScoreChanges": 0,
+    "flat": 1867495,
+    "logicalPairs": 1894189,
+    "nonconforming": 0,
+    "orderedProgramDisagreements": 0,
+    "runId": "d9996a71-0f68-4af0-96e2-810795b67692",
+    "statusCounts": {
+      "MATCHED": 1894168
+    },
+    "submissions": 42386,
+    "temporal": 26673,
+    "verificationSha256": "b9df3c26ea9ab1d096191af6f96fc5c6e9e7547e3620bfd05f5649dd3fc43fd6"
+  },
+  "pools": {
+    "commandScopedComponents": 1743,
+    "groups": 181,
+    "matches": 1234,
+    "pairs": 132032,
+    "references": 4496,
+    "structuralClasses": 1816,
+    "structuralZeros": 19271
+  },
+  "producer": {
+    "commit": "8361da8fe97a4efcc0d932bf553b43f8466f7a26",
+    "jarSha256": "4e02133f91e5ad398a3f4f2a411e5f514f3faaa8512325a39fc82492855c0fea",
+    "sourceSha256": "f610ae54dcfa9de2c94c02ec66d84135fd0795f8f356b3b5b2e1ddc9eed22668"
+  },
+  "slotTyping": {
+    "bothCompleted": 442,
+    "medianRatios": {
+      "medianEngineSeconds": 24.21272861069783,
+      "medianWallSeconds": 4.977931907704661
+    },
+    "predicates": 540,
+    "timeoutSeconds": 300,
+    "typedCompleted": 530,
+    "untypedCompleted": 442
+  },
+  "status": "VERIFIED",
+  "studentOracle": {
+    "compared": 61598,
+    "correct": 19212,
+    "files": 66080,
+    "incorrect": 42386,
+    "incorrectZeros": 0,
+    "matched": 61598,
+    "structuralZeros": 5137
+  },
+  "temporalWitnesses": {
+    "asset": "acgn-v3.6-temporal-witnesses.zip",
+    "bytes": 412655646,
+    "captures": 26673,
+    "orderedCaptureAndProgramBindingsSha256": "d3820d1c00f5ce82b6687a9c867ec9f7d5dccf613ad6fb589216bffce24bbfdc",
+    "sha256": "f3cb8d82b24f8c88d186f63642fa7cd4597aaacb891f63e3791a0683f56e295b"
+  },
+  "v35Comparison": {
+    "native": {
+      "certifiedScoreChanges": 0,
+      "changedFlatPrograms": 0,
+      "changedModes": 0,
+      "changedTemporalPrograms": 0,
+      "fastScoreChanges": 0,
+      "literalOrderedCommitments": 1893972,
+      "rows": 1894168,
+      "uncomparable": 0,
+      "verifiedOccurrenceTranslations": 196
+    },
+    "nativeInventorySha256": "ffe7973a44620d7cc0527168fd67f7e7de363c7d44609beb9d36fbe5d4fe3655",
+    "ranking": {
+      "changedBestScore": 0,
+      "changedNearestReferenceSets": 0,
+      "changedScores": 0,
+      "comparisons": 1894168,
+      "submissions": 42386,
+      "submissionsWithChangedScores": 0
+    }
+  },
+  "wallTime": {
+    "nativeReplay": {
+      "elapsedNanoseconds": 34874870819085,
+      "elapsedSeconds": 34874.870819085,
+      "endedAt": "2026-12-03T16:38:14.845108000Z",
+      "startedAt": "2026-12-03T06:56:59.974288915Z"
+    },
+    "nativeService": {
+      "elapsedNanoseconds": 35003683499000,
+      "elapsedSeconds": 35003.683499,
+      "endedAt": "2026-12-03T16:39:48.597475000Z",
+      "startedAt": "2026-12-03T06:56:24.913976000Z"
+    }
+  }
+}

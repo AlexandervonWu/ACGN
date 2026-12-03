@@ -1,0 +1,20 @@
+{
+  "producerCommit": "8361da8fe97a4efcc0d932bf553b43f8466f7a26",
+  "publicationCommit": "49e045066a8da8fa2c06d8f9c4d90674d1b6af68",
+  "javaSources": 650,
+  "dependencyCount": 8,
+  "dependencyManifestSha256": "f322366cf73dcd8ba1b65fe585c5748ae2007e65b893a75ee830bcf03be0a4a8",
+  "python": "3.12.3",
+  "javac": "javac 17.0.21.1",
+  "jarTool": "jar 17.0.21.1",
+  "bytes": 5251799,
+  "rebuiltSha256": "4e02133f91e5ad398a3f4f2a411e5f514f3faaa8512325a39fc82492855c0fea",
+  "officialCandidate": "/home/augustus/.local/state/acgn-experiments/v3.6-native-d9996a71-0f68-4af0-96e2-810795b67692/acgn-experiments.jar",
+  "officialCandidateSha256": "4e02133f91e5ad398a3f4f2a411e5f514f3faaa8512325a39fc82492855c0fea",
+  "cmp": true,
+  "changedJavaAndDependencyFiles": [
+    "src/is/fivefivefive/CanDis/GroupedPaidOrbitReplayTest.java",
+    "src/is/fivefivefive/CanDis/RetainedLocalPermutationTest.java",
+    "src/is/fivefivefive/CanDis/SeparatePrefixOrbitReplayTest.java"
+  ]
+}

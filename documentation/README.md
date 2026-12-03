@@ -2,21 +2,19 @@
 
 <a id="current-experimental-snapshot"></a>
 
-This guide covers the CanDis v3.5 experiment runner, output files and Java APIs. [Measured results](../README.md#measured-results) · [v3.5 evidence and verification](../docs/experimental-results/v3.5/README.md)
+This guide covers the CanDis v3.6 experiment runner, output files and Java APIs. The release report brings together the five-stage study and the full-corpus native ranking replay. [v3.6 results and verification](../docs/experimental-results/v3.6/README.md)
 
-For the v3.6 preview, run `ACGN_PIPELINE=v3.6-preview ./scripts/run_experiments_serial.sh`. This selects the measured v42 canonical pipeline, v49 Fast metric and v33 Certified metric. The preview report includes instructions for reproducing the five-stage study and checking its evidence. [v3.6-preview experiment](../docs/experimental-results/v3.6-preview/README.md)
+## Run the pinned v3.6 experiment
 
-## Run the pinned v3.5 experiment
-
-From the repository root on Linux (requiring Bash, JDK 17, Git, `curl`, Python 3, `flock`, and GNU `time`), run:
+On Linux, run the four core stages from the repository root with Bash, JDK 17, Git, `curl`, Python 3, `flock` and GNU `time`.
 
 ```bash
 ./scripts/run_experiments_serial.sh
 ```
 
-The launcher caches the measured v3.5 JAR (SHA-256 `039197415999c9265a818c9311e72adf9b1bfd98881fe8f62c3588f4438341e8`) and the matching source snapshot, dependencies and stage scripts from `b35202f2`. Each run records the canonical pipeline (v42), Fast metric (v46), Certified metric (v31), commit and JAR digest in `experiment_results_summary.md`. Outputs go under `${XDG_STATE_HOME:-$HOME/.local/state}/acgn-experiments` by default.
+The launcher verifies the measured v3.6 JAR (SHA-256 `4e02133f91e5ad398a3f4f2a411e5f514f3faaa8512325a39fc82492855c0fea`) and caches the matching source, dependencies and stage scripts from `8361da8f`. Each run records the canonical pipeline (v42), Fast metric (v49), Certified metric (v33), producer commit and JAR digest in `experiment_results_summary.md`. Outputs go under `${XDG_STATE_HOME:-$HOME/.local/state}/acgn-experiments` by default. [v3.6 runtime pin](../scripts/pipelines/v3.6.env)
 
-References: [Serial launcher](../scripts/run_experiments_serial.sh) · [Runtime preparation](../scripts/prepare_measured_runtime.sh)
+[Serial launcher](../scripts/run_experiments_serial.sh) · [Runtime preparation](../scripts/prepare_measured_runtime.sh)
 
 ### Bounded runs and configuration overrides
 
@@ -32,8 +30,8 @@ Common environment overrides:
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `ACGN_RUN_ROOT` | fresh dir under `$XDG_STATE_HOME/acgn-experiments` | Output directory for all four stages and the run index |
-| `ACGN_PIPELINE` | `v3.5` | Select a measured release (`v3.4`, `v3.5` or `v3.6-preview`) or `workspace` to test local source edits |
-| `ACGN_EXPERIMENT_JAR` | cached v3.5 JAR | Run an explicit JAR with this checkout's `lib/*` |
+| `ACGN_PIPELINE` | `v3.6` | Select a measured release (`v3.4`, `v3.5`, `v3.6-preview` or `v3.6`) or `workspace` to test local source edits |
+| `ACGN_EXPERIMENT_JAR` | cached v3.6 JAR | Run an explicit JAR with this checkout's `lib/*` |
 | `LIMIT` | unset (full corpus) | Positive maximum number of natural files to process |
 | `CAPABILITY_TARGET` | `500` | Pairs generated per capability family (11 families total) |
 | `REWARD_POOL` | `100` | Instance-pool size for stages 1–2 (`0` disables solver rewards) |
@@ -42,7 +40,7 @@ Common environment overrides:
 | `DATASET` | `classified-data` | Path to a classified Alloy corpus |
 | `SEED` | `55520260811` | PRNG seed for deterministic benchmark generation |
 
-Both five-stage studies include the natural slot-typing ablation and 1,080 timed synthetic trials. The v3.5 release also includes a separate native census of all 1,894,168 ranked pairs. [v3.5 study commands](../docs/experimental-results/v3.5/headline/planned-commands.txt) · [v3.5 native replay](../docs/experimental-results/v3.5/README.md#native-replay) · [v3.6-preview coverage](../docs/experimental-results/v3.6-preview/README.md)
+The five-stage study adds the natural slot-typing ablation and 1,080 timed synthetic trials. For these measurements, v3.6 uses the same JAR and results published with v3.6-preview. The official v3.6 report also covers the separate native census of all 1,894,168 ranked pairs. [Five-stage reproduction guide](../docs/experimental-results/v3.6-preview/reproduction/README.md#rebuild-and-run-on-a-linux-host) · [Full-corpus census and reproduction](../docs/experimental-results/v3.6/README.md)
 
 ## Reading a Run Directory
 
@@ -53,13 +51,7 @@ Paths below are relative to `ACGN_RUN_ROOT`. The top-level `experiment_results_s
 3. **Seven-arm natural ablation (`egraph_ablation/`).** `EGraphAblationSuite` runs each arm in a fresh JVM process on the same corpus: five baselines (`raw-egraph`, `raw-egraph-debruijn`, `java-egglog`, `java-egglog-debruijn`, `slotted-egraph`) and the two CanDis paths (`canonical` and `typed-slotted-port-egraph`). Start with `summary.md`, `comparison.json`, and `minimum_distances.csv`; per-arm subdirectories store pair-level outputs and `manifest.json`.
 4. **Controlled capability benchmark (`capability_benchmark/`).** Generates 11 transformation families embedded in Alloy models (`metadata.json`, `pair_results.csv`, `SOUNDNESS.md`) and evaluates all seven arms (`arms/`). Read `REPORT.md` and `results.json` for recovery rates by family and arm.
 
-Reports from the v3.5 run
-[Paired comparisons](../docs/experimental-results/v3.5/headline/canonical-run.md) ·
-[Reference ranking](../docs/experimental-results/v3.5/headline/augmenter-run.md) ·
-[Natural ablation](../docs/experimental-results/v3.5/headline/seven-arm-run.md) ·
-[Controlled capability](../docs/experimental-results/v3.5/headline/capability-run.md) ·
-[Natural slot typing](../docs/experimental-results/v3.5/headline/slot-typing-run.md) ·
-[Synthetic grid](../docs/experimental-results/v3.5/headline/synthetic/summary.md)
+The five-stage reports are archived under the tag that produced them. [Paired comparisons](../docs/experimental-results/v3.6-preview/headline/canonical-run.md) · [Reference ranking](../docs/experimental-results/v3.6-preview/headline/augmenter-run.md) · [Natural ablation](../docs/experimental-results/v3.6-preview/headline/seven-arm-run.md) · [Controlled capability](../docs/experimental-results/v3.6-preview/headline/capability-run.md) · [Natural slot typing](../docs/experimental-results/v3.6-preview/headline/slot-typing-run.md) · [Synthetic grid](../docs/experimental-results/v3.6-preview/headline/synthetic/summary.md)
 
 ## Representation and Distance Architecture
 
@@ -97,7 +89,7 @@ In matrix expressions, the container carrier attached to each operator port dete
 
 ### Diagnostic native replay
 
-The v3.5 native census found matching ordered programs for 1,894,168 of 1,894,168 directed student-to-reference comparisons. The census covers the enrolled corpus and the measured JAR. [Census scope and outcomes](../docs/experimental-results/v3.5/README.md#native-replay)
+In the five-stage study, both engines produced matching ordered edits on all 61,598 eligible student–oracle pairs. The v3.6 ranking census checks the native edit programs for each of the 1,894,168 eligible student-to-reference pairs. Its release report gives the counts by replay outcome and identifies the corpus and measured JAR. [Paired replay results](../docs/experimental-results/v3.6-preview/headline/canonical-run.md) · [Official ranking census](../docs/experimental-results/v3.6/README.md)
 
 ## Java APIs
 
@@ -154,7 +146,7 @@ java -ea -cp "$build_dir:lib/*" is.fivefivefive.CanDis.DependencyCompatibilityTe
 
 ### Workspace smoke run through all four stages
 
-The workspace runner compiles the checked-out source. The default runner verifies and uses the v3.5 release JAR. Both retain the v42 canonical pipeline identifier.
+The workspace runner compiles the checked-out source. The default runner verifies and uses the v3.6 release JAR.
 
 ```bash
 ACGN_PIPELINE=workspace LIMIT=100 CAPABILITY_TARGET=2 ./scripts/run_experiments_serial.sh
@@ -173,7 +165,7 @@ Note that omitting `--diagnostic-operations` invokes the strict CLI mode, which 
 ### CI regression and headline checks
 
 ```bash
-# Exercise the measured v3.5 JAR on the ranking witness
+# Exercise the default v3.6 JAR on the ranking witness
 test_dir=$(mktemp -d)
 python3 -B scripts/test_serial_runner.py "$test_dir/run"
 
@@ -181,13 +173,13 @@ python3 -B scripts/test_serial_runner.py "$test_dir/run"
 # Omit the flag to run the same fixtures against a fresh workspace build.
 ./scripts/run_distance_parity_tests.sh --measured-v34
 
-# Verify the current README against the v3.5 results
-python3 -B scripts/render_v35_headlines.py
+# Recount the five-stage study, focused tests and full native ranking evidence (Python 3.11+)
+python3 -B docs/experimental-results/v3.6/verify.py --repo .
 
 # Run command-scoped rule controls and Lean checks
 bash scripts/proven-rules/test.sh
 ```
 
-Fast v46 and Certified v31 have source-checked regressions for multiplicity edits and same-scope dependent declarations. [Binder regressions and reproduction](../docs/distance-parity-20261107/BINDER_MULTIPLICITY.md)
+For Fast v49 and Certified v33 the 720-case dependent-binder regression suite matched in all directions. The original 3,876 comparisons retained both scores and ordered edits. [Binder regression results and Lean proof scope](../docs/experimental-results/v3.6-preview/README.md#binder-alignment-and-native-replay)
 
-References: [Libraries and checksums](../lib/README.md) · [Serial regression assertions](../scripts/test_serial_v34.py) · [Memory attribution launcher](../scripts/run_canonical_memory_attribution.sh) · [Experiment diary](../docs/experiment-diary.md)
+[Libraries and checksums](../lib/README.md) · [Serial regression assertions](../scripts/test_serial_runner.py) · [Memory attribution launcher](../scripts/run_canonical_memory_attribution.sh) · [Experiment diary](../docs/experiment-diary.md)

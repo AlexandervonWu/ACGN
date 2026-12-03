@@ -180,12 +180,11 @@ jobs:
           jq -r 'to_entries[] | "\(.value.sha256)  lib/\(.key)"' lib/dependencies.json | sha256sum --strict --check
       - name: Validate publication identity and report drift gates
         run: ./scripts/run_publication_manifest_tests.sh
-      - name: Verify archived v3.4 and current v3.5 headline measurements
+      - name: Verify archived v3.4 and v3.5 results
         run: |
           (cd docs/experimental-results/v3.5 && sha256sum --strict --check --quiet SHA256SUMS)
           python3 -B scripts/render_v34_headlines.py
-          python3 -B scripts/render_v35_headlines.py
-      - name: Check the preview evidence against the measured runner pin
+      - name: Check the preserved five-stage study against the preview runtime pin
         run: |
           source scripts/pipelines/v3.6-preview.env
           cd docs/experimental-results/v3.6-preview
@@ -193,21 +192,6 @@ jobs:
           jq -e --arg sha "$jar_sha256" --arg commit "$producer_commit" --arg source "$source_sha256" \
             '.git.commit == $commit and .git.dirty == false and .experimentJar.sha256 == $sha and .source.sha256 == $source' \
             headline/run-receipt.json
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
-
-          pools = json.loads(Path("headline/five-stage-headlines.json").read_bytes())["correctPools"]
-          reduction = 100 * (1 - pools["structuralClasses"] / pools["references"])
-          expected = (
-              f"Across {pools['groups']} correct-reference pools, both preview engines reduced "
-              f"**{pools['references']:,} distinct ASTs to {pools['structuralClasses']:,} structural forms** "
-              f"({reduction:.1f}% fewer). Adding verified fixed-command matches gave "
-              f"{pools['commandScopedComponents']:,} command-scoped components."
-          )
-          if expected not in Path("../../../README.md").read_text():
-              raise SystemExit("Preview README counts differ from the measured reference pools")
-          PY
       - name: Verify the historical JAR, current workspace ranking and measured runtime pins
         run: python3 -B scripts/test_serial_runner.py --prepublication "$RUNNER_TEMP/candis-runtime-test"
       - name: Replay the published default JAR on the default branch
@@ -220,3 +204,14 @@ jobs:
           bash -n scripts/run_egraph_ablation.sh
           bash -n scripts/run_capability_benchmark.sh
           python3 -m py_compile scripts/publication_manifest.py
+
+  v36-release-evidence:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recount the five-stage study and every ordered native ranking replay
+        run: python -B docs/experimental-results/v3.6/verify.py --repo .

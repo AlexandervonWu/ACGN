@@ -1,0 +1,69 @@
+{
+  "count": 29,
+  "flat": {
+    "orderedProgramSha256": "af1726738c1b8b0275b7e6a5b6b102fa6c3ffa4c47722416ef6e143cd5780f39",
+    "ordinal": 0,
+    "referenceId": 1207,
+    "score": 10,
+    "shard": "shard-0159",
+    "shardResultSha256": "68d1e93e3f64a0d6e9d9922074b5374ca29240128ff8194d8db524fc8fb19769",
+    "submission": "coursesOld/both/27B9FThs6grpQQvpT_inv3.als"
+  },
+  "measuredJarSha256": "4e02133f91e5ad398a3f4f2a411e5f514f3faaa8512325a39fc82492855c0fea",
+  "nativeRunId": "d9996a71-0f68-4af0-96e2-810795b67692",
+  "status": "VERIFIED",
+  "temporal": {
+    "coldToOfficial": 487045,
+    "coldToWarm": 350,
+    "measuredCaptureSha256": {
+      "cold": "31c4035a0baa6f04ac080c65edff3df0ba500aeb329664f1c70974cf89851970",
+      "official": "9406ca79d155e85d3e7af25da808556411127e8351edc1a91963bc8756c3429b",
+      "warm": "e9a4b2b3c476fb59f57c4e134a888c9d578749b5bc22a06f5f7f2b9069336331"
+    },
+    "officialToCold": -487045,
+    "orderedProgramSha256": {
+      "cold": "ec8d15acac4369bdd6d717dbb50dda75d7ee407c13af14fda88f123d9f35a1bf",
+      "official": "f59f39ac4e9943a4e0b3c72b015edb5e843dae3d65eb99f5c041f56c58cef1a3",
+      "warm": "1affd4e056a8a602aef8b4691bcc153495f3617ececacdc73796a5b38f6a757d"
+    },
+    "ordinal": 47,
+    "referenceId": 169,
+    "score": 24,
+    "shard": "shard-0023",
+    "submission": "classroom_fol/both/4J8sS2Kr8KrhgsN6R_inv4.als",
+    "warmToCold": -350,
+    "warmupOrdinal": 308,
+    "warmupShard": "shard-0025"
+  },
+  "tests": [
+    "authentic-flat-match",
+    "false-checked",
+    "false-sourceCertificatesChecked",
+    "false-endpointCorrespondenceChecked",
+    "false-fixedChoiceReplaysChecked",
+    "false-nativeSequencesEqual",
+    "altered-fastDistance",
+    "altered-certifiedDistance",
+    "altered-certifiedActionCount",
+    "altered-certifiedSequenceSha256",
+    "both-arms-identically-altered-flat-program",
+    "invalid-status",
+    "invalid-reason",
+    "invalid-fastDistance",
+    "misbound-leftPredicate",
+    "misbound-expected",
+    "misbound-right",
+    "authentic-full-shard",
+    "altered-receipt-jarSha256",
+    "altered-receipt-inputSha256",
+    "altered-receipt-outputSha256",
+    "altered-receipt-identitySha256",
+    "altered-receipt-executionPlanSha256",
+    "duplicate-enrolled-ordinal-with-refreshed-output-hash",
+    "two-authentic-temporal-programs",
+    "forward-and-reverse-allocator-translation",
+    "altered-temporal-edit-with-refreshed-digest",
+    "nonuniform-local-occurrence-with-refreshed-digest",
+    "unbound-temporal-commitment"
+  ]
+}

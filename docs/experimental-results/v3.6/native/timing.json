@@ -1,0 +1,73 @@
+{
+  "boundaries": {
+    "nativeReplay": "Creation of the first worker launch log immediately before Java startup through the complete supervisor producer snapshot.",
+    "service": "Systemd main process start through exit, including input reconstruction, controls and post-run verification."
+  },
+  "commit": "8361da8fe97a4efcc0d932bf553b43f8466f7a26",
+  "evidence": {
+    "checks/registered.json": "f7405b0795a0bd145afef790dcd4b6415623e903878970efea3e0b6c2d4b1ff6",
+    "enrollment.json": "6f8f6daa3624497bd9676f658a33989cfe9e05b5fe7fb4f46eaa5ef5d1cae3b0",
+    "events.jsonl": "2d9d0e3618253ecbb5c6d2e4c2985f06b120ff7f5a0d98be3d4454fcc612f82c",
+    "fault-controls.json": "8c66ea935703dde1af2fc26de5dbb77977baa908d3835172f80bf64f2d8ce8e2",
+    "final-results.json": "58ed1b40cfebe5b4635d6ef042ad8c7632a0a0469e6e476010a29dde154ecec1",
+    "measured-driver-control/outcome.json": "a3b4869a8f02f84166d2820593f2d569f4b848ff14c0a723106a90be0c234cd2",
+    "run/fresh/input-recount.json": "99e3433cff8df1ebfad390c91a2729228d52120b3dc400fe0bce7a77022968db",
+    "run/fresh/score-binding.json": "d1c06b7394c7b3d682073db633b911d708051668a8af73c9461e809429813e83",
+    "run/independent-final/shard-bindings.json": "a434879c2bacea56ff377e372dd76b14a030873e0f138f496e143a2063e207f2",
+    "run/independent-final/summary.json": "a4a9031d1be3281203748158a14d8f9e7a790af6c469250a6a62cc7119f81ca7",
+    "run/producer-complete.json": "fc62ef9d70afabd1fa8b49be8d2e2807bceef86755c058cb645b492fa2e232ae",
+    "run/runner-identity.json": "b94abfb7a091a3b25439393275545989cfe207eb04379aef82a7775830d4ce54",
+    "stage.json": "5b70e5297b3005a68edac444bc7b3917149b46c6a22ec57d6a6aecd22b33bbf7",
+    "timing-sources/systemd-end.json": "9612e22a57dfdf06bd3f1c174438d2546056ca102de5d420487d2c839e896db4",
+    "timing-sources/systemd-start.json": "6b181102dc325b4efbf8876d1c9c9ae0790138f1de44468f7a0c0c4839a727e0"
+  },
+  "evidenceArchive": {
+    "bytes": 1203131,
+    "file": "timing-evidence.zip",
+    "sha256": "901a2067b271abfc7a55c7d2e44e717ad52c623a5974cf74f83c53b9433f4ff5"
+  },
+  "finalVerificationAt": "2026-12-03T16:39:48.363548000Z",
+  "firstShard": {
+    "shard": "shard-0720",
+    "startedAt": "2026-12-03T06:56:59.975209000Z"
+  },
+  "firstWorkerLog": "run/logs/worker-487071-0-1796281019974288915.log",
+  "headlineRunId": "533bfce3-0609-4236-8ebf-f3937a1a6b0b",
+  "jarSha256": "4e02133f91e5ad398a3f4f2a411e5f514f3faaa8512325a39fc82492855c0fea",
+  "lastShard": {
+    "finishedAt": "2026-12-03T16:38:14.400914000Z",
+    "shard": "shard-0861"
+  },
+  "nativeReplay": {
+    "elapsedNanoseconds": 34874870819085,
+    "elapsedSeconds": 34874.870819085,
+    "endedAt": "2026-12-03T16:38:14.845108000Z",
+    "startedAt": "2026-12-03T06:56:59.974288915Z"
+  },
+  "nativeRunId": "d9996a71-0f68-4af0-96e2-810795b67692",
+  "postVerification": {
+    "elapsedNanoseconds": 93518440000,
+    "elapsedSeconds": 93.51844,
+    "endedAt": "2026-12-03T16:39:48.363548000Z",
+    "startedAt": "2026-12-03T16:38:14.845108000Z"
+  },
+  "preflight": {
+    "elapsedNanoseconds": 35060312915,
+    "elapsedSeconds": 35.060312915,
+    "endedAt": "2026-12-03T06:56:59.974288915Z",
+    "startedAt": "2026-12-03T06:56:24.913976000Z"
+  },
+  "rows": 1894168,
+  "schema": "native-replay-measured-timing-v1",
+  "service": {
+    "elapsedNanoseconds": 35003683499000,
+    "elapsedSeconds": 35003.683499,
+    "endedAt": "2026-12-03T16:39:48.597475000Z",
+    "startedAt": "2026-12-03T06:56:24.913976000Z"
+  },
+  "serviceMonotonicElapsedMicroseconds": 35003683499,
+  "shards": 1059,
+  "systemdInvocationId": "d6dcbb05d3c64533bdfe5944ec3c51ac",
+  "unit": "acgn-v36-native-d9996a71.service",
+  "workerProcesses": 29
+}

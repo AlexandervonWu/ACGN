@@ -1,12 +1,10 @@
 # CanDis Documentation Index
 
-The v3.6 preview adds alignment for co-scoped dependent declarations. The preview report includes the new five-stage run, every scalar ranking comparison against v3.5, the focused replay results and the scope of the Lean proofs. [v3.6-preview results](experimental-results/v3.6-preview/README.md)
+CanDis v3.6 uses the measured JAR from source `8361da8f` for the five-stage Alloy4Fun study and the full native replay of 1,894,168 ranked pairs. The five-stage results are archived with v3.6-preview, which measured the same JAR. Across 181 invariant pools, both engines grouped 4,496 AST-distinct correct references into 1,816 structural canonical forms. Verified fixed-command matches yielded 1,743 command-scoped components. [Official v3.6 results and census verification](experimental-results/v3.6/README.md) · [Reference-pool counts](experimental-results/v3.6-preview/headline/correct-pools.csv)
 
-The v3.5 study measured source `b35202f2` on 66,080 classified Alloy4Fun files. It includes the five-stage run `c98d6d3d-b818-4aea-80b7-d2b2732d77ac`, synthetic grid `b8744567-6ad3-467a-866e-6272fbaf4c52` and native census `5f7c348f-ad40-4f9a-bf08-246ff798c783`. [Quickstart and headline results](../README.md#measured-results)
-
-- [v3.5 experiment report and verification](experimental-results/v3.5/README.md) · [Machine-readable results](experimental-results/v3.5/headlines.json) · [SHA-256 checksums](experimental-results/v3.5/SHA256SUMS)
-- [Paired comparisons](experimental-results/v3.5/headline/canonical-run.md) · [Reference ranking](experimental-results/v3.5/headline/augmenter-run.md) · [Native replay](experimental-results/v3.5/README.md#native-replay)
-- [Natural ablation](experimental-results/v3.5/headline/seven-arm-run.md) · [Controlled capability benchmark](experimental-results/v3.5/headline/capability-run.md) · [Slot typing](experimental-results/v3.5/README.md#slot-typing)
+- [Run the default experiment](../documentation/README.md#run-the-pinned-v36-experiment) · [Five-stage measurements](experimental-results/v3.6-preview/headline/five-stage-headlines.json)
+- [Paired student–oracle comparisons](experimental-results/v3.6-preview/headline/canonical-run.md) · [Reference ranking](experimental-results/v3.6-preview/headline/augmenter-run.md) · [Focused binder replays and Lean proof scope](experimental-results/v3.6-preview/README.md#binder-alignment-and-native-replay)
+- [Natural ablation](experimental-results/v3.6-preview/headline/seven-arm-run.md) · [Controlled capability](experimental-results/v3.6-preview/headline/capability-run.md) · [Natural slot typing](experimental-results/v3.6-preview/headline/slot-typing-run.md) · [Synthetic grid](experimental-results/v3.6-preview/headline/synthetic/summary.md)
 
 ## Paper and Formal Verification
 
@@ -25,8 +23,10 @@ The v3.5 study measured source `b35202f2` on 66,080 classified Alloy4Fun files. 
 
 ## Historical Results and Design Records
 
-Earlier release notes, measurements, and assurance studies remain preserved with their original commit and run context. See the [experiment diary](experiment-diary.md) for the chronological record.
+The experiment diary links earlier measurements and assurance studies with their original commits. [Experiment diary](experiment-diary.md)
 
+- [v3.5 experiment report and native census](experimental-results/v3.5/README.md) · [v3.5 headline data](experimental-results/v3.5/headlines.json) · [v3.5 checksums](experimental-results/v3.5/SHA256SUMS)
+- [v3.4 experiment report](experimental-results/v3.4/README.md) · [v3.6-preview report and verifier](experimental-results/v3.6-preview/README.md)
 - **November 2026 v3 study:** [Full report](experimental-results/2026-11-16/README.md) · [Headline data](experimental-results/2026-11-16/headlines.json) · [Release summary and assurance scope](release-v3.md) · [Release assets](https://github.com/AlexandervonWu/ACGN/releases/tag/v3)
 - **Earlier corpus and benchmark reports:** [Paired student–oracle comparisons](../distance_results/summary.md) · [Nearest correct references](../alloy4fun-augmented/summary.md) · [Ablation](../egraph_ablation/summary.md) · [Controlled capabilities](../capability_benchmark/REPORT.md)
 - **Focused studies:** [Slot-typing ablation](slot-typing-ablation/README.md) · [Repair-learning findings](repair-search/MULTISTEP-ITERATION-ANALYSIS.md)

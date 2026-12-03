@@ -1,0 +1,37 @@
+{
+  "astIdenticalExclusions": 21,
+  "checked": 1894168,
+  "comparedWithV35": {
+    "certifiedScoreChanges": 0,
+    "changedFlatPrograms": 0,
+    "changedModes": 0,
+    "changedTemporalPrograms": 0,
+    "fastScoreChanges": 0,
+    "literalOrderedCommitments": 1893972,
+    "rows": 1894168,
+    "uncomparable": 0,
+    "verifiedOccurrenceTranslations": 196
+  },
+  "logicalPairs": 1894189,
+  "measuredCommit": "8361da8fe97a4efcc0d932bf553b43f8466f7a26",
+  "measuredJarSha256": "4e02133f91e5ad398a3f4f2a411e5f514f3faaa8512325a39fc82492855c0fea",
+  "nativeRunId": "d9996a71-0f68-4af0-96e2-810795b67692",
+  "nonconforming": 0,
+  "pools": 181,
+  "references": 4496,
+  "rows": 1894168,
+  "scoreRunId": "533bfce3-0609-4236-8ebf-f3937a1a6b0b",
+  "status": "VERIFIED",
+  "submissions": 42386,
+  "withinRun": {
+    "certifiedPublishedScoreChanges": 0,
+    "fastCertifiedScoreDisagreements": 0,
+    "fastPublishedScoreChanges": 0,
+    "flat": 1867495,
+    "orderedProgramDisagreements": 0,
+    "statusCounts": {
+      "MATCHED": 1894168
+    },
+    "temporal": 26673
+  }
+}
