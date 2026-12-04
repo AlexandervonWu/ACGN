@@ -1,55 +1,42 @@
-# CanDis v3.5 Paper Provenance
+# CanDis v3.6 paper provenance
 
-The empirical sections use the v3.5 five-stage measurements and exhaustive native replay.
-Appendix A identifies the previously audited v3.4 Lean development and its source revision.
+The five-stage headline study first published with v3.6-preview and the exhaustive v3.6 native replay both used the JAR built from `8361da8fe97a4efcc0d932bf553b43f8466f7a26`. The v3.6 release tag at `444c4079f8b67f2d4940ed660662fef755d70487` archives the evidence. The default branch contains the subsequent manuscript revision published as `paper-v3.6.pdf`. [Release manifest](../docs/experimental-results/v3.6/release.json) · [Manuscript sources](main_compressed.tex)
 
 ## Experiment identities
 
 | Artifact | Identifier |
 | --- | --- |
-| Measured source | `b35202f2d84f64f12f9bc03e1992265304151d40` |
-| Experiment JAR | SHA-256 `039197415999c9265a818c9311e72adf9b1bfd98881fe8f62c3588f4438341e8`, 5,193,011 bytes |
+| Measured JAR | SHA-256 `4e02133f91e5ad398a3f4f2a411e5f514f3faaa8512325a39fc82492855c0fea`, 5,251,799 bytes |
 | Classified Alloy4Fun corpus | SHA-256 `d6741fbf4c4a9b3714d012d068f84cc918052f1f55211bf4d0443b990736a689`, 66,080 files |
-| Five-stage UUID | `c98d6d3d-b818-4aea-80b7-d2b2732d77ac` |
-| Five-stage headline ledger | SHA-256 `1f378162fb5dcda02d0f69290e120a1274ea8cbfdf48543bd6dff6d568ec8610` |
-| Natural slot-typing UUID | `5a26e971-40ad-401f-a9c0-be04f51720fb` |
-| Synthetic slot-typing UUID and uncompressed trial ledger | `b8744567-6ad3-467a-866e-6272fbaf4c52`, SHA-256 `4fb9f15746eba8b3924345ee7e84052d374caec6b72d570ba6c7498cab7a1f5e` |
-| Native ranking UUID and cohort manifest | `5f7c348f-ad40-4f9a-bf08-246ff798c783`, SHA-256 `768860b3e8281ecea211dd0ff0b0b80a58d4676ba307bd82d49bee71635a0c3c` |
+| Five-stage UUID | `533bfce3-0609-4236-8ebf-f3937a1a6b0b` |
+| Five-stage headline ledger | SHA-256 `623062be26a0c40ce99ebbbba9fb8d29a18f624194c760823683abe1d188e40d` |
+| Natural slot-typing UUID | `cd1c6727-6741-4633-8ba0-ae7f2cf8002f` |
+| Synthetic slot-typing UUID and uncompressed trial ledger | `ee5c55b4-1974-4b8c-b0bc-a6d64567c019`, SHA-256 `85420738e6e6d439d96b7814a052b36bc6ccad84d12ae0cf14069429a1c213fa` |
+| Native replay UUID and cohort manifest | `d9996a71-0f68-4af0-96e2-810795b67692`, SHA-256 `0d3c15c33a3f295a361621e71466ada83faeb9e542c3f9fc5146d60ee776f15e` |
+
+The exercises come from Macedo, Cunha and Paiva's *Alloy4Fun Dataset for 2022/23*. The student labels follow Jovanovic and Sullivan's classification. Both sources are cited in the manuscript. [Alloy4Fun dataset](https://doi.org/10.5281/zenodo.8123547) · [Manuscript bibliography](ref.bib)
 
 ## Tables and figures
 
-The [five-stage files](../docs/experimental-results/v3.5/headline/) contain the natural, capability, ranking, pool and synthetic
-measurements. The [native files](../docs/experimental-results/v3.5/native/) contain the two-engine replay receipts and v3.4 comparison.
-The [ranking-change controls](../docs/experimental-results/v3.5/ranking-changes/README.md) identify the quantifier-normalization
-change responsible for the 60 altered distances in the classroom exercise.
-The [wide-binder audit](../docs/experimental-results/v3.5/binder-ranking/README.md) checks the incremental scalar effect
-of widening binder alignment across all ranked pairs.
-The [release index](../docs/experimental-results/v3.5/) identifies both studies.
-
-| Paper data | Measured input |
+| Paper data | Measurement |
 | --- | --- |
-| Main effectiveness and resource tables, appendix seven-arm ablation | Five-stage ledger `armStats`, `capability.json` |
-| Reference-pool totals and all three per-invariant figure panels | `correct-pools.csv` |
-| Representation sizes, distance means, radius table and coverage figure | Five-stage ledger `pairedSummary` and `nearest`, `nearest-distances.csv.gz` and `repair-coverage.csv` |
-| Capability breakdown and Alloy checks | `capability.json` and `bounded-capability-checks.json` |
-| Matched natural slot-typing table | `natural-slot-typing.json` |
-| Synthetic slot-typing table and completion/speedup plots | Five-stage ledger `synthetic` and `synthetic/plots/` |
-| Classroom fixed-command example | `classroom-example.json` |
-| Native witness and hash counts | Native `summary.json`, `score-binding.json` and `compare-v34/summary.json` |
+| Natural effectiveness and seven-arm resource tables | [Headline ledger](../docs/experimental-results/v3.6-preview/headline/five-stage-headlines.json), `armStats` |
+| Pool counts and all three per-invariant panels | [Per-pool counts](../docs/experimental-results/v3.6-preview/headline/correct-pools.csv) |
+| Representation sizes, mean distances, coverage table and curve | [Headline ledger](../docs/experimental-results/v3.6-preview/headline/five-stage-headlines.json), `pairedSummary` and `nearest`, and [coverage counts](../docs/experimental-results/v3.6-preview/headline/repair-coverage.csv) |
+| Controlled capability, bounded Alloy checks and classroom example | [Capability](../docs/experimental-results/v3.6-preview/headline/capability.json), [bounded capability checks](../docs/experimental-results/v3.6-preview/headline/bounded-capability-checks.json), [bounded natural checks](../docs/experimental-results/v3.6-preview/headline/bounded-natural-checks.json.gz), [classroom example](../docs/experimental-results/v3.6-preview/headline/classroom-example.json) |
+| Matched natural slot typing | [Arm statistics and slot census](../docs/experimental-results/v3.6-preview/headline/natural-slot-typing.json) |
+| Synthetic slot-typing table and completion/speedup plots | [Trial summary](../docs/experimental-results/v3.6-preview/headline/synthetic/summary.md), [published plots](../docs/experimental-results/v3.6-preview/headline/synthetic/plots/) |
+| Directed binder comparisons and previous matches | [Focused study and proof scope](../docs/experimental-results/v3.6-preview/README.md#binder-alignment-and-native-replay) |
+| Ranking scores, native witnesses, occurrence IDs and timing | [Scalar comparisons](../docs/experimental-results/v3.6-preview/comparison-v3.5/ranking.json), [ranking timer](../docs/experimental-results/v3.6-preview/ranking-timing.json), [native verification](../docs/experimental-results/v3.6/native/verification.json), [occurrence-ID translations](../docs/experimental-results/v3.6/native/occurrence-translations.jsonl), [replay timer](../docs/experimental-results/v3.6/native/timing.json) |
 
 ## Empirical figure checksums
 
-- `forms-by-invariant.pdf` SHA-256 `415491e73e23152729be8e90cfcbbf6c47fb16c1f6ffdebb15ea35b31d92cc47`
+- `forms-by-invariant.pdf` SHA-256 `5ddf41089a630fce0037f31b2c63edadb800629b6bb4a42e421f21c7db5728a9`
 - `repair-coverage.pdf` SHA-256 `df2bb3c4a5873c6503b3ac558de29447b01feec7fef3cb64e870e564a639b931`
-- `completion-grid.pdf` SHA-256 `e982d81f3bb142c5eed5b77fcd79c54fc6ce202632ca354b73e182a04613f78f`
-- `engine-speedup-surface.pdf` SHA-256 `9b4fa971e2e9f32b68f66d6c974e155e533452b57de9eecf46081268013ee095`
-- `wall-speedup-surface.pdf` SHA-256 `378dc6c872de69d3874d4872cf86ed8305332175f42e1d66fa431cc02f464ed2`
+- `completion-grid.pdf` SHA-256 `027b6376b0a41a18119bd3a8df1b10eb513e8754722d026b10c44b106fb0bb88`
+- `engine-speedup-surface.pdf` SHA-256 `1b7139310df1921414468de9f8a91c6124be620d47e27ba673b1374d3abbed40`
+- `wall-speedup-surface.pdf` SHA-256 `1ededccfabc9ff6fde484ba2e25bd637ab05d3327bb8ef9e8be7e9283eb30391`
 
-## Historical evidence
+## Formal evidence
 
-The source-rule and witness theorem map points to the previously audited Lean 4.33.0 development
-and its original v3.4 source revision. The v3.4 archive documents the stopped Pardinus attempt,
-386 earlier tie repairs, and 196 independently reconstructed temporal commitment differences.
-[Historical experiment and verification archive](https://github.com/AlexandervonWu/ACGN/tree/9551f35d0f011ef1ac2c6382eaf32574d1322ff8/docs/experimental-results/v3.4)
-
-Build the main paper, supplement and combined draft with `sh paper/build.sh`.
+Appendix A's main theorem map refers to the Lean 4.33.0 development audited for v3.4. Its v3.6 binder subsection describes the Lean 4.35.0 model of homogeneous co-scopes, including the fixed-map matrix-cost assumption and Java search bounds. [Historical theorem snapshot](https://github.com/AlexandervonWu/ACGN/tree/9551f35d0f011ef1ac2c6382eaf32574d1322ff8) · [v3.6 Lean sources, inputs and build logs](../docs/experimental-results/v3.6-preview/lean/)

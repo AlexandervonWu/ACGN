@@ -1,28 +1,28 @@
-# CanDis v3.5 Paper
+# CanDis v3.6 paper
 
-This directory contains the editable LaTeX sources for **Typed Flexible-Arity Slotted E-Graphs: Soundness and an Alloy Case Study**, pinned cleanly to the **CanDis v3.5** five-stage experiment, synthetic slot-typing grid, and exhaustive native ranking replay.
+The manuscript *Typed Flexible-Arity Slotted E-Graphs: Soundness and an Alloy Case Study* reports the v3.6 Alloy4Fun study. Across 181 invariant pools, 4,496 AST-distinct correct references yielded 1,816 structural forms and 1,743 components under the fixed exercise commands. Fast Rewrite and Certificate-Integrated matched scores and ordered edits on all 1,894,168 enrolled student-to-reference comparisons. [Paper and appendices (PDF)](https://github.com/AlexandervonWu/ACGN/releases/download/v3.6/paper-v3.6.pdf) · [Measured results](../docs/experimental-results/v3.6/README.md)
 
-## Files
+## Manuscript sources
 
-- `main_compressed.tex` — main conference paper entry point (`intro_compressed.tex`, `prelims_compressed.tex`, `foundations_compressed.tex`, `eval_compressed.tex`, `conclusion_compressed.tex`, `ref.bib`)
-- `supplement.tex` — standalone supplementary material (`appendix_formal.tex`, `appendix_eval.tex`, `appendixC_vmcai_stage1.tex`)
-- `full_draft.tex` — combined paper + appendices build (`\def\FullDraft{1}`)
-- `tables/` — v3.5 LaTeX tables (`tab_representation_sizes.tex`, `tab_truth_pools.tex`, `tab_distance_summary.tex`, `tab_natural_ablation.tex`, `tab_capability_benchmark.tex`, `tab_slot_typing.tex`)
-- `figures/` — Ti*k*Z sources and published v3.5 PDF plots (`repair-coverage.pdf`, `forms-by-invariant.pdf`, `completion-grid.pdf`, `engine-speedup-surface.pdf`, `wall-speedup-surface.pdf`, `typed-slotted-egraph-figure.pdf`)
-- [`PROVENANCE_NOTE.md`](PROVENANCE_NOTE.md) — table-by-table and figure-by-figure provenance binding every reported measurement to the v3.5 archive and SHA-256 checksums
+- [Main paper](main_compressed.tex) includes the formal construction and Alloy evaluation.
+- [Supplement](supplement.tex) contains the theorem mappings, detailed experiment tables, per-invariant figures, and reproduction identifiers.
+- [Combined manuscript](full_draft.tex) builds the main paper and all appendices in a single PDF.
+- [Measurement provenance](PROVENANCE_NOTE.md) identifies the sources, ledgers and figure checksums used in the paper.
+
+The updated manuscript sources are on the repository's default branch. The original v3.6 tag identifies the released experiment, and the combined paper is a release asset. [Editable sources](main_compressed.tex) · [Original release snapshot](https://github.com/AlexandervonWu/ACGN/tree/v3.6)
 
 ## Build
 
-From the repository root, with [Tectonic](https://tectonic-typesetting.github.io/) or TeX Live (`latexmk`) installed:
+From the repository root, run the following with Tectonic or TeX Live with `latexmk` installed.
 
-```bash
+```sh
 sh paper/build.sh
 ```
 
-This builds `paper/main_compressed.pdf`, `paper/supplement.pdf`, and `paper/full_draft.pdf` (running `main_compressed` twice around `supplement` so cross-document `xr` references resolve).
+This produces `paper/main_compressed.pdf`, `paper/supplement.pdf` and `paper/full_draft.pdf`. The build resolves cross-references between the paper and the standalone supplement.
 
-## Pinned v3.5 Evidence
+The release PDF was built with Tectonic 0.17.0 and the original v3.6 release commit's timestamp. Use the same timestamp to reproduce the PDF bytes with that toolchain.
 
-The [release results index](../docs/experimental-results/v3.5/) binds both studies to source revision
-`b35202f2d84f64f12f9bc03e1992265304151d40` and JAR SHA-256 `039197415999c9265a818c9311e72adf9b1bfd98881fe8f62c3588f4438341e8`.
-The [combined paper PDF](https://github.com/AlexandervonWu/ACGN/releases/download/v3.5/paper-v3.5.pdf) includes the main paper and appendices.
+```sh
+SOURCE_DATE_EPOCH=1796316197 sh paper/build.sh
+```

@@ -56,6 +56,10 @@ using ordered tree dynamic programming for $d_{\mathrm{temp}}$, exact
 type-compatible matching over admitted binder orbits for $d_{\mathrm{quant}}$,
 and carrier-appropriate matching ($\Seq$, $\Bag$, $\Set$, or singleton) for
 $d_{\mathrm{matrix}}$ under a shared binder mapping across inherited phases.
+When a declaration reads an earlier binder in the same scope, both engines
+track the source of that read through the selected mapping. This also
+preserves the owner of reads in nested temporal phases when a declaration
+is inserted or deleted.
 
 \paragraph{Corpus and runtime environment.}
 We use Jovanovic and Sullivan's classifications~\cite{novice} of student submissions from the Alloy4Fun dataset~\cite{alloy4funDataset2023,alloy4fun}. The classified snapshot
@@ -64,7 +68,7 @@ invariant pools. We account separately for 4,482 files whose student and oracle
 ASTs are already identical. Of the 61,598 eligible distinct-AST pairs, 19,212
 are labeled \texttt{CORRECT} and 42,386 are labeled incorrect (21,715
 \texttt{BOTH}, 12,576 \texttt{UNDERCONSTRAINED}, and 8,095
-\texttt{OVERCONSTRAINED}). All natural and controlled experiments ran on
+\texttt{OVERCONSTRAINED}). The headline natural-corpus and controlled capability stages ran on
 OpenJDK~17.0.21.1 with 16 worker threads, an 8\,GiB JVM heap cap, and seed
 \texttt{55520260811}. Throughout, a structural zero denotes equality under the
 implemented unconditional rewrite theory.
@@ -115,33 +119,28 @@ lay within reach of a correct reference under raw-AST distance versus 25,036
 under \CanDis{} (Table~\ref{tab:distance-summary}); the two metrics may select
 different nearest references for the same submission.
 
-Compared with v3.4, 60 of 1,894,168 ranked distances changed across 6 incorrect submissions. Every change increased the distance for a submission to \texttt{classroom\_rl/inv15}. The minimum distance changed for 6 submissions and the set of nearest references changed for 6. An earlier quantifier-normalization change keeps \texttt{some p3: Person} inside the implication unless the parser supplies evidence that the carrier is nonempty. Restoring the v3.4 carrier test recovered all 60 earlier scores and ordered edits. Enabling the new wide-binder alignment left the scores and edits identical on those pairs.
+The ranking stage took 4 min 42.983 s with 16 workers, including both
+\CanDis{} metrics, raw-AST distance and Levenshtein distance. Every
+v3.6 score and every submission's set of nearest references agreed with v3.5.
 
 \paragraph{Exhaustive native-operation replay.}
-Scalar agreement alone does not guarantee that two implementations choose the
-same underlying edit witness on tied optima. The paired stage therefore
-replayed native edit operations on all 61,598 student--oracle comparisons,
-matching 61,598/61,598. In addition, the release regression gate replayed 469
-historically sensitive ranking pairs bidirectionally (938 comparisons), and an
-independent native-replay supplement replayed all 1,894,168 freshly ranked
-comparisons from their frozen normalized inputs. Both engines matched on all
-1,894,168 witnesses: 1,867,495 ordered flat action sequences (including
-zero-cost keeps and binder permutations) and 26,673 ordered temporal
-block-effect sequences.
+Two implementations can assign the same distance while selecting different
+edits on a tie. On the measured v3.6 JAR, both implementations matched on all
+61,598 student--oracle traces. We separately replayed all 1,894,168 enrolled
+student-to-reference comparisons. The native run took 9 h 41 min 14.871 s with
+29 worker processes. Both engines agreed on every published score and on every
+ordered witness: 1,867,495 flat action sequences and 26,673 temporal
+block-effect sequences. The checker reported zero disagreements and zero
+uncheckable comparisons.
 
-In v3.4, achieving full witness parity required resolving 386 equal-score tie
-disagreements identified on an earlier baseline: ordering counting binders by
-source position (136 pairs), visiting permutations in declaration order (47),
-retaining linked temporal witnesses on ties (5), comparing eligible target
-binder groups (188), and preserving distinct original declaration slots when
-normalization coalesced a shared binder across two declarations (10). Across
-independent JVM runs of the repaired builds, 1,893,972 of 1,894,168 literal
-program hashes were byte-identical and 196 temporal program hashes differed
-solely due to process-local occurrence numbering; restoring those verified
-occurrence labels reproduced both recorded hashes for all 196 pairs with every
-edit and block effect unchanged (zero unexplained differences).
-
-Comparing the v3.4 and v3.5 censuses on paired identities, 1,893,912 of 1,894,168 literal program commitments agreed. Source-bound occurrence-label translation reproduced the earlier commitment for 196 further comparisons. The comparison recorded 60 different flat programs.
+Relative to v3.5, 1,893,972 ordered-program hashes were byte-identical.
+On the remaining 196 temporal comparisons, translating process-local occurrence
+IDs from the source records reproduced both literal hashes. All edits and
+their order were preserved. A separate bidirectional synthetic suite exposed
+dependent-binder cases beyond the corpus. The v3.5 engines disagreed on 60
+scores among 128 uncheckable directions in a 720-direction binder benchmark. The v3.6 engines
+matched all 720 and preserved both scores and ordered edits on all 592
+previous matches.
 
 \subsection{Command-Scoped Rules and Reference-Pool Consolidation}
 \label{sec:scoped-pools}
@@ -269,16 +268,17 @@ complete matched cells. Cells with incomplete observations are omitted.}
 \end{figure}
 
 Across the 442 predicates completed by both arms, median engine time was
-0.651367\,s (untyped) and 0.028157\,s (typed), an untyped-to-typed ratio of \textbf{23.13$\times$}.
-Median end-to-end wall times were 0.800756\,s and 0.163927\,s (\textbf{4.88$\times$}).
+0.672207\,s (untyped) and 0.027763\,s (typed), an untyped-to-typed ratio of \textbf{24.21$\times$}.
+Median end-to-end wall times were 0.816049\,s and 0.163933\,s (\textbf{4.98$\times$}).
 Figure~\ref{fig:synthetic-grid} reports completions and the engine speedup surface over the 44 complete matched cells;
 Figure~\ref{fig:synthetic-wall-surface} gives the corresponding end-to-end surface.
 
 On the matched natural-corpus slot-typing study (61,598 eligible pairs,
 170,112 source bindings), untyped and typed slots recognized
 2,228 and 2,228 structural zeros. Typed slots reduced summed engine CPU time by
-44.4\%, from 19.662\,s to 10.926\,s (comparison CPU 19.197\,s to 9.829\,s;
-max RSS 1,933.2\,MiB to 1,686.1\,MiB; Table~\ref{tab:typing-ablation}).
+47.6\%, from 20.209\,s to 10.581\,s. Comparison CPU fell from 19.733\,s
+to 9.531\,s and maximum RSS from 2,051.4\,MiB to 1,601.0\,MiB
+(Table~\ref{tab:typing-ablation}).
 
 \subsection{Runtime and Memory Cost of Certificate Integration}
 \label{sec:eval-cost}
@@ -286,12 +286,11 @@ max RSS 1,933.2\,MiB to 1,686.1\,MiB; Table~\ref{tab:typing-ablation}).
 Table~\ref{tab:eval-runtime} reports elapsed batch time, summed worker
 engine CPU, worst-case per-file latency, peak Java heap, and maximum RSS across
 all seven natural-ablation arms, each run in a fresh JVM process.
-\textsf{Fast Rewrite} completed all 61,598 eligible pairs in 27.308\,s wall
-time (157.551\,s engine CPU, 2,025.1\,MiB max RSS), whereas
-\textsf{Certificate-Integrated} required 379.930\,s wall time (5,414.490\,s
-engine CPU, 8,679.9\,MiB max RSS), a 13.9$\times$ wall-time and
-4.3$\times$ RSS factor for in-process certificate construction, transition
-invariant checks, and congruence rebuilding.
+\textsf{Fast Rewrite} completed all 61,598 eligible pairs in 26.661\,s
+(152.271\,s engine CPU, 1,965.8\,MiB maximum RSS).
+\textsf{Certificate-Integrated} took 381.400\,s
+(5,428.722\,s engine CPU, 8,712.8\,MiB maximum RSS), using
+14.3$\times$ the wall time and 4.4$\times$ the maximum RSS of Fast Rewrite.
 
 Individual sub-component shares
 within the certified engine were not separately profiled.
@@ -307,13 +306,13 @@ within the certified engine were not separately profiled.
 \toprule
 Arm & \shortstack{Batch\\wall (s)} & Eng.\ CPU (s) & Max file (s) & Heap (MiB) & RSS (MiB)\\
 \midrule
-Raw & 18.201 & 3.510 & 0.134 & 778.2 & 1,479.3\\
-Raw + De Bruijn & 18.825 & 4.327 & 0.147 & 710.9 & 1,367.7\\
-Java egglog & 17.951 & 3.426 & 0.123 & 810.1 & 1,510.1\\
-Java egglog + De Bruijn & 18.322 & 4.168 & 0.128 & 777.0 & 1,498.2\\
-Slotted & 19.047 & 19.720 & 1.560 & 1,068.6 & 1,960.6\\
-\CanDis{} (Fast Rewrite) & 27.308 & 157.551 & 0.360 & 993.6 & 2,025.1\\
-\CanDis{} (Cert.-Integrated) & 379.930 & 5,414.490 & 3.426 & 6,598.0 & 8,679.9\\
+Raw & 18.246 & 3.478 & 0.134 & 731.0 & 1,383.4\\
+Raw + De Bruijn & 18.276 & 4.436 & 0.130 & 803.4 & 1,528.0\\
+Java egglog & 18.297 & 3.394 & 0.126 & 699.3 & 1,328.5\\
+Java egglog + De Bruijn & 18.459 & 4.200 & 0.122 & 729.9 & 1,394.5\\
+Slotted & 19.270 & 19.727 & 1.499 & 997.8 & 1,841.0\\
+\CanDis{} (Fast Rewrite) & 26.661 & 152.271 & 0.378 & 961.5 & 1,965.8\\
+\CanDis{} (Cert.-Integrated) & 381.400 & 5,428.722 & 3.504 & 6,424.0 & 8,712.8\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -325,7 +324,8 @@ The natural evaluation uses the published exercise classifications and
 recorded command bounds, and excludes 4,482 paired AST identities and 21
 cross-file ranking AST identities from distance averages. Synthetic timeouts
 remain right-censored observations rather than imputed runtimes. Exhaustive
-native replay begins from frozen normalized inputs on the measured build, and
-command-scoped checks validate equivalence only at the exercise's fixed bounds.
-Appendix~\ref{app:formal-details} delineates the exact boundary between our
-Lean~4.33.0 proofs and Java implementation checks.
+native replay covers the enrolled student-to-reference direction. The synthetic
+suites also exercise both directions of dependent-binder edits. Command-scoped
+checks validate equivalence at each exercise's fixed bounds.
+Appendix~\ref{app:formal-details} states the assumptions of the Lean proofs
+and the scope of the Java checks.

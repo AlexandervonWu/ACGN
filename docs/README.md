@@ -8,7 +8,7 @@ CanDis v3.6 uses the measured JAR from source `8361da8f` for the five-stage Allo
 
 ## Paper and Formal Verification
 
-- [v3.5 paper sources and build guide](../paper/README.md) · [Paper provenance map](../paper/PROVENANCE_NOTE.md) · [Published v3.5 PDF](https://github.com/AlexandervonWu/ACGN/releases/download/v3.5/paper-v3.5.pdf)
+- [v3.6 paper and appendices (PDF)](https://github.com/AlexandervonWu/ACGN/releases/download/v3.6/paper-v3.6.pdf) · [Editable sources and build guide](../paper/README.md) · [Data behind the paper’s tables and figures](../paper/PROVENANCE_NOTE.md)
 - The formal development currently pins Lean 4.35.0. The archived Lean 4.33.0 audit covered 146 active mapped units and recorded their axiom dependencies. [Current toolchain](../paper-claims/formal/lean-toolchain) · [Formal development](../paper-claims/formal/) · [Archived audit](../paper-claims/formal/foundation-impact-report.md)
 - [Proven rewrite rules and fixed-command checks](proven-rewrite-rules.md)
 - [Independent certificate verifier](../certificate-verifier/README.md)

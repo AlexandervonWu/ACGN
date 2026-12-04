@@ -29,6 +29,12 @@ check_jar() {
   [[ ${digest%% *} == "$jar_sha256" ]] || fail "measured JAR checksum differs at $file"
 }
 
+has_local_objects() {
+  # With --missing=print Git reports missing objects as ?<oid> without fetching them.
+  GIT_NO_LAZY_FETCH=1 git -C "$repo" rev-list --objects --no-object-names --missing=print "$@" 2>/dev/null |
+    awk '/^[?]/ { missing = 1 } END { exit missing }'
+}
+
 check_runtime() {
   local root=$1 source=$1/source state head scope
   check_jar "$root/acgn-experiments.jar"
@@ -103,7 +109,12 @@ else
   source="$temporary/source"
   git init -q "$source"
   git -C "$source" config core.autocrlf false
-  if git -C "$repo" cat-file -e "$producer_commit^{commit}" 2>/dev/null; then
+  # The fetch needs all trees. Sparse checkout and status also read Git metadata
+  # above the selected files, even when those metadata files stay out of the worktree.
+  producer_tree="$producer_commit^{tree}"
+  if has_local_objects --filter=blob:none "$producer_tree" -- &&
+     has_local_objects "$producer_tree" -- "${sparse_paths[@]#/}" .gitattributes .gitignore .gitmodules \
+       ':(glob)scripts/**/.gitattributes' ':(glob)scripts/**/.gitignore'; then
     git -C "$source" remote add origin "$repo"
     git -C "$source" config remote.origin.uploadpack 'git -c uploadpack.allowFilter=true upload-pack'
   else

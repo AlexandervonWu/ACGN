@@ -166,6 +166,36 @@ jobs:
       - run: npm test
       - run: npm run build
 
+  cold-filtered-runner:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /classified-data/coursesOld/both/4Na3Kyrvzbptnqhhu_inv10.als
+            /classified-data/coursesOld/correct/AngG4RJCPYrN4n4kr_inv10.als
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Run the published default from a blob-filtered checkout and empty cache
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse --is-shallow-repository)" = true
+          test "$(git config --bool remote.origin.promisor)" = true
+          test "$(git config remote.origin.partialclonefilter)" = blob:none
+          # Inspect the tree without fetching the library needed by the measured runtime.
+          alloy_blob=$(git rev-parse HEAD:lib/alloy.jar)
+          git rev-list --objects --missing=print HEAD -- lib/alloy.jar | grep -Fx "?$alloy_blob"
+          XDG_CACHE_HOME=$(mktemp -d "$RUNNER_TEMP/candis-cache.XXXXXXXX")
+          export XDG_CACHE_HOME
+          python3 -B scripts/test_serial_runner.py "$RUNNER_TEMP/candis-filtered-test"
+
   manifest-contracts:
     runs-on: ubuntu-22.04
     timeout-minutes: 10

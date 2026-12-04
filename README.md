@@ -6,7 +6,7 @@ CanDis compares Alloy predicates using typed slotted e-graphs. It computes struc
 
 ## Run CanDis
 
-On Linux with JDK 17, Python 3, Git and Bash, run the four core stages from the repository root.
+On Linux with JDK 17, Python 3, Git and Bash, run the four core stages from the repository root. The same command works on the first run from a fresh `git clone --filter=blob:none` of the default branch.
 
 ```sh
 ./scripts/run_experiments_serial.sh
@@ -27,6 +27,6 @@ The default runner downloads the v3.6 JAR and verifies its SHA-256. It uses meas
 
 The 66,080 Alloy4Fun submissions across 17 exercises come from Ana Jovanovic and Allison Sullivan’s classified benchmark. Nuno Macedo, Alcino Cunha and Ana C. R. Paiva published the underlying Alloy4Fun datasets. [Original dataset](https://doi.org/10.5281/zenodo.8123547) · [Classification paper](https://doi.org/10.1007/978-3-031-77382-2_18) · [Classified submissions](https://github.com/NoviceAlloyModels/NoviceAlloyStudy/tree/7ee0846bffdce3e46baf5ed79a4d964071805890/SubmissionsByClassification) · [Dataset provenance](docs/experimental-results/v3.5/inputs/corpus-provenance.json) · [Measured corpus checksum](docs/experimental-results/v3.6-preview/headline/run-receipt.json)
 
-- [v3.5 paper (PDF)](https://github.com/AlexandervonWu/ACGN/releases/download/v3.5/paper-v3.5.pdf) · [Editable sources and build guide](paper/README.md)
+- [v3.6 paper and appendices (PDF)](https://github.com/AlexandervonWu/ACGN/releases/download/v3.6/paper-v3.6.pdf) · [Editable sources and build guide](paper/README.md) · [Paper data sources](paper/PROVENANCE_NOTE.md)
 - [v3.6 results and verification commands](docs/experimental-results/v3.6/README.md) · [Binder regression cases](docs/distance-parity-20261107/BINDER_MULTIPLICITY.md)
 - [Repository documentation](docs/README.md) · [Earlier results and development diary](docs/experiment-diary.md)

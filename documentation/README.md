@@ -12,7 +12,9 @@ On Linux, run the four core stages from the repository root with Bash, JDK 17, G
 ./scripts/run_experiments_serial.sh
 ```
 
-The launcher verifies the measured v3.6 JAR (SHA-256 `4e02133f91e5ad398a3f4f2a411e5f514f3faaa8512325a39fc82492855c0fea`) and caches the matching source, dependencies and stage scripts from `8361da8f`. Each run records the canonical pipeline (v42), Fast metric (v49), Certified metric (v33), producer commit and JAR digest in `experiment_results_summary.md`. Outputs go under `${XDG_STATE_HOME:-$HOME/.local/state}/acgn-experiments` by default. [v3.6 runtime pin](../scripts/pipelines/v3.6.env)
+The launcher verifies the measured v3.6 JAR (SHA-256 `4e02133f91e5ad398a3f4f2a411e5f514f3faaa8512325a39fc82492855c0fea`) and caches the matching source, dependencies and stage scripts from `8361da8f`. It uses the local clone when the required Git objects are present. If a blob-filtered clone is missing any of them, the launcher fetches the pinned runtime directly from the public repository. Subsequent runs verify and reuse the runtime in `${XDG_CACHE_HOME:-$HOME/.cache}/acgn`. [v3.6 runtime pin](../scripts/pipelines/v3.6.env)
+
+Each run records the canonical pipeline (v42), Fast metric (v49), Certified metric (v33), producer commit and JAR digest in `experiment_results_summary.md`. Outputs go under `${XDG_STATE_HOME:-$HOME/.local/state}/acgn-experiments` by default.
 
 [Serial launcher](../scripts/run_experiments_serial.sh) · [Runtime preparation](../scripts/prepare_measured_runtime.sh)
 
@@ -89,7 +91,7 @@ In matrix expressions, the container carrier attached to each operator port dete
 
 ### Diagnostic native replay
 
-In the five-stage study, both engines produced matching ordered edits on all 61,598 eligible student–oracle pairs. The v3.6 ranking census checks the native edit programs for each of the 1,894,168 eligible student-to-reference pairs. Its release report gives the counts by replay outcome and identifies the corpus and measured JAR. [Paired replay results](../docs/experimental-results/v3.6-preview/headline/canonical-run.md) · [Official ranking census](../docs/experimental-results/v3.6/README.md)
+In the five-stage study, both engines produced matching ordered edits on all 61,598 eligible student–oracle pairs. The separate v3.6 census replayed all 1,894,168 eligible student-to-reference pairs and found zero uncheckable cases, score disagreements, or ordered-edit disagreements. It checked ordered actions for 1,867,495 flat pairs and ordered block effects for 26,673 temporal pairs. [Paired replay results](../docs/experimental-results/v3.6-preview/headline/canonical-run.md) · [Official ranking census](../docs/experimental-results/v3.6/README.md#native-replay)
 
 ## Java APIs
 
@@ -165,9 +167,9 @@ Note that omitting `--diagnostic-operations` invokes the strict CLI mode, which 
 ### CI regression and headline checks
 
 ```bash
-# Exercise the default v3.6 JAR on the ranking witness
+# Exercise the default v3.6 JAR on the ranking witness with a fresh runtime cache
 test_dir=$(mktemp -d)
-python3 -B scripts/test_serial_runner.py "$test_dir/run"
+XDG_CACHE_HOME="$test_dir/cache" python3 -B scripts/test_serial_runner.py "$test_dir/run"
 
 # Run the legacy distance parity suite against the checksum-verified v3.4 engine.
 # Omit the flag to run the same fixtures against a fresh workspace build.
@@ -179,6 +181,8 @@ python3 -B docs/experimental-results/v3.6/verify.py --repo .
 # Run command-scoped rule controls and Lean checks
 bash scripts/proven-rules/test.sh
 ```
+
+CI also runs the four-stage fixture from a fresh, depth-one blob-filtered checkout. It verifies that a required dependency blob is missing from the caller and starts the default launcher with an empty cache. The ranking witness must score 14 in both engines, both paired replays must match, and all seven arms must finish in each ablation suite. [CI workflow](../.github/workflows/bounded-ci.yml)
 
 For Fast v49 and Certified v33 the 720-case dependent-binder regression suite matched in all directions. The original 3,876 comparisons retained both scores and ordered edits. [Binder regression results and Lean proof scope](../docs/experimental-results/v3.6-preview/README.md#binder-alignment-and-native-replay)
 
