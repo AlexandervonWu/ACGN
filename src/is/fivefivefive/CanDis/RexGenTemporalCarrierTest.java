@@ -1,5 +1,7 @@
 package is.fivefivefive.CanDis;
 
+import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 
 import edu.mit.csail.sdg.alloy4.A4Reporter;
@@ -9,6 +11,7 @@ import edu.mit.csail.sdg.translator.TranslateAlloyToKodkod;
 import is.fivefivefive.ACGN.util.GlobalVariables;
 import is.fivefivefive.ACGN.visitor.MASGVisitor;
 import parser.ast.nodes.ModelUnit;
+import parser.util.AlloyUtil;
 
 /** Native temporal witnesses for the current-state carrier and identity guards. */
 final class RexGenTemporalCarrierTest {
@@ -40,7 +43,50 @@ final class RexGenTemporalCarrierTest {
                 new Pair("A in univ", "no none", true),
                 new Pair("B' in univ", "no none", true),
                 new Pair("A.(*r) = A", "no none", true));
-        StringBuilder model = new StringBuilder("var sig A {var r: set A} sig B {} fun ahead: set A {A'}\n");
+        checkPairs("var sig A {var r: set A} sig B {} fun ahead: set A {A'}", pairs);
+        checkedNestedLatticeAbsorption();
+    }
+
+    private static void checkedNestedLatticeAbsorption() throws Exception {
+        Path file = Path.of(System.getProperty("acgn.test.repoRoot", "."),
+                "classified-data/trash_ltl/correct/4f48GoHsnP2knffog_inv17.als");
+        var module = AlloyUtil.compileAlloyModule(file.toString());
+        var visitor = new MASGVisitor(new GlobalVariables(), module);
+        visitor.visit(new ModelUnit(null, module), null);
+        var left = Canonical.prepare(visitor.getForest().get(visitor.getForestId("inv17")));
+        var right = Canonical.prepare(visitor.getForest().get(visitor.getForestId("inv17c")));
+        var certifiedLeft = CanonicalAlloyPipeline.prepare(left);
+        var certifiedRight = CanonicalAlloyPipeline.prepare(right);
+        if (!certifiedLeft.equivalentTo(certifiedRight) || Canonical.distance(left, right) != 0
+                || CanonicalAlloyPipeline.distance(certifiedLeft, certifiedRight) != 0) {
+            throw new AssertionError("Nested intersection lost the certified zero for " + file);
+        }
+        var replay = NativeOperationComparison.compare(left, right, certifiedLeft, certifiedRight);
+        if (replay.status() != NativeOperationComparison.Status.MATCHED
+                || !replay.evidence().getBoolean("sourceCertificatesChecked")
+                || !replay.evidence().getBoolean("fixedChoiceReplaysChecked")) {
+            throw new AssertionError(file + ": " + replay.reason());
+        }
+        var pairs = new ArrayList<Pair>();
+        var terms = List.of("File'", "File", "Trash");
+        for (String op : List.of("&", "+")) {
+            String rhs = op.equals("&") ? "always no (Trash & File')" : "always no (File + File')";
+            for (int i = 0; i < terms.size(); i++) {
+                for (int j = 0; j < terms.size(); j++) {
+                    if (i == j) continue;
+                    String a = terms.get(i), b = terms.get(j), c = terms.get(3 - i - j);
+                    pairs.add(new Pair("always no ((" + a + op + b + ")" + op + c + ")", rhs, true));
+                    pairs.add(new Pair("always no (" + a + op + "(" + b + op + c + "))", rhs, true));
+                }
+            }
+        }
+        pairs.add(new Pair("always no ((File' & File) & Trash)", "always no Trash", false));
+        pairs.add(new Pair("always no ((File' + File) + Trash)", "always no File'", false));
+        checkPairs("var sig File {} var sig Trash in File {}", pairs);
+    }
+
+    private static void checkPairs(String signatures, List<Pair> pairs) throws Exception {
+        StringBuilder model = new StringBuilder(signatures).append('\n');
         for (int i = 0; i < pairs.size(); i++) {
             model.append("pred left").append(i).append(" {").append(pairs.get(i).lhs).append("}\n")
                     .append("pred right").append(i).append(" {").append(pairs.get(i).rhs).append("}\n")
@@ -59,7 +105,7 @@ final class RexGenTemporalCarrierTest {
             boolean fast = Canonical.distance(left, right) == 0;
             var certifiedLeft = CanonicalAlloyPipeline.prepare(left);
             var certifiedRight = CanonicalAlloyPipeline.prepare(right);
-            boolean certified = certifiedLeft.equivalentTo(certifiedRight);
+            boolean certified = CanonicalAlloyPipeline.distance(certifiedLeft, certifiedRight) == 0;
             boolean counterexample = TranslateAlloyToKodkod.execute_command(A4Reporter.NOP,
                     module.getAllReachableSigs(), module.getAllCommands().get(i), options).satisfiable();
             if (fast != pair.equal || certified != pair.equal || counterexample == pair.equal) {

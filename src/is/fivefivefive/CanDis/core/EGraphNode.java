@@ -3185,54 +3185,71 @@ public final class EGraphNode {
             return null;
         }
         try {
-            List<EClassRef> retained = new ArrayList<>(operands.size());
+            EGraphNode direct = absorbStructuralSubsets(owner, operands, bindings);
+            if (direct != null) return direct;
+            // The certification snapshot precedes ACI. A redundant operand can
+            // be hidden on either side of a nested union or intersection.
+            if (operands.stream().noneMatch(op -> owner.sameFlatOperatorInstance(
+                    op.canonical().eClass.getRepresentative()))) return null;
+            List<EClassRef> terms = new ArrayList<>();
             for (EClassRef operand : operands) {
-                retained.add(operand.canonical());
+                collectFlatLatticeOperands(owner, operand, terms);
             }
-            boolean changed = false;
-            boolean reduced;
-            do {
-                reduced = false;
-                outer:
-                for (int left = 0; left < retained.size(); left++) {
-                    for (int right = 0; right < retained.size(); right++) {
-                        if (left == right
-                                || sameCertifiedContainerInvocation(
-                                        retained.get(left), retained.get(right))
-                                || !parserCertifiedStructuralSubset(
-                                retained.get(left), retained.get(right),
-                                new SubsetSearch(new HashSet<>(), bindings))) {
-                            continue;
-                        }
-                        int removed = owner.opcode == Opcode.PLUS ? left : right;
-                        retained.remove(removed);
-                        changed = true;
-                        reduced = true;
-                        break outer;
-                    }
-                }
-            } while (reduced && retained.size() > 1);
-            if (!changed || retained.isEmpty()) {
-                return null;
-            }
-            if (retained.size() == 1) {
-                EGraphNode result = identityInvocationRepresentative(retained.get(0));
-                return owner.exactAlloyType != null && result != null
-                                && result.exactAlloyType != null
-                                && owner.exactAlloyType.sameOccurrenceEvidenceAs(
-                                        result.exactAlloyType)
-                        ? result : null;
-            }
-            EClassRef result = buildDerivedRelationLattice(
-                    owner, owner.opcode, retained);
-            EGraphNode representative = result.eClass.getRepresentative();
-            return owner.exactAlloyType != null
-                            && owner.exactAlloyType.sameOccurrenceEvidenceAs(
-                                    representative.exactAlloyType)
-                    ? representative : null;
+            if (!owner.exactAlloyType.sameOccurrenceEvidenceAs(
+                    derivedLatticeExactType(owner.opcode, terms))) return null;
+            return absorbStructuralSubsets(owner, terms, bindings);
         } catch (IllegalArgumentException | IllegalStateException rejected) {
             return null;
         }
+    }
+
+    private static EGraphNode absorbStructuralSubsets(EGraphNode owner, List<EClassRef> operands,
+            Map<String, List<ResolvedBindingOrigins.Slot>> bindings) {
+        List<EClassRef> retained = new ArrayList<>(operands.size());
+        for (EClassRef operand : operands) {
+            retained.add(operand.canonical());
+        }
+        boolean changed = false;
+        boolean reduced;
+        do {
+            reduced = false;
+            outer:
+            for (int left = 0; left < retained.size(); left++) {
+                for (int right = 0; right < retained.size(); right++) {
+                    if (left == right
+                            || sameCertifiedContainerInvocation(
+                                    retained.get(left), retained.get(right))
+                            || !parserCertifiedStructuralSubset(
+                            retained.get(left), retained.get(right),
+                            new SubsetSearch(new HashSet<>(), bindings))) {
+                        continue;
+                    }
+                    int removed = owner.opcode == Opcode.PLUS ? left : right;
+                    retained.remove(removed);
+                    changed = true;
+                    reduced = true;
+                    break outer;
+                }
+            }
+        } while (reduced && retained.size() > 1);
+        if (!changed || retained.isEmpty()) {
+            return null;
+        }
+        if (retained.size() == 1) {
+            EGraphNode result = identityInvocationRepresentative(retained.get(0));
+            return owner.exactAlloyType != null && result != null
+                            && result.exactAlloyType != null
+                            && owner.exactAlloyType.sameOccurrenceEvidenceAs(
+                                    result.exactAlloyType)
+                    ? result : null;
+        }
+        EClassRef result = buildDerivedRelationLattice(
+                owner, owner.opcode, retained);
+        EGraphNode representative = result.eClass.getRepresentative();
+        return owner.exactAlloyType != null
+                        && owner.exactAlloyType.sameOccurrenceEvidenceAs(
+                                representative.exactAlloyType)
+                ? representative : null;
     }
 
     /** Resolves an intersection containing a difference and one of its removals. */
