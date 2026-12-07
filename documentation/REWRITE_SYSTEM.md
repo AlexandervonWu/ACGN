@@ -228,7 +228,7 @@ x in none        -> false   (when x is proved nonempty, e.g., one/some binding)
 x not in none    -> true    (when x is proved nonempty)
 none in none     -> true
 none not in none -> false
-x in univ        -> true
+x in univ        -> true    (when x is supported in the current universe)
 R + none         -> R       R & none -> none
 R + R            -> R       R & R    -> R
 ```
@@ -285,7 +285,13 @@ R in (T1 & ... & Tn)     -> (R in T1) and ... and (R in Tn)
 R not in (T1 & ... & Tn) -> (R not in T1) or ... or (R not in Tn)
 ```
 
+Removing a restriction to `univ` requires support in the current universe. A mutable signature can justify a restriction only at the state for which its bound is known.
+
 The unsound converses (`R in S + T` or `R & S in T` splitting into disjunctions) are never admitted.
+
+### Relational algebra from RexGen
+
+CanDis v3.7 applies four additional production families during typed normalization and e-class saturation. They generalize the set, product, join and path equations in Wang et al. For example, `(^r).(^r)` and `(^r).r` both normalize to `r.(^r)`, which describes paths of length at least two. For any binary `s`, `*((*r)-s)` and `*((^r)-s)` agree because the inner closures differ only on the current identity. The catalog lists the type, endpoint and witness premises for every covered rule. [Published chapter](https://doi.org/10.1007/978-3-319-91271-4_8) · [Equations and table coverage](../docs/rexgen-relational-rewrites.md)
 
 ## Slotted E-Graph Equivalence
 
@@ -318,7 +324,7 @@ After normalizing a well-formed predicate:
 
 ## Rewrite-Rule Traceability and Assurance Boundary
 
-[`docs/section3-repair-audit/rewrite-rule-traceability.tsv`](../docs/section3-repair-audit/rewrite-rule-traceability.tsv) catalogs **65 rows** (all 24 rules exported by the shared ablation rewrite system plus 41 production-only rules), linking each rule ID to Lean theorem/lemma names, `@LeanVerifiedRewrite`-annotated Java methods, and regression tests. `RewriteRuleTraceability` verifies annotation/catalog consistency, checks that Lean references resolve to theorems or lemmas without forbidden proof escapes, and verifies parity between the 24 bootstrap rows and `JavaEgglog.ruleNames()`. Claim-level obligations are tracked separately in [`requirements-traceability.tsv`](../docs/section3-repair-audit/requirements-traceability.tsv) and checked by `Section3AssuranceTraceability`.
+[`docs/section3-repair-audit/rewrite-rule-traceability.tsv`](../docs/section3-repair-audit/rewrite-rule-traceability.tsv) catalogs **69 rows** (all 24 rules exported by the shared ablation rewrite system plus 45 production-only rules), linking each rule ID to Lean theorem/lemma names, `@LeanVerifiedRewrite`-annotated Java methods, and regression tests. `RewriteRuleTraceability` verifies annotation/catalog consistency, checks that Lean references resolve to theorems or lemmas without forbidden proof escapes, and verifies parity between the 24 bootstrap rows and `JavaEgglog.ruleNames()`. Claim-level obligations are tracked separately in [`requirements-traceability.tsv`](../docs/section3-repair-audit/requirements-traceability.tsv) and checked by `Section3AssuranceTraceability`.
 
 Finite dispatch-table models additionally check parser-alias and negated-comparison switches (with `EGraphNode.dualOf` checked over its narrower ordinary-comparison slice). Neither catalog connectivity nor table parity constitutes a general Java-to-Lean bytecode refinement proof; open refinement diagnostics remain documented in the audit records.
 

@@ -2947,7 +2947,7 @@ public class NormalForm {
             }
             if (!primitive.isEmpty()
                     && primitive.equals(carrier)
-                    && !sourceNonemptySlots(variable).isEmpty()) {
+                    && hasNonemptySourceSlot(variable)) {
                 inhabited.add(primitive);
             }
         }
@@ -2960,7 +2960,7 @@ public class NormalForm {
             String primitive = normalizeType(variable.getTypeName());
             if (!primitive.isEmpty()
                     && primitive.equals(normalizeType(variable.getCarrierTypeName()))
-                    && !sourceNonemptySlots(variable).isEmpty()) {
+                    && hasNonemptySourceSlot(variable)) {
                 inhabited.add(primitive);
             }
         }
@@ -4981,7 +4981,7 @@ public class NormalForm {
         for (QuantiVar binding : enclosing) {
             if (normalizeType(binding.getTypeName()).equals(required)
                     && normalizeType(binding.getCarrierTypeName()).equals(required)
-                    && !sourceNonemptySlots(binding).isEmpty()) {
+                    && hasNonemptySourceSlot(binding)) {
                 return true;
             }
         }
@@ -5205,7 +5205,7 @@ public class NormalForm {
      * adapter boundary. Algebraic A/C/I normalization deliberately remains
      * after the certification snapshot and requires its own law evidence.
      */
-    private Map<String, List<ResolvedBindingOrigins.Slot>> guardedBindingFacts() {
+    Map<String, List<ResolvedBindingOrigins.Slot>> guardedBindingFacts() {
         Map<String, List<ResolvedBindingOrigins.Slot>> result = new HashMap<>();
         addGuardedBindingFacts(result, params);
         addGuardedBindingFacts(result, inheritedQuantiVars);
@@ -5231,13 +5231,19 @@ public class NormalForm {
         return null;
     }
 
-    private List<ResolvedBindingOrigins.Slot> sourceNonemptySlots(QuantiVar variable) {
+    private boolean hasNonemptySourceSlot(QuantiVar variable) {
+        return (variable.getCardinality() == Cardinality.ONE || variable.getCardinality() == Cardinality.SOME)
+                && !sourceMultiplicitySlots(variable).isEmpty();
+    }
+
+    private List<ResolvedBindingOrigins.Slot> sourceMultiplicitySlots(QuantiVar variable) {
         var origins = new ArrayList<ResolvedBindingOrigins.Slot>();
         for (DeclarationFrame frame : variable.getDeclarationFrames()) {
             if (frame.variable != variable || frame.parsedBinding == null
                     || frame.cardinality != variable.getCardinality()
                     || !(frame.cardinality == Cardinality.ONE && frame.parsedBinding.authorizesOne()
-                      || frame.cardinality == Cardinality.SOME && frame.parsedBinding.authorizesSome())) continue;
+                      || frame.cardinality == Cardinality.SOME && frame.parsedBinding.authorizesSome()
+                      || frame.cardinality == Cardinality.LONE && frame.parsedBinding.authorizesLone())) continue;
             for (NormalForm phase = this; phase != null; phase = phase.bindingParent()) {
                 if (phase == frame.owner && phase.issuedDeclarationOrigins.get(frame) == frame.sourceOrigin) {
                     origins.add(frame.parsedBinding);
@@ -5252,7 +5258,10 @@ public class NormalForm {
             Map<String, List<ResolvedBindingOrigins.Slot>> target,
             List<QuantiVar> variables) {
         for (QuantiVar variable : variables) {
-            var origins = sourceNonemptySlots(variable);
+            var origins = sourceMultiplicitySlots(variable);
+            // Store a separate entry for the canonical name. An original-name
+            // fallback may support legacy lookups but cannot authenticate a renamed slot.
+            target.put(canonicalBindingFactKey(variable.getName()), origins);
             target.put(variable.getName(), origins);
             target.put(variable.getDeBruijnKey(), origins);
             for (String original : variable.getOriginalNames()) target.putIfAbsent(original, origins);
@@ -5352,6 +5361,7 @@ public class NormalForm {
             return null;
         }
         List<EGraphNode> rewritten = new ArrayList<>();
+        var priorTypes = NormalizedRelationType.capture(node, Collections.emptyMap());
         for (EGraphNode child : node.getChildren()) {
             EGraphNode normalized = normalizeGuardedSourceRules(child, bindings);
             if (normalized != null && normalized.getOpcode() != Opcode.END) {
@@ -5359,6 +5369,7 @@ public class NormalForm {
             }
         }
         node.setNormalizedChildren(rewritten);
+        NormalizedRelationType.refresh(node, priorTypes);
 
         if (node.getOpcode() == Opcode.GLOBALBINDING
                 && node.getChildren().isEmpty()) {
@@ -5368,6 +5379,11 @@ public class NormalForm {
             if (abstractCarrier != null) {
                 return abstractCarrier;
             }
+        }
+
+        EGraphNode rexGen = EGraphNode.rexGenRewrite(node, bindings);
+        if (rexGen != null) {
+            return normalizeGuardedSourceRules(rexGen, bindings);
         }
 
         EGraphNode relationalRewrite = normalizeRelationalUnaryAndIdentityRules(
@@ -5432,7 +5448,7 @@ public class NormalForm {
 
         if (node.getOpcode() == Opcode.PLUS) {
             for (EGraphNode child : rewritten) {
-                if (isUniv(child)) {
+                if (isUniv(child) && rewritten.stream().allMatch(EGraphNode::hasCurrentUniverseEvidence)) {
                     return child;
                 }
             }
@@ -5459,7 +5475,7 @@ public class NormalForm {
             }
             EGraphNode structuralAbsorption =
                     EGraphNode.parserCertifiedStructuralLatticeAbsorption(
-                            node, node.getChildClasses());
+                            node, node.getChildClasses(), bindings);
             if (structuralAbsorption != null) {
                 return normalizeGuardedSourceRules(
                         structuralAbsorption, bindings);
@@ -5518,8 +5534,10 @@ public class NormalForm {
                 }
             }
             List<EGraphNode> retained = new ArrayList<>(rewritten.size());
+            boolean removeUniv = rewritten.stream().anyMatch(NormalForm::isUniv)
+                    && rewritten.stream().allMatch(EGraphNode::hasCurrentUniverseEvidence);
             for (EGraphNode child : rewritten) {
-                if (!isUniv(child)) {
+                if (!removeUniv || !isUniv(child)) {
                     retained.add(child);
                 }
             }
@@ -5547,7 +5565,7 @@ public class NormalForm {
             }
             EGraphNode structuralAbsorption =
                     EGraphNode.parserCertifiedStructuralLatticeAbsorption(
-                            node, node.getChildClasses());
+                            node, node.getChildClasses(), bindings);
             if (structuralAbsorption != null) {
                 return normalizeGuardedSourceRules(
                         structuralAbsorption, bindings);
@@ -5591,7 +5609,7 @@ public class NormalForm {
                     EGraphNode.parserCertifiedDifferencePartitionNormalization(
                             node,
                             node.getChildClasses().get(0),
-                            node.getChildClasses().get(1));
+                            node.getChildClasses().get(1), bindings);
             if (partition != null) {
                 return normalizeGuardedSourceRules(partition, bindings);
             }
@@ -5601,7 +5619,7 @@ public class NormalForm {
             if (isNone(right)) {
                 return left;
             }
-            if (isUniv(right)
+            if (isUniv(right) && EGraphNode.hasCurrentUniverseEvidence(left)
                     || EGraphNode.sameSemanticInvocation(left, right)) {
                 return EGraphNode.derivedSetConstant(
                         node,
@@ -5669,7 +5687,7 @@ public class NormalForm {
 
         Boolean structuralSubset =
                 EGraphNode.parserCertifiedStructuralSubsetComparison(
-                        node, node.getChildClasses());
+                        node, node.getChildClasses(), bindings);
         if (structuralSubset != null) {
             return booleanConstant(node, structuralSubset);
         }
@@ -5711,7 +5729,7 @@ public class NormalForm {
             if (isNone(rhs) && isStaticallyNonemptySet(lhs, bindings)) {
                 return booleanConstant(node, false);
             }
-            if (isUniv(rhs)) {
+            if (isUniv(rhs) && EGraphNode.hasCurrentUniverseEvidence(lhs)) {
                 return booleanConstant(node, true);
             }
         }
@@ -5722,7 +5740,7 @@ public class NormalForm {
             if ((isNone(lhs)
                             && (isNone(rhs)
                                     || EGraphNode.hasCompatibleRelationArity(lhs, rhs)))
-                    || isUniv(rhs)) {
+                    || isUniv(rhs) && EGraphNode.hasCurrentUniverseEvidence(lhs)) {
                 return booleanConstant(node, false);
             }
             if (isNone(rhs) && isStaticallyNonemptySet(lhs, bindings)) {
@@ -5829,7 +5847,7 @@ public class NormalForm {
                     retained.add(child);
                 }
             }
-            if (retained.size() != rewritten.size()) {
+            if (retained.size() != rewritten.size() && retained.stream().allMatch(EGraphNode::hasCurrentUniverseEvidence)) {
                 if (retained.isEmpty()) {
                     return rewritten.get(0);
                 }
@@ -6200,12 +6218,29 @@ public class NormalForm {
     private static boolean isStaticallyNonemptySet(
             EGraphNode node,
             Map<String, List<ResolvedBindingOrigins.Slot>> bindings) {
-        if (node == null) {
-            return false;
-        }
-        if (node.getOpcode() != Opcode.VARIABLE) {
-            return false;
-        }
+        var slot = resolvedReadSlot(node, bindings);
+        return slot != null && (slot.authorizesOne() || slot.authorizesSome());
+    }
+
+    /** Resolves an issued declaration and an exact read in this lexical scope. */
+    static ResolvedBindingOrigins.Slot guardedReadSlot(EGraphNode node,
+            Map<String, List<ResolvedBindingOrigins.Slot>> bindings) {
+        if (node == null || node.getOpcode() != Opcode.VARIABLE || !node.getChildren().isEmpty()
+                || node.getAlphaName() == null || node.parsedBinding() == null
+                || node.parsedBinding().isFormalParameter()) return null;
+        var candidates = bindings.get(canonicalBindingFactKey(node.getAlphaName()));
+        return candidates != null && candidates.contains(node.parsedBinding()) ? node.parsedBinding() : null;
+    }
+
+    private static String canonicalBindingFactKey(String alphaName) {
+        // The separator cannot occur in an Alloy name or a generated binding key.
+        return "\0" + alphaName;
+    }
+
+    private static ResolvedBindingOrigins.Slot resolvedReadSlot(EGraphNode node,
+            Map<String, List<ResolvedBindingOrigins.Slot>> bindings) {
+        if (node == null || node.getOpcode() != Opcode.VARIABLE || !node.getChildren().isEmpty()
+                || node.parsedBinding() == null || bindings.isEmpty()) return null;
         var variable = bindings.get(node.getAlphaName());
         if (variable == null) {
             variable = bindings.get(node.getSourceName());
@@ -6213,10 +6248,7 @@ public class NormalForm {
         if (variable == null) {
             variable = bindings.get(bindingKey(node));
         }
-        if (variable == null) {
-            return false;
-        }
-        return node.getChildren().isEmpty() && node.parsedBinding() != null && variable.contains(node.parsedBinding());
+        return variable != null && variable.contains(node.parsedBinding()) ? node.parsedBinding() : null;
     }
 
     private static String primitiveVarType(String type) {

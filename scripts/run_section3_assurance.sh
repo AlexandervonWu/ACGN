@@ -409,6 +409,8 @@ import_sources=(
   docs/section3-repair-audit/formal/PhaseA2DependentChains.lean
   docs/section3-repair-audit/formal/ContainerReplay.lean
   docs/section3-repair-audit/formal/Phase2VariadicLaws.lean
+  docs/section3-repair-audit/formal/Phase5SourceRules.lean
+  docs/section3-repair-audit/formal/RelativeRelation.lean
 )
 for relative in "${import_sources[@]}"; do
   module="$(basename "$relative" .lean)"

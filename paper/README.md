@@ -2,6 +2,8 @@
 
 The manuscript *Typed Flexible-Arity Slotted E-Graphs: Soundness and an Alloy Case Study* reports the v3.6 Alloy4Fun study. Across 181 invariant pools, 4,496 AST-distinct correct references yielded 1,816 structural forms and 1,743 components under the fixed exercise commands. Fast Rewrite and Certificate-Integrated matched scores and ordered edits on all 1,894,168 enrolled student-to-reference comparisons. [Paper and appendices (PDF)](https://github.com/AlexandervonWu/ACGN/releases/download/v3.6/paper-v3.6.pdf) · [Measured results](../docs/experimental-results/v3.6/README.md)
 
+The working manuscript also describes the v3.7 RexGen rule families in the background and Appendix C. The published measurements use v3.6. [Rewrite coverage](../docs/rexgen-relational-rewrites.md)
+
 ## Manuscript sources
 
 - [Main paper](main_compressed.tex) includes the formal construction and Alloy evaluation.
@@ -21,7 +23,7 @@ sh paper/build.sh
 
 This produces `paper/main_compressed.pdf`, `paper/supplement.pdf` and `paper/full_draft.pdf`. The build resolves cross-references between the paper and the standalone supplement.
 
-The release PDF was built with Tectonic 0.17.0 and the original v3.6 release commit's timestamp. Use the same timestamp to reproduce the PDF bytes with that toolchain.
+The release PDF was built with Tectonic 0.17.0 and the original v3.6 release commit's timestamp. Use the v3.6 manuscript sources at commit `721f28bb` and the same timestamp to reproduce the released PDF bytes with that toolchain.
 
 ```sh
 SOURCE_DATE_EPOCH=1796316197 sh paper/build.sh

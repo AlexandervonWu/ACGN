@@ -89,6 +89,10 @@ tests=(
   is.fivefivefive.CanDis.CanonicalAlloyPipelineTest
   is.fivefivefive.CanDis.CanonicalBacktranslatorTest
   is.fivefivefive.CanDis.EGraphSaturationTest
+  is.fivefivefive.CanDis.RexGenClosureTest
+  is.fivefivefive.CanDis.RexGenJoinsTest
+  is.fivefivefive.CanDis.RexGenSetRulesTest
+  is.fivefivefive.CanDis.RelationalAlgebraTest
   is.fivefivefive.CanDis.AlloySourceRuleRegressionTest
   is.fivefivefive.CanDis.DeclarationOrbitWitnessTest
   is.fivefivefive.CanDis.CoalescedDeclarationWitnessTest

@@ -16,6 +16,8 @@ entry does not establish that its premises hold for a particular Alloy term.
   carrier bounds are taken from the actual command where required. A match for
   one command cannot be used as a global normalization rule.
 
+The v3.7 relational algebra families apply during typed normalization and e-class saturation. Their catalog matches each RexGen table row to a guarded CanDis law. [RexGen coverage and counterexamples](rexgen-relational-rewrites.md)
+
 ## Use
 
 No flag is required in the source-aware pipeline. `CanonicalBatchTest` reports

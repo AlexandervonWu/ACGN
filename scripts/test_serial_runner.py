@@ -20,14 +20,19 @@ def pins(version):
 
 
 def verify(run, pipeline, commit, release):
-    expected_version = release["canonical_pipeline_version"] if release else "canonical-alloy-pipeline-v42-guarded-image-membership"
+    expected_version = release["canonical_pipeline_version"] if release else "canonical-alloy-pipeline-v43-rexgen-relations"
+    expected_fast = release["fast_metric_version"] if release else "typed-fast-distance-v50-rexgen-relations"
+    expected_certified = release["certified_metric_version"] if release else "certified-fast-rewrite-repair-distance-v34-rexgen-relations"
     batch = json.loads((run / "distance_results/diagnostic-operations-distances.json").read_text())
     assert batch["canonicalPipelineVersion"] == expected_version, batch["canonicalPipelineVersion"]
+    assert batch["fastRewriteMetricVersion"] == expected_fast, batch["fastRewriteMetricVersion"]
+    assert batch["quotientMetricVersion"] == expected_certified, batch["quotientMetricVersion"]
     replay = batch["summary"]["nativeOperationReplay"]
     assert replay["matched"] == replay["attempted"] == 2, replay
 
     index = json.loads((run / "alloy4fun-augmented/index.json").read_text())
     assert index["canonicalPipelineVersion"] == expected_version, index["canonicalPipelineVersion"]
+    assert index["quotientMetricVersion"] == expected_certified, index["quotientMetricVersion"]
     student, = index["incorrectNearest"]
     assert student["relativePath"] == STUDENT, student["relativePath"]
     for engine in ("legacyCanonicalRanking", "canonicalRanking"):
@@ -49,8 +54,9 @@ def verify(run, pipeline, commit, release):
                 assert manifest["engine"]["canonicalPipelineVersion"] == expected_version, path
     summary = (run / "experiment_results_summary.md").read_text()
     assert f"- Pipeline: `{pipeline}`" in summary and expected_version in summary
+    assert expected_fast in summary and expected_certified in summary
     if release:
-        for key in ("producer_commit", "jar_sha256", "fast_metric_version", "certified_metric_version"):
+        for key in ("producer_commit", "jar_sha256"):
             assert release[key] in summary, (pipeline, key, summary)
 
 

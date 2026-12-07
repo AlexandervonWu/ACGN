@@ -77,6 +77,38 @@ Binder-block permutations must preserve the full descriptor—types, domains,
 multiplicities, disjointness classes, and dependencies—rather than merely
 permuting slots of matching types.
 
+\subsection{Relational algebra equivalences in v3.7}
+\label{app:rexgen}
+
+Tables 1 and 2 of Wang et al. (ABZ 2018) supply set identities, product and
+join rules, and tests for containment. CanDis uses these identities to select
+a representative for a typed expression. Its Lean 4.35 proofs interpret
+relations as predicates over tuples and positive closure as paths of length at
+least one. In a state with universe $U$, reflexive closure is
+$r^*_U=I_U\cup r^+$, where $I_U=\{(x,x)\mid x\in U\}$. For example,
+$r^+ \mathbin{.} r^+ = r \mathbin{.} r^+$ requires paths of length at least two.
+A graph with just one directed edge distinguishes this expression from $r^+$.
+
+These equations apply to families of expressions. If two relations differ
+only on $I_U$, their reflexive closures on $U$ agree. Thus
+$(r^*_U\setminus s)^*_U=(r^+\setminus s)^*_U$ for arbitrary $s$.
+For heterogeneous relations $r\subseteq s$ and $r\subseteq A\times B$,
+the domain projection $r.(A.s)$ equals $r.B$. Each edge $(x,y)\in r$
+already supplies a witness $x\in A$ with $(x,y)\in s$.
+The familiar $r.r^*_U=r^+$ requires the endpoints used by the identity
+to belong to $U$. A primed Alloy edge may reach an atom outside the current
+universe, in which case its one-step path need not survive the composition.
+
+Two guards matter when transferring the rules to Alloy. Transposing a binary
+join reverses its operands, so $\mathord{\sim}(r.s) =
+(\mathord{\sim}s).(\mathord{\sim}r)$. Also, $A.r \cap A.s$ can use a
+different witness in $A$ for each image, whereas $A.(r\cap s)$ requires one
+witness for both. The latter factoring is valid for a unary $A$ with at most
+one atom. The catalog links these statements and their counterexamples to the
+production matchers and tests. Exact parser types, slot mappings and available
+multiplicity evidence determine which occurrences a matcher can admit.
+The tests exercise the Java implementation separately from the algebraic proofs.
+
 \subsection{Operator Profiles}
 
 The Alloy operator profile assigns carriers as follows:

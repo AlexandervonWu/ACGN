@@ -91,6 +91,13 @@ fi
 
 formal_root="$(realpath -e "$ROOT/docs/section3-repair-audit/formal")"
 forbidden_lean='(^|[^[:alnum:]_])(sorry|sorryAx|admit|axiom|unsafe|native_decide|extern|partial|implemented_by)([^[:alnum:]_]|$)|(^|[^[:alnum:]_])Lean\.ofReduceBool([^[:alnum:]_]|$)'
+# RexGen modules import the same path semantics as the existing source rules.
+# Build the dependency from this checkout for both compilation and axiom inspection.
+export LEAN_PATH="$work/imports"
+mkdir -p "$LEAN_PATH"
+for module in Phase5SourceRules RelativeRelation; do
+  (cd "$formal_root" && "$lean_bin" -o "$LEAN_PATH/$module.olean" "$module.lean")
+done
 for relative_lean_file in "${mapped_lean_files[@]}"; do
   if [[ "$relative_lean_file" != docs/section3-repair-audit/formal/*.lean ]]; then
     printf 'rewrite Lean source is outside the governed directory: %s\n' \

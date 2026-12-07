@@ -17,7 +17,9 @@ public final class ResolvedBindingOrigins {
         private final int position;
         private final ExprVar source;
         private final ExprUnary.Op multiplicity;
-        private Slot(Decl owner, int position, ExprVar source) {
+        private final boolean formalParameter;
+        private Slot(Decl owner, int position, ExprVar source, boolean formalParameter) {
+            this.formalParameter = formalParameter;
             this.owner = owner;
             this.position = position;
             this.source = source;
@@ -28,6 +30,8 @@ public final class ResolvedBindingOrigins {
         public boolean named(String name) { return source.label.equals(name); }
         public boolean implicitOne() { return owner.expr.mult == 0 && owner.expr.type().arity() == 1; }
         public boolean authorizesOne() { return multiplicity == ExprUnary.Op.ONEOF; }
+        public boolean isFormalParameter() { return formalParameter; }
+        public boolean authorizesLone() { return multiplicity == ExprUnary.Op.LONEOF; }
         public boolean authorizesSome() { return multiplicity == ExprUnary.Op.SOMEOF; }
     }
 
@@ -171,9 +175,9 @@ public final class ResolvedBindingOrigins {
                         || reads.get(var) != source || !source.label.equals(var.getName())) break;
                 Slot slot = slots.get(source);
                 if (slot == null) {
-                    slot = new Slot(original, i, source);
+                    slot = new Slot(original, i, source, decl instanceof ParamDecl);
                     slots.put(source, slot);
-                } else if (slot.owner != original || slot.position != i) {
+                } else if (slot.owner != original || slot.position != i || slot.formalParameter != (decl instanceof ParamDecl)) {
                     ambiguous.add(source);
                 }
                 bound.add(slot);

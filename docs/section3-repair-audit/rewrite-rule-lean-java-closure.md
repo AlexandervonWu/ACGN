@@ -14,9 +14,9 @@ The authoritative inventory is the
 Lean declarations are in the [formal proof tree](formal/), principally
 [Phase5SourceRules.lean](formal/Phase5SourceRules.lean) for this catalog:
 
-- 61 cataloged rule families;
+- 69 cataloged rule families;
 - 24 shared bootstrap names, exactly equal to `JavaEgglog.ruleNames()`;
-- 37 production-only alpha, binder, and relational catalog rows;
+- 45 production-only alpha, binder, and relational catalog rows;
 - explicit Lean, Java, and regression references on every row;
 - legacy checker status `PROVED_AND_CONNECTED` on every row. In this record,
   that token means only that the catalog-selected references passed the
@@ -71,14 +71,14 @@ A successful catalog-reference gate reports:
 
 ```text
 R0 rewrite-rule traceability
-rules=61
+rules=69
 baselineRules=24
 failures=0
 ```
 
 The output labels are retained for compatibility. They establish only that the
 catalog's referenced names, annotations, and baseline list passed the
-implemented presence checks. Lean 4.33.0 must separately compile the referenced
+implemented presence checks. Lean 4.35.0 must separately compile the referenced
 formal files, and the parity script must separately compare the explicitly
 modeled dispatch tables. The bounded regression inventory includes:
 
@@ -87,7 +87,7 @@ modeled dispatch tables. The bounded regression inventory includes:
 - `CanonicalAlloyPipelineTest`;
 - `MASGVisitorTypeRegressionTest`;
 - `EGraphAblationTest`;
-- `RewriteRuleTraceabilityTest`: 61 families, 24 bootstrap names, and a legacy
+- `RewriteRuleTraceabilityTest`: 69 families, 24 bootstrap names, and a legacy
   output label of zero "correspondence failures" whose implemented meaning is
   catalog-reference connectivity only.
 
