@@ -65,7 +65,7 @@ public class ModelUnit extends Node {
     children.addAll(assertDeclList);
     children.addAll(runCmdList);
     children.addAll(checkCmdList);
-    ((ResolvedCallOrigins) getNodeMap()).seal();
+    ((ResolvedCallOrigins) getNodeMap()).seal(module);
   }
 
   public ModelUnit(Node parent) {

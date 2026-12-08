@@ -907,6 +907,15 @@ public final class ExactAlloyType implements Serializable {
                 && parserModuleAuthority == other.parserModuleAuthority;
     }
 
+    /** The module's universe is the same in every state, including for open actuals. */
+    public boolean hasFixedModuleUniverse() {
+        if (parserModuleAuthority == null) return false;
+        for (Sig sig : parserModuleAuthority.getAllReachableSigs()) {
+            if (sig instanceof PrimSig prim && prim.isVariable != null && prim.parent == Sig.UNIV) return false;
+        }
+        return true;
+    }
+
     /** Whether every atom in this exact set family belongs to the universe in all states. */
     public boolean hasStateInvariantUniverseBound() {
         return fixedUniverseBound(-1);

@@ -88,6 +88,8 @@ public final class RexGenJoinsTest {
         pair("range does not contain the domain", "(*toPart).Part", "Part", false);
         pair("restricted arbitrary unary carrier", "Slice.(* (r :> Slice))", "Slice", true);
         pair("restricted arbitrary unary carrier mirror", "(*(Slice <: r)).Slice", "Slice", true);
+        checkOpenActuals();
+        checkNestedDeclarationAuthority();
         rejectForeignMultiplicity();
         RexGenTemporalCarrierTest.check();
         System.out.println("RexGenJoinsTest passed");
@@ -129,12 +131,107 @@ public final class RexGenJoinsTest {
                 || certifiedLeft.canonicalObservation().equivalentTo(certifiedRight.canonicalObservation()) != equal) {
             throw new AssertionError(name + " certified canonical distance or observation");
         }
+        var diff = CompUtil.parseOneExpression_fromString(module, inequivalence);
+        boolean counterexample = satisfiable(module, new Command(false, 3, 4, 4, null, diff));
+        if (equal == counterexample) throw new AssertionError(name + " unexpected Alloy SAT=" + counterexample);
+    }
+
+    private static void checkOpenActuals() throws Exception {
+        String declarations = "var sig A {} sig B {} fun echo[x:B]: B {x} fun future: B {B + A'}";
+        for (String formal : List.of("A", "one A", "some A")) {
+            compare(declarations, "empty actual for " + formal, "[x:" + formal + "]", "x in none", "some none",
+                    "not (lhs[none] iff rhs[none])", false);
+            compare(declarations, "negated empty actual for " + formal, "[x:" + formal + "]", "x not in none",
+                    "no none", "not (lhs[none] iff rhs[none])", false);
+        }
+        String wider = "not (lhs[A' + B] iff rhs[A' + B])";
+        for (String body : List.of("x in univ", "x in B", "(x + x) in B", "no (x - B)",
+                "all y:x | y in B", "all y:x | y in univ", "echo[x] in B", "future in B",
+                "future in univ")) {
+            compare(declarations, "wider actual for " + body, "[x:B]", body, "no none", wider, false);
+        }
+        checkCallableMatrix(declarations);
+        for (String domain : List.of("x", "echo[x]", "A'")) {
+            String carrier = domain.equals("A'") ? "A" : "B";
+            checkRoundTrip(declarations, "B", "some y:" + domain + " | y != " + carrier, "A'+(B-B)");
+        }
+        for (String formal : List.of("one B", "some B")) {
+            checkRoundTrip(declarations, formal, "no A and (all y:B | y != B)", "none");
+        }
+        compare(declarations, "negated wider actual", "[x:B]", "x not in univ", "some none", wider, false);
+        compare(declarations, "wider closure range", "[x:B->B]", "x.(*x) = ^x", "no none",
+                "not (lhs[B->(A'+(B-B))] iff rhs[B->(A'+(B-B))])", false);
+        compare(declarations, "wider carrier range", "[x:B->B]", "B.(*x) = B", "no none",
+                "not (lhs[B->(A'+(B-B))] iff rhs[B->(A'+(B-B))])", false);
+        compare(declarations, "wider restricted domain", "[x:B->B]", "(B <: x) = x", "no none",
+                "not (lhs[(A'+(B-B))->B] iff rhs[(A'+(B-B))->B])", false);
+        compare(declarations, "explicitly restricted actual", "[x:B]", "(x & B) in B", "no none", wider, true);
+        compare(declarations, "quantified singleton remains inhabited", "", "all y:B | y not in none",
+                "no none", "not (lhs iff rhs)", true);
+    }
+
+    private static void checkRoundTrip(String declarations, String formal, String body, String actual)
+            throws Exception {
+        String source = declarations + "\npred original[x:" + formal + "] { " + body + " }";
+        var module = CompUtil.parseEverything_fromString(A4Reporter.NOP, source);
+        var visitor = new MASGVisitor(new GlobalVariables(), Set.of("original"), module);
+        visitor.visit(new ModelUnit(null, module), null);
+        var forms = Canonical.prepare(visitor.getForest().get(visitor.getForestId("original"))).normalizedForms();
+        String rewritten = CanonicalBacktranslator.formula(forms);
+        String name = forms.get(0).getParams().get(0).getName();
+        var oracle = CompUtil.parseEverything_fromString(A4Reporter.NOP, source
+                + "\npred rewritten[" + name + ":" + formal + "] { " + rewritten + " }"
+                + "\ncheck { original[" + actual + "] iff rewritten[" + actual + "] } for 3 but 1..3 steps");
+        if (satisfiable(oracle, oracle.getAllCommands().get(0))) {
+            throw new AssertionError(body + " changed truth in " + rewritten);
+        }
+    }
+
+    private static void checkNestedDeclarationAuthority() throws Exception {
+        var module = CompUtil.parseEverything_fromString(A4Reporter.NOP,
+                "sig B {} pred p {all x:B | some y:x | y=x}");
+        var tree = new ModelUnit(null, module);
+        var outer = (parser.ast.nodes.QtFormula) parser.util.AlloyUtil.unwrapAst(tree.getPredDeclList().get(0).getBody());
+        var inner = (parser.ast.nodes.QtFormula) parser.util.AlloyUtil.unwrapAst(outer.getBody());
+        var nested = inner.getVarDecls().get(0);
+        var slots = parser.ast.nodes.ResolvedBindingOrigins.declaration(nested);
+        if (slots.size() != 1 || !slots.get(0).hasSourceTypeBound()) {
+            throw new AssertionError("nested quantified read lost its genuine source upper bound");
+        }
+        var domain = outer.getVarDecls().get(0).getExpr();
+        while (domain instanceof parser.ast.nodes.UnaryExpr unary) domain = unary.getSub();
+        ((parser.ast.nodes.SigExpr) domain).setName("forged");
+        if (!parser.ast.nodes.ResolvedBindingOrigins.declaration(nested).isEmpty()) {
+            throw new AssertionError("nested read retained a bound from an edited outer declaration");
+        }
+    }
+
+    private static void checkCallableMatrix(String declarations) throws Exception {
+        String source = declarations + "\n" + """
+                pred pass[x:B->B] { no none }
+                run { let actual = (A + (B-B))->B | pass[actual] and actual not in B->B } for 3
+                """;
+        var module = CompUtil.parseEverything_fromString(A4Reporter.NOP, source);
+        var visitor = new MASGVisitor(new GlobalVariables(), Set.of("pass"), module);
+        visitor.visit(new ModelUnit(null, module), null);
+        var pass = Canonical.prepare(visitor.getForest().get(visitor.getForestId("pass")));
+        var params = pass.normalizedForms().get(0).getParams();
+        if (params.size() != 1 || params.get(0).getExactAlloyType().relationArity() != 2) {
+            throw new AssertionError("callable declaration must retain its binary parameter type");
+        }
+        if (Canonical.irTemporalFol(pass).toString().contains(" in ")) {
+            throw new AssertionError("callable parameter domain became an extra predicate conjunct");
+        }
+        if (!satisfiable(module, module.getAllCommands().get(0))) {
+            throw new AssertionError("a wider actual must satisfy the original constant predicate");
+        }
+    }
+
+    private static boolean satisfiable(CompModule module, Command command) throws Exception {
         var options = new A4Options();
         options.solver = kodkod.engine.satlab.SATFactory.get("sat4j");
-        var diff = CompUtil.parseOneExpression_fromString(module, inequivalence);
-        boolean counterexample = TranslateAlloyToKodkod.execute_command(A4Reporter.NOP, module.getAllReachableSigs(),
-                new Command(false, 3, 4, 4, null, diff), options).satisfiable();
-        if (equal == counterexample) throw new AssertionError(name + " unexpected Alloy SAT=" + counterexample);
+        return TranslateAlloyToKodkod.execute_command(A4Reporter.NOP, module.getAllReachableSigs(),
+                command, options).satisfiable();
     }
 
     private static void rejectForeignMultiplicity() throws Exception {

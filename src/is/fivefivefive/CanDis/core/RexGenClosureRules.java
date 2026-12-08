@@ -62,9 +62,9 @@ final class RexGenClosureRules {
             // A left star needs the current identity at the starting atom; a
             // right star needs it at the ending atom. Two stars admit either.
             boolean fixedEndpoint = (a.getOpcode() == Opcode.RCLOSURE
-                    && edge.getExactAlloyType().hasStateInvariantUniverseBound(0))
+                    && EGraphNode.hasFixedUniverseBound(edge, 0) && EGraphNode.hasFixedUniverseBound(otherEdge, 0))
                     || (b.getOpcode() == Opcode.RCLOSURE
-                    && edge.getExactAlloyType().hasStateInvariantUniverseBound(1));
+                    && EGraphNode.hasFixedUniverseBound(edge, 1) && EGraphNode.hasFixedUniverseBound(otherEdge, 1));
             if (!fixedEndpoint && !(EGraphNode.hasCurrentCarrierEvidence(edge)
                     && EGraphNode.hasCurrentCarrierEvidence(otherEdge))) return null;
             if (aClosure && bClosure) {
