@@ -31,7 +31,7 @@ def main():
                              "pred inv[x: A] { some x.r }\n"
                              "pred invc[x: A] { no x.r }\n")
     expected_refusals = {}
-    expected_metric = "typed-fast-distance-v52-projected-support"
+    expected_metric = "typed-fast-distance-v53-local-target-block-order"
     expected_quotient = "certified-fast-rewrite-repair-distance-v36-projected-support"
     if args.engine == "measured-v34":
         expected_quotient = "certified-fast-rewrite-repair-distance-v25-retained-phase-representation"
