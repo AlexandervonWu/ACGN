@@ -20,7 +20,7 @@ import parser.ast.nodes.ModelUnit;
 
 /** Replay the comparator boundary and its neighboring source forms on the release binary. */
 public class MutableUnivControl {
-    static final String BINARY = "fee6e6754ff4853a3773d9a7d79d68aa5ffe3573abd24176174c86a3eb7111b7";
+    static final String PREPATCH_JAR = "fee6e6754ff4853a3773d9a7d79d68aa5ffe3573abd24176174c86a3eb7111b7";
 
     static void show(String text, String left, String right, String signature,
                      boolean expectedSat, List<Integer> expectedDistance, boolean printTerms) throws Exception {
@@ -65,13 +65,21 @@ public class MutableUnivControl {
     public static void main(String[] args) throws Exception {
         Path jar = Path.of(Canonical.class.getProtectionDomain().getCodeSource().getLocation().toURI());
         String digest = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(jar)));
-        if (!digest.equals(BINARY)) throw new AssertionError("Expected measured JAR, received " + digest);
         Path repo = Path.of(args[0]);
+        boolean beforeRepair = digest.equals(PREPATCH_JAR);
+        if (!beforeRepair) {
+            Path receipt = args.length > 1 ? Path.of(args[1])
+                    : repo.resolve("docs/experimental-results/v3.7/headline/run-receipt.json");
+            String expected = new org.json.JSONObject(Files.readString(receipt))
+                    .getJSONObject("experimentJar").getString("sha256");
+            if (!digest.equals(expected)) throw new AssertionError("Unregistered JAR " + digest);
+        }
         System.out.println("JAR SHA-256 = " + digest);
         System.out.println("Distances in order: raw, raw De Bruijn, JavaEgglog, JavaEgglog De Bruijn, Slotted, Fast, Certified");
         String fixture = Files.readString(repo.resolve("docs/experimental-results/v3.7/verification/mutable-univ.als"));
         System.out.println("Changing universe");
-        show(fixture, "lhs", "rhs", "A", true, List.of(0,0,0,0,0,4,4), true);
+        var expected = beforeRepair ? List.of(0,0,0,0,0,4,4) : java.util.Collections.nCopies(7, 4);
+        show(fixture, "lhs", "rhs", "A", true, expected, true);
         for (String[] pair : List.of(new String[]{"no none","no none"}, new String[]{"lone none","no none"},
                 new String[]{"some none","not (no none)"}, new String[]{"one none","not (no none)"},
                 new String[]{"(A' + univ) = univ","no none"}, new String[]{"(A' & univ) = A'","no none"})) {
