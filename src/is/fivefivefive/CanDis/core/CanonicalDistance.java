@@ -1205,12 +1205,10 @@ public final class CanonicalDistance {
         if(phase>=left.normalForms.size() || phase>=right.normalForms.size()) return null;
         var ab=presentationBindings(left,phase,a); var bb=presentationBindings(right,phase,b);
         var ai=a.stream().map(QuantiVar::getName).toList(); var bi=b.stream().map(QuantiVar::getName).toList();
-        int[] ap=is.fivefivefive.CanDis.metric.DeclarationPresentation.order(ab,ai,bi,selected,unchanged);
-        int[] bp=is.fivefivefive.CanDis.metric.DeclarationPresentation.order(bb,bi,ai,
-                is.fivefivefive.CanDis.metric.DeclarationPresentation.inverse(selected),unchanged);
-        for(boolean sourceSide:new boolean[]{true,false}) {
-            int[] p=sourceSide?ap:java.util.stream.IntStream.range(0,a.size()).toArray();
-            int[] q=sourceSide?java.util.stream.IntStream.range(0,b.size()).toArray():bp;
+        for (var candidate : is.fivefivefive.CanDis.metric.DeclarationPresentation.candidates(
+                ab,ai,bb,bi,selected,unchanged,completeAbsent && expected == 0)) {
+            var orders = candidate.get();
+            int[] p=orders.source(), q=orders.target();
             var x=is.fivefivefive.CanDis.metric.DeclarationMatrixLink.permute(a,p);
             var y=is.fivefivefive.CanDis.metric.DeclarationMatrixLink.permute(b,q);
             var as=left.normalForms.get(phase).getMatrixQuantiVars(); var bs=right.normalForms.get(phase).getMatrixQuantiVars();
