@@ -1,0 +1,756 @@
+{
+  "after": {
+    "certifiedActions": [
+      {
+        "cost": 0,
+        "source": [
+          0,
+          1
+        ],
+        "stage": "declarationPermutation",
+        "target": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "cost": 1,
+        "kind": "delete",
+        "source": 0,
+        "sourceTuple": [
+          "ALL",
+          "Worker",
+          "ONE",
+          "0"
+        ],
+        "stage": "declaration",
+        "target": null,
+        "targetTuple": null
+      },
+      {
+        "cost": 0,
+        "kind": "keep",
+        "source": 1,
+        "sourceTuple": [
+          "ALL",
+          "Workstation",
+          "ONE",
+          "0"
+        ],
+        "stage": "declaration",
+        "target": 0,
+        "targetTuple": [
+          "ALL",
+          "Workstation",
+          "ONE",
+          "0"
+        ]
+      },
+      {
+        "cost": 1,
+        "kind": "insert",
+        "source": null,
+        "sourceTuple": null,
+        "stage": "declaration",
+        "target": 1,
+        "targetTuple": [
+          "SOME",
+          "Worker",
+          "ONE",
+          "0"
+        ]
+      },
+      {
+        "cost": 1,
+        "kind": "insert",
+        "source": null,
+        "sourceTuple": null,
+        "stage": "declaration",
+        "target": 2,
+        "targetTuple": [
+          "ALL",
+          "Worker",
+          "ONE",
+          "0"
+        ]
+      },
+      {
+        "cost": 0,
+        "kind": "node",
+        "source": "$",
+        "stage": "matrix",
+        "target": "$"
+      },
+      {
+        "cost": 0,
+        "kind": "node",
+        "source": "$/0",
+        "stage": "matrix",
+        "target": "$/0"
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/0",
+        "stage": "matrix",
+        "target": "$/0/1"
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/0/0",
+        "stage": "matrix",
+        "target": "$/0/1/0"
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/0/0/0",
+        "stage": "matrix",
+        "target": "$/0/1/0/0"
+      },
+      {
+        "cost": 1,
+        "kind": "delete",
+        "source": "$/0/0/0/0/0",
+        "stage": "matrix",
+        "target": null
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/0/0/0/1",
+        "stage": "matrix",
+        "target": "$/0/1/0/0/0"
+      },
+      {
+        "cost": 1,
+        "kind": "insert",
+        "source": null,
+        "stage": "matrix",
+        "target": "$/0/1/0/1"
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/0/1",
+        "stage": "matrix",
+        "target": "$/0/1/1"
+      },
+      {
+        "cost": 3,
+        "kind": "insert",
+        "source": null,
+        "stage": "matrix",
+        "target": "$/0/1/1/0"
+      },
+      {
+        "cost": 1,
+        "kind": "insert",
+        "source": null,
+        "stage": "matrix",
+        "target": "$/0/1/1/1"
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/1",
+        "stage": "matrix",
+        "target": "$/0/0"
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/1/0",
+        "stage": "matrix",
+        "target": "$/0/0/0"
+      },
+      {
+        "cost": 0,
+        "kind": "node",
+        "source": "$/0/1/0/0",
+        "stage": "matrix",
+        "target": "$/0/0/0/0"
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/1/0/1",
+        "stage": "matrix",
+        "target": "$/0/0/0/1"
+      },
+      {
+        "cost": 1,
+        "kind": "insert",
+        "source": null,
+        "stage": "matrix",
+        "target": "$/0/0/1"
+      }
+    ],
+    "fastActions": [
+      {
+        "cost": 0,
+        "source": [
+          0,
+          1
+        ],
+        "stage": "declarationPermutation",
+        "target": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "cost": 1,
+        "kind": "delete",
+        "source": 0,
+        "sourceTuple": [
+          "ALL",
+          "Worker",
+          "ONE",
+          "0"
+        ],
+        "stage": "declaration",
+        "target": null,
+        "targetTuple": null
+      },
+      {
+        "cost": 0,
+        "kind": "keep",
+        "source": 1,
+        "sourceTuple": [
+          "ALL",
+          "Workstation",
+          "ONE",
+          "0"
+        ],
+        "stage": "declaration",
+        "target": 0,
+        "targetTuple": [
+          "ALL",
+          "Workstation",
+          "ONE",
+          "0"
+        ]
+      },
+      {
+        "cost": 1,
+        "kind": "insert",
+        "source": null,
+        "sourceTuple": null,
+        "stage": "declaration",
+        "target": 1,
+        "targetTuple": [
+          "SOME",
+          "Worker",
+          "ONE",
+          "0"
+        ]
+      },
+      {
+        "cost": 1,
+        "kind": "insert",
+        "source": null,
+        "sourceTuple": null,
+        "stage": "declaration",
+        "target": 2,
+        "targetTuple": [
+          "ALL",
+          "Worker",
+          "ONE",
+          "0"
+        ]
+      },
+      {
+        "cost": 0,
+        "kind": "node",
+        "source": "$",
+        "stage": "matrix",
+        "target": "$"
+      },
+      {
+        "cost": 0,
+        "kind": "node",
+        "source": "$/0",
+        "stage": "matrix",
+        "target": "$/0"
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/0",
+        "stage": "matrix",
+        "target": "$/0/1"
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/0/0",
+        "stage": "matrix",
+        "target": "$/0/1/0"
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/0/0/0",
+        "stage": "matrix",
+        "target": "$/0/1/0/0"
+      },
+      {
+        "cost": 1,
+        "kind": "delete",
+        "source": "$/0/0/0/0/0",
+        "stage": "matrix",
+        "target": null
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/0/0/0/1",
+        "stage": "matrix",
+        "target": "$/0/1/0/0/0"
+      },
+      {
+        "cost": 1,
+        "kind": "insert",
+        "source": null,
+        "stage": "matrix",
+        "target": "$/0/1/0/1"
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/0/1",
+        "stage": "matrix",
+        "target": "$/0/1/1"
+      },
+      {
+        "cost": 3,
+        "kind": "insert",
+        "source": null,
+        "stage": "matrix",
+        "target": "$/0/1/1/0"
+      },
+      {
+        "cost": 1,
+        "kind": "insert",
+        "source": null,
+        "stage": "matrix",
+        "target": "$/0/1/1/1"
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/1",
+        "stage": "matrix",
+        "target": "$/0/0"
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/1/0",
+        "stage": "matrix",
+        "target": "$/0/0/0"
+      },
+      {
+        "cost": 0,
+        "kind": "node",
+        "source": "$/0/1/0/0",
+        "stage": "matrix",
+        "target": "$/0/0/0/0"
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/1/0/1",
+        "stage": "matrix",
+        "target": "$/0/0/0/1"
+      },
+      {
+        "cost": 1,
+        "kind": "insert",
+        "source": null,
+        "stage": "matrix",
+        "target": "$/0/0/1"
+      }
+    ],
+    "reason": "CHECKED_NATIVE_ACTIONS_EQUAL",
+    "status": "MATCHED"
+  },
+  "before": {
+    "certifiedActions": [
+      {
+        "cost": 0,
+        "source": [
+          0,
+          1
+        ],
+        "stage": "declarationPermutation",
+        "target": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "cost": 1,
+        "kind": "delete",
+        "source": 0,
+        "sourceTuple": [
+          "ALL",
+          "Worker",
+          "ONE",
+          "0"
+        ],
+        "stage": "declaration",
+        "target": null,
+        "targetTuple": null
+      },
+      {
+        "cost": 0,
+        "kind": "keep",
+        "source": 1,
+        "sourceTuple": [
+          "ALL",
+          "Workstation",
+          "ONE",
+          "0"
+        ],
+        "stage": "declaration",
+        "target": 0,
+        "targetTuple": [
+          "ALL",
+          "Workstation",
+          "ONE",
+          "0"
+        ]
+      },
+      {
+        "cost": 1,
+        "kind": "insert",
+        "source": null,
+        "sourceTuple": null,
+        "stage": "declaration",
+        "target": 1,
+        "targetTuple": [
+          "SOME",
+          "Worker",
+          "ONE",
+          "0"
+        ]
+      },
+      {
+        "cost": 1,
+        "kind": "insert",
+        "source": null,
+        "sourceTuple": null,
+        "stage": "declaration",
+        "target": 2,
+        "targetTuple": [
+          "ALL",
+          "Worker",
+          "ONE",
+          "0"
+        ]
+      },
+      {
+        "cost": 0,
+        "kind": "node",
+        "source": "$",
+        "stage": "matrix",
+        "target": "$"
+      },
+      {
+        "cost": 0,
+        "kind": "node",
+        "source": "$/0",
+        "stage": "matrix",
+        "target": "$/0"
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/0",
+        "stage": "matrix",
+        "target": "$/0/1"
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/0/0",
+        "stage": "matrix",
+        "target": "$/0/1/0"
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/0/0/0",
+        "stage": "matrix",
+        "target": "$/0/1/0/0"
+      },
+      {
+        "cost": 1,
+        "kind": "delete",
+        "source": "$/0/0/0/0/0",
+        "stage": "matrix",
+        "target": null
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/0/0/0/1",
+        "stage": "matrix",
+        "target": "$/0/1/0/0/0"
+      },
+      {
+        "cost": 1,
+        "kind": "insert",
+        "source": null,
+        "stage": "matrix",
+        "target": "$/0/1/0/1"
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/0/1",
+        "stage": "matrix",
+        "target": "$/0/1/1"
+      },
+      {
+        "cost": 3,
+        "kind": "insert",
+        "source": null,
+        "stage": "matrix",
+        "target": "$/0/1/1/0"
+      },
+      {
+        "cost": 1,
+        "kind": "insert",
+        "source": null,
+        "stage": "matrix",
+        "target": "$/0/1/1/1"
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/1",
+        "stage": "matrix",
+        "target": "$/0/0"
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/1/0",
+        "stage": "matrix",
+        "target": "$/0/0/0"
+      },
+      {
+        "cost": 0,
+        "kind": "node",
+        "source": "$/0/1/0/0",
+        "stage": "matrix",
+        "target": "$/0/0/0/0"
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/1/0/1",
+        "stage": "matrix",
+        "target": "$/0/0/0/1"
+      },
+      {
+        "cost": 1,
+        "kind": "insert",
+        "source": null,
+        "stage": "matrix",
+        "target": "$/0/0/1"
+      }
+    ],
+    "fastActions": [
+      {
+        "cost": 0,
+        "source": [
+          0,
+          1
+        ],
+        "stage": "declarationPermutation",
+        "target": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "cost": 1,
+        "kind": "insert",
+        "source": null,
+        "sourceTuple": null,
+        "stage": "declaration",
+        "target": 0,
+        "targetTuple": [
+          "ALL",
+          "Workstation",
+          "ONE",
+          "0"
+        ]
+      },
+      {
+        "cost": 1,
+        "kind": "insert",
+        "source": null,
+        "sourceTuple": null,
+        "stage": "declaration",
+        "target": 1,
+        "targetTuple": [
+          "SOME",
+          "Worker",
+          "ONE",
+          "0"
+        ]
+      },
+      {
+        "cost": 0,
+        "kind": "keep",
+        "source": 0,
+        "sourceTuple": [
+          "ALL",
+          "Worker",
+          "ONE",
+          "0"
+        ],
+        "stage": "declaration",
+        "target": 2,
+        "targetTuple": [
+          "ALL",
+          "Worker",
+          "ONE",
+          "0"
+        ]
+      },
+      {
+        "cost": 1,
+        "kind": "delete",
+        "source": 1,
+        "sourceTuple": [
+          "ALL",
+          "Workstation",
+          "ONE",
+          "0"
+        ],
+        "stage": "declaration",
+        "target": null,
+        "targetTuple": null
+      },
+      {
+        "cost": 0,
+        "kind": "node",
+        "source": "$",
+        "stage": "matrix",
+        "target": "$"
+      },
+      {
+        "cost": 0,
+        "kind": "node",
+        "source": "$/0",
+        "stage": "matrix",
+        "target": "$/0"
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/0",
+        "stage": "matrix",
+        "target": "$/0/1"
+      },
+      {
+        "cost": 4,
+        "kind": "insert",
+        "source": null,
+        "stage": "matrix",
+        "target": "$/0/1/0"
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/0/0",
+        "stage": "matrix",
+        "target": "$/0/1/1"
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/0/0/0",
+        "stage": "matrix",
+        "target": "$/0/1/1/0"
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/0/0/0/0",
+        "stage": "matrix",
+        "target": "$/0/1/1/0/0"
+      },
+      {
+        "cost": 0,
+        "kind": "node",
+        "source": "$/0/0/0/0/1",
+        "stage": "matrix",
+        "target": "$/0/1/1/0/1"
+      },
+      {
+        "cost": 1,
+        "kind": "insert",
+        "source": null,
+        "stage": "matrix",
+        "target": "$/0/1/1/1"
+      },
+      {
+        "cost": 1,
+        "kind": "delete",
+        "source": "$/0/0/1",
+        "stage": "matrix",
+        "target": null
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/1",
+        "stage": "matrix",
+        "target": "$/0/0"
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/1/0",
+        "stage": "matrix",
+        "target": "$/0/0/0"
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/1/0/0",
+        "stage": "matrix",
+        "target": "$/0/0/0/0"
+      },
+      {
+        "cost": 1,
+        "kind": "node",
+        "source": "$/0/1/0/1",
+        "stage": "matrix",
+        "target": "$/0/0/0/1"
+      },
+      {
+        "cost": 1,
+        "kind": "insert",
+        "source": null,
+        "stage": "matrix",
+        "target": "$/0/0/1"
+      }
+    ],
+    "firstDifference": 1,
+    "reason": "CHECKED_NATIVE_ACTIONS_DIFFER",
+    "status": "MISMATCH"
+  }
+}

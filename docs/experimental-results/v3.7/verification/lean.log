@@ -20,7 +20,7 @@ Compiling docs/section3-repair-audit/formal/RexGenClosure.lean
 Compiling docs/section3-repair-audit/formal/RexGenJoins.lean
 Compiling docs/section3-repair-audit/formal/RexGenSets.lean
 Compiling docs/section3-repair-audit/formal/UnusedGroupedBindings.lean
-/home/augustus/.codex/worktrees/v37-native-replay/ACGN/docs/section3-repair-audit/formal/UnusedGroupedBindings.lean:152:38: warning: Variable name `x` is not explicitly referenced.
+/home/augustus/.codex/worktrees/v37-ordered-repair/ACGN/docs/section3-repair-audit/formal/UnusedGroupedBindings.lean:152:38: warning: Variable name `x` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _x

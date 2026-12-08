@@ -126,10 +126,42 @@ def run(arm, jar, out, per_shard):
     raw(out / "inflight", per_shard, arm)
 
 
+def final_registration(bundle):
+    read = replay_shard.check.read
+    sha = replay_shard.check.sha
+    native = bundle / "native"
+    headline = read(bundle / "headline/run-receipt.json")
+    registered = read(native / "checks/registered.json")
+    identity = read(native / "runner-identity.json")
+    finished = read(native / "producer-complete.json")
+    final = read(native / "final-results.json")
+    summary = read(native / "independent/summary.json")
+    run_id = (native / "run-id").read_text().strip()
+    commit, jar = headline["git"]["commit"], headline["experimentJar"]["sha256"]
+    rows = replay_shard.check.ROWS
+    require(jar not in JARS.values() and headline["status"] == "complete" and headline["fullManifestVerified"] is True
+            and commit == registered["commit"] == identity["engine"]["commit"] == final["commit"]
+            and jar == registered["jar"] == identity["engine"]["jarSha256"] == final["jarSha256"],
+            "final headline, native registration and completion must identify the distinct final producer")
+    require(run_id == registered["uuid"] == identity["candidateRunId"] == finished["candidateRunId"]
+            == final["nativeRunId"] == summary["candidateRunId"]
+            and headline["runId"] == registered["sourceRun"] == finished["originalScoreRunId"] == final["headlineRunId"],
+            "final native or score run ID differs")
+    require(sha(native / "runner-identity.json") == registered["producerIdentitySha256"] == finished["identitySha256"]
+            == final["producerIdentitySha256"] == summary["producerIdentitySha256"]
+            and sha(native / "producer-complete.json") == final["producerCompletionSha256"]
+            and sha(native / "independent/summary.json") == final["summarySha256"]
+            and sha(bundle / "headline/ranking-scores.jsonl.gz") == final["rankingSha256"],
+            "final producer registration, scalar or compact commitment hash differs")
+    require(final["status"] == summary["status"] == "VERIFIED" and final["nonconforming"] == 0 and final["rows"] == rows
+            and finished["completedShardStatusCounts"] == {"MATCHED": rows} and finished["completedShards"] == 1059,
+            "incomplete final native census")
+    return run_id, commit, jar
+
+
 def compact(bundle, rows):
+    run_id, commit, jar = final_registration(bundle)
     headline = bundle / "headline"
-    pin = json.loads((headline / "run-receipt.json").read_bytes())["experimentJar"]["sha256"]
-    require(pin == JARS["new"], "final producer JAR")
     cohort = bundle / "native/cohort"
     refs = {(r["source"], r["predicate"]): r for r in replay_shard.table(cohort / "reference-catalog.tsv")}
     sources = {r["source"]: r for r in replay_shard.table(cohort / "source-catalog.tsv")}
@@ -140,13 +172,25 @@ def compact(bundle, rows):
         if source in selected:
             require(source not in scores and ids == sorted(set(ids)), "duplicate scalar source or reference")
             scores[source] = dict(zip(ids, zip(fast, certified, strict=True), strict=True))
+    changes = []
     for r in rows:
         source, ref = sources[r["left"]], refs[r["right"], r["rightPredicate"]]
         rid, cost = int(r["referenceId"]), int(r["expected"])
         require(source["studentPredicate"] == r["leftPredicate"] and source["sourceSha256"] == r["leftSha256"]
                 and ref["sourceSha256"] == r["rightSha256"] and int(ref["referenceId"]) == rid, "catalog endpoint")
-        require(scores[r["left"]][rid] == (cost, cost), "final independent scalar")
-        require(commitments[r["left"]][rid] == ("F", int(r["newActions"]), r["newSequenceSha256"]), "final compact commitment")
+        fast, certified = scores[r["left"]][rid]
+        require(fast == certified, "final scalar disagreement on " + r["left"])
+        actual = (fast, *commitments[r["left"]][rid])
+        previous = (cost, "F", int(r["newActions"]), r["newSequenceSha256"])
+        if actual != previous:
+            changes.append({"shard": r["shard"], "ordinal": int(r["ordinal"]), "source": r["left"], "referenceId": rid,
+                            "declarationRepair": previous, "final": actual})
+    print(f"Final census {run_id} at {commit}, JAR {jar}. "
+          f"{len(rows) - len(changes)} literal controls, {len(changes)} changed.")
+    if changes:
+        for change in changes:
+            print(json.dumps(change, sort_keys=True))
+        raise ValueError("Final scalar or commitment differences require review against the source pairs above")
 
 
 def main():

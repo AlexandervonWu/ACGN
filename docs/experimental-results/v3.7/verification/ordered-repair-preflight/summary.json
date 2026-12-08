@@ -1,0 +1,36 @@
+{
+  "additionalSourceShards": 546,
+  "checked": 17073,
+  "cohorts": {
+    "additional": 11439,
+    "extended": 12104,
+    "historical": 5634,
+    "overlap": 665,
+    "total": 17073
+  },
+  "commit": "91d2e4dc79f6ea82de3e9b5cfaefbff2cf918c1d",
+  "extendedSummarySha256": "046b31e2ad68be51dbd59e303c988d5a181a21d47fef26ab992c25ea1282ee3c",
+  "guardRegressionClasses": 7,
+  "historicalSummarySha256": "c5fd9d3e6aa81d5cafa335af29487788fc2607b6c8ef635dbe0af03a166c53f4",
+  "jarSha256": "44a7884de9c91af4f4fa8398f3c15e9b22be49c7ca8c8b772f945efcad9c776a",
+  "modes": {
+    "FLAT_ACTIONS": 16839,
+    "TEMPORAL_BLOCK_EFFECTS": 234
+  },
+  "officialRows": 0,
+  "oldPrograms": {
+    "different": 0,
+    "historical": 5634,
+    "literal": 5634
+  },
+  "originalShards": 1059,
+  "receipts": {
+    "additional-observations.zip": "a98abab0e666e6dd5f3b15324f7911d7b016bb9f8885e1d745f14734de54c460",
+    "guard-logs.zip": "a28d2d77ed30b0d234949030d250e7acf1ca85e5da0dd35110422f0026aa43ea",
+    "historical-observations.zip": "d296c3c76450345949c01c8a8b8d5c572270e27dd4fcba5f63266a8af97452c3",
+    "temporal-observations.zip": "c24cd4a42b75f8f0b7fe19a8832bfb2db4aed21f745beb77b9197943b74b1665"
+  },
+  "rows": 17073,
+  "selectionSha256": "71c91cce512be8f215d38cf5e39551ef20835b8da9964c93c30688a87c21c627",
+  "status": "VERIFIED_DIAGNOSTIC"
+}

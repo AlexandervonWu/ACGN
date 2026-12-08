@@ -1,0 +1,20 @@
+{
+  "categories": {
+    "literal": 5634
+  },
+  "exceptions": [],
+  "modes": {
+    "FLAT_ACTIONS": 5465,
+    "TEMPORAL_BLOCK_EFFECTS": 169
+  },
+  "newCommit": "91d2e4dc79f6ea82de3e9b5cfaefbff2cf918c1d",
+  "newJar": "44a7884de9c91af4f4fa8398f3c15e9b22be49c7ca8c8b772f945efcad9c776a",
+  "newSummarySha256": "c5fd9d3e6aa81d5cafa335af29487788fc2607b6c8ef635dbe0af03a166c53f4",
+  "oldCommit": "26fca8c6ce90f2090c7338e7acf9085431d1396c",
+  "oldJar": "dc5fd5e904dbd22c151b6aab801c42d98e5504e3d65b87ac8686769f9583250b",
+  "oldSummarySha256": "453ddcc840f680b9006a0700ac342917c3a27edaab79b616e306aca76c4c6cc2",
+  "rows": 5634,
+  "selectionSha256": "971bb9470acce16435f524a6019c09b6dbfc6faa674573e6573a92b0edb4908b",
+  "shards": 1059,
+  "status": "VERIFIED"
+}

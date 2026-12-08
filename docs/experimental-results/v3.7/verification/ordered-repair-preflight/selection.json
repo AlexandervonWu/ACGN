@@ -1,0 +1,101 @@
+{
+  "commit": "91d2e4dc79f6ea82de3e9b5cfaefbff2cf918c1d",
+  "counts": {
+    "additional": 11439,
+    "extended": 12104,
+    "historical": 5634,
+    "overlap": 665,
+    "total": 17073
+  },
+  "deltaDirections": {
+    "intermediate-to-projected": {
+      "decreased": 3523,
+      "increased": 128,
+      "maximum": 8,
+      "minimum": -37,
+      "sum": -58787
+    },
+    "prepatch-to-projected": {
+      "decreased": 526,
+      "increased": 5572,
+      "maximum": 34,
+      "minimum": -32,
+      "sum": 28419
+    },
+    "v36-to-projected": {
+      "decreased": 93866,
+      "increased": 34555,
+      "maximum": 34,
+      "minimum": -54,
+      "sum": -144484
+    }
+  },
+  "extendedSelectorsSha256": "ceac079beee4491c4bac6093241a659ecb3583f28e9484aa73ce170965649eff",
+  "jarSha256": "44a7884de9c91af4f4fa8398f3c15e9b22be49c7ca8c8b772f945efcad9c776a",
+  "javaDependencies": {
+    "AlloyASG-Release.jar": "fe672d7e54b75ce2e68fd512a3e0aa11f58cd8694b6b02b8da9606958a4847c4",
+    "AlloyASG.jar": "5adc247bae551739bb61db848eb8ba6ee3292300f126e2b286c3a298a22c9dc6",
+    "AlloyParser.jar": "be040bcd26ddcf042bb629f9c2a8c56e2f8bca0c829281c5cc0d07a047474fe3",
+    "alloy.jar": "8a8746b89d95f28762903c9acbd2bee8aca5014fe49a522b7184ba32ffcc5b58",
+    "commons-cli-1.11.0.jar": "8f7f8605d68e15bf32db61ec94eac6fdafc51b1bdbe1e0e0802b57d23f387792",
+    "json-java.jar": "7dd2de1533e766e2b6c07d8194da85145ad313a167a4760050f5c9b6839604fe",
+    "slf4j-api-2.0.20.jar": "7e1446499b359675d8aabe6af2de86b85e72ae8a2a932c0b40d0e5ba57097439",
+    "slf4j-simple-2.0.20.jar": "8e701404786a4f87219d39d4853c86dfe4e86ae99376a39749df6c08e75022e0"
+  },
+  "ledgerOrder": [
+    "v3.6",
+    "prepatch",
+    "intermediate",
+    "projected",
+    "replay"
+  ],
+  "ledgerSha256": [
+    "66cfcfa5f4897a04efdaedac69eaba03f497cac0d12b11fd828d51163dcf23f8",
+    "9d0d3f63f766283879bea70cc3f6a2a8333b5d64b64d6c002cd65a839c42f485",
+    "adbda5bafa155939c7132f2c902e1efff04390b72b1c33883afd21a17ddefd43",
+    "33dd001fb1d66ce67cf97688f260b2522ac10a77ea222e37a4d44b970aabd1e8",
+    "96eb8df1ce41c96c9067637d4b8d59b60b7247ba336152717c2e18973a44c231"
+  ],
+  "measuredRegistrationSha256": "fd3637f919605c76d8f5a779e2c5d6b8534ac3a22819b3651fac117ddec96d4d",
+  "planDigests": {
+    "extra-000.tsv": "30bb96ac58b5b85ac658ba47e78642f73bd8dc82b0a48b604b44bca1a1c4176a",
+    "extra-001.tsv": "681e92784e4abe2977eaa0ebf6acc9bc689802c26746a598abff317fa9c1f6fc",
+    "extra-002.tsv": "a9a502ad38f1cad157735d870411d80668f59ea83f5bc872fa6e73559259d15a",
+    "extra-003.tsv": "f7bab9f62fec08e63d843383d12bf0b7b340c8a18c9c2e0a8cfcb180a634d146",
+    "extra-004.tsv": "176636aa15464cf1e398ce63fbc5cb3826028244cef1b8ea0175ee78d60c7ada",
+    "extra-005.tsv": "182449262685cc81a7d4dd079b47d5342d9bf43472720a1e0c1b1c642db4929e",
+    "extra-006.tsv": "8a4f847abda9630de21c30bad33e04ecaf9f21d18224a5b4b455122316ce3d4c",
+    "extra-007.tsv": "85d00e8b5b811951e6d988b9907ec59c612a80880c6c343a4d5e4ffd2736a153",
+    "extra-008.tsv": "f2cd3b1782aabfc3607c12177680259f9a3141c0915cf8a33ef5baa89e157b3e",
+    "extra-009.tsv": "c815a6ae6dba2d5870695e759df5c1e34c1eb2a1c81bd04a56e8eed322369b78",
+    "extra-010.tsv": "f2cb7266ca5102a951867b57bc24b8ede98d921f7448505fafa221b9b62a60a9",
+    "extra-011.tsv": "11c8fbb1600e609875437f82c3337811a97db47c8c68cc0322cf00013f375b36",
+    "extra-012.tsv": "06e016fa223732478fbec321eb2aa9013ea29a0d1ae5621c5f9607863b56df14",
+    "extra-013.tsv": "698dd71a5d78893736e1aed97b297392c38fcb96ed8f612dd1c0f51c8519f59a",
+    "extra-014.tsv": "877609a40a0de58560c6c437a20c5a58d7fec9866b1868c9a5538896fb832df0",
+    "extra-015.tsv": "d016e5176ff95316b9c5db043f6d5f00b1484d72122724614eec5f36e3b41979",
+    "extra-016.tsv": "297f4520d28911a54d979049bfe913c9cf99ce1101f2a6e53f9e24fd7f06fb81",
+    "extra-017.tsv": "72abce8dd573af9b97a9584b4e8421ee4b5129811b1062071d37b8c28eb293b1",
+    "extra-018.tsv": "f33050e08b8f53d01c72dd3d4dfebb32e830aad39bffabf4ca6e42926705c92b",
+    "extra-019.tsv": "0cf70eea8e00435f1f8a230aebd7889db204dbd3f8733924224b63db90a10e1a",
+    "extra-020.tsv": "33bf4ba8f65a3f7e816fb543a38d942c1e3d959104f01a67e0c5bc7f8f971283",
+    "extra-021.tsv": "71340e21013e7011e8d19431233ef15cd821b975ee9d9b651bfb5c26f3e0da4b",
+    "extra-022.tsv": "80b5e470ca03fb2ecd89ac1ef2635dcdf6b0743bd09c38603c893016b83d4d7f",
+    "extra-023.tsv": "10a5fd7754edd8221bbca2ce32703e17d5309245693c905819724576a925d341",
+    "extra-024.tsv": "9f575c0de0616dc1377832e103b50cc9a8872f4937833ac9e89c9aea1b5f5876",
+    "extra-025.tsv": "eeb173f4ccc524ad964ff711fd6f05c48732110ab78322e2523a10be43679bd5",
+    "extra-026.tsv": "faca34928d43d0e7e550e9a8bb5fd483ee54263cc090c0d2892048dd87c26d7d",
+    "extra-027.tsv": "c8aceeaaaa3283bc05db832833026a86b421a5c915a11f955cba56f194e7df4e",
+    "extra-028.tsv": "2d9bb4f07fd0d0206890096a174cf384833fa15e1fd589c442583e8720b73e22",
+    "extra-029.tsv": "583f3284b948a295e0990b8ff9d7bd17d7b25e6213d452a07f7ac45cd292a8b8",
+    "extra-030.tsv": "c5cbc1cca4edd3f2c801b761f5520bb697d556c6da977cbcee8de895a3ae6acd",
+    "extra-031.tsv": "f22dea65d7695a4b36ff8a52afef998f071b7f96d3792c4d34de51dd6bba82dc",
+    "extra-032.tsv": "4f8463113cf62f5c997ac6a55254fc0a67d2796c31a680614f22bab508108440",
+    "extra-033.tsv": "4a0f06f6dbde6196078073ebe9f14d3609698815e62c8049fa008b4231c50381",
+    "extra-034.tsv": "8b86502552db9ad1dabf968add6d035818861b28e8d447e3fc9c6844f0ad0e54",
+    "extra-035.tsv": "2309b6f72c50375a090870b4864a3d3895fc2ebc84f70ca63f74757746e7d8cb",
+    "extra-036.tsv": "e1e14d39e6c622cf01271e46e281651c38b9fd301b8f208fd801b176065e95df",
+    "extra-037.tsv": "08d48dbe51c47dc5ecd0b1c548c4ca1f6f87045701145db635d0958b5a0a158a",
+    "extra-038.tsv": "2b554c5ba24ac7eb99f685926597032ec8c780b0660921aa01886dbfd4d5dc9d"
+  }
+}

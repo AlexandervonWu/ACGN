@@ -1,0 +1,48 @@
+{
+  "checks": {
+    "DeclarationOrbitWitnessTest": {
+      "lastLine": "DeclarationOrbitWitnessTest: twenty-six native ordered action programs matched",
+      "logSha256": "296b3901b019003defa94ff154d32fe397b5e37fb5af0081f3885f264507c3bb",
+      "source": "src/is/fivefivefive/CanDis/DeclarationOrbitWitnessTest.java",
+      "sourceSha256": "e33a7ba22ce6d2fcf123aca76c3f1ab24dd7e8d2f4424e3969f186409bcb00ae"
+    },
+    "ProjectedJoinSupportTest": {
+      "lastLine": "ProjectedJoinSupportTest passed",
+      "logSha256": "4ab9b3d81437c5fea89a388d0364d60672aa9753c4b380c1ba5394f27046434c",
+      "source": "src/is/fivefivefive/CanDis/ProjectedJoinSupportTest.java",
+      "sourceSha256": "0ecb05d2477540c8fc3691bc3a48f43b2b36ce67ef0ae213f55bd453b8ff1a2e"
+    },
+    "RexGenClosureTest": {
+      "lastLine": "RexGenClosureTest passed",
+      "logSha256": "31d2b468d122f11809c4cb918a2ebd2f90728cf825f5c8f74b1720ed802649fb",
+      "source": "src/is/fivefivefive/CanDis/RexGenClosureTest.java",
+      "sourceSha256": "06479fe6a8eb5f09788a7cd13735834faa45e1c2d302de79280535f855301954"
+    },
+    "RexGenJoinsTest": {
+      "lastLine": "RexGenJoinsTest passed",
+      "logSha256": "2333cea7b21361b58ea7cd6756a8b364e9ea7ae228db5b6831a61301bba8f877",
+      "source": "src/is/fivefivefive/CanDis/RexGenJoinsTest.java",
+      "sourceSha256": "080390aeeafe833a3cb330913f91cfc9adca2be993a4340d96645756ce9618f2"
+    },
+    "RexGenSetRulesTest": {
+      "lastLine": "RexGen set rules: 37 static and 7 temporal pairs passed both canonicalizers and the scope-3 Alloy oracle",
+      "logSha256": "f236fb0d6ee295ca2a6bb3b9658ad8bf1b9ca8dcd139bd8ea228d38d91ecea2f",
+      "source": "src/is/fivefivefive/CanDis/RexGenSetRulesTest.java",
+      "sourceSha256": "39aa5ca855105f2640363d2a12d678a424c9a9785bd4728cfa0092a0c3c096e0"
+    },
+    "TwoSidedDeclarationReplayTest": {
+      "lastLine": "TwoSidedDeclarationReplayTest passed six source pairs in both directions",
+      "logSha256": "11a7ed4b8875703c9cc3bfca6fb719ef257c09fd77254d0a6a47a0e6fce60825",
+      "source": "src/is/fivefivefive/CanDis/TwoSidedDeclarationReplayTest.java",
+      "sourceSha256": "bc3f0757f9929c8b60030bfe599f4ce685241fa899a7eb4dbf5b84ce9815bd81"
+    },
+    "ablation.AblationUniverseMembershipTest": {
+      "lastLine": "AblationUniverseMembershipTest passed",
+      "logSha256": "7d0611d617c67a9f0ac6ba134522551cd542c98e71d6b8c5eed319267cf171c5",
+      "source": "src/is/fivefivefive/CanDis/ablation/AblationUniverseMembershipTest.java",
+      "sourceSha256": "10b1cb8cf72d2f350aca0dc37f2babd81defac5462236c4a8fc54c88e1604a89"
+    }
+  },
+  "commit": "91d2e4dc79f6ea82de3e9b5cfaefbff2cf918c1d",
+  "jar": "44a7884de9c91af4f4fa8398f3c15e9b22be49c7ca8c8b772f945efcad9c776a"
+}
