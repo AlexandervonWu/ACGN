@@ -110,6 +110,9 @@ multiplicity evidence determine which occurrences a matcher can admit.
 For a callable, the guard concerns its actual argument. Alloy can pass an
 empty relation to a singleton formal, or a relation that overlaps the declared
 signature and also contains other atoms.
+A bound on a surviving join column can still be proved from the operand
+that supplies it. If a ternary field has middle column \(P\), joining away
+both outer columns leaves a subset of \(P\) for any two unary selectors.
 The tests exercise the Java implementation separately from the algebraic proofs.
 
 \subsection{Operator Profiles}

@@ -171,4 +171,85 @@ theorem unrestricted_intersection_counterexample :
     ((∃ x : Bool, x = true) ∧ (∃ x : Bool, x = false)) ∧
     ¬ ∃ x : Bool, x = true ∧ x = false := by decide
 
+/- P and Q may be heterogeneous products of any number of retained columns.
+   A projection selects one coordinate from the supplying tuple. Its bound
+   ranges over every tuple actually denoted by that operand. -/
+theorem retained_left_column (r : P → X → Prop) (s : X → Q → Prop)
+    (column : P → A) (carrier : A → Prop)
+    (source : ∀ p x, r p x → carrier (column p)) :
+    ∀ p q, join r s p q → carrier (column p) := by
+  rintro p q ⟨x, hr, _⟩
+  exact source p x hr
+
+theorem retained_right_column (r : P → X → Prop) (s : X → Q → Prop)
+    (column : Q → A) (carrier : A → Prop)
+    (source : ∀ x q, s x q → carrier (column q)) :
+    ∀ p q, join r s p q → carrier (column q) := by
+  rintro p q ⟨x, _, hs⟩
+  exact source x q hs
+
+/-- A retained coordinate observed at a different instant needs the
+    source carrier to remain within the carrier at the observation instant. -/
+theorem retained_column_at_observation (value atSource atObservation : Rel A)
+    (supplied : subset value atSource) (transport : subset atSource atObservation) :
+    subset value atObservation :=
+  RelativeRelation.transport_membership supplied transport
+
+/-- A ternary field bounded in its middle column keeps this bound after
+    joining away both outer columns. Either selector can be arbitrary. -/
+theorem retained_middle_after_two_joins (left : L → Prop) (field : L → M × R → Prop)
+    (right : R → Prop) (carrier : M → Prop)
+    (source : ∀ l pair, field l pair → carrier pair.1) :
+    ∀ m, join (fun m r => join (fun _ : Unit => left) field () (m, r))
+      (fun r (_ : Unit) => right r) m () → carrier m := by
+  intro m hm
+  apply retained_left_column _ _ id carrier _ m () hm
+  intro m' r hr
+  exact retained_right_column _ field Prod.fst carrier source () (m', r) hr
+
+/-- Enumerating a larger proven carrier and testing the original domain
+    expresses the original universal quantifier. -/
+theorem bounded_forall_with_source_carrier (domain carrier body : A → Prop)
+    (source : ∀ a, domain a → carrier a) :
+    boundedForall domain body ↔ boundedForall carrier (fun a => domain a → body a) := by
+  constructor
+  · intro h a _ ha
+    exact h a ha
+  · intro h a ha
+    exact h a (source a ha) ha
+
+/-- A bound on the eliminated coordinate can hold on both sides while
+    the surviving coordinate is outside that carrier. -/
+theorem consumed_column_counterexample :
+    ∃ (r : Bool → Bool → Prop) (s : Bool → Unit → Prop) (carrier : Bool → Prop),
+      (∀ p x, r p x → carrier x) ∧ (∀ x q, s x q → carrier x) ∧
+      ∃ p, join r s p () ∧ ¬ carrier p := by
+  refine ⟨fun p x => p = false ∧ x = true, fun x _ => x = true, fun x => x = true,
+    fun _ _ h => h.2, fun _ _ h => h, false, ⟨true, ⟨rfl, rfl⟩, rfl⟩, ?_⟩
+  decide
+
+/-- If the actual boundary selector is wider than its nominal classifier,
+    narrowing a two-branch supplier to the nominally selected branch may
+    lose an output value. The actual selector overlaps its classifier. -/
+theorem narrowed_selector_counterexample :
+    ∃ (r : Bool → Bool → Prop) (declared actual : Bool → Unit → Prop) (carrier : Bool → Prop),
+      (∀ x q, declared x q → actual x q) ∧ (∃ x, declared x ()) ∧
+      (∀ p, join r declared p () → carrier p) ∧
+      ∃ p, join r actual p () ∧ ¬ carrier p := by
+  refine ⟨fun p x => p = x, fun x _ => x = false, fun _ _ => True, fun p => p = false,
+    fun _ _ _ => trivial, ⟨false, rfl⟩, ?_, true, ⟨true, rfl, trivial⟩, ?_⟩
+  · rintro p ⟨x, hp, hx⟩
+    exact hp.trans hx
+  · decide
+
+/-- The supplying slot can satisfy a changing carrier at capture time and
+    fail it at observation time, even when the join retains the same atom. -/
+theorem retained_column_state_counterexample :
+    ∃ (r : Bool → Unit → Prop) (s : Unit → Unit → Prop) (carrier : Bool → Bool → Prop),
+      (∀ p x, r p x → carrier false p) ∧
+      ∃ p, join r s p () ∧ ¬ carrier true p := by
+  refine ⟨fun p _ => p = false, fun _ _ => True, fun state p => p = state,
+    fun _ _ h => h, false, ⟨(), rfl, trivial⟩, ?_⟩
+  decide
+
 end RexGenJoins

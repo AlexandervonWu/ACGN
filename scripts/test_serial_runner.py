@@ -20,9 +20,9 @@ def pins(version):
 
 
 def verify(run, pipeline, commit, release):
-    expected_version = release["canonical_pipeline_version"] if release else "canonical-alloy-pipeline-v44-actual-support"
-    expected_fast = release["fast_metric_version"] if release else "typed-fast-distance-v51-actual-support"
-    expected_certified = release["certified_metric_version"] if release else "certified-fast-rewrite-repair-distance-v35-actual-support"
+    expected_version = release["canonical_pipeline_version"] if release else "canonical-alloy-pipeline-v45-projected-support"
+    expected_fast = release["fast_metric_version"] if release else "typed-fast-distance-v52-projected-support"
+    expected_certified = release["certified_metric_version"] if release else "certified-fast-rewrite-repair-distance-v36-projected-support"
     batch = json.loads((run / "distance_results/diagnostic-operations-distances.json").read_text())
     assert batch["canonicalPipelineVersion"] == expected_version, batch["canonicalPipelineVersion"]
     assert batch["fastRewriteMetricVersion"] == expected_fast, batch["fastRewriteMetricVersion"]

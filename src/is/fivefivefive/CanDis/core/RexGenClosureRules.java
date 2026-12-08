@@ -61,12 +61,11 @@ final class RexGenClosureRules {
         if (a.getOpcode() == Opcode.RCLOSURE || b.getOpcode() == Opcode.RCLOSURE) {
             // A left star needs the current identity at the starting atom; a
             // right star needs it at the ending atom. Two stars admit either.
-            boolean fixedEndpoint = (a.getOpcode() == Opcode.RCLOSURE
-                    && EGraphNode.hasFixedUniverseBound(edge, 0) && EGraphNode.hasFixedUniverseBound(otherEdge, 0))
+            boolean supportedEndpoint = (a.getOpcode() == Opcode.RCLOSURE
+                    && EGraphNode.hasCurrentUniverseEvidence(edge, 0) && EGraphNode.hasCurrentUniverseEvidence(otherEdge, 0))
                     || (b.getOpcode() == Opcode.RCLOSURE
-                    && EGraphNode.hasFixedUniverseBound(edge, 1) && EGraphNode.hasFixedUniverseBound(otherEdge, 1));
-            if (!fixedEndpoint && !(EGraphNode.hasCurrentCarrierEvidence(edge)
-                    && EGraphNode.hasCurrentCarrierEvidence(otherEdge))) return null;
+                    && EGraphNode.hasCurrentUniverseEvidence(edge, 1) && EGraphNode.hasCurrentUniverseEvidence(otherEdge, 1));
+            if (!supportedEndpoint) return null;
             if (aClosure && bClosure) {
                 EClassRef keep = a.getOpcode() == Opcode.CLOSURE ? left : right;
                 return retainedClosure(ownerType, keep);

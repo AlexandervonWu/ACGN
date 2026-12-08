@@ -91,6 +91,7 @@ tests=(
   is.fivefivefive.CanDis.EGraphSaturationTest
   is.fivefivefive.CanDis.RexGenClosureTest
   is.fivefivefive.CanDis.RexGenJoinsTest
+  is.fivefivefive.CanDis.ProjectedJoinSupportTest
   is.fivefivefive.CanDis.RexGenSetRulesTest
   is.fivefivefive.CanDis.RelationalAlgebraTest
   is.fivefivefive.CanDis.AlloySourceRuleRegressionTest

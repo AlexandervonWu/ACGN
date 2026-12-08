@@ -162,20 +162,27 @@ final class RexGenJoinRules {
                     && EGraphNode.sameCertifiedContainerInvocation(domain ? left : right, carrier)) return true;
         }
         EGraphNode bound = node(carrier);
-        if (EGraphNode.isSetConstant(bound, "univ")) return EGraphNode.hasCurrentUniverseEvidence(node(relation));
+        int endpoint = domain ? 0 : 1;
+        if (EGraphNode.isSetConstant(bound, "univ")) return EGraphNode.hasCurrentUniverseEvidence(node(relation), endpoint);
+        if (bound.authenticatedSignature() != null
+                && JoinColumnSupport.supports(node(relation), endpoint, bound.authenticatedSignature())) return true;
         if (!EGraphNode.hasSourceTypeBound(node(relation))
                 || !EGraphNode.isParserAuthenticatedPrimitiveCarrier(bound, type(carrier))
                 || bound.authenticatedSignature().isParserVariableSignature()
                         && !EGraphNode.hasCurrentCarrierEvidence(node(relation))) return false;
-        int endpoint = domain ? 0 : 1;
         return type(relation).ancestryAlternatives().stream()
                 .allMatch(tuple -> tuple.get(endpoint).contains(bound.getSourceName()));
     }
 
     private static boolean retainedWitness(EClassRef carrier, EClassRef retained) {
-        if (!staticPrimitive(carrier) || !EGraphNode.hasSourceTypeBound(node(retained))
-                || !type(carrier).sharesParserModuleAuthorityWith(type(retained))
+        if (!staticPrimitive(carrier) || !type(carrier).sharesParserModuleAuthorityWith(type(retained))
                 || type(retained).kind() != ExactAlloyType.Kind.RELATION) return false;
+        if (!EGraphNode.hasSourceTypeBound(node(retained))) {
+            for (int i = 0; i < type(retained).relationArity(); i++) {
+                if (JoinColumnSupport.supports(node(retained), i, node(carrier).authenticatedSignature())) return true;
+            }
+            return false;
+        }
         String name = node(carrier).getSourceName();
         return type(retained).ancestryAlternatives().stream()
                 .allMatch(tuple -> tuple.stream().anyMatch(column -> column.contains(name)));

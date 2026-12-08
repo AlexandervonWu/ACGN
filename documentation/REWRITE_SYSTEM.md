@@ -1,6 +1,6 @@
 # CanDis Rewrite System
 
-This specification documents the structural equivalence theory used by canonical pipeline v44 in **CanDis v3.7**. It describes how an Alloy predicate is normalized into a temporal tree of prenex normal forms whose matrices are saturated slotted e-graphs, how the **Fast Rewrite IR** and **Certificate-Integrated IR** relate, and where the unconditional rewrite theory stops.
+This specification documents the structural equivalence theory used by canonical pipeline v45 in **CanDis v3.7**. It describes how an Alloy predicate is normalized into a temporal tree of prenex normal forms whose matrices are saturated slotted e-graphs, how the **Fast Rewrite IR** and **Certificate-Integrated IR** relate, and where the unconditional rewrite theory stops.
 
 - **Fast Rewrite IR** executes the staged normalization pipeline described below and computes the reference repair distance (`D = D_temporal + D_bindings + D_matrix`).
 - **Certificate-Integrated IR** adapts the normalized phases through `TheoryAlloyAdapter` into typed flexible-arity slotted e-graphs (`Seq`, `Bag`, `Set`, `One` ports), admitting A, AC, ACI, binder-orbit, and congruence transitions only with checked evidence. Certificate integration strengthens the fail-closed assurance boundary; it shares the same structural equality relation and repair objective.
@@ -274,6 +274,8 @@ R.(S :> C)   -> (R.S) :> C    (arity(S) >= 2)
 R.(S1 :> M)  -> R.(M <: S1)   (arity(S1) = 1)
 R1 :> M      -> M <: R1       (arity(R1) = 1)
 ```
+
+For an ordered join, each surviving coordinate retains any bound established for that coordinate in every tuple of its supplying operand. This can justify a membership fold or the carrier of a quantified domain even when the other operand is an opaque call. A projection of a primed relation needs evidence that its carrier still contains the projected atoms in the observing state. [Lean column-support laws](../docs/section3-repair-audit/formal/RexGenJoins.lean#L174)
 
 For an authenticated empty binary relation `E`, `~E` and `^E` normalize to typed empty and `*E` normalizes to authenticated `iden`. Certified invocation identity yields `R in R -> true`, `R = R -> true`, `R not in R -> false`, and `R != R -> false`. Equal-arity structural subset proofs and lattice adjunctions normalize:
 
