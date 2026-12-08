@@ -110,6 +110,7 @@ tests=(
   is.fivefivefive.CanDis.VisualizationAnalysisServiceTest
   is.fivefivefive.CanDis.VisualizationProcessRunnerTest
   is.fivefivefive.CanDis.ablation.EGraphAblationTest
+  is.fivefivefive.CanDis.ablation.AblationUniverseMembershipTest
   is.fivefivefive.CanDis.core.egraph.SlotPermutationSearchTest
   is.fivefivefive.CanDis.core.egraph.SlotBindingBlocksTest
   is.fivefivefive.CanDis.metric.QuotientRepairDistanceTest

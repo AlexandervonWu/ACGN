@@ -163,7 +163,8 @@ final class RexGenJoinRules {
         }
         EGraphNode bound = node(carrier);
         if (EGraphNode.isSetConstant(bound, "univ")) return EGraphNode.hasCurrentUniverseEvidence(node(relation));
-        if (!EGraphNode.isParserAuthenticatedPrimitiveCarrier(bound, type(carrier))
+        if (!EGraphNode.hasSourceTypeBound(node(relation))
+                || !EGraphNode.isParserAuthenticatedPrimitiveCarrier(bound, type(carrier))
                 || bound.authenticatedSignature().isParserVariableSignature()
                         && !EGraphNode.hasCurrentCarrierEvidence(node(relation))) return false;
         int endpoint = domain ? 0 : 1;
@@ -172,7 +173,8 @@ final class RexGenJoinRules {
     }
 
     private static boolean retainedWitness(EClassRef carrier, EClassRef retained) {
-        if (!staticPrimitive(carrier) || !type(carrier).sharesParserModuleAuthorityWith(type(retained))
+        if (!staticPrimitive(carrier) || !EGraphNode.hasSourceTypeBound(node(retained))
+                || !type(carrier).sharesParserModuleAuthorityWith(type(retained))
                 || type(retained).kind() != ExactAlloyType.Kind.RELATION) return false;
         String name = node(carrier).getSourceName();
         return type(retained).ancestryAlternatives().stream()

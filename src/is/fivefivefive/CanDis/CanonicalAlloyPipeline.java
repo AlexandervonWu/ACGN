@@ -39,7 +39,7 @@ import is.fivefivefive.CanDis.augmentation.EquivalenceAugmenter;
  * diagnostic baseline.
  */
 public final class CanonicalAlloyPipeline {
-    public static final String PIPELINE_VERSION = "canonical-alloy-pipeline-v43-rexgen-relations";
+    public static final String PIPELINE_VERSION = "canonical-alloy-pipeline-v44-actual-support";
     public static final String MEASUREMENT_PROJECTION_VERSION = RepairProjection.VERSION;
     public static final String REPRESENTATIVE_TED_VERSION =
             CanonicalRepresentativeTreeDistance.VERSION;

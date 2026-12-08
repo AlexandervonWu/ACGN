@@ -246,6 +246,27 @@ public final class NativeOperationComparisonTest {
         return atoms;
     }
 
+    private static void relationalParameterTypes() throws Exception {
+        String model = "sig U, V {} pred unary[p:set U]{some p} pred square[p:U->U]{some p} "
+                + "pred mixed[p:U->V]{some p} pred renamed[q:U->U]{some q}";
+        for (String other : List.of("unary", "mixed", "renamed")) {
+            int expected = other.equals("renamed") ? 0 : 1;
+            var forward = pair(model, "square", other);
+            for (var direction : List.of(forward,
+                    new Pair(forward.right, forward.left, forward.exactRight, forward.exactLeft))) {
+                var result = compare(direction);
+                check(result.status() == NativeOperationComparison.Status.MATCHED,
+                        "independent native parameter edits agree for square and " + other);
+                var report = result.evidence().getJSONObject("diagnostic");
+                for (String arm : List.of("fast", "certified")) {
+                    var trace = report.getJSONObject(arm);
+                    check(trace.getInt("distance") == expected && trace.getInt("quantifierDistance") == expected
+                            && trace.getInt("matrixDistance") == 0, "formal relation type edit for " + other);
+                }
+            }
+        }
+    }
+
     private static void editedParameterLists() throws Exception {
         record Example(String declarations, String source, String target, int quantifiers, int matrix) {}
         var examples = List.of(
@@ -254,8 +275,9 @@ public final class NativeOperationComparisonTest {
                 new Example("sig A {r:set A}", "p[a,b:A] {some a.r}", "q[c,d,e:A] {some e.r}", 1, 1),
                 new Example("sig A {r:set A}", "p[a:A,b:A] {all x:A,y:A | a in x.r and b in y.r}",
                         "q[c:A,d:A,e:A] {all x:A,y:A | e in x.r and c in y.r}", 1, 0),
+                // Callable declarations for c and d add no membership conjuncts to q's body.
                 new Example("sig A {r:set A} sig B in A {}", "p[a:A] {some a}",
-                        "q[a,b:A,c:B,d:B] {b in c.r}", 3, 12),
+                        "q[a,b:A,c:B,d:B] {b in c.r}", 3, 4),
                 new Example("sig A {r:set A} sig B {s:set B}", "p[a:A,b:B] {some b.s}",
                         "q[u:B,v:A,w:B] {some u.s}", 1, 1),
                 new Example("sig A {} sig B {}", "p[a:A] {some a}", "q[b:B] {some b}", 1, 0),
@@ -275,7 +297,7 @@ public final class NativeOperationComparisonTest {
                 var scalar = CanonicalAlloyPipeline.distanceEvaluation(direction.exactLeft, direction.exactRight);
                 check(scalar.distance() == Canonical.distance(direction.left, direction.right)
                         && scalar.distance() == example.quantifiers() + example.matrix(),
-                        "Public scalar and predicate equality must include the original signature");
+                        "Scalar disagreement on parameter edits for " + example);
                 var result = compare(direction);
                 var actions = checkedMixedActions(direction, result);
                 var report = result.evidence().getJSONObject("diagnostic");
@@ -691,6 +713,7 @@ public final class NativeOperationComparisonTest {
             deepRelationalEdit();
             oneSidedParameters();
             editedParameterLists();
+            relationalParameterTypes();
         }
         try { NativeOperationComparison.uniqueOccurrence(List.of("same","same"),"same",Set.of());throw new AssertionError("Ambiguous occurrence matched"); }
         catch(RuntimeException expected){check(expected.getMessage().equals("AMBIGUOUS_OCCURRENCE_BIJECTION"),"ambiguity has explicit unchecked reason");}

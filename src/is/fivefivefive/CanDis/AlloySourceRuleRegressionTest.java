@@ -168,10 +168,10 @@ public final class AlloySourceRuleRegressionTest {
             check(prepare(visitor, "notLoneNone").equivalentTo(falsehood)
                             && prepare(visitor, "notOneNone").equivalentTo(truth),
                     "guarded child rewrites close exposed Boolean negation");
-            check(prepare(visitor, "bareParamInNone").equivalentTo(falsehood)
-                            && prepare(visitor, "oneParamInNone").equivalentTo(falsehood)
-                            && prepare(visitor, "someParamInNone").equivalentTo(falsehood),
-                    "nonempty QuantiVar cardinalities discharge x in none");
+            check(!prepare(visitor, "bareParamInNone").equivalentTo(falsehood)
+                            && !prepare(visitor, "oneParamInNone").equivalentTo(falsehood)
+                            && !prepare(visitor, "someParamInNone").equivalentTo(falsehood),
+                    "a callable may receive an empty actual for bare, one, and some parameters");
             check(!prepare(visitor, "setParamInNone").equivalentTo(falsehood)
                             && !prepare(visitor, "loneParamInNone").equivalentTo(falsehood),
                     "set and lone binding tuples do not counterfeit nonemptiness");
@@ -909,26 +909,26 @@ public final class AlloySourceRuleRegressionTest {
                 new JavaEgglogDeBruijn(),
                 new SlottedEGraph());
         for (AblationEngine engine : engines) {
-            check(engine.compare(
+            check(!engine.compare(
                             terms.get("bareParamInNone"),
                             terms.get("bareParamFalse")).equivalent,
                     engine.getClass().getSimpleName()
-                            + " must consume bare-one binding authority");
-            check(engine.compare(
+                            + " must preserve empty actuals for this callable parameter");
+            check(!engine.compare(
                             terms.get("bareParamNotInNone"),
                             terms.get("bareParamTrue")).equivalent,
                     engine.getClass().getSimpleName()
-                            + " must consume bare-one authority for not-in");
-            check(engine.compare(
+                            + " must preserve empty actuals for this callable parameter");
+            check(!engine.compare(
                             terms.get("someParamInNone"),
                             terms.get("someParamFalse")).equivalent,
                     engine.getClass().getSimpleName()
-                            + " must consume some binding authority");
-            check(engine.compare(
+                            + " must preserve empty actuals for this callable parameter");
+            check(!engine.compare(
                             terms.get("someParamNotInNone"),
                             terms.get("someParamTrue")).equivalent,
                     engine.getClass().getSimpleName()
-                            + " must consume some authority for not-in");
+                            + " must preserve empty actuals for this callable parameter");
             check(!engine.compare(
                             terms.get("setParamInNone"),
                             terms.get("setParamFalse")).equivalent,

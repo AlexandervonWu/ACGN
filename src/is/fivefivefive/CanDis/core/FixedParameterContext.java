@@ -91,7 +91,7 @@ public final class FixedParameterContext {
             var admission = new org.json.JSONArray().put(q.getName()).put(q.getBindingPath())
                     .put(frame.declarationOccurrence()).put(frame.variableOccurrence()).put(frame.domain().stableString());
             atoms.add(new DeclarationReplay.Atom("parameter/" + i, List.of(q.getQuantifier().name(),
-                    q.getCarrierTypeName(), q.getCardinality().name(), "0"), admission.toString()));
+                    q.getRepairTypeName(), q.getCardinality().name(), "0"), admission.toString()));
         }
         return List.copyOf(atoms);
     }

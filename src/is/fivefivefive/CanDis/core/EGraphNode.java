@@ -2861,7 +2861,7 @@ public final class EGraphNode {
             empty.preserveSourceOccurrenceLineageFrom(owner);
             return empty;
         }
-        if (isUniv(restrictor) && !hasCurrentUniverseEvidence(relation)
+        if ((isUniv(restrictor) ? !hasCurrentUniverseEvidence(relation) : !hasSourceTypeBound(relation))
                 || containsParserVariableSignature(restrictor) && !hasCurrentCarrierEvidence(relation)) return null;
         ExactAlloyType carrierType = isUniv(restrictor)
                 ? restrictor.exactAlloyType
@@ -4538,7 +4538,7 @@ public final class EGraphNode {
             return false;
         }
         ExactAlloyType candidateType = candidate.exactAlloyType;
-        return candidateType != null
+        return candidateType != null && hasSourceTypeBound(candidate)
                 && candidateType.isParserCertifiedRelationSubfamilyOf(carrierType);
     }
 
@@ -4566,14 +4566,40 @@ public final class EGraphNode {
                 Collections.newSetFromMap(new IdentityHashMap<>()));
         ExactAlloyType candidateType = candidate.exactAlloyType;
         return carrierType != null
-                && candidateType != null
+                && candidateType != null && hasSourceTypeBound(candidate)
                 && candidateType.isParserCertifiedSetSubfamilyOf(carrierType);
+    }
+
+    /** A declared family can be used as a value bound only when its inputs support it.
+     * Callable formals and opaque function results can have wider, overlapping values. */
+    static boolean hasSourceTypeBound(EGraphNode node) {
+        return hasSourceTypeBound(node, Collections.newSetFromMap(new IdentityHashMap<>()));
+    }
+
+    private static boolean hasSourceTypeBound(EGraphNode node, Set<EClass> seen) {
+        if (!seen.add(node.eClass)) return true;
+        for (EGraphNode alternative : node.eClass.nodes) {
+            if (alternative.opcode == Opcode.CALL || alternative.opcode == Opcode.SHADOW
+                    || alternative.opcode == Opcode.REF) return false;
+            if (alternative.opcode == Opcode.VARIABLE
+                    && (alternative.parsedBinding == null || !alternative.parsedBinding.hasSourceTypeBound())) return false;
+            for (EClassRef child : alternative.childClasses) {
+                if (!hasSourceTypeBound(child.getEClass().getRepresentative(), seen)) return false;
+            }
+        }
+        return true;
     }
 
     /** Every tuple column lies in the universe of the current state. */
     static boolean hasCurrentUniverseEvidence(EGraphNode root) {
-        return root != null && (root.exactAlloyType != null && root.exactAlloyType.hasStateInvariantUniverseBound()
-                || hasCurrentCarrierEvidence(root));
+        return root != null && (hasFixedUniverseBound(root, -1) || hasCurrentCarrierEvidence(root));
+    }
+
+    static boolean hasFixedUniverseBound(EGraphNode root, int column) {
+        ExactAlloyType type = root.exactAlloyType;
+        if (type == null) return false;
+        boolean fixed = column < 0 ? type.hasStateInvariantUniverseBound() : type.hasStateInvariantUniverseBound(column);
+        return fixed && (type.hasFixedModuleUniverse() || hasSourceTypeBound(root));
     }
 
     /** A mutable signature bounds a value only at its evaluation state.
@@ -6834,7 +6860,7 @@ public final class EGraphNode {
                 && isSetConstant(candidate, "none")) {
             return true;
         }
-        return candidateType != null
+        return candidateType != null && hasSourceTypeBound(candidate)
                 && candidateType.isParserCertifiedRelationSubfamilyOf(carrierType);
     }
 

@@ -29,7 +29,7 @@ import is.fivefivefive.CanDis.metric.FastTemporalReferences;
  * and unordered matching are metric semantics, not approximation heuristics.
  */
 public final class CanonicalDistance {
-    public static final String VERSION = "typed-fast-distance-v50-rexgen-relations";
+    public static final String VERSION = "typed-fast-distance-v51-actual-support";
     private static final ThreadLocal<MutableAllocationStats> ALLOCATION_TRACKER = new ThreadLocal<>();
     private static final ThreadLocal<DecisionCapture> DECISIONS = new ThreadLocal<>();
     private static final ThreadLocal<TemporalContext> TEMPORAL_CONTEXT = new ThreadLocal<>();
@@ -4914,7 +4914,7 @@ public final class CanonicalDistance {
     }
 
     private static String typeKey(QuantiVar qv) {
-        String type = qv.getTypeName();
+        String type = qv.getRepairTypeName();
         return type == null ? "" : type;
     }
 

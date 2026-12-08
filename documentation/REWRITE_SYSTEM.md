@@ -1,6 +1,6 @@
 # CanDis Rewrite System
 
-This specification documents the structural equivalence theory used by canonical pipeline v42 in **CanDis v3.5**. It describes how an Alloy predicate is normalized into a temporal tree of prenex normal forms whose matrices are saturated slotted e-graphs, how the **Fast Rewrite IR** and **Certificate-Integrated IR** relate, and where the unconditional rewrite theory stops.
+This specification documents the structural equivalence theory used by canonical pipeline v44 in **CanDis v3.7**. It describes how an Alloy predicate is normalized into a temporal tree of prenex normal forms whose matrices are saturated slotted e-graphs, how the **Fast Rewrite IR** and **Certificate-Integrated IR** relate, and where the unconditional rewrite theory stops.
 
 - **Fast Rewrite IR** executes the staged normalization pipeline described below and computes the reference repair distance (`D = D_temporal + D_bindings + D_matrix`).
 - **Certificate-Integrated IR** adapts the normalized phases through `TheoryAlloyAdapter` into typed flexible-arity slotted e-graphs (`Seq`, `Bag`, `Set`, `One` ports), admitting A, AC, ACI, binder-orbit, and congruence transitions only with checked evidence. Certificate integration strengthens the fail-closed assurance boundary; it shares the same structural equality relation and repair objective.
@@ -29,7 +29,7 @@ Each prenex binding is stored as a `QuantiVar` tuple:
  disjointness class, binding path)
 ```
 
-Canonical equality and distance depend on the canonical slot and descriptor fields (`quantifier`, `cardinality`, `primitive carrier`, `disjointness class`, `binding path`). The `source name` is preserved solely for diagnostics, backtranslation, and human-readable edit paths.
+Canonical equality and distance depend on the canonical slot and descriptor fields (`quantifier`, `cardinality`, `primitive carrier`, `disjointness class`, `binding path`). Positional predicate parameters also retain their declared relational type. Changing a parameter from `U -> U` to `U -> V` costs one declaration edit in both production metrics. Renaming the parameter costs zero. The source name supports diagnostics, backtranslation and human-readable edit paths.
 
 ## Ordered 15-Step Pipeline
 
@@ -43,7 +43,7 @@ Rule ordering is part of the specification. `IRAgent` first partitions the tempo
 6. Eliminate formula-level `implies`, `iff`, and Boolean `ite`.
 7. Push matrix-local negations into Negation Normal Form (NNF), including atomic and quantifier duals.
 8. Prenex eligible formula quantifiers within the current temporal phase.
-9. Encode primitive carrier, cardinality, and disjointness in `QuantiVar`; emit matrix membership guards only for non-primitive or complex domains.
+9. Record the carrier, cardinality and disjointness. Lower a complex quantified domain to a matrix membership guard when its ambient carrier contains the actual domain at that state. Preserve the source range locally when that containment is unknown. A callable parameter declaration contributes its interface metadata.
 10. Re-eliminate branch connectives introduced by domain guards and re-run NNF.
 11. Flatten and canonicalize associative operators according to their licensed port law.
 12. Saturate matrix e-classes to a bounded fixed point and register admissible binder-block swap generators.
@@ -233,7 +233,7 @@ R + none         -> R       R & none -> none
 R + R            -> R       R & R    -> R
 ```
 
-Bindings with `set` or `lone` multiplicity may be empty and do not trigger the first two rules ([`AlloySourceRuleRegressionTest.java`](../src/is/fivefivefive/CanDis/AlloySourceRuleRegressionTest.java)).
+A quantified declaration of multiplicity `one` or `some` can establish nonemptiness. A callable may receive an empty actual argument even with a `one` formal. It may also receive a value that overlaps the declared signature and extends beyond it. Carrier and multiplicity rewrites must establish their premises for the actual value. A mutable signature’s next-state atoms or a captured binder from an earlier state can be outside the current `univ`. [State-relative membership laws and counterexamples](../docs/section3-repair-audit/formal/RelativeRelation.lean) · [Source-level regressions](../src/is/fivefivefive/CanDis/AlloySourceRuleRegressionTest.java)
 
 ### Boolean and relational lattice normalization
 
@@ -318,7 +318,7 @@ After normalizing a well-formed predicate:
 - Binding descriptors: [`QuantiVar.java`](../src/is/fivefivefive/CanDis/core/QuantiVar.java)
 - Renamed-ID union-find: [`RenamedIdUnionFind.java`](../src/is/fivefivefive/CanDis/core/RenamedIdUnionFind.java)
 - Slot symmetry groups: [`SlotPermutationGroup.java`](../src/is/fivefivefive/CanDis/core/SlotPermutationGroup.java)
-- Shared ablation rule set (`canonical-equivalences-v3-explicit-laws`): [`AlloyRewriteSystem.java`](../src/is/fivefivefive/CanDis/core/egraph/AlloyRewriteSystem.java)
+- Shared ablation rule set (`canonical-equivalences-v4-current-universe`): [`AlloyRewriteSystem.java`](../src/is/fivefivefive/CanDis/core/egraph/AlloyRewriteSystem.java)
 - Repair distance: [`CanonicalDistance.java`](../src/is/fivefivefive/CanDis/core/CanonicalDistance.java)
 - Certificate-Integrated pipeline: [`CanonicalAlloyPipeline.java`](../src/is/fivefivefive/CanDis/CanonicalAlloyPipeline.java)
 

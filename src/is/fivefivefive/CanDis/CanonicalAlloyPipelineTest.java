@@ -2667,6 +2667,8 @@ public final class CanonicalAlloyPipelineTest {
                 "run { some a,b:set U | #a=1 and some (a&b) and not (some disj x,y:a | x in b) } for 3",
                 "run { some a,b:set U | some a and no (a&b) and (some x:a | x in b+x) } for 3",
                 "run { some a,b:set U | #(a&b)=2 and not (one x:a | x in b) } for 3",
+                "run { let r = ((U-U)+Int)->U | not (domainCarrierIdentity[r] iff domainCarrierIdentityExpected[r]) } for 3",
+                "run { let r = U->((U-U)+Int) | not (rangeCarrierIdentity[r] iff rangeCarrierIdentityExpected[r]) } for 3",
                 "");
         CompModule module = CompUtil.parseEverything_fromString(
                 edu.mit.csail.sdg.alloy4.A4Reporter.NOP, source);
@@ -2726,8 +2728,6 @@ public final class CanonicalAlloyPipelineTest {
                 {"rangeRestrictorDifference", "rangeRestrictorDifferenceExpected"},
                 {"domainUnivIdentity", "domainUnivIdentityExpected"},
                 {"rangeUnivIdentity", "rangeUnivIdentityExpected"},
-                {"domainCarrierIdentity", "domainCarrierIdentityExpected"},
-                {"rangeCarrierIdentity", "rangeCarrierIdentityExpected"},
                 {"domainCarrierBound", "domainCarrierBoundExpected"},
                 {"rangeCarrierBound", "rangeCarrierBoundExpected"},
                 {"domainEmptyRestrictor", "domainEmptyRestrictorExpected"},
@@ -2810,6 +2810,12 @@ public final class CanonicalAlloyPipelineTest {
                     "certified relational factoring failed for " + pair[0]);
         }
 
+        for (String name : List.of("domainCarrierIdentity", "rangeCarrierIdentity")) {
+            var actual = prepare(visitor, name);
+            var expected = prepare(visitor, name + "Expected");
+            check(!actual.equivalentTo(expected) && CanonicalAlloyPipeline.distance(actual, expected) > 0,
+                    "a wider actual can cross the declared " + name + " endpoint");
+        }
         check(!prepare(visitor, "joinIntersection").equivalentTo(
                         prepare(visitor, "joinIntersectionExpanded")),
                 "JOIN must not distribute over intersection as an equality");

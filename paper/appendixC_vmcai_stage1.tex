@@ -107,6 +107,9 @@ witness for both. The latter factoring is valid for a unary $A$ with at most
 one atom. The catalog links these statements and their counterexamples to the
 production matchers and tests. Exact parser types, slot mappings and available
 multiplicity evidence determine which occurrences a matcher can admit.
+For a callable, the guard concerns its actual argument. Alloy can pass an
+empty relation to a singleton formal, or a relation that overlaps the declared
+signature and also contains other atoms.
 The tests exercise the Java implementation separately from the algebraic proofs.
 
 \subsection{Operator Profiles}
