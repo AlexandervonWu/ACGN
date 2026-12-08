@@ -29,7 +29,7 @@ import is.fivefivefive.CanDis.metric.FastTemporalReferences;
  * and unordered matching are metric semantics, not approximation heuristics.
  */
 public final class CanonicalDistance {
-    public static final String VERSION = "typed-fast-distance-v52-projected-support";
+    public static final String VERSION = "typed-fast-distance-v53-local-target-block-order";
     private static final ThreadLocal<MutableAllocationStats> ALLOCATION_TRACKER = new ThreadLocal<>();
     private static final ThreadLocal<DecisionCapture> DECISIONS = new ThreadLocal<>();
     private static final ThreadLocal<TemporalContext> TEMPORAL_CONTEXT = new ThreadLocal<>();
@@ -3399,8 +3399,8 @@ public final class CanonicalDistance {
         var source = variableBindings(left).values();
         var target = variableBindings(right).values();
         return source.stream().allMatch(b -> b.role == BindingRole.MATRIX && b.exchangeBlock == 0)
-                && target.stream().allMatch(b -> b.role == BindingRole.MATRIX)
-                && target.stream().anyMatch(b -> b.exchangeBlock > 0);
+                && target.stream().allMatch(b -> b.role == BindingRole.MATRIX || b.role == BindingRole.LOCAL)
+                && target.stream().anyMatch(b -> b.role == BindingRole.MATRIX && b.exchangeBlock > 0);
     }
 
     private static int paidPriorDistance(NormalForm left, NormalForm right, Map<String,String> paid,
@@ -3418,9 +3418,14 @@ public final class CanonicalDistance {
         // most one target block. On a tie keep the earliest attaining target
         // block. The ordinary typed search chooses the actual links within it.
         var blocks = new java.util.TreeMap<Integer,Map<String,BindingDescriptor>>();
-        target.forEach((name, binding) -> blocks
-                .computeIfAbsent(binding.exchangeBlock, unused -> new java.util.LinkedHashMap<>())
-                .put(name,binding));
+        target.forEach((name, binding) -> {
+            // Only matrix binders can match a source block made entirely of matrix
+            // binders. Lexical locals remain in the matrix evaluated for each block.
+            if (binding.role == BindingRole.MATRIX) {
+                blocks.computeIfAbsent(binding.exchangeBlock, unused -> new java.util.LinkedHashMap<>())
+                        .put(name,binding);
+            }
+        });
         int maximumMatches = -1;
         int minimum = Integer.MAX_VALUE;
         var capture = DECISIONS.get();
