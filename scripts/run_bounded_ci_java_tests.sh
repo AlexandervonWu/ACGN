@@ -60,6 +60,7 @@ tests=(
   is.fivefivefive.CanDis.CrossPhaseDeclarationPresentationTest
   is.fivefivefive.CanDis.GuardedDomainCarriersTest
   is.fivefivefive.CanDis.DependentDeclarationScopeTest
+  is.fivefivefive.CanDis.TwoSidedDeclarationReplayTest
   is.fivefivefive.CanDis.GroupedLocalCoScopeTest
   is.fivefivefive.CanDis.CallOperandReplayTest
   is.fivefivefive.ACGN.learn.RewarderConcurrencyTest

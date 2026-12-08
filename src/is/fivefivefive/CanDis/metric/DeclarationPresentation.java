@@ -63,6 +63,28 @@ public final class DeclarationPresentation {
         return order;
     }
 
+    public record Orders(int[] source, int[] target) {}
+
+    /** Keep both one-sided candidates first. A closed zero-cost prefix with
+     * absent coordinates can require presenting both endpoints: sort the second
+     * against the first's admitted order so their selected diagonals align.
+     * Each supplier is evaluated only if earlier fixed-map captures failed. */
+    public static List<java.util.function.Supplier<Orders>> candidates(
+            List<Binding> a, List<String> ai, List<Binding> b, List<String> bi,
+            Map<String,String> selected, boolean unchanged, boolean completeAbsent) {
+        var inverse = inverse(selected);
+        int[] ap = order(a,ai,bi,selected,unchanged);
+        int[] bp = order(b,bi,ai,inverse,unchanged);
+        var candidates = new ArrayList<java.util.function.Supplier<Orders>>();
+        candidates.add(() -> new Orders(ap, java.util.stream.IntStream.range(0,b.size()).toArray()));
+        candidates.add(() -> new Orders(java.util.stream.IntStream.range(0,a.size()).toArray(), bp));
+        if (unchanged && completeAbsent && selected.size() < Math.min(a.size(), b.size())) {
+            candidates.add(() -> new Orders(ap, order(b,bi,DeclarationMatrixLink.permute(ai,ap),inverse,true)));
+            candidates.add(() -> new Orders(order(a,ai,DeclarationMatrixLink.permute(bi,bp),selected,true), bp));
+        }
+        return candidates;
+    }
+
     /** Check every adjacent exchange, not merely the final same-kind endpoints. */
     public static JSONObject evidence(List<Binding> bindings,List<String> identities,int[] order) {
         return evidence(bindings, identities, order, false);

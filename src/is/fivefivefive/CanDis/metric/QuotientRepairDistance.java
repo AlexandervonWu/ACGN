@@ -365,9 +365,11 @@ public final class QuotientRepairDistance {
                             .put("target",new org.json.JSONArray(CertifiedDeclarationOrbit.identity(component.right.size())))
                             .put("admission","SOURCE_CERTIFIED_FULL_SYMMETRIC_ORBIT").put("cost",0);
                 } catch(DeclarationReplay.NoMatchingPath stillMissing) {
-                    var presentation=prefixPresentation(component,a,b,selected,full,observedLeft,observedRight,completeAbsent,fixed,false);
+                    // A connecting presentation is checked relative to the original
+                    // declaration occurrences, including any prior orbit exchange.
+                    var presentation=prefixPresentation(original,a,b,selected,full,observedLeft,observedRight,completeAbsent,fixed,false);
                     if (presentation == null && space.cost == 0 && index == 1)
-                        presentation=prefixPresentation(component,a,b,selected,full,observedLeft,observedRight,completeAbsent,fixed,true);
+                        presentation=prefixPresentation(original,a,b,selected,full,observedLeft,observedRight,completeAbsent,fixed,true);
                     if(presentation==null) throw stillMissing;
                     component=presentation.component(); receipt=presentation.receipt(); connecting=presentation.evidence();
                     for(int i=0;i<original.left.size();i++) effectiveLeft[a.indices.get(original.left.get(i).identity)]=
@@ -456,11 +458,10 @@ public final class QuotientRepairDistance {
         var bb=original.right.stream().map(d->b.binding(b.indices.get(d.identity)).binding).toList();
         var ai=original.left.stream().map(d->a.indices.get(d.identity).toString()).toList();
         var bi=original.right.stream().map(d->b.indices.get(d.identity).toString()).toList();
-        int[] ap=DeclarationPresentation.order(ab,ai,bi,full,unchanged);
-        int[] bp=DeclarationPresentation.order(bb,bi,ai,DeclarationPresentation.inverse(full),unchanged);
-        for(boolean sourceSide:new boolean[]{true,false}) {
-            int[] p=sourceSide?ap:CertifiedDeclarationOrbit.identity(ai.size());
-            int[] q=sourceSide?CertifiedDeclarationOrbit.identity(bi.size()):bp;
+        for (var candidate : DeclarationPresentation.candidates(
+                ab,ai,bb,bi,full,unchanged,completeAbsent && original.cost() == 0)) {
+            var orders = candidate.get();
+            int[] p=orders.source(), q=orders.target();
             var x=DeclarationMatrixLink.permute(original.left,p); var y=DeclarationMatrixLink.permute(original.right,q);
             var component=QuantifierEditComponent.create(x,y,false);
             if(component.cost()!=original.cost()) continue;
