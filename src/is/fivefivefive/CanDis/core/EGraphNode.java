@@ -2861,8 +2861,13 @@ public final class EGraphNode {
             empty.preserveSourceOccurrenceLineageFrom(owner);
             return empty;
         }
-        if ((isUniv(restrictor) ? !hasCurrentUniverseEvidence(relation) : !hasSourceTypeBound(relation))
-                || containsParserVariableSignature(restrictor) && !hasCurrentCarrierEvidence(relation)) return null;
+        if (!isExactRelationNode(relation)) return null;
+        int endpoint = restriction.opcode == Opcode.DOMAIN ? 0 : relation.exactAlloyType.relationArity() - 1;
+        boolean projected = restrictor.authenticatedSignature() != null
+                && JoinColumnSupport.supports(relation, endpoint, restrictor.authenticatedSignature());
+        if (isUniv(restrictor) ? !hasCurrentUniverseEvidence(relation, endpoint)
+                : !projected && (!hasSourceTypeBound(relation)
+                        || containsParserVariableSignature(restrictor) && !hasCurrentCarrierEvidence(relation))) return null;
         ExactAlloyType carrierType = isUniv(restrictor)
                 ? restrictor.exactAlloyType
                 : parserCertifiedPrimitiveCarrierTermType(
@@ -4091,7 +4096,7 @@ public final class EGraphNode {
         RestrictionCoordinates restriction =
                 parserCertifiedRestrictionCoordinates(restrictionInvocation);
         if (owner == null || restriction == null
-                || exactRelationArity(restriction.relation) != 1) {
+                || !hasExactRelationArity(restriction.relation.canonical().getEClass().getRepresentative(), 1)) {
             return null;
         }
         try {
@@ -4518,6 +4523,8 @@ public final class EGraphNode {
                 || !isParserAuthenticatedFullSignature(carrier)) {
             return false;
         }
+        if (hasExactRelationArity(candidate, 1)
+                && JoinColumnSupport.supports(candidate, 0, carrier.parserSignatureEvidence)) return true;
         if (carrier.parserSignatureEvidence.isParserVariableSignature()
                 && !hasCurrentCarrierEvidence(candidate)) {
             return false;
@@ -4560,10 +4567,11 @@ public final class EGraphNode {
             return isParserCertifiedSubrelationOfFullSignature(
                     candidate, carrier);
         }
-        if (containsParserVariableSignature(carrier) && !hasCurrentCarrierEvidence(candidate)) return false;
         ExactAlloyType carrierType = parserCertifiedPrimitiveCarrierTermType(
                 carrier,
                 Collections.newSetFromMap(new IdentityHashMap<>()));
+        if (JoinColumnSupport.supportsProduct(candidate, carrierType)) return true;
+        if (containsParserVariableSignature(carrier) && !hasCurrentCarrierEvidence(candidate)) return false;
         ExactAlloyType candidateType = candidate.exactAlloyType;
         return carrierType != null
                 && candidateType != null && hasSourceTypeBound(candidate)
@@ -4592,7 +4600,18 @@ public final class EGraphNode {
 
     /** Every tuple column lies in the universe of the current state. */
     static boolean hasCurrentUniverseEvidence(EGraphNode root) {
-        return root != null && (hasFixedUniverseBound(root, -1) || hasCurrentCarrierEvidence(root));
+        if (root == null) return false;
+        if (hasFixedUniverseBound(root, -1) || hasCurrentCarrierEvidence(root)) return true;
+        if (root.opcode != Opcode.JOIN || !isExactRelationNode(root)) return false;
+        for (int i = 0; i < root.exactAlloyType.relationArity(); i++) {
+            if (!JoinColumnSupport.supports(root, i, null)) return false;
+        }
+        return true;
+    }
+
+    static boolean hasCurrentUniverseEvidence(EGraphNode root, int column) {
+        return hasFixedUniverseBound(root, column) || hasCurrentCarrierEvidence(root)
+                || JoinColumnSupport.supports(root, column, null);
     }
 
     static boolean hasFixedUniverseBound(EGraphNode root, int column) {
@@ -6833,11 +6852,9 @@ public final class EGraphNode {
     private static boolean isParserCertifiedWithinSignature(
             EGraphNode candidate,
             SigSymbol carrier) {
-        if (candidate == null || carrier == null
-                || !carrier.hasParserSignatureAuthority()
-                || carrier.isParserVariableSignature() && !hasCurrentCarrierEvidence(candidate)) {
-            return false;
-        }
+        if (candidate == null || carrier == null || !carrier.hasParserSignatureAuthority()) return false;
+        if (hasExactRelationArity(candidate, 1) && JoinColumnSupport.supports(candidate, 0, carrier)) return true;
+        if (carrier.isParserVariableSignature() && !hasCurrentCarrierEvidence(candidate)) return false;
         if (candidate.parserSignatureEvidence != null) {
             return candidate.parserSignatureEvidence
                             .isSameParserSignatureAs(carrier)

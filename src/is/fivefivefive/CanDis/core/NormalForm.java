@@ -4944,9 +4944,13 @@ public class NormalForm {
             var domain = domainDescriptor(declaration.getChildren().get(0)).domain;
             var type = domain == null ? null : domain.getExactAlloyType();
             if (type == null || !type.hasParserAuthenticatedAncestry() || type.kind() != ExactAlloyType.Kind.RELATION) continue;
+            // A projected tuple domain must stay local: the lifted binder emits a
+            // primitive carrier name and does not reconstruct its full product.
+            if (domain.getOpcode() == Opcode.JOIN && type.relationArity() != 1) return true;
             if (EGraphNode.hasCurrentCarrierEvidence(domain)) continue;
             String primitive = primitiveVarType(declaration.getChildren().get(1).getSourceType());
             if ("univ".equalsIgnoreCase(normalizeType(primitive)) && EGraphNode.hasCurrentUniverseEvidence(domain)) continue;
+            if (domainUsesPrimitiveCarrier(domain, primitive) && JoinColumnSupport.supportsProduct(domain, type)) continue;
             if (!EGraphNode.hasSourceTypeBound(domain)) return true;
             for (int i = 0; i < type.relationArity(); i++) {
                 var carrier = type.parserColumnCarrier(i);
