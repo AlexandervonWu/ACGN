@@ -1,6 +1,6 @@
 # Canonicalization beyond alpha-renaming and ACI
 
-This catalog accompanies the CanDis v3.7 full-corpus results. The measured producer is `68d6a5150883fdabf05f294a6e50e5caa96c6800` (canonical pipeline v43). An equation here gives the shapes the normalizer can equate and the evidence it needs to apply it. A family can contain several equations. A corpus pair can use several families, so the aggregate gain in structural zeros cannot be attributed to individual rules from the distance results alone.
+This catalog accompanies the CanDis v3.7 full-corpus results. The measured producer is `28621cc2863742a7bb260411f938510a2987a97f` (canonical pipeline v44). An equation here gives the shapes the normalizer can equate and the evidence it needs to apply it. A family can contain several equations. A corpus pair can use several families, so the aggregate gain in structural zeros cannot be attributed to individual rules from the distance results alone.
 
 - [Formula, binder and temporal equations](formula-rewrite-inventory.md) gives the truth, scope, multiplicity and state conditions. It includes source-recognized formulas and the Boolean part of lattice factoring.
 - [Relational equations](relational-rewrite-inventory.md) gives the set, product, join, restriction, converse and closure laws, including the earlier production families. [Table-by-table correspondence with RexGen](../../rexgen-relational-rewrites.md) gives the specific generalizations, premises and counterexamples for the four new families. [Wang et al., ABZ 2018](https://doi.org/10.1007/978-3-319-91271-4_8)
@@ -12,7 +12,7 @@ The register has 69 rows. The 24 named ablation rules comprise 21 rows marked `B
 
 `R0-STRUCT-001` implements alpha-renaming. `R0-CORE-019` removes duplicates in licensed set containers. The ACI portions of `R0-CORE-017/018` apply to Boolean conjunction and disjunction and relational union and intersection. The additional associative and commutative cases are listed below. `R0-STRUCT-003` keeps distinct lexical declaration positions when display names repeat. This preserves the ownership required by the binder rewrites. [Source occurrence tracking](../../../src/is/fivefivefive/ACGN/visitor/MASGVisitor.java) · [Wrapper, alpha and binding passes](../../../src/is/fivefivefive/CanDis/core/NormalForm.java)
 
-The shared ablation implementation of `R0-CORE-022` recognizes `X in univ` without a current-state support check. This admits a false equality on a changing universe. The production path checks that premise. The release includes the parsed normal forms, a native Alloy countermodel and the effect on one original submission. [Ablation counterexample](verification/mutable-univ.md)
+The seven comparators require evidence about the observed relation before folding membership in the current universe. In a changing universe, a captured or primed value can contain atoms outside the current state. Alloy can also supply an empty or wider actual to a callable. The production matcher checks the actual bound before using a signature, endpoint or multiplicity premise. [Current-universe control](verification/mutable-univ.md) · [Open-call and quantifier regressions](../../../src/is/fivefivefive/CanDis/RexGenJoinsTest.java)
 
 ### Operator representation
 

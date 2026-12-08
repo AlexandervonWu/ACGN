@@ -1,6 +1,6 @@
 # Formula, binding and integer rewrites in v3.7
 
-This inventory describes the measured producer at `68d6a5150883fdabf05f294a6e50e5caa96c6800`. The traceability catalog contains 31 rows outside the REL family. It labels 21 CORE rows `BOTH`, three CORE rows `BASELINE`, and seven STRUCT, BIND and TEMP rows `PRODUCTION`. The catalog indexes proof and implementation families. One row can have several source matchers, and a source pass can use several rows. The production normalizer runs the quantified-clause passes before prenexing, revisits them after removing unused bindings, and also simplifies typed e-graph nodes. Lean links below establish the indicated mathematical laws. The catalog links the separate Java and test evidence for their guards. [Rule catalog][catalog] · [Production entry point][entry] · [Baseline dispatcher][baseline]
+This inventory describes the measured producer at `28621cc2863742a7bb260411f938510a2987a97f`. The traceability catalog contains 31 rows outside the REL family. It labels 21 CORE rows `BOTH`, three CORE rows `BASELINE`, and seven STRUCT, BIND and TEMP rows `PRODUCTION`. The catalog indexes proof and implementation families. One row can have several source matchers, and a source pass can use several rows. The production normalizer runs the quantified-clause passes before prenexing, revisits them after removing unused bindings, and also simplifies typed e-graph nodes. Lean links below establish the indicated mathematical laws. The catalog links the separate Java and test evidence for their guards. [Rule catalog][catalog] · [Production entry point][entry] · [Baseline dispatcher][baseline]
 
 ## Boolean connectives and comparisons
 
@@ -18,7 +18,7 @@ In the formulas below, `x:D` denotes a singleton binding over a unary range unle
 - **Moving and combining binders.** `R0-CORE-015` moves an existential across conjunction with an independent operand. `R0-CORE-016` moves a universal across disjunction with an independent operand. Both hold over an empty domain. Lifting a universal across conjunction or an existential across disjunction can require a witness that the range is inhabited. The production prenex pass checks the context, dependencies and available witnesses. Same-domain universals in conjuncts or existentials in disjuncts can reuse matching slots. A separate local matcher combines `(all x:D | Q[x]) and (all x:D | some y:E | P[x,y])` into `all x:D | some y:E | Q[x] and P[x,y]` when the shared coordinate can be aligned and the side condition is independent of the local witness. [Prenex guards][prenex] · [Slot reuse][reuse] · [Local fusion][local-fusion] · [Fusion law][fusion-law] · [Empty-domain counterexamples][guarded]
 - **Declaration identity and order.** `R0-STRUCT-003` keeps declaration positions distinct when display names repeat and resolves a use to the visible binding. `R0-STRUCT-001` covers alpha renaming and a local ordering of independent homogeneous universal or existential blocks. The local matcher checks live singleton slots over nominal domains and their lexical identities. It preserves dependent scopes and declines cases including a nested JOIN in the matrix. [Declaration renaming][alpha] · [Local block recognition and ordering][local-order] · [Shadowing evidence][shadow]
 - **Unused bindings.** `R0-STRUCT-002` checks the matrix and surviving declaration ranges, then removes eligible unused ordinary slots from all, some and no. For an independent body `P` and an otherwise unwitnessed required range `D`, the one-slot results are `some D implies P`, `some D and P`, and `!(some D and P)`, respectively. A live singleton sibling over the same authenticated nominal range can supply the witness. For set and lone declarations the empty assignment already supplies one. Counting, disjointness, output slots and temporal phase references have distinct uses that can prevent removal. [Matcher and slot transport][descope] · [Vacuity and multiplicity laws][unused]
-- **Complex domains.** `R0-BIND-001` can move a complex range into a local membership constraint on an ambient typed binding. A universal uses implication, an existential uses conjunction, and no uses negated existence. The generated constraint, admissible multiplicity and placement inside surviving scopes matter when the range is empty or depends on another variable. [Guard construction][domain-java] · [Domain laws][domain-lean]
+- **Complex domains.** `R0-BIND-001` can move a complex range into a local membership constraint on an ambient typed binding. A universal uses implication, an existential uses conjunction, and no uses negated existence. The ambient carrier must contain the actual range at the state of quantification. For example, a quantifier over an open argument, an opaque call or a next-state signature can retain its source domain locally. Callable parameters retain their declaration frame and do not add a membership condition to the body. [Guard construction][domain-java] · [Domain laws][domain-lean]
 - **Membership and multiplicity.** `R0-BIND-002` eliminates a single independent membership test over a checked range. For `x:m D` it checks the result is Boolean, the declaration and operator are authenticated, `R` is independent of `x`, and operand arities agree. The admitted multiplicities are set, lone, some and one. A singleton-coordinate variant can leave the rest of a universal prefix in place. For example, `all u:User, w:u.visible | w in u.profile` projects to `all u:User | u.visible in u.profile` for the tested unary images. Other domains must be independent of the removed slot. The matcher requires plain subsets because a multiplicity-qualified target such as `A -> one B` constrains the whole candidate relation. [Elimination dispatcher][bind] · [Universal prefix matcher][prefix] · [Parsed guard, arity and snapshot controls][prefix-tests] · [Multiplicity and prefix laws][bind-laws]
 
 | Quantifier over `x:m D` | Body `x in R` | Body `x !in R` |
@@ -49,7 +49,7 @@ The same pass collapses repeated authenticated membership literals and clauses, 
 ## Integer operators and formulas on relations
 
 - `R0-CORE-017`, `R0-CORE-018` and `R0-CORE-019` respectively cover associative flattening, permitted permutations and licensed duplicate elimination. The non-ACI cases depend on the typed operator. Integer addition and multiplication commute as binary bags under the overflow-forbidding profile. The modular profile also licenses flattening under bounded wrapping arithmetic. Both retain multiplicity, so two equal operands still count twice. An intermediate overflow can make reassociation invalid in the overflow-forbidding profile. Surface relational union of integer atoms uses set laws. Binary equality, inequality and IFF commute. `disj` also permutes arguments while retaining duplicates. [Typed operator declarations][operator] · [Width-aware AC and overflow example][integer] · [Integer versus relational addition][int-plus]
-- `R0-CORE-022` handles guarded membership involving none or univ, including `none in R` and failure of `R in none` for a certified nonempty `R`. `R0-CORE-023` and `R0-CORE-024` cover the neutral and absorbing constants for union and intersection. Builtin identity, arity, and, for univ, containment in the current universe matter in the production path. A value read at another temporal instant may fail that last condition. The baseline term dispatcher folds membership in unary univ without testing the operand’s temporal state. In the linked counterexample, the five ablation arms assign zero distance between `A' in univ` and true, while Fast and Certified each assign distance four. [Typed membership][membership] · [Current-universe evidence][universe] · [Mutable-universe control](verification/mutable-univ.md)
+- `R0-CORE-022` handles guarded membership involving none or univ, including `none in R` and failure of `R in none` for a certified nonempty `R`. `R0-CORE-023` and `R0-CORE-024` cover the neutral and absorbing constants for union and intersection. All seven comparators check current-universe support for membership in unary univ. A fixed module universe supplies this evidence across states. On a changing universe the observer needs support for the actual value in its own state. On the two-state counterexample, all seven arms assign distance four between `A' in univ` and true. A callable declaration alone cannot establish that its actual value is nonempty. [Typed membership][membership] · [Current-universe evidence][universe] · [Mutable-universe control](verification/mutable-univ.md)
 - Further REL rows have Boolean results. Examples include `some (R+S) ≡ some R or some S` and its no/and dual (`R0-REL-007`), equality and subset reflexivity under certified operand identity (`R0-REL-020`), structural subset witnesses (`R0-REL-021`), splitting union on the left or intersection on the right of subset, with the negated duals (`R0-REL-022`), subset of typed none as no (`R0-REL-023`), and `no (R-S) ≡ R in S` with the some/nonmembership dual (`R0-REL-028`). [Catalog, including each guard and proof][catalog]
 
 ## Baseline and command-scoped boundaries
@@ -59,60 +59,60 @@ The same pass collapses repeated authenticated membership literals and clauses, 
 The separate `ProvenRewriteRule` catalog lists five fixed-command comparisons. `fiber` reads selected row or column counts, `difference` recognizes `#(R-S) = #R` and `no (R & S)` when a typed upper bound on the overlap is strictly below `2^bitwidth`, `role` and `mixedRole` compare guarded row selections, and `classifier` compares threshold and witness formulations of a classification. Their readers require the specific parsed command and relevant bounds, bitwidth or temporal frames. These results can yield zero **for that command**. Ordinary graph-only Fast Rewrite uses its structural rules. [Command registry][fixed] · [Command evidence and use][fixed-doc] · [Bounded difference theorem][fixed-diff]
 
 [catalog]: ../../../docs/section3-repair-audit/rewrite-rule-traceability.tsv
-[entry]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L2809-L2924
-[baseline]: ../../../src/is/fivefivefive/CanDis/core/egraph/AlloyRewriteSystem.java#L208-L374
-[branch]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L3287-L3412
+[entry]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L2812-L2927
+[baseline]: ../../../src/is/fivefivefive/CanDis/core/egraph/AlloyRewriteSystem.java#L211-L378
+[branch]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L3290-L3415
 [logic]: ../../../docs/section3-repair-audit/formal/Phase5SourceRules.lean#L331-L405
 [ite]: ../../../docs/section3-repair-audit/formal/Phase5SourceRules.lean#L1363-L1382
-[dual]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L7074-L7125
+[dual]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L7107-L7158
 [boolean]: ../../../src/is/fivefivefive/CanDis/core/EGraphNode.java#L1850-L1926
-[complement]: ../../../src/is/fivefivefive/CanDis/core/EGraphNode.java#L7014-L7170
+[complement]: ../../../src/is/fivefivefive/CanDis/core/EGraphNode.java#L7040-L7196
 [bool-laws]: ../../../docs/section3-repair-audit/formal/Phase5SourceRules.lean#L1147-L1162
 [compl-laws]: ../../../docs/section3-repair-audit/formal/Phase5SourceRules.lean#L3929-L3950
-[lattice]: ../../../src/is/fivefivefive/CanDis/core/EGraphNode.java#L5331-L5455
+[lattice]: ../../../src/is/fivefivefive/CanDis/core/EGraphNode.java#L5357-L5481
 [lattice-laws]: ../../../docs/section3-repair-audit/formal/Phase5SourceRules.lean#L2273-L2341
 [count-laws]: ../../../docs/section3-repair-audit/formal/Phase5SourceRules.lean#L622-L735
-[empty]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L5138-L5156
-[tuple]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L3600-L3629
+[empty]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L5164-L5182
+[tuple]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L3603-L3632
 [admissible]: ../../../docs/section3-repair-audit/formal/Phase5SourceRules.lean#L2051-L2084
-[constant-body]: ../../../src/is/fivefivefive/CanDis/core/egraph/AlloyRewriteSystem.java#L531-L562
-[prenex]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L3996-L4099
-[reuse]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L4584-L4602
+[constant-body]: ../../../src/is/fivefivefive/CanDis/core/egraph/AlloyRewriteSystem.java#L535-L566
+[prenex]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L3999-L4102
+[reuse]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L4587-L4605
 [local-fusion]: ../../../src/is/fivefivefive/CanDis/core/LocalQuantifierRules.java#L148-L207
 [fusion-law]: ../../../docs/section3-repair-audit/formal/Phase5SourceRules.lean#L2141-L2171
 [guarded]: ../../../docs/section3-repair-audit/formal/GuardedPrenex.lean#L13-L65
-[alpha]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L3028-L3057
+[alpha]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L3031-L3060
 [local-order]: ../../../src/is/fivefivefive/CanDis/core/LocalQuantifierRules.java#L39-L147
 [shadow]: ../../../docs/section3-repair-audit/formal/UnusedGroupedBindings.lean#L191-L197
-[descope]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L3078-L3231
+[descope]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L3081-L3234
 [unused]: ../../../docs/section3-repair-audit/formal/UnusedGroupedBindings.lean#L7-L84
-[domain-java]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L5159-L5208
+[domain-java]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L5185-L5234
 [domain-lean]: ../../../docs/section3-repair-audit/formal/Phase5SourceRules.lean#L1078-L1122
 [bind]: ../../../src/is/fivefivefive/CanDis/core/EGraphNode.java#L3541-L3614
 [bind-laws]: ../../../docs/section3-repair-audit/formal/Phase5SourceRules.lean#L3170-L3385
 [endpoint-resolve]: ../../../src/is/fivefivefive/ACGN/alloy/RelationEndpointPredicate.java#L31-L86
-[endpoints]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L3415-L3530
+[endpoints]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L3418-L3533
 [endpoint-laws]: ../../../docs/section3-repair-audit/formal/Phase5SourceRules.lean#L5184-L5205
-[clauses]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L3534-L3669
-[witness]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L3672-L3765
-[universal]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L3858-L3912
+[clauses]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L3537-L3672
+[witness]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L3675-L3768
+[universal]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L3861-L3915
 [project-laws]: ../../../docs/section3-repair-audit/formal/Phase5SourceRules.lean#L930-L982
-[domain-premise]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L3770-L3811
-[temporal-dual]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L2733-L2758
+[domain-premise]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L3773-L3814
+[temporal-dual]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L2736-L2761
 [temporal-laws]: ../../../docs/section3-repair-audit/formal/Phase5SourceRules.lean#L737-L897
-[phase]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L6302-L6407
+[phase]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L6335-L6440
 [time-source]: ../../../docs/section3-repair-audit/formal/Phase5SourceRules.lean#L4953-L4987
 [operator]: ../../../src/is/fivefivefive/CanDis/theory/AlloyLawRegistry.java#L118-L186
 [integer]: ../../../paper-claims/formal/TypedSlottedEGraphsPaper/ProfileRules.lean#L1128-L1174
 [int-plus]: ../../../docs/section3-repair-audit/formal/Phase5SourceRules.lean#L4231-L4248
 [membership]: ../../../src/is/fivefivefive/CanDis/core/EGraphNode.java#L2005-L2084
-[universe]: ../../../src/is/fivefivefive/CanDis/core/EGraphNode.java#L4574-L4639
+[universe]: ../../../src/is/fivefivefive/CanDis/core/EGraphNode.java#L4594-L4665
 [fixed]: ../../../src/is/fivefivefive/CanDis/ProvenRewriteRule.java#L5-L25
 [fixed-doc]: ../../../docs/proven-rewrite-rules.md#L6-L56
 [fixed-diff]: ../../../docs/section3-repair-audit/formal/AdaptiveDifferenceCount.lean#L23-L46
 [covered]: ../../../docs/section3-repair-audit/formal/Phase5SourceRules.lean#L3822-L3854
-[prefix]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L4174-L4283
-[range-java]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L4326-L4419
+[prefix]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L4177-L4286
+[range-java]: ../../../src/is/fivefivefive/CanDis/core/NormalForm.java#L4329-L4422
 [range-proof]: ../../../docs/section3-repair-audit/formal/Phase5SourceRules.lean#L4986-L5034
 [endpoint-tests]: ../../../src/is/fivefivefive/CanDis/AlloySourceRuleRegressionTest.java#L385-L424
 [point-tests]: ../../../src/is/fivefivefive/CanDis/AlloySourceRuleRegressionTest.java#L341-L383
