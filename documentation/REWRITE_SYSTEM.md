@@ -1,11 +1,13 @@
 # CanDis Rewrite System
 
-This specification documents the structural equivalence theory used by canonical pipeline v42 in **CanDis v3.5**. It describes how an Alloy predicate is normalized into a temporal tree of prenex normal forms whose matrices are saturated slotted e-graphs, how the **Fast Rewrite IR** and **Certificate-Integrated IR** relate, and where the unconditional rewrite theory stops.
+This specification describes the structural equivalence theory of canonical pipeline v43 in **CanDis v3.7**. It describes how an Alloy predicate is normalized into a temporal tree of prenex normal forms whose matrices are saturated slotted e-graphs, how the **Fast Rewrite IR** and **Certificate-Integrated IR** relate, and where the unconditional rewrite theory stops.
 
 - **Fast Rewrite IR** executes the staged normalization pipeline described below and computes the reference repair distance (`D = D_temporal + D_bindings + D_matrix`).
 - **Certificate-Integrated IR** adapts the normalized phases through `TheoryAlloyAdapter` into typed flexible-arity slotted e-graphs (`Seq`, `Bag`, `Set`, `One` ports), admitting A, AC, ACI, binder-orbit, and congruence transitions only with checked evidence. Certificate integration strengthens the fail-closed assurance boundary; it shares the same structural equality relation and repair objective.
 
 The rewrite theory is intentionally incomplete. A structural distance of zero certifies equality under the rules below; semantically equivalent predicates outside these rules retain positive structural distance. Equivalences that depend on a particular Alloy command's bounds or integer bitwidth are handled separately by fixed-command checks rather than unconditional canonical keys ([proven rewrite rules](../docs/proven-rewrite-rules.md)).
+
+The v3.7 release inventory lists the supported equations, their guards and source dispatch paths, including the earlier families. [Canonicalization beyond alpha-renaming and ACI](../docs/experimental-results/v3.7/canonicalization-rewrites.md)
 
 ## Bootstrap Theory and Optional Augmentation
 

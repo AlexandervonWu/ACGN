@@ -48,6 +48,8 @@ The row numbers below count main equations from the top of Table 1. Indented sym
 
 Five of the six observations in section 2 have general proofs, with carrier bounds where needed. REL-036 covers unary converse. REL-038 covers intersection of a converse with star, star of a difference after removing the original edges, positive closure of paths of length at least two, and `r.(A.r)=r.A` when both columns of `r` lie in `A`. The sixth observation uses the example's assumption that `Node=univ`. CanDis retains distinct products for `Node->Node` and `univ->univ` in general. The native Alloy control supplies a countermodel. Finite-scope equivalence and agreement on a sample of instances do not authorize a global merge.
 
+The complete release inventory also includes the earlier relational, Boolean, temporal and binder families. [Canonicalization beyond alpha-renaming and ACI](experimental-results/v3.7/canonicalization-rewrites.md)
+
 ## Verification
 
 The Lean gate compiles the catalog with the repository's pinned Lean 4.35.0 and inspects the dependencies of its theorem declarations. The Java tests exercise the parsed Fast Rewrite and Certificate-Integrated paths, e-class retention and negative controls. SAT4J supplies bounded checks separate from the proofs. The implementation's guards are sufficient tests. A positive distance can remain when the available evidence does not establish a premise.

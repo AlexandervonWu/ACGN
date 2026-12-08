@@ -1,0 +1,56 @@
+JAR SHA-256 = fee6e6754ff4853a3773d9a7d79d68aa5ffe3573abd24176174c86a3eb7111b7
+Distances in order: raw, raw De Bruijn, JavaEgglog, JavaEgglog De Bruijn, Slotted, Fast, Certified
+Changing universe
+  JavaEgglog L = PREDICATE(CONST(true))
+  JavaEgglog R = PREDICATE(CONST(true))
+  Slotted L    = PREDICATE(CONST(true))
+  Slotted R    = PREDICATE(CONST(true))
+  distances = [0, 0, 0, 0, 0, 4, 4], Check same for 3 but 1..3 steps = SAT
+  state 0 A = {A$0}
+  state 1 A = {A$1, A$2}
+  loop state = 1
+no none iff no none
+  JavaEgglog L = PREDICATE(CONST(true))
+  JavaEgglog R = PREDICATE(CONST(true))
+  Slotted L    = PREDICATE(CONST(true))
+  Slotted R    = PREDICATE(CONST(true))
+  distances = [0, 0, 0, 0, 0, 0, 0], Check check$1 for 3 but 1..3 steps = UNSAT
+lone none iff no none
+  JavaEgglog L = PREDICATE(CONST(true))
+  JavaEgglog R = PREDICATE(CONST(true))
+  Slotted L    = PREDICATE(CONST(true))
+  Slotted R    = PREDICATE(CONST(true))
+  distances = [0, 0, 0, 0, 0, 0, 0], Check check$1 for 3 but 1..3 steps = UNSAT
+some none iff not (no none)
+  JavaEgglog L = PREDICATE(CONST(false))
+  JavaEgglog R = PREDICATE(CONST(false))
+  Slotted L    = PREDICATE(CONST(false))
+  Slotted R    = PREDICATE(CONST(false))
+  distances = [0, 0, 0, 0, 0, 0, 0], Check check$1 for 3 but 1..3 steps = UNSAT
+one none iff not (no none)
+  JavaEgglog L = PREDICATE(CONST(false))
+  JavaEgglog R = PREDICATE(CONST(false))
+  Slotted L    = PREDICATE(CONST(false))
+  Slotted R    = PREDICATE(CONST(false))
+  distances = [0, 0, 0, 0, 0, 0, 0], Check check$1 for 3 but 1..3 steps = UNSAT
+(A' + univ) = univ iff no none
+  JavaEgglog L = PREDICATE(BF/EQUALS(CONST(univ),REL/PLUS(CONST(univ),UE/PRIME(SIG(A)))))
+  JavaEgglog R = PREDICATE(CONST(true))
+  Slotted L    = PREDICATE(BF/EQUALS(CONST(univ),REL/PLUS(CONST(univ),UE/PRIME(SIG(A)))))
+  Slotted R    = PREDICATE(CONST(true))
+  distances = [6, 6, 6, 6, 6, 6, 6], Check check$1 for 3 but 1..3 steps = SAT
+(A' & univ) = A' iff no none
+  JavaEgglog L = PREDICATE(BF/EQUALS(REL/INTERSECT(CONST(univ),UE/PRIME(SIG(A))),UE/PRIME(SIG(A))))
+  JavaEgglog R = PREDICATE(CONST(true))
+  Slotted L    = PREDICATE(BF/EQUALS(REL/INTERSECT(CONST(univ),UE/PRIME(SIG(A))),UE/PRIME(SIG(A))))
+  Slotted R    = PREDICATE(CONST(true))
+  distances = [7, 7, 7, 7, 7, 7, 7], Check check$1 for 3 but 1..3 steps = SAT
+trash_ltl snapshot in a future state
+  JavaEgglog L = PREDICATE(QF/SOME(DECL/VarDecl/disj=false/var=false(VAR(f),UE/ONE(SIG(File))),UF/EVENTUALLY(CONST(false))))
+  JavaEgglog R = PREDICATE(UF/EVENTUALLY(QF/SOME(DECL/VarDecl/disj=false/var=false(VAR(f),UE/ONE(SIG(File))),BF/NOT_IN(VAR(f),UE/PRIME(SIG(File))))))
+  Slotted L    = PREDICATE(QF/SOME(DECL/VarDecl/disj=false/var=false(VAR(@group:0:0),UE/ONE(SIG(File))),UF/EVENTUALLY(CONST(false))))
+  Slotted R    = PREDICATE(UF/EVENTUALLY(QF/SOME(DECL/VarDecl/disj=false/var=false(VAR(@group:0:0),UE/ONE(SIG(File))),BF/NOT_IN(VAR(@group:0:0),UE/PRIME(SIG(File))))))
+  distances = [12, 12, 12, 12, 12, 4, 4], Run run$4 for 3 but 1..3 steps = SAT
+  state 0 File = {File$0, File$1}
+  state 1 File = {File$2, File$1}
+  loop state = 1
