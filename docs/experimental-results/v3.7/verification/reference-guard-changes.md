@@ -15,8 +15,12 @@ The raw Stage 2 `default_correct_pool_equivalences.jsonl` files have SHA-256 `ec
 
 ## Projected-column support at `4c472e5b`
 
-The final producer's completed Stage 2 restored **all 12** direct matches identified above. The restored edges are the ten pairs joining either 1120 or 1128 to any of 1122, 1123, 1126, 1127 and 1129, plus 1119–1125 and 1121–1125. Membership of the two affected structural components again matches the initial v3.7 run.
+The projected-column producer's completed Stage 2 restored **all 12** direct matches identified above. The restored edges are the ten pairs joining either 1120 or 1128 to any of 1122, 1123, 1126, 1127 and 1129, plus 1119–1125 and 1121–1125. Membership of the two affected structural components again matches the initial v3.7 run.
 
-Matching all 132,032 reference pairs by both source identities gave **19,938 structural zeros**. Compared with v3.6, the final producer preserved all 19,271, gained 667 and lost none. Compared with `68d6a515`, it preserved all 19,938 with no gains or losses. Compared with `28621cc2`, it preserved all 19,926, gained the 12 named pairs and lost none. There were 1,741 structural components and 1,684 after applying the fixed-command rules. [Student–oracle and ranking comparisons](student-guard-changes.md)
+Matching all 132,032 reference pairs by both source identities gave **19,938 structural zeros**. Compared with v3.6, this producer preserved all 19,271, gained 667 and lost none. Compared with `68d6a515`, it preserved all 19,938 with no gains or losses. Compared with `28621cc2`, it preserved all 19,926, gained the 12 named pairs and lost none. There were 1,741 structural components and 1,684 after applying the fixed-command rules. [Student–oracle and ranking comparisons](student-guard-changes.md)
 
 For run `07ffdf65-df5f-44d5-bba0-9811cf0e309b`, the SHA-256 of `default_correct_pool_equivalences.jsonl` is `82502e2aeaed01a8ef53a99763bd2fb896bb1f556c7490b6cf73f60c617d834f`. The SHA-256 of `default_correct_pool_counts.json` is `baf6bccd3e4f90a284dab4a381d52dcd650efe21dfd379ac4ae2a2a02d732251`. Both match the completed augmenter stage in the run manifest.
+
+## Fresh run at `26fca8c6`
+
+The rerun reproduced every direct structural and command-scoped pair decision across the 181 invariant pools. It again counted **1,741 structural canonical forms** from 4,496 distinct correct ASTs, followed by **1,684 command-scoped components**. All 12 restored `coursesOld/inv13` pairs remained direct structural matches. [Source-matched comparison with the projected-column producer](../comparison-projected/same-scores.json) · [All pools against v3.6](../comparison-v3.6/all-invariant-pools.csv)
