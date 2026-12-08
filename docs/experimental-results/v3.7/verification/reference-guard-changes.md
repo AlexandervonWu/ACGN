@@ -1,4 +1,6 @@
-# Reference matches at the intermediate guard revision at `28621cc2`
+# Reference matches across the v3.7 guard revisions
+
+## Intermediate guard at `28621cc2` at `28621cc2`
 
 The guard repair at `28621cc2863742a7bb260411f938510a2987a97f` split two reference components in `coursesOld/inv13` relative to `68d6a5150883fdabf05f294a6e50e5caa96c6800`. All 12 lost direct matches belong to those two components. SAT4J found no counterexample for any of the 12 under the exercise command. The corrected matcher at this intermediate revision therefore separates formulas that agree at the measured bounds. [Reference catalogue with source hashes and predicates](../../v3.6-preview/headline/inputs/references.jsonl.gz)
 
@@ -10,3 +12,11 @@ Across the same 132,032 reference pairs, v3.6 had 19,271 structural zeros and 1,
 For each pair, we used the catalogue's common declarations, `open util/ordering[Grade]`, and its two renamed source predicates. We checked `check {left iff right}` with the original exercise's implicit scope. All ten affected source files contain the same unscoped `check correct { inv13 <=> inv13c }`. The run bound was 3 for Course, Grade, Person and Project, with 4-bit integers and no temporal steps. All 12 checks returned UNSAT with the repository's Alloy JAR and SAT4J. Replacing the imported `last` on both sides with a fresh `one sig Top in Grade {}` restored all 12 structural zeros in the intermediate binary. This auxiliary substitution isolates the matcher's response to the call. [SAT4J invocation used by the release controls](MutableUnivControl.java#L52)
 
 The raw Stage 2 `default_correct_pool_equivalences.jsonl` files have SHA-256 `ec37e60973390ff64b41df3771ab6e9ea67ae1d149b5b59ff70e6e2edf6b8d92` before the repair and `2cf597706b0b7f06bedb1cab9d7f9d897387204096e488685be3812b41abcd4d` after it. The catalogue SHA-256 is `a135caa38f3c6720fb5c00581fe4a72808068081c6e2a2d7b4f4e44ed3e51524`. Pair identities use the question set, invariant, both reference names and both source paths.
+
+## Projected-column support at `4c472e5b`
+
+The final producer's completed Stage 2 restored **all 12** direct matches identified above. The restored edges are the ten pairs joining either 1120 or 1128 to any of 1122, 1123, 1126, 1127 and 1129, plus 1119–1125 and 1121–1125. Membership of the two affected structural components again matches the initial v3.7 run.
+
+Matching all 132,032 reference pairs by both source identities gave **19,938 structural zeros**. Compared with v3.6, the final producer preserved all 19,271, gained 667 and lost none. Compared with `68d6a515`, it preserved all 19,938 with no gains or losses. Compared with `28621cc2`, it preserved all 19,926, gained the 12 named pairs and lost none. There were 1,741 structural components and 1,684 after applying the fixed-command rules. [Student–oracle and ranking comparisons](student-guard-changes.md)
+
+For run `07ffdf65-df5f-44d5-bba0-9811cf0e309b`, the SHA-256 of `default_correct_pool_equivalences.jsonl` is `82502e2aeaed01a8ef53a99763bd2fb896bb1f556c7490b6cf73f60c617d834f`. The SHA-256 of `default_correct_pool_counts.json` is `baf6bccd3e4f90a284dab4a381d52dcd650efe21dfd379ac4ae2a2a02d732251`. Both match the completed augmenter stage in the run manifest.
