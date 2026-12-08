@@ -1,4 +1,4 @@
-JAR SHA-256 = 6890804aa626bfe77123ddd914a8f3ff7a368272f63fad1c570b51d97994f7f6
+JAR SHA-256 = 7ba80c7e05dd831b4ebaed0b6c57d0e3821bbe7f5da273499c996bafd3d04da8
 Distances in order: raw, raw De Bruijn, JavaEgglog, JavaEgglog De Bruijn, Slotted, Fast, Certified
 Changing universe
   JavaEgglog L = PREDICATE(BF/IN(UE/PRIME(SIG(A)),CONST(univ)))
