@@ -89,15 +89,15 @@ structural keys.
 We evaluate \CanDis{} across 66,080 Alloy4Fun student--oracle files, a
 5,500-pair controlled transformation suite, and a 1,080-trial synthetic
 slot-typing grid (Section~\ref{sec:evaluation}). On the natural corpus, both
-co-maintained \CanDis{} implementations recognized 5,137 of 19,212 distinct-AST
-correct student--oracle pairs at structural distance zero (2,909 beyond the
+co-maintained \CanDis{} implementations recognized 5,249 of 19,212 distinct-AST
+correct student--oracle pairs at structural distance zero (3,021 beyond the
 untyped Slotted baseline) with zero incorrect merges, and command-scoped rules
-identified 259 additional correct pairs. Across 181 invariant pools, 4,496
-unique correct reference ASTs consolidated into 1,816 structural forms and
-1,743 fixed-command components; mean distance from an incorrect submission to
-its nearest correct reference dropped from 12.267 raw-AST edits to 11.478
+identified 256 additional correct pairs. Across 181 invariant pools, 4,496
+unique correct reference ASTs consolidated into 1,741 structural forms and
+1,684 fixed-command components; mean distance from an incorrect submission to
+its nearest correct reference dropped from 12.267 raw-AST edits to 11.476
 \CanDis{} edits. Exhaustive native replay confirmed operation-level agreement
 across all 61,598 paired comparisons and all 1,894,168 ranked reference
 comparisons, while the synthetic grid confirmed that typed slot partitioning
 raises 300-second completion from 442/540 to 530/540 predicates with a
-24.21$\times$ ratio of untyped to typed median engine time on jointly completed cases.
+23.38$\times$ ratio of untyped to typed median engine time on jointly completed cases.

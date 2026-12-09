@@ -4,8 +4,8 @@ set -euo pipefail
 repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
 version=${1:-}
 case $version in
-  v3.4|v3.5|v3.6-preview|v3.6) ;;
-  *) printf 'Usage: %s {v3.4|v3.5|v3.6-preview|v3.6} [measured-jar]\n' "$0" >&2; exit 2 ;;
+  v3.4|v3.5|v3.6-preview|v3.6|v3.7) ;;
+  *) printf 'Usage: %s {v3.4|v3.5|v3.6-preview|v3.6|v3.7} [measured-jar]\n' "$0" >&2; exit 2 ;;
 esac
 source "$repo/scripts/pipelines/$version.env"
 sparse_paths=(
@@ -73,7 +73,7 @@ for name, record in expected.items():
 PY
 }
 
-[[ $# -le 2 ]] || fail "usage: $0 {v3.4|v3.5|v3.6-preview|v3.6} [measured-jar]"
+[[ $# -le 2 ]] || fail "usage: $0 {v3.4|v3.5|v3.6-preview|v3.6|v3.7} [measured-jar]"
 if [[ $# == 2 ]]; then
   local_jar=$(realpath -e -- "$2") || fail "missing measured JAR at $2"
   check_jar "$local_jar"

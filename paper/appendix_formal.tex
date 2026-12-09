@@ -245,7 +245,29 @@ ownership of inherited reads. Cross-selection assumes equal matrix costs per
 fixed mapping. Java's paid-alignment search admits up to 64 declarations per
 side and 100,000 visits.
 
-At \texttt{8361da8f}, Alloy checked 5,137 natural zero claims and 29 sampled
-capability subtypes. Native traces matched on 61,598 student--oracle pairs,
-938 historical directions and 1,894,168 ranked pairs. Java-to-Lean refinement,
-source-to-certificate wire replay and public repair-sequence linkage remain open.
+\begingroup
+\sloppy
+In v3.7, five additional Lean~4.35.0 modules under
+\texttt{docs/\allowbreak section3-\allowbreak repair-\allowbreak audit/\allowbreak formal/}
+(\texttt{Relational\allowbreak Algebra.lean},
+\texttt{Relative\allowbreak Relation.lean},
+\texttt{RexGen\allowbreak Closure.lean},
+\texttt{RexGen\allowbreak Joins.lean}, and
+\texttt{RexGen\allowbreak Sets.lean}) formalize four generalized relational
+rewrite families (\texttt{R0-REL-035}--\texttt{R0-REL-038}) together with
+countermodels to unsound generalizations: state-relative universe membership
+when a mutable signature grows across states (\texttt{A' in univ}), open-call
+actual arguments that may be empty or wider than a formal's declared signature,
+join-intersection factoring without a unary singleton witness, and projected
+join-column support bounds recovered from a surviving relation column. Across
+the rewrite-rule register, the pinned Lean~4.35.0 gate compiles all 11 modules
+covering 66 distinct Lean declarations (69 traceability catalog rows: 24 shared
+ablation and 45 production-only), while the bounded Java test suite exercises
+all 89 registered test entry points.
+\endgroup
+
+At \texttt{91d2e4dc}, Alloy checked 5,249 natural zero claims and 29 sampled
+capability subtypes (including 8 temporal formulas). Native traces matched on
+61,598 student--oracle pairs, 938 historical directions, and 1,894,168 ranked
+pairs across 1,059 shards. Java-to-Lean refinement, source-to-certificate wire
+replay, and public repair-sequence linkage remain open.

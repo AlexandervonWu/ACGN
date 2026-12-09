@@ -65,4 +65,4 @@ bash scripts/run_rewrite_rule_lean_checks.sh
 bash scripts/run_bounded_ci_java_tests.sh
 ```
 
-The ordinary release runner selects the published v3.6 JAR. To run from these v3.7 sources, set `ACGN_PIPELINE=workspace`. The v3.6 corpus measurements in the manuscript describe the published v3.6 rules. [Runner options](../documentation/README.md) · [Manuscript sources](../paper/README.md)
+The default release runner selects the published **v3.7** JAR (`91d2e4dc`), and the manuscript reports the full v3.7 corpus, ablation, synthetic, and exhaustive native-replay measurements. To test local source edits, set `ACGN_PIPELINE=workspace`. [v3.7 results and verification](experimental-results/v3.7/README.md) · [Runner options](../documentation/README.md) · [Manuscript sources](../paper/README.md)

@@ -1,6 +1,6 @@
 # Experiment diary
 
-For the current measurements, see the [v3.5 results](experimental-results/v3.5/README.md) and the [experiment runner](../README.md#run-candis).
+For the current measurements, see the [v3.7 results](experimental-results/v3.7/README.md) and the [experiment runner](../README.md#run-candis).
 
 This archive preserves the default branch’s November 28, 2026 README, including its release notes, experiment results, build instructions, and assurance history. The historical commands and measurements below refer to the revisions described there.
 

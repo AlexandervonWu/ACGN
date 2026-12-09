@@ -8,7 +8,7 @@ import subprocess
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_PIPELINE = "v3.6"
+DEFAULT_PIPELINE = "v3.7"
 STUDENT = "coursesOld/both/4Na3Kyrvzbptnqhhu_inv10.als"
 REFERENCE = "coursesOld/correct/AngG4RJCPYrN4n4kr_inv10.als"
 
@@ -95,11 +95,11 @@ def main(work, pipelines=("v3.4", "workspace"), check_pins=False, prepublication
     if check_pins:
         reject_wrong_jar(work, env)
     if prepublication:
-        # Both releases use the same measured JAR. Seed a fresh cache before exercising the default launcher.
         env["XDG_CACHE_HOME"] = str(work / "cache")
         prepare = ROOT / "scripts/prepare_measured_runtime.sh"
-        preview = subprocess.check_output([prepare, "v3.6-preview"], env=env, text=True).strip()
-        subprocess.run([prepare, DEFAULT_PIPELINE, Path(preview) / "acgn-experiments.jar"], env=env, check=True)
+        local_jar = os.environ.get("ACGN_PREPUBLICATION_JAR")
+        if local_jar:
+            subprocess.run([prepare, DEFAULT_PIPELINE, local_jar], env=env, check=True)
     for pipeline in pipelines:
         release = None if pipeline == "workspace" else pins(pipeline)
         run = work / pipeline
@@ -115,7 +115,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("work", type=Path)
     parser.add_argument("--prepublication", action="store_true",
-                        help="seed the v3.6 runtime from the published preview, then run the default, v3.4 and workspace")
+                        help="run the default v3.7, historical v3.4 and workspace pipelines (optionally seeding v3.7 from ACGN_PREPUBLICATION_JAR)")
     args = parser.parse_args()
     pipelines = (DEFAULT_PIPELINE, "v3.4", "workspace") if args.prepublication else (DEFAULT_PIPELINE,)
     main(args.work.resolve(), pipelines, check_pins=True, prepublication=args.prepublication)

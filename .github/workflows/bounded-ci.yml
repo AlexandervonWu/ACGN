@@ -222,6 +222,13 @@ jobs:
           jq -e --arg sha "$jar_sha256" --arg commit "$producer_commit" --arg source "$source_sha256" \
             '.git.commit == $commit and .git.dirty == false and .experimentJar.sha256 == $sha and .source.sha256 == $source' \
             headline/run-receipt.json
+      - name: Check the preserved v3.7 five-stage receipt against the runtime pin
+        run: |
+          source scripts/pipelines/v3.7.env
+          cd docs/experimental-results/v3.7
+          jq -e --arg sha "$jar_sha256" --arg commit "$producer_commit" --arg source "$source_sha256" \
+            '.git.commit == $commit and .git.dirty == false and .experimentJar.sha256 == $sha and .source.sha256 == $source' \
+            headline/run-receipt.json
       - name: Verify the historical JAR, current workspace ranking and measured runtime pins
         run: python3 -B scripts/test_serial_runner.py --prepublication "$RUNNER_TEMP/candis-runtime-test"
       - name: Replay the published default JAR on the default branch
@@ -245,3 +252,16 @@ jobs:
           python-version: "3.12"
       - name: Recount the five-stage study and every ordered native ranking replay
         run: python -B docs/experimental-results/v3.6/verify.py --repo .
+
+  v37-release-evidence:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recount the v3.7 five-stage study, arm reviews and ordered native replay
+        run: python -B docs/experimental-results/v3.7/verify.py --repo .

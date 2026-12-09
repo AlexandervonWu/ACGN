@@ -77,7 +77,7 @@ Binder-block permutations must preserve the full descriptor—types, domains,
 multiplicities, disjointness classes, and dependencies—rather than merely
 permuting slots of matching types.
 
-\subsection{Relational algebra equivalences in v3.7}
+\subsection{Relational Algebra Equivalences}
 \label{app:rexgen}
 
 Tables 1 and 2 of Wang et al. (ABZ 2018) supply set identities, product and
@@ -115,11 +115,11 @@ that supplies it. If a ternary field has middle column \(P\), joining away
 both outer columns leaves a subset of \(P\) for any two unary selectors.
 The tests exercise the Java implementation separately from the algebraic proofs.
 
-Across the same 181 invariant pools as the v3.6 evaluation, both v3.7 engines
-grouped the 4,496 AST-distinct correct predicates into 1,741 structural forms,
-down from 1,816. Applying the additional rules justified by each exercise's
-fixed Alloy command reduced the group count to 1,684. These totals measure
-the complete v3.7 rule set.
+Across the 181 invariant pools evaluated in Section~\ref{sec:scoped-pools},
+both \CanDis{} engines grouped the 4,496 AST-distinct correct predicates into
+1,741 structural forms under the full unconditional rule set, and applying the
+additional rules justified by each exercise's fixed Alloy command reduced the
+group count to 1,684 fixed-command components.
 
 \subsection{Operator Profiles}
 

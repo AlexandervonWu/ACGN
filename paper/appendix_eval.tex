@@ -1,8 +1,8 @@
-\section{Experimental Detail and v3.6 Reproduction Receipts}
+\section{Experimental Detail and v3.7 Reproduction Receipts}
 \label{app:evaluation-detail}
 
 All tables, plots, and checksums in this appendix correspond directly to the
-\CanDis{} v3.6 evaluation reported in Section~\ref{sec:evaluation}.
+\CanDis{} v3.7 evaluation reported in Section~\ref{sec:evaluation}.
 
 \subsection{Pipeline Variants}
 
@@ -63,7 +63,7 @@ Slotted & ordered invocations and integer slots & frontier plus bounded slot can
 
 \paragraph{Bounded Alloy validation.}
 Under the exercises' recorded Alloy commands, bounded model checking tested all
-5,137 distinct natural structural-zero claims and found zero counterexamples.
+5,249 distinct natural structural-zero claims and found zero counterexamples.
 All seven ablation arms rejected all 4 negative probes. On the controlled
 capability suite, bounded checks tested 29 sampled family/subtype cases
 (including 8 temporal formulas) with zero conclusive failures and zero
@@ -72,33 +72,44 @@ inconclusive checks.
 \paragraph{Native ranking replay.}
 The five-stage experiment checked all 61,598 eligible student--oracle traces
 and 938 historical ranking directions. It recorded zero reward failures in
-the paired and ranking stages. The subsequent v3.6 native study replayed
-1,894,168 student-to-reference comparisons on the same JAR. Each pair had
-a matching flat action sequence or temporal block-effect sequence. The release
-contains the per-shard results and source-based translations for all 196
-temporal hashes whose process-local occurrence IDs differed from v3.5.
+the paired and ranking stages. The subsequent v3.7 exhaustive native census
+replayed all 1,894,168 student-to-reference comparisons across 1,059 completed
+shards on the same JAR. Every pair had a matching flat action sequence
+(1,867,495 pairs) or temporal block-effect sequence (26,673 pairs), with zero
+disagreements and zero uncheckable comparisons. Relative to v3.6, 128,421
+ranking scores changed across 21,845 incorrect submissions (changing the minimum
+score for 2,895 submissions and the nearest-reference set for 6,712), while
+1,738,218 ordered programs remained byte-identical and 109 more matched under
+source-bound temporal occurrence translation.
 
-\subsection{v3.6 Reproduction Identifiers}
+\subsection{v3.7 Reproduction Identifiers}
 \begingroup
 \def\UrlBreaks{\do\-\do\_\do\/\do0\do1\do2\do3\do4\do5\do6\do7\do8\do9}
 \Urlmuskip=0mu plus 1mu\relax
 \begin{itemize}
-\item \textbf{Measured source revision:} \path{8361da8fe97a4efcc0d932bf553b43f8466f7a26}
-  (clean checkout, canonical pipeline v42, Fast metric v49, Certified metric v33). The experiment JAR SHA-256 is
-  \path{4e02133f91e5ad398a3f4f2a411e5f514f3faaa8512325a39fc82492855c0fea} (5,251,799 bytes).
+\item \textbf{Measured source revision:} \path{91d2e4dc79f6ea82de3e9b5cfaefbff2cf918c1d}
+  (clean checkout, canonical pipeline \path{canonical-alloy-pipeline-v45-projected-support},
+  Fast metric \path{typed-fast-distance-v53-local-target-block-order},
+  Certified metric \path{certified-fast-rewrite-repair-distance-v36-projected-support},
+  shared ablation rules \path{canonical-equivalences-v4-current-universe}).
+  The experiment JAR SHA-256 is
+  \path{44a7884de9c91af4f4fa8398f3c15e9b22be49c7ca8c8b772f945efcad9c776a} (5,337,932 bytes).
 \item \textbf{Published empirical evidence:} five-stage measurement ledger SHA-256
-  \path{623062be26a0c40ce99ebbbba9fb8d29a18f624194c760823683abe1d188e40d}. The release records inputs, checksums, runner configuration and verification receipts.
-\item \textbf{Natural and controlled run:} run UUID \path{533bfce3-0609-4236-8ebf-f3937a1a6b0b};
+  \path{331bf5c347e8609457b995d078db66c82630eb607327e9222d3aec96c1a6797a}.
+  The release records inputs, checksums, runner configuration, and verification receipts.
+\item \textbf{Natural and controlled run:} run UUID \path{924ec356-e39a-478d-8393-5ab1934518eb};
   corpus SHA-256 \path{d6741fbf4c4a9b3714d012d068f84cc918052f1f55211bf4d0443b990736a689} (66,080 files, 30,141,317 bytes);
-  16 workers, 8\,GiB heap, reward pool 100, seed \texttt{55520260811}.
-\item \textbf{Matched natural slot-typing run:} run UUID \path{cd1c6727-6741-4633-8ba0-ae7f2cf8002f}
-  (same corpus and build).
-\item \textbf{Synthetic slot-typing grid:} run UUID \path{ee5c55b4-1974-4b8c-b0bc-a6d64567c019};
+  16 workers, 6\,GiB heap, reward pool 100, seed \texttt{55520260811}.
+\item \textbf{Matched natural slot-typing run:} run UUID \path{1ac89768-633f-4162-8525-b7e50d81de69}
+  (same corpus, 6\,GiB heap, and build).
+\item \textbf{Synthetic slot-typing grid:} run UUID \path{759bc7e1-8127-4dd7-b628-e18824269029};
   source-manifest SHA-256 \path{a885e298da79170aea98384cda15d85673ff760ec177c16fa52e9de2dfc3206c};
-  1,080-trial ledger SHA-256 \path{85420738e6e6d439d96b7814a052b36bc6ccad84d12ae0cf14069429a1c213fa};
-  8 isolated JVMs, seed \texttt{20261107}, 300\,s deadline per predicate and arm.
-\item \textbf{Exhaustive native ranking replay supplement:} run UUID \path{d9996a71-0f68-4af0-96e2-810795b67692};
-  input-manifest SHA-256 \path{0d3c15c33a3f295a361621e71466ada83faeb9e542c3f9fc5146d60ee776f15e};
-  1,894,168 verified ordered witnesses.
+  uncompressed 1,080-trial ledger SHA-256 \path{0ab50765ef08180d5844379d8393e49243608556759e783b69e459214106c5b2};
+  8 isolated JVMs (768\,MiB heap), seed \texttt{20261107}, 300\,s deadline per predicate and arm.
+\item \textbf{Exhaustive native ranking replay census:} run UUID \path{02bd99f9-da49-4a68-9f2f-2f1c13bfd304};
+  cohort-manifest SHA-256 \path{63edeeca4f967bb2632a5b3d7e32259e5e31a6074e3fcb85cde8d31ac2f2812e};
+  1,894,168 verified ordered witnesses across 1,059 shards (1,867,495 flat actions and
+  26,673 temporal captures archived in \path{acgn-v3.7-temporal-witnesses.zip},
+  412,199,201 bytes, SHA-256 \path{0453da2c060a272367c857d2b008ab3f37063a69fe525468844faa5068779e60}).
 \end{itemize}
 \endgroup
