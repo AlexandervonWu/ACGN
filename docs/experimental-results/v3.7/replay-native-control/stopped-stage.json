@@ -1,0 +1,5 @@
+{
+  "state": "stopped",
+  "at": "2026-12-08T10:51:44.111130+00:00",
+  "error": "RuntimeError('Native incident /home/augustus/.local/state/acgn-experiments/v3.7-full-replay-20261208T063126Z/native/run/results/incidents/shard-0305-93-3dff4fa2-f53d-419e-a7b3-f4d165eca956.json.gz')"
+}

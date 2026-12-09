@@ -1,0 +1,37 @@
+{
+  "canonical": {
+    "pairsSha256": "3d8b047ba331b3b2b2445a4cda90375e8912c23052d2387ddf9d34787e43d428",
+    "path": "classroom_fol/both/2i2SqsehZNhqqTSHX_inv15.als",
+    "totalNanos": 382553886
+  },
+  "java-egglog": {
+    "pairsSha256": "bd9cfaeaaebb918101ed5bf823cede6bcfd4fc804b83d423ae0e1c5e3fca7ed6",
+    "path": "classroom_fol/both/25vmLCb4pTEHnKuri_inv14.als",
+    "totalNanos": 141855456
+  },
+  "java-egglog-debruijn": {
+    "pairsSha256": "0265d496fba03f5a35c143ab8bb7c624467c6e3d957e16e57885954b40ea062a",
+    "path": "classroom_fol/both/2C2m8AtvMH8brGMdj_inv11.als",
+    "totalNanos": 112918609
+  },
+  "raw-egraph": {
+    "pairsSha256": "618f7602a7f10c8d46212a3ba37fdbfa1884e736961aebcba17ab754a90db5e1",
+    "path": "classroom_fol/both/25vmLCb4pTEHnKuri_inv14.als",
+    "totalNanos": 113262672
+  },
+  "raw-egraph-debruijn": {
+    "pairsSha256": "5b756419028c08adc994f774d13abb6c5289ced294a9f558df9016dc043cb0fd",
+    "path": "classroom_fol/both/25vmLCb4pTEHnKuri_inv14.als",
+    "totalNanos": 149162182
+  },
+  "slotted-egraph": {
+    "pairsSha256": "6355548d7613b54151b5702526988cf48690b7baf0d11c936f7987834eb5158d",
+    "path": "coursesOld/both/qYmq7gitNeA9qJSbg_inv15.als",
+    "totalNanos": 1438373902
+  },
+  "typed-slotted-port-egraph": {
+    "pairsSha256": "39e527fba739eabd121007c1e69fef915bcb4a688a51fe231c92b47e7960b35c",
+    "path": "coursesOld/both/o93oDxait9o3s8joB_inv15.als",
+    "totalNanos": 3616322840
+  }
+}

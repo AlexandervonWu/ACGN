@@ -1,0 +1,35 @@
+{
+  "ablation": {
+    "afterSha256": "f92bc1e0469a80e1cd08b2001f9d606b5c56a64c6ef944ab04ab1d616b1730e0",
+    "beforeSha256": "63ac08b2e7b6cdc5b9a340bc422c1f66c19f6089c8c72bb20e2f951530bae9a7",
+    "changedByField": {
+      "canonical": 4076,
+      "typed-slotted-port-egraph": 4076
+    },
+    "changedPairs": 4076,
+    "changesSha256": "3684faf50b4e8dd8af540f9b988584e818a450460e44b59d26d7a721a9c018c1",
+    "compared": 61598
+  },
+  "references": {
+    "afterSha256": "a2087171d32a41844e48b3fa92b5c7f6fa8654c7997285c8334f071b5c08485e",
+    "beforeSha256": "6a97ce071cdd7e220f56e94fb0ccf3507c42317591c432302082ffb9711c4812",
+    "changedByField": {
+      "equivalent": 623,
+      "structuralZero": 667
+    },
+    "changedPairs": 667,
+    "changesSha256": "4fa00f7c0b236dde172a4ae9fcace73a3afae3b8f3bc8727a8a3273bb0b6f90e",
+    "compared": 132032
+  },
+  "students": {
+    "afterSha256": "9e459b6b4bc466f4d7d9e3e06da9c3b3b3dbf8c83e6fb8058ba7e5665061cf04",
+    "beforeSha256": "01ae5f88fdd7c2d101388fbf16a5045b96018308b92aa4011de87826d74f52ca",
+    "changedByField": {
+      "decisions": 4057,
+      "distance": 4076
+    },
+    "changedPairs": 4076,
+    "changesSha256": "802ec647431587014b29748725a09922d148e9bea1c69024f85333d3390522d5",
+    "compared": 61598
+  }
+}

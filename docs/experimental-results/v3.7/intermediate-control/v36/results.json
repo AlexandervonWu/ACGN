@@ -1,0 +1,50 @@
+{
+  "after": {
+    "commit": "28621cc2863742a7bb260411f938510a2987a97f",
+    "dataset": "d6741fbf4c4a9b3714d012d068f84cc918052f1f55211bf4d0443b990736a689",
+    "jar": "6890804aa626bfe77123ddd914a8f3ff7a368272f63fad1c570b51d97994f7f6",
+    "runId": "fe5a74e0-ff8a-4e61-8b73-c2e4c25cc7ac"
+  },
+  "before": {
+    "commit": "8361da8fe97a4efcc0d932bf553b43f8466f7a26",
+    "dataset": "d6741fbf4c4a9b3714d012d068f84cc918052f1f55211bf4d0443b990736a689",
+    "jar": "4e02133f91e5ad398a3f4f2a411e5f514f3faaa8512325a39fc82492855c0fea",
+    "runId": "533bfce3-0609-4236-8ebf-f3937a1a6b0b"
+  },
+  "correctReferencePools": {
+    "gainedZero": 665,
+    "lostZero": 10,
+    "pools": 181,
+    "poolsWithStructuralChange": 42,
+    "preservedNonzero": 112096,
+    "preservedZero": 19261,
+    "rawUniqueASTs": 4496,
+    "scopedAfter": 1686,
+    "scopedBefore": 1743,
+    "structuralAfter": 1743,
+    "structuralBefore": 1816
+  },
+  "ranking": {
+    "changedBestScore": 3005,
+    "changedNearestReferenceSets": 6901,
+    "changedScores": 131233,
+    "newEngineDisagreements": 0,
+    "students": 42386,
+    "studentsWithChangedScores": 21857,
+    "total": 1894168
+  },
+  "studentOracle": {
+    "correct": {
+      "changedScore": 455,
+      "gainedZero": 112,
+      "preservedNonzero": 13963,
+      "preservedZero": 5137,
+      "total": 19212
+    },
+    "incorrect": {
+      "changedScore": 3647,
+      "preservedNonzero": 42386,
+      "total": 42386
+    }
+  }
+}

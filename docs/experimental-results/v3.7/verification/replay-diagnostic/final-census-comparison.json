@@ -1,0 +1,80 @@
+{
+  "categories": {
+    "literal": 5628,
+    "sourceBoundTemporalTranslation": 6
+  },
+  "diagnosticSummarySha256": "453ddcc840f680b9006a0700ac342917c3a27edaab79b616e306aca76c4c6cc2",
+  "officialNativeId": "02bd99f9-da49-4a68-9f2f-2f1c13bfd304",
+  "officialSummarySha256": "ee15ca13812418d1a5c814fb7f89bd9f097793430b3a7c211a065193992b8755",
+  "rows": 5634,
+  "sparseWitnessSha256": "5f6bf3c89e3d57342d2cc580f3f56f0e532d420104a4b18faaafa7d1980eb1d8",
+  "status": "VERIFIED",
+  "temporalExceptions": [
+    {
+      "captureSha256": [
+        "0747ac46cffc4097078fce34abd74a6ddf73c7a9317897f2388130aaa915ac00",
+        "ab2da325725612e9d1011eafef6af6cf427f73fc4478d6e82a7af3c0815d30c1"
+      ],
+      "diagnostic": "27ae074daceeedfda5b67e8f5b5971b6fa67b5bfcce9033825dd6c6445dcd17c",
+      "official": "e31a21322403c745911e60115e2c56647fdcda9f659750743f379efb3d4bccf5",
+      "offset": 1413990,
+      "ordinal": 552,
+      "shard": "shard-0261"
+    },
+    {
+      "captureSha256": [
+        "eeaa4664b483bacbd0fbb3b53a34f79862b95cc4051c274ca1e8f15b341e6c52",
+        "9330654ad5dd35397583b43061ee5b0c09a32b8a88629ac6d772a3cff489b2f6"
+      ],
+      "diagnostic": "554ab562434899c1188cd5d04c777d66c09b490707ee0324c6a5a4fe1e9e1af7",
+      "official": "fc9557f094a5c595fd6456b55ed5bcf2ca94d1b33366712c30f4c49c2f95a526",
+      "offset": 1439709,
+      "ordinal": 703,
+      "shard": "shard-0261"
+    },
+    {
+      "captureSha256": [
+        "88a780edf38dda62a462842b7770fff279fbdc122bf5c93a98bafa4593c52d28",
+        "9c5625072094f29ed4d8cc993dd6a7eb42f22a9dcba1945fbf51d60c39f4ae0b"
+      ],
+      "diagnostic": "d4162f8b6c1dd112cff1534e682b9bf335fd613265aa8b0e7826d4a0523eca3c",
+      "official": "e3c7f249b8474c875edbf7eeca6cfdb61af831ec80672f8d0e8ff5e59c6e4fdb",
+      "offset": 1497077,
+      "ordinal": 992,
+      "shard": "shard-0261"
+    },
+    {
+      "captureSha256": [
+        "00a40b2a71a641098c0fad63e5e2edceb7e15b9e11ab6cfe9978d6ac82639581",
+        "0f10a39249ec3b223cffeab756c6151a64b0d3ee3c0ad23c6fefc2914080901b"
+      ],
+      "diagnostic": "908afda42852cb6142cf0a929d36d71212be5e08f189347feb55f73edb8f6fdc",
+      "official": "5aa18852ea823b92141b06db386ae742bf691a0964e172c1102fd51edd01c42e",
+      "offset": -258358,
+      "ordinal": 523,
+      "shard": "shard-1024"
+    },
+    {
+      "captureSha256": [
+        "bdf8bb8d9233c86f5e1dd37de350f47c35fa6ea7a6b805a76d5d343b5e514a24",
+        "9389c823deb582ec60ae426217dd98f82286a20651962675fde11c34606cb832"
+      ],
+      "diagnostic": "b6ec59a069fbf031f6a870a6fde69eb51c0ec0407039bb260a77923ec49ece33",
+      "official": "c0757a36e7f91d9204f314002cc72c599454147637bec0e151b832524ee8610d",
+      "offset": -258358,
+      "ordinal": 529,
+      "shard": "shard-1024"
+    },
+    {
+      "captureSha256": [
+        "463d9d6881040effc304df46f89d0949a457809c47fc8b27a702f6c1ede8578e",
+        "ee0564edcbde84953ef7a4b226397151ee02caae3c6c084960f332583d5cc9c4"
+      ],
+      "diagnostic": "d0c8b50cdf442978ee4422a26c02c857f88225490c4d182bd0cb962f625e2870",
+      "official": "a0bccfb14573023fce0cab520899d1f84d94c913e5129287cd64e9d1281d693c",
+      "offset": -258358,
+      "ordinal": 536,
+      "shard": "shard-1024"
+    }
+  ]
+}

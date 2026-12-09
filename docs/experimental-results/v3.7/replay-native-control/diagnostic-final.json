@@ -1,0 +1,15 @@
+{
+  "diagnosticStatusCounts": {
+    "MATCHED": 1389808,
+    "MISMATCH": 1
+  },
+  "officialStatusCounts": {
+    "MATCHED": 504359
+  },
+  "status": "VERIFIED_DIAGNOSTIC_CENSUS",
+  "summarySha256": "25b6d56535bc032b777418a8fc657338af3e637a415dcbb6cd2189729a546958",
+  "unionStatusCounts": {
+    "MATCHED": 1894167,
+    "MISMATCH": 1
+  }
+}

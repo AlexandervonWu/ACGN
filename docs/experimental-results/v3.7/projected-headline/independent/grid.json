@@ -1,0 +1,146 @@
+{
+  "cells": 54,
+  "commonSuccessfulRepresentationCommitments": [
+    {
+      "arm": "typed",
+      "count": 530,
+      "shaComparison": "same"
+    },
+    {
+      "arm": "untyped",
+      "count": 442,
+      "shaComparison": "same"
+    }
+  ],
+  "current": {
+    "typed": {
+      "engineSecondsSuccessful": {
+        "median": 0.0292550385,
+        "p95": 1.71530296
+      },
+      "failures": 10,
+      "notCompleted": 0,
+      "predicates": 540,
+      "runtimeSecondsSuccessful": {
+        "median": 0.20051623049221234,
+        "p95": 1.9143598410009872
+      },
+      "statuses": {
+        "SUCCESS": 530,
+        "TIMEOUT": 10
+      },
+      "successRate": 0.9814814814814815,
+      "successes": 530
+    },
+    "untyped": {
+      "engineSecondsSuccessful": {
+        "median": 0.668296216,
+        "p95": 45.666689608
+      },
+      "failures": 98,
+      "notCompleted": 0,
+      "predicates": 540,
+      "runtimeSecondsSuccessful": {
+        "median": 0.8321634254971286,
+        "p95": 45.81625611499476
+      },
+      "statuses": {
+        "SUCCESS": 442,
+        "TIMEOUT": 98
+      },
+      "successRate": 0.8185185185185185,
+      "successes": 442
+    }
+  },
+  "currentMatchedArmStatistics": {
+    "typed": {
+      "engineSecondsSuccessful": {
+        "median": 0.028155701499999998,
+        "p95": 0.970071074
+      },
+      "failures": 0,
+      "notCompleted": 0,
+      "predicates": 442,
+      "runtimeSecondsSuccessful": {
+        "median": 0.20048815450718394,
+        "p95": 1.164512243005447
+      },
+      "statuses": {
+        "SUCCESS": 442
+      },
+      "successRate": 1.0,
+      "successes": 442
+    },
+    "untyped": {
+      "engineSecondsSuccessful": {
+        "median": 0.668296216,
+        "p95": 45.666689608
+      },
+      "failures": 0,
+      "notCompleted": 0,
+      "predicates": 442,
+      "runtimeSecondsSuccessful": {
+        "median": 0.8321634254971286,
+        "p95": 45.81625611499476
+      },
+      "statuses": {
+        "SUCCESS": 442
+      },
+      "successRate": 1.0,
+      "successes": 442
+    }
+  },
+  "figureHashes": {
+    "README.md": "a5e5a5e40239c6faf47e0453b8bab95706d0b8fb89ab234e9f059f3efa66621e",
+    "cells.csv": "76fdabc807a1780a35d9982fe948417de414ea9234331fdedd976b31e4667ac3",
+    "completion-grid.pdf": "0dd0baad6a4c64f106be221c57aa806109b4cb6c561c043a53496f6704da4e3d",
+    "completion-grid.png": "d86fba00c94fd9fee6e41fc8c89e2db34e98404160c7db418cc745a7644415de",
+    "engine-speedup-surface.pdf": "6a39f02d33d0c364f778a518ce5d3f6a86e42bd979ece30469b1a85f0d1190d9",
+    "engine-speedup-surface.png": "aca53451f71e5e97d0cd1aff79ce1c383c9f9c17e03052911eb9b7d72a2d5989",
+    "surface-data.json": "dc1566119a857c8d84aa83f6b34a74659671f01055a454ede702ed77b3464fa1",
+    "wall-speedup-surface.pdf": "cf10b27a46e685c3c303f85faf16f05f629ea1ed86916c8ba640a5f08d5077ec",
+    "wall-speedup-surface.png": "93688b2136c0ee6c1a1a3205e9177d7dadb17bca8f5daa3c8b65a7989bf227f2"
+  },
+  "freshTrialsSha256": "1ec22043ebf45a9dc287759ae11f7056f52b33e056f3874fcae6bbca2528974c",
+  "gridRunId": "c1a11bd0-770c-4519-aaf7-da8cc49b00e8",
+  "heap": "768m",
+  "individualTimeoutOutcomeChanges": [],
+  "matchedSuccessfulPredicates": 442,
+  "observations": 1080,
+  "observationsPerCellPerArm": 10,
+  "predicates": 540,
+  "priorToFreshTransitions": [
+    {
+      "after": "SUCCESS",
+      "arm": "typed",
+      "before": "SUCCESS",
+      "rows": 530
+    },
+    {
+      "after": "TIMEOUT",
+      "arm": "typed",
+      "before": "TIMEOUT",
+      "rows": 10
+    },
+    {
+      "after": "SUCCESS",
+      "arm": "untyped",
+      "before": "SUCCESS",
+      "rows": 442
+    },
+    {
+      "after": "TIMEOUT",
+      "arm": "untyped",
+      "before": "TIMEOUT",
+      "rows": 98
+    }
+  ],
+  "priorTrialsSha256": "4fecf64e69507ad7e964669e55c191e85ef649996435c14690b1a1074cc4dfa2",
+  "seed": 20261107,
+  "sourceCommit": "4c472e5b4b7e58bc9a10dcf69fb8d039902598aa",
+  "sourcePairs": 270,
+  "status": "VERIFIED",
+  "timeoutSeconds": 300,
+  "validationSha256": "cc2005c359d2cbd7d661980d2f940852d04c823923f8f139c51a88aa35d1f5c6",
+  "workers": 8
+}

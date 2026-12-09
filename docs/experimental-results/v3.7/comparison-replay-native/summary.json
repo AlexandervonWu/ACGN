@@ -1,0 +1,55 @@
+{
+  "categories": {
+    "diagnostic": {
+      "literal": 1389806,
+      "repairedMISMATCH": 1,
+      "sourceBoundTemporalTranslation": 2
+    },
+    "stopped-official": {
+      "literal": 504164,
+      "sourceBoundTemporalTranslation": 195
+    }
+  },
+  "changedPreviouslyMatchedPrograms": 0,
+  "currentCommit": "91d2e4dc79f6ea82de3e9b5cfaefbff2cf918c1d",
+  "currentJar": "44a7884de9c91af4f4fa8398f3c15e9b22be49c7ca8c8b772f945efcad9c776a",
+  "currentRunId": "02bd99f9-da49-4a68-9f2f-2f1c13bfd304",
+  "currentSummarySha256": "ee15ca13812418d1a5c814fb7f89bd9f097793430b3a7c211a065193992b8755",
+  "diagnosticRows": 1389809,
+  "diagnosticSummarySha256": "25b6d56535bc032b777418a8fc657338af3e637a415dcbb6cd2189729a546958",
+  "exceptions": 198,
+  "exceptionsSha256": "ca938318e48426c93d305701e77b983bc6a7de21a61c05eb25075c36ff0850ef",
+  "historicalStatusCounts": {
+    "diagnostic": {
+      "MATCHED": 1389808,
+      "MISMATCH": 1
+    },
+    "stopped-official": {
+      "MATCHED": 504359
+    }
+  },
+  "officialRows": 504359,
+  "originalRegistrationSha256": "8ba239eb55d5d6971cb62632a43d717cbc9e27cae09673314acb3f7126b68710",
+  "originalStopRecovery": {
+    "final": {
+      "certifiedActionCount": 21,
+      "certifiedDistance": 18,
+      "certifiedSequenceSha256": "7a7b1377958cca59347c21de389b65939411e07ed584ef030fb51d864713441f",
+      "fastActionCount": 21,
+      "fastDistance": 18,
+      "fastSequenceSha256": "7a7b1377958cca59347c21de389b65939411e07ed584ef030fb51d864713441f",
+      "sequenceKind": "FLAT_ACTIONS"
+    },
+    "ordinal": 93,
+    "previousProgramsRetained": [
+      "certified"
+    ],
+    "shard": "shard-0305"
+  },
+  "previousFailureRecovery": {
+    "certified": 1
+  },
+  "rawDeltaReceiptSha256": "be09245601676533a35bad3d0013ee92e26fcfbb3b5c11e718fc9ca3743da3de",
+  "rows": 1894168,
+  "status": "VERIFIED"
+}

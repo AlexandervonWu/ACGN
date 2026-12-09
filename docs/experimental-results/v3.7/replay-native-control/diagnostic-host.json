@@ -1,0 +1,16 @@
+{
+  "bulk": "/media/augustus/Shitgames/slopcache/v3.7-native-open-census-20261208T105250Z",
+  "bulkMount": "/media/augustus/Shitgames",
+  "bulkUUID": "0DFB11BC0DFB11BC",
+  "commit": "26fca8c6ce90f2090c7338e7acf9085431d1396c",
+  "headlineNaturalHeap": "6g",
+  "heapMiB": 400,
+  "historyRoot": "/home/augustus/.local/state/acgn-experiments/v3.6-native-d9996a71-0f68-4af0-96e2-810795b67692/native",
+  "jarSha256": "dc5fd5e904dbd22c151b6aab801c42d98e5504e3d65b87ac8686769f9583250b",
+  "maxWorkers": 29,
+  "minimumBulkFreeGiB": 10,
+  "minimumBulkLaunchFreeGiB": 12,
+  "minimumControlFreeGiB": 10,
+  "source": "/home/augustus/.codex/worktrees/v37-native-replay/ACGN",
+  "temporalBaseline": "/home/augustus/.local/state/acgn-experiments/v3.6-official-publish.2rLV7TSl/assets/acgn-v3.6-temporal-witnesses.zip"
+}

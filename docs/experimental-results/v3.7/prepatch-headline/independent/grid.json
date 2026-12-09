@@ -1,0 +1,146 @@
+{
+  "cells": 54,
+  "commonSuccessfulRepresentationCommitments": [
+    {
+      "arm": "typed",
+      "count": 530,
+      "shaComparison": "same"
+    },
+    {
+      "arm": "untyped",
+      "count": 442,
+      "shaComparison": "same"
+    }
+  ],
+  "current": {
+    "typed": {
+      "engineSecondsSuccessful": {
+        "median": 0.030816760999999998,
+        "p95": 1.733431019
+      },
+      "failures": 10,
+      "notCompleted": 0,
+      "predicates": 540,
+      "runtimeSecondsSuccessful": {
+        "median": 0.20059417200172902,
+        "p95": 1.914211905997945
+      },
+      "statuses": {
+        "SUCCESS": 530,
+        "TIMEOUT": 10
+      },
+      "successRate": 0.9814814814814815,
+      "successes": 530
+    },
+    "untyped": {
+      "engineSecondsSuccessful": {
+        "median": 0.6998398235000001,
+        "p95": 47.898983582
+      },
+      "failures": 98,
+      "notCompleted": 0,
+      "predicates": 540,
+      "runtimeSecondsSuccessful": {
+        "median": 0.8649097095076286,
+        "p95": 48.08864919700136
+      },
+      "statuses": {
+        "SUCCESS": 442,
+        "TIMEOUT": 98
+      },
+      "successRate": 0.8185185185185185,
+      "successes": 442
+    }
+  },
+  "currentMatchedArmStatistics": {
+    "typed": {
+      "engineSecondsSuccessful": {
+        "median": 0.0293982915,
+        "p95": 1.016607236
+      },
+      "failures": 0,
+      "notCompleted": 0,
+      "predicates": 442,
+      "runtimeSecondsSuccessful": {
+        "median": 0.20057106549938908,
+        "p95": 1.2012228989988216
+      },
+      "statuses": {
+        "SUCCESS": 442
+      },
+      "successRate": 1.0,
+      "successes": 442
+    },
+    "untyped": {
+      "engineSecondsSuccessful": {
+        "median": 0.6998398235000001,
+        "p95": 47.898983582
+      },
+      "failures": 0,
+      "notCompleted": 0,
+      "predicates": 442,
+      "runtimeSecondsSuccessful": {
+        "median": 0.8649097095076286,
+        "p95": 48.08864919700136
+      },
+      "statuses": {
+        "SUCCESS": 442
+      },
+      "successRate": 1.0,
+      "successes": 442
+    }
+  },
+  "figureHashes": {
+    "README.md": "3e5651e74889915de0874f12d261e038ab7ca2e7c5b121c3ad2bf269fd6ae3ee",
+    "cells.csv": "293526a52fc4e8f3c75edad2494f9cf258b85194b127740793141236d5d1b988",
+    "completion-grid.pdf": "89d66e3eb77400e003c8b07244362fa2912b357bcde056259dcffe7dd8a57aab",
+    "completion-grid.png": "d86fba00c94fd9fee6e41fc8c89e2db34e98404160c7db418cc745a7644415de",
+    "engine-speedup-surface.pdf": "d9d2d879b35fd239aef6842ebf29f8104501d5cfbbf8447d999474bb77ca1bb0",
+    "engine-speedup-surface.png": "b4688727ce672f599b06e9b58e6de1e8c97ed1de34aa086490efe2583588d2f3",
+    "surface-data.json": "561691e2a28bde4285a1fa56bfec72f52119257e03b524b196347c2641f3a11a",
+    "wall-speedup-surface.pdf": "d81da520ca00e44974e59d9bbe8c4dd54fcebbb9811413abda9dd68ccc755515",
+    "wall-speedup-surface.png": "31ad0f15de20c205f10e67a8d3d250496ea428f64fcb23d2b5b9618406ecd6fd"
+  },
+  "freshTrialsSha256": "a832464abb81224863001379886518bfa23f28d197f691cf884250305e2e9ed5",
+  "gridRunId": "8659068c-6f08-404b-8d67-edd4124e7672",
+  "heap": "768m",
+  "individualTimeoutOutcomeChanges": [],
+  "matchedSuccessfulPredicates": 442,
+  "observations": 1080,
+  "observationsPerCellPerArm": 10,
+  "predicates": 540,
+  "priorToFreshTransitions": [
+    {
+      "after": "SUCCESS",
+      "arm": "typed",
+      "before": "SUCCESS",
+      "rows": 530
+    },
+    {
+      "after": "TIMEOUT",
+      "arm": "typed",
+      "before": "TIMEOUT",
+      "rows": 10
+    },
+    {
+      "after": "SUCCESS",
+      "arm": "untyped",
+      "before": "SUCCESS",
+      "rows": 442
+    },
+    {
+      "after": "TIMEOUT",
+      "arm": "untyped",
+      "before": "TIMEOUT",
+      "rows": 98
+    }
+  ],
+  "priorTrialsSha256": "4fecf64e69507ad7e964669e55c191e85ef649996435c14690b1a1074cc4dfa2",
+  "seed": 20261107,
+  "sourceCommit": "68d6a5150883fdabf05f294a6e50e5caa96c6800",
+  "sourcePairs": 270,
+  "status": "VERIFIED",
+  "timeoutSeconds": 300,
+  "validationSha256": "cc2005c359d2cbd7d661980d2f940852d04c823923f8f139c51a88aa35d1f5c6",
+  "workers": 8
+}

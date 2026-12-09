@@ -1,0 +1,27 @@
+{
+  "coveredShards": 1059,
+  "heldOutSelectorSha256": "d695711725049f05094bb9cf2d23d39b025f318a5b8bab9e38777a2314d871a3",
+  "officialResultImport": false,
+  "orderedQ2Sha256": "33dd001fb1d66ce67cf97688f260b2522ac10a77ea222e37a4d44b970aabd1e8",
+  "planDigests": {
+    "input-0.tsv": "c379a30196c5ee7914b7bfed46fb8c478c9e88971ed5bad1220002b23d9fee27",
+    "input-1.tsv": "5e29def55ccc884446c5d7ceab27b29aeaaaa7195008e055867150c2ea20c87a",
+    "input-2.tsv": "544087a9b3b225ef89fd27f54efbd37ab40d4da85505678b15c18499fd97f3eb",
+    "input-3.tsv": "21e048c6c35d91e61717f2fdb319b1c647f9868b6b1b7484bacdada0ada57dee",
+    "input-4.tsv": "cca728ab3e2c3360dd7dafe7dd7db833cf08fd42b20ea733a829b63bbc25725c",
+    "input-5.tsv": "4f0887871bfc55e8718e790f0afc98228d13c33cece23092ae646795d0fc1c9c",
+    "original-ordinals.jsonl.gz": "6dcd6d580f85ed6e4175f23c2b7bb5bbf72cc16b06355dbeeca1da709119f852"
+  },
+  "positiveSelectors": 5634,
+  "projectedCommit": "4c472e5b4b7e58bc9a10dcf69fb8d039902598aa",
+  "projectedRunnerIdentitySha256": "cb35eb5ab06efb43974dc79dfe0b9c0f659d05abacdd3c4654202dfb67752397",
+  "selectCounts": {
+    "all-shard-spread": 3174,
+    "changed-v36-score": 650,
+    "complete-1017": 1702,
+    "unused-binder-strata": 169
+  },
+  "sourceControlSha256": "48781f8ebbd4c19be04f373820cf45284e1c2088bbe0334b584c9385ddc574e6",
+  "status": "PLANNED_DIAGNOSTIC_ONLY",
+  "v36RankingDifferencesSha256": "bf7031c8371b77cb15aa4fad86d3f6f58ddbfa0c27338445f2e2155f2d9abc6e"
+}

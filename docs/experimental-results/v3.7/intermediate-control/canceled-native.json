@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-08T03:00:09.441661+00:00",
+  "commit": "28621cc2863742a7bb260411f938510a2987a97f",
+  "headlineContinued": true,
+  "headlineInvocation": "94331bc692104df688aaaa15c9f7bc81",
+  "headlineRunId": "fe5a74e0-ff8a-4e61-8b73-c2e4c25cc7ac",
+  "jarSha256": "6890804aa626bfe77123ddd914a8f3ff7a368272f63fad1c570b51d97994f7f6",
+  "nativeRegistrationSha256": "d817f6ea786d6c4731004fd3570f5bf38a73c18d700dc0da1239919a29b2170d",
+  "nativeRows": 0,
+  "nativeRunId": "598474f0-b382-443a-8519-a94d50eb480f",
+  "nativeService": "inactive",
+  "orchestrator": "inactive",
+  "preparationSha256": "339bd395efbf2d477da77c5995ed60d644fd5e344f445d7edb22b87c67e62cb6",
+  "reason": "Projected-support repair required after twelve lost valid prepatch reference identities.",
+  "registeredNativeCohort": false,
+  "status": "CANCELED_BEFORE_NATIVE_ADMISSION"
+}

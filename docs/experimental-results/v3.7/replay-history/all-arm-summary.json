@@ -1,0 +1,659 @@
+{
+  "fileSha256": {
+    "archived-lost-zeros.jsonl.gz": "b245b11d46a07a761df54cde0544b7350b5492b7e1b6e67f4dfe53d2dd2b618b",
+    "intermediate-arm-changes.jsonl.gz": "959ac5c2c4088fcfc93910767a1ade8c7ac1c5fe91e2bcf9d209a7c2201778c3",
+    "intermediate-lost-zeros.jsonl.gz": "384daa7c8b08278c853f1c6ccda2c2114e435876475755395cc5e8b3bd84181d",
+    "intermediate-slotted-reference-changes.jsonl.gz": "2c7b0d8254a2bc067fa359f60a24a9c2f396b31b4619d4979365ac65480ebcea",
+    "prepatch-arm-changes.jsonl.gz": "487dcc78589e5fb5547ceecb04b4cbb5f9e65c245d2b46e7d4d9b86fbd3443f4",
+    "prepatch-lost-zeros.jsonl.gz": "e0e2598b99483da5e8cdd6c4719bdbc49443bab937099871fa5da29519703044",
+    "prepatch-slotted-reference-changes.jsonl.gz": "84106e595998fa519143b30e7bb431ffb7d2dafe9bea2b73f50c71fb43289b9b",
+    "prepatch-synthetic-outcomes.jsonl.gz": "9f57be92f340972d7019618266b0cd2331813c38c17a2243cf9081a2f1a8f710",
+    "projected-arm-changes.jsonl.gz": "9e8b1eddbcd42ca91019f7afcb9a422dc6d304cea9b3debff0321c26a1d0ac5c",
+    "projected-lost-zeros.jsonl.gz": "ccec2769aaeb5664eab488632123614a9270679494ec14439b84aaf55fb73ec4",
+    "projected-slotted-reference-changes.jsonl.gz": "454c52aa879e1b29761e28064f278540eb242d10aab0998d5bd4060ce249e0e1",
+    "projected-synthetic-outcomes.jsonl.gz": "669edc11b5ddf6a881335561081e4c076d84f7e050181d263d577d2c4ae81505",
+    "v34-slotted-reference-changes.jsonl.gz": "44a644aabc58f9bc02e57b6a3ba8c143348ee2176f451fd3398aaa6ce5b58683",
+    "v36-arm-changes.jsonl.gz": "f4b4fa4401d7f1bd90be6261c16339c4873ab07abe59ff307015f24d5b17d1b6",
+    "v36-lost-zeros.jsonl.gz": "dcaa1b47cbf4ff0208a32700889dd89a7cf8c0d1173a85706191603d0edfbe01",
+    "v36-slotted-reference-changes.jsonl.gz": "e73f9f9e2109287cb7022579025a4e3df8204725a482967d7313eb623d1250c2",
+    "v36-synthetic-outcomes.jsonl.gz": "7a01b5d585efede64961c1ad840d7d88e2e0a0589ff7e909e4188bc35cfcbade"
+  },
+  "historical": {
+    "lostZeroReview": 0,
+    "studies": {
+      "capability_benchmark/canonical": {
+        "inputSha256": "9188ef5f9d76718926c9d90540a366617143fbb3ce68165e7d7242205976b43a",
+        "lostZeroReview": 0,
+        "observedSha256": "42dc479ac8508eb5f68b4725a8d0890a5ff8579c32e37720c4567ce787d58c72",
+        "rows": 5500
+      },
+      "capability_benchmark/java-egglog": {
+        "inputSha256": "9188ef5f9d76718926c9d90540a366617143fbb3ce68165e7d7242205976b43a",
+        "lostZeroReview": 0,
+        "observedSha256": "9e4454cd1d03b5819da279136d7aefacd6cb64a3069bde4c350b981d731b1080",
+        "rows": 5500
+      },
+      "capability_benchmark/java-egglog-debruijn": {
+        "inputSha256": "9188ef5f9d76718926c9d90540a366617143fbb3ce68165e7d7242205976b43a",
+        "lostZeroReview": 0,
+        "observedSha256": "1f5db7747a1cea381a2031cc3113c3a41254f1bd9c1291b4c41664bf349ed612",
+        "rows": 5500
+      },
+      "capability_benchmark/raw-egraph": {
+        "inputSha256": "9188ef5f9d76718926c9d90540a366617143fbb3ce68165e7d7242205976b43a",
+        "lostZeroReview": 0,
+        "observedSha256": "bcad17b21920891d103184d4fd532ad7558596ecbcf4473b57fd6f07e76b2950",
+        "rows": 5500
+      },
+      "capability_benchmark/raw-egraph-debruijn": {
+        "inputSha256": "9188ef5f9d76718926c9d90540a366617143fbb3ce68165e7d7242205976b43a",
+        "lostZeroReview": 0,
+        "observedSha256": "39cc8665ea708dd2bca2c16ec540194c3648263d57b526a6487b546da9068ed2",
+        "rows": 5500
+      },
+      "capability_benchmark/slotted-egraph": {
+        "inputSha256": "9188ef5f9d76718926c9d90540a366617143fbb3ce68165e7d7242205976b43a",
+        "lostZeroReview": 0,
+        "observedSha256": "9eebfd2531e0b1f659182c3f9c8cd9b271ef9f0abc6730b458a02a23fa6bbad3",
+        "rows": 5500
+      },
+      "capability_benchmark/typed-slotted-port-egraph": {
+        "inputSha256": "9188ef5f9d76718926c9d90540a366617143fbb3ce68165e7d7242205976b43a",
+        "lostZeroReview": 0,
+        "observedSha256": "41802731084f65cfb720b51c6d659ec0c3e079dfeb87e956318b211010fba335",
+        "rows": 5500
+      },
+      "egraph_ablation/canonical": {
+        "inputSha256": "63ac08b2e7b6cdc5b9a340bc422c1f66c19f6089c8c72bb20e2f951530bae9a7",
+        "lostZeroReview": 0,
+        "observedSha256": "373c44cce31d60e2e55c1b63675b2d5a7e9c363decd3908da544f94c590a10a8",
+        "rows": 61598
+      },
+      "egraph_ablation/java-egglog": {
+        "inputSha256": "63ac08b2e7b6cdc5b9a340bc422c1f66c19f6089c8c72bb20e2f951530bae9a7",
+        "lostZeroReview": 0,
+        "observedSha256": "6edaef05e02a65304bcb70f052f657138b681d9bb31a4d3b02a9269593c7bb51",
+        "rows": 61598
+      },
+      "egraph_ablation/java-egglog-debruijn": {
+        "inputSha256": "63ac08b2e7b6cdc5b9a340bc422c1f66c19f6089c8c72bb20e2f951530bae9a7",
+        "lostZeroReview": 0,
+        "observedSha256": "4ab9aa3cfcd7290bb07231714bfdb9c660246e6c44eaf30b3f298eea3d6a4850",
+        "rows": 61598
+      },
+      "egraph_ablation/raw-egraph": {
+        "inputSha256": "63ac08b2e7b6cdc5b9a340bc422c1f66c19f6089c8c72bb20e2f951530bae9a7",
+        "lostZeroReview": 0,
+        "observedSha256": "d11760aeaf171403c9c28731104ad368e9fef1efe17e8e839a98eabb4c77d664",
+        "rows": 61598
+      },
+      "egraph_ablation/raw-egraph-debruijn": {
+        "inputSha256": "63ac08b2e7b6cdc5b9a340bc422c1f66c19f6089c8c72bb20e2f951530bae9a7",
+        "lostZeroReview": 0,
+        "observedSha256": "5204854efbae545e4763eaea00ff0de01cb4ff166ca8454898830dbc3f47d44a",
+        "rows": 61598
+      },
+      "egraph_ablation/slotted-egraph": {
+        "inputSha256": "63ac08b2e7b6cdc5b9a340bc422c1f66c19f6089c8c72bb20e2f951530bae9a7",
+        "lostZeroReview": 0,
+        "observedSha256": "a1136bdf36b112d933a0fa35bfc7bdc37be69991c324730c35d1f9fefaaeb3e5",
+        "rows": 61598
+      },
+      "egraph_ablation/typed-slotted-port-egraph": {
+        "inputSha256": "63ac08b2e7b6cdc5b9a340bc422c1f66c19f6089c8c72bb20e2f951530bae9a7",
+        "lostZeroReview": 0,
+        "observedSha256": "e05f0bd7263d6f9ce06b37aef31c5757dcd4fc983a9891d08ad15da4ef825b70",
+        "rows": 61598
+      },
+      "slot-typing-natural/slotted-egraph": {
+        "inputSha256": "a62ce5df6534dab21d888dbcc6840bead40bb42d5d58fe8648d65113fd9529ef",
+        "lostZeroReview": 0,
+        "observedSha256": "4f2b0a830dead916c119195cbf41b1defa6920d37c24a4cb2370f364fa48b7be",
+        "rows": 61598
+      },
+      "slot-typing-natural/slotted-egraph-typed": {
+        "inputSha256": "a62ce5df6534dab21d888dbcc6840bead40bb42d5d58fe8648d65113fd9529ef",
+        "lostZeroReview": 0,
+        "observedSha256": "4b3a9d9d9bfe406bc1e84c27b65d9f008f0a7fcba852bd6fd2eb345e88be88ce",
+        "rows": 61598
+      },
+      "slottedReferences": {
+        "afterSha256": "372e5e26ddda280573308f54c3dafd1ec05a4f671d7365f7d1f9ba677bd33a71",
+        "beforeSha256": "372e5e26ddda280573308f54c3dafd1ec05a4f671d7365f7d1f9ba677bd33a71",
+        "catalogSha256": "a135caa38f3c6720fb5c00581fe4a72808068081c6e2a2d7b4f4e44ed3e51524",
+        "changedScores": 0,
+        "lostZeroReview": 0,
+        "rows": 132032
+      }
+    }
+  },
+  "intermediate": {
+    "after": {
+      "commit": "26fca8c6ce90f2090c7338e7acf9085431d1396c",
+      "endedAt": "2026-12-08T09:11:52.397769+00:00",
+      "exitCode": 0,
+      "freezeSha256": "5d35a159cd4c5d58117ad46b8ac986a09dbe73315fc6acfc5c59add9ef174044",
+      "jarSha256": "dc5fd5e904dbd22c151b6aab801c42d98e5504e3d65b87ac8686769f9583250b",
+      "manifestSha256": "cfc510951878f4a37919a5534f3cb8f858099869202b700ae2008595a8616ac4",
+      "runId": "bff13833-44ff-4f9e-882b-dd196400b838",
+      "startedAt": "2026-12-08T06:58:55.178846+00:00",
+      "status": "COMPLETE"
+    },
+    "before": {
+      "commit": "28621cc2863742a7bb260411f938510a2987a97f",
+      "completedStages": [
+        "historical-native-controls",
+        "canonical-batch",
+        "augmenter",
+        "rank-score-parity",
+        "historical-rank-witnesses",
+        "semantic",
+        "capability-report",
+        "slot-typing-natural"
+      ],
+      "exitCode": 1,
+      "historicalCoverageSha256": "5698c64e6aea3976188866c62ca9aff860a48b82e31c06be9153f3f2af5790e8",
+      "jarSha256": "6890804aa626bfe77123ddd914a8f3ff7a368272f63fad1c570b51d97994f7f6",
+      "manifestSha256": "9cb870f37930f0fe59a5ef7dd849ef82d4ae101a33bdf97780a801f0830758fd",
+      "nativeRankingCensusRows": 0,
+      "naturalReferencePairs": 132032,
+      "naturalStudentRows": 61598,
+      "rankingRows": 1894168,
+      "runId": "fe5a74e0-ff8a-4e61-8b73-c2e4c25cc7ac",
+      "sevenArmCapabilityRows": 38500,
+      "sevenArmNaturalRows": 431186,
+      "status": "STOPPED_PARTIAL_CONTROL",
+      "stoppedReceiptSha256": "3ee1c2837ef7f6a4c59d7db76b5ebe9a558bf334ba3e8f5e2f43836e09b18d7d",
+      "syntheticRows": 0,
+      "twoArmSlotRows": 123196
+    },
+    "lostZeroReview": 0,
+    "slottedReference": {
+      "afterSha256": "372e5e26ddda280573308f54c3dafd1ec05a4f671d7365f7d1f9ba677bd33a71",
+      "beforeSha256": "372e5e26ddda280573308f54c3dafd1ec05a4f671d7365f7d1f9ba677bd33a71",
+      "catalogSha256": "a135caa38f3c6720fb5c00581fe4a72808068081c6e2a2d7b4f4e44ed3e51524",
+      "changedScores": 0,
+      "lostZeroReview": 0,
+      "rows": 132032
+    },
+    "studies": {
+      "capability_benchmark/canonical": {
+        "preservedZero": 5500,
+        "rows": 5500
+      },
+      "capability_benchmark/java-egglog": {
+        "preservedPaid": 2915,
+        "preservedZero": 2585,
+        "rows": 5500
+      },
+      "capability_benchmark/java-egglog-debruijn": {
+        "preservedPaid": 1872,
+        "preservedZero": 3628,
+        "rows": 5500
+      },
+      "capability_benchmark/raw-egraph": {
+        "preservedPaid": 2915,
+        "preservedZero": 2585,
+        "rows": 5500
+      },
+      "capability_benchmark/raw-egraph-debruijn": {
+        "preservedPaid": 1872,
+        "preservedZero": 3628,
+        "rows": 5500
+      },
+      "capability_benchmark/slotted-egraph": {
+        "preservedZero": 5500,
+        "rows": 5500
+      },
+      "capability_benchmark/typed-slotted-port-egraph": {
+        "preservedZero": 5500,
+        "rows": 5500
+      },
+      "egraph_ablation/canonical": {
+        "changedScores": 48,
+        "preservedPaid": 56349,
+        "preservedZero": 5249,
+        "rows": 61598
+      },
+      "egraph_ablation/java-egglog": {
+        "preservedPaid": 60778,
+        "preservedZero": 820,
+        "rows": 61598
+      },
+      "egraph_ablation/java-egglog-debruijn": {
+        "preservedPaid": 59438,
+        "preservedZero": 2160,
+        "rows": 61598
+      },
+      "egraph_ablation/raw-egraph": {
+        "preservedPaid": 60778,
+        "preservedZero": 820,
+        "rows": 61598
+      },
+      "egraph_ablation/raw-egraph-debruijn": {
+        "preservedPaid": 59438,
+        "preservedZero": 2160,
+        "rows": 61598
+      },
+      "egraph_ablation/slotted-egraph": {
+        "preservedPaid": 59370,
+        "preservedZero": 2228,
+        "rows": 61598
+      },
+      "egraph_ablation/typed-slotted-port-egraph": {
+        "changedScores": 48,
+        "preservedPaid": 56349,
+        "preservedZero": 5249,
+        "rows": 61598
+      },
+      "slot-typing-natural/slotted-egraph": {
+        "preservedPaid": 59370,
+        "preservedZero": 2228,
+        "rows": 61598
+      },
+      "slot-typing-natural/slotted-egraph-typed": {
+        "preservedPaid": 59370,
+        "preservedZero": 2228,
+        "rows": 61598
+      }
+    },
+    "synthetic": {
+      "comparedRows": 0,
+      "status": "NOT_RUN_IN_INTERMEDIATE"
+    }
+  },
+  "prepatch": {
+    "after": {
+      "commit": "26fca8c6ce90f2090c7338e7acf9085431d1396c",
+      "endedAt": "2026-12-08T09:11:52.397769+00:00",
+      "exitCode": 0,
+      "freezeSha256": "5d35a159cd4c5d58117ad46b8ac986a09dbe73315fc6acfc5c59add9ef174044",
+      "jarSha256": "dc5fd5e904dbd22c151b6aab801c42d98e5504e3d65b87ac8686769f9583250b",
+      "manifestSha256": "cfc510951878f4a37919a5534f3cb8f858099869202b700ae2008595a8616ac4",
+      "runId": "bff13833-44ff-4f9e-882b-dd196400b838",
+      "startedAt": "2026-12-08T06:58:55.178846+00:00",
+      "status": "COMPLETE"
+    },
+    "before": {
+      "commit": "68d6a5150883fdabf05f294a6e50e5caa96c6800",
+      "endedAt": "2026-12-08T02:00:59.765149+00:00",
+      "exitCode": 0,
+      "freezeSha256": "ae3d11b58ed0c1a90b5e56510ba459ca20b829ed96c24e82e4c3f8836f7a41d6",
+      "jarSha256": "fee6e6754ff4853a3773d9a7d79d68aa5ffe3573abd24176174c86a3eb7111b7",
+      "manifestSha256": "1b2ab44e19882f077093cc63acd9f5577321d6e7b01164ebd68b94ee9e51149b",
+      "runId": "ee433d10-20e7-46ec-85e0-b681daffef31",
+      "startedAt": "2026-12-07T23:47:15.926393+00:00",
+      "status": "COMPLETE"
+    },
+    "lostZeroReview": 0,
+    "slottedReference": {
+      "afterSha256": "372e5e26ddda280573308f54c3dafd1ec05a4f671d7365f7d1f9ba677bd33a71",
+      "beforeSha256": "372e5e26ddda280573308f54c3dafd1ec05a4f671d7365f7d1f9ba677bd33a71",
+      "catalogSha256": "a135caa38f3c6720fb5c00581fe4a72808068081c6e2a2d7b4f4e44ed3e51524",
+      "changedScores": 0,
+      "lostZeroReview": 0,
+      "rows": 132032
+    },
+    "studies": {
+      "capability_benchmark/canonical": {
+        "preservedZero": 5500,
+        "rows": 5500
+      },
+      "capability_benchmark/java-egglog": {
+        "preservedPaid": 2915,
+        "preservedZero": 2585,
+        "rows": 5500
+      },
+      "capability_benchmark/java-egglog-debruijn": {
+        "preservedPaid": 1872,
+        "preservedZero": 3628,
+        "rows": 5500
+      },
+      "capability_benchmark/raw-egraph": {
+        "preservedPaid": 2915,
+        "preservedZero": 2585,
+        "rows": 5500
+      },
+      "capability_benchmark/raw-egraph-debruijn": {
+        "preservedPaid": 1872,
+        "preservedZero": 3628,
+        "rows": 5500
+      },
+      "capability_benchmark/slotted-egraph": {
+        "preservedZero": 5500,
+        "rows": 5500
+      },
+      "capability_benchmark/typed-slotted-port-egraph": {
+        "preservedZero": 5500,
+        "rows": 5500
+      },
+      "egraph_ablation/canonical": {
+        "changedScores": 60,
+        "preservedPaid": 56349,
+        "preservedZero": 5249,
+        "rows": 61598
+      },
+      "egraph_ablation/java-egglog": {
+        "preservedPaid": 60778,
+        "preservedZero": 820,
+        "rows": 61598
+      },
+      "egraph_ablation/java-egglog-debruijn": {
+        "preservedPaid": 59438,
+        "preservedZero": 2160,
+        "rows": 61598
+      },
+      "egraph_ablation/raw-egraph": {
+        "preservedPaid": 60778,
+        "preservedZero": 820,
+        "rows": 61598
+      },
+      "egraph_ablation/raw-egraph-debruijn": {
+        "preservedPaid": 59438,
+        "preservedZero": 2160,
+        "rows": 61598
+      },
+      "egraph_ablation/slotted-egraph": {
+        "preservedPaid": 59370,
+        "preservedZero": 2228,
+        "rows": 61598
+      },
+      "egraph_ablation/typed-slotted-port-egraph": {
+        "changedScores": 60,
+        "preservedPaid": 56349,
+        "preservedZero": 5249,
+        "rows": 61598
+      },
+      "slot-typing-natural/slotted-egraph": {
+        "preservedPaid": 59370,
+        "preservedZero": 2228,
+        "rows": 61598
+      },
+      "slot-typing-natural/slotted-egraph-typed": {
+        "preservedPaid": 59370,
+        "preservedZero": 2228,
+        "rows": 61598
+      }
+    },
+    "synthetic": {
+      "typed/SUCCESS/SUCCESS": 530,
+      "typed/TIMEOUT/TIMEOUT": 10,
+      "untyped/SUCCESS/SUCCESS": 442,
+      "untyped/TIMEOUT/TIMEOUT": 98
+    }
+  },
+  "projected": {
+    "after": {
+      "commit": "26fca8c6ce90f2090c7338e7acf9085431d1396c",
+      "endedAt": "2026-12-08T09:11:52.397769+00:00",
+      "exitCode": 0,
+      "freezeSha256": "5d35a159cd4c5d58117ad46b8ac986a09dbe73315fc6acfc5c59add9ef174044",
+      "jarSha256": "dc5fd5e904dbd22c151b6aab801c42d98e5504e3d65b87ac8686769f9583250b",
+      "manifestSha256": "cfc510951878f4a37919a5534f3cb8f858099869202b700ae2008595a8616ac4",
+      "runId": "bff13833-44ff-4f9e-882b-dd196400b838",
+      "startedAt": "2026-12-08T06:58:55.178846+00:00",
+      "status": "COMPLETE"
+    },
+    "before": {
+      "commit": "4c472e5b4b7e58bc9a10dcf69fb8d039902598aa",
+      "endedAt": "2026-12-08T05:42:18.708587+00:00",
+      "exitCode": 0,
+      "freezeSha256": "e8e9a926992e24b799bb72a8f6c2ee4a280324bf2159ffab631b1d4d0bae9163",
+      "jarSha256": "7ba80c7e05dd831b4ebaed0b6c57d0e3821bbe7f5da273499c996bafd3d04da8",
+      "manifestSha256": "e380fbfc5137b4fa72d113098434ec2be2c23dad0d917950bdf8991c8cc2d454",
+      "runId": "07ffdf65-df5f-44d5-bba0-9811cf0e309b",
+      "startedAt": "2026-12-08T03:29:25.734263+00:00",
+      "status": "COMPLETE"
+    },
+    "lostZeroReview": 0,
+    "slottedReference": {
+      "afterSha256": "372e5e26ddda280573308f54c3dafd1ec05a4f671d7365f7d1f9ba677bd33a71",
+      "beforeSha256": "372e5e26ddda280573308f54c3dafd1ec05a4f671d7365f7d1f9ba677bd33a71",
+      "catalogSha256": "a135caa38f3c6720fb5c00581fe4a72808068081c6e2a2d7b4f4e44ed3e51524",
+      "changedScores": 0,
+      "lostZeroReview": 0,
+      "rows": 132032
+    },
+    "studies": {
+      "capability_benchmark/canonical": {
+        "preservedZero": 5500,
+        "rows": 5500
+      },
+      "capability_benchmark/java-egglog": {
+        "preservedPaid": 2915,
+        "preservedZero": 2585,
+        "rows": 5500
+      },
+      "capability_benchmark/java-egglog-debruijn": {
+        "preservedPaid": 1872,
+        "preservedZero": 3628,
+        "rows": 5500
+      },
+      "capability_benchmark/raw-egraph": {
+        "preservedPaid": 2915,
+        "preservedZero": 2585,
+        "rows": 5500
+      },
+      "capability_benchmark/raw-egraph-debruijn": {
+        "preservedPaid": 1872,
+        "preservedZero": 3628,
+        "rows": 5500
+      },
+      "capability_benchmark/slotted-egraph": {
+        "preservedZero": 5500,
+        "rows": 5500
+      },
+      "capability_benchmark/typed-slotted-port-egraph": {
+        "preservedZero": 5500,
+        "rows": 5500
+      },
+      "egraph_ablation/canonical": {
+        "preservedPaid": 56349,
+        "preservedZero": 5249,
+        "rows": 61598
+      },
+      "egraph_ablation/java-egglog": {
+        "preservedPaid": 60778,
+        "preservedZero": 820,
+        "rows": 61598
+      },
+      "egraph_ablation/java-egglog-debruijn": {
+        "preservedPaid": 59438,
+        "preservedZero": 2160,
+        "rows": 61598
+      },
+      "egraph_ablation/raw-egraph": {
+        "preservedPaid": 60778,
+        "preservedZero": 820,
+        "rows": 61598
+      },
+      "egraph_ablation/raw-egraph-debruijn": {
+        "preservedPaid": 59438,
+        "preservedZero": 2160,
+        "rows": 61598
+      },
+      "egraph_ablation/slotted-egraph": {
+        "preservedPaid": 59370,
+        "preservedZero": 2228,
+        "rows": 61598
+      },
+      "egraph_ablation/typed-slotted-port-egraph": {
+        "preservedPaid": 56349,
+        "preservedZero": 5249,
+        "rows": 61598
+      },
+      "slot-typing-natural/slotted-egraph": {
+        "preservedPaid": 59370,
+        "preservedZero": 2228,
+        "rows": 61598
+      },
+      "slot-typing-natural/slotted-egraph-typed": {
+        "preservedPaid": 59370,
+        "preservedZero": 2228,
+        "rows": 61598
+      }
+    },
+    "synthetic": {
+      "typed/SUCCESS/SUCCESS": 530,
+      "typed/TIMEOUT/TIMEOUT": 10,
+      "untyped/SUCCESS/SUCCESS": 442,
+      "untyped/TIMEOUT/TIMEOUT": 98
+    }
+  },
+  "v36": {
+    "after": {
+      "commit": "26fca8c6ce90f2090c7338e7acf9085431d1396c",
+      "endedAt": "2026-12-08T09:11:52.397769+00:00",
+      "exitCode": 0,
+      "freezeSha256": "5d35a159cd4c5d58117ad46b8ac986a09dbe73315fc6acfc5c59add9ef174044",
+      "jarSha256": "dc5fd5e904dbd22c151b6aab801c42d98e5504e3d65b87ac8686769f9583250b",
+      "manifestSha256": "cfc510951878f4a37919a5534f3cb8f858099869202b700ae2008595a8616ac4",
+      "runId": "bff13833-44ff-4f9e-882b-dd196400b838",
+      "startedAt": "2026-12-08T06:58:55.178846+00:00",
+      "status": "COMPLETE"
+    },
+    "before": {
+      "commit": "8361da8fe97a4efcc0d932bf553b43f8466f7a26",
+      "endedAt": "2026-12-01T10:52:04.795295+00:00",
+      "exitCode": 0,
+      "freezeSha256": "e468fef281cdf96afcc523315da836278bd30b67eecb24f3133f14214e464ad1",
+      "jarSha256": "4e02133f91e5ad398a3f4f2a411e5f514f3faaa8512325a39fc82492855c0fea",
+      "manifestSha256": "5c61d98e7f8a117a948bf62605880256d7bdb63d087b69952e9d0d6372379690",
+      "runId": "533bfce3-0609-4236-8ebf-f3937a1a6b0b",
+      "startedAt": "2026-12-01T08:36:33.345784+00:00",
+      "status": "COMPLETE"
+    },
+    "lostZeroReview": 0,
+    "slottedReference": {
+      "afterSha256": "372e5e26ddda280573308f54c3dafd1ec05a4f671d7365f7d1f9ba677bd33a71",
+      "beforeSha256": "372e5e26ddda280573308f54c3dafd1ec05a4f671d7365f7d1f9ba677bd33a71",
+      "catalogSha256": "a135caa38f3c6720fb5c00581fe4a72808068081c6e2a2d7b4f4e44ed3e51524",
+      "changedScores": 0,
+      "lostZeroReview": 0,
+      "rows": 132032
+    },
+    "studies": {
+      "capability_benchmark/canonical": {
+        "preservedZero": 5500,
+        "rows": 5500
+      },
+      "capability_benchmark/java-egglog": {
+        "preservedPaid": 2915,
+        "preservedZero": 2585,
+        "rows": 5500
+      },
+      "capability_benchmark/java-egglog-debruijn": {
+        "preservedPaid": 1872,
+        "preservedZero": 3628,
+        "rows": 5500
+      },
+      "capability_benchmark/raw-egraph": {
+        "preservedPaid": 2915,
+        "preservedZero": 2585,
+        "rows": 5500
+      },
+      "capability_benchmark/raw-egraph-debruijn": {
+        "preservedPaid": 1872,
+        "preservedZero": 3628,
+        "rows": 5500
+      },
+      "capability_benchmark/slotted-egraph": {
+        "preservedZero": 5500,
+        "rows": 5500
+      },
+      "capability_benchmark/typed-slotted-port-egraph": {
+        "preservedZero": 5500,
+        "rows": 5500
+      },
+      "egraph_ablation/canonical": {
+        "changedScores": 4070,
+        "gainedZero": 112,
+        "preservedPaid": 56349,
+        "preservedZero": 5137,
+        "rows": 61598
+      },
+      "egraph_ablation/java-egglog": {
+        "preservedPaid": 60778,
+        "preservedZero": 820,
+        "rows": 61598
+      },
+      "egraph_ablation/java-egglog-debruijn": {
+        "preservedPaid": 59438,
+        "preservedZero": 2160,
+        "rows": 61598
+      },
+      "egraph_ablation/raw-egraph": {
+        "preservedPaid": 60778,
+        "preservedZero": 820,
+        "rows": 61598
+      },
+      "egraph_ablation/raw-egraph-debruijn": {
+        "preservedPaid": 59438,
+        "preservedZero": 2160,
+        "rows": 61598
+      },
+      "egraph_ablation/slotted-egraph": {
+        "preservedPaid": 59370,
+        "preservedZero": 2228,
+        "rows": 61598
+      },
+      "egraph_ablation/typed-slotted-port-egraph": {
+        "changedScores": 4070,
+        "gainedZero": 112,
+        "preservedPaid": 56349,
+        "preservedZero": 5137,
+        "rows": 61598
+      },
+      "slot-typing-natural/slotted-egraph": {
+        "preservedPaid": 59370,
+        "preservedZero": 2228,
+        "rows": 61598
+      },
+      "slot-typing-natural/slotted-egraph-typed": {
+        "preservedPaid": 59370,
+        "preservedZero": 2228,
+        "rows": 61598
+      }
+    },
+    "synthetic": {
+      "typed/SUCCESS/SUCCESS": 530,
+      "typed/TIMEOUT/TIMEOUT": 10,
+      "untyped/SUCCESS/SUCCESS": 442,
+      "untyped/TIMEOUT/TIMEOUT": 98
+    }
+  },
+  "versions": {
+    "candidate": {
+      "armManifests": 16,
+      "canonicalPipelineVersion": "canonical-alloy-pipeline-v45-projected-support",
+      "diagnosticHeaders": 2,
+      "fastRewriteMetricVersion": "typed-fast-distance-v52-projected-support",
+      "quotientMetricVersion": "certified-fast-rewrite-repair-distance-v36-projected-support",
+      "ruleSetVersion": "canonical-equivalences-v4-current-universe"
+    },
+    "intermediate": {
+      "armManifests": 16,
+      "canonicalPipelineVersion": "canonical-alloy-pipeline-v44-actual-support",
+      "diagnosticHeaders": 2,
+      "fastRewriteMetricVersion": "typed-fast-distance-v51-actual-support",
+      "quotientMetricVersion": "certified-fast-rewrite-repair-distance-v35-actual-support",
+      "ruleSetVersion": "canonical-equivalences-v4-current-universe"
+    },
+    "prepatch": {
+      "armManifests": 16,
+      "canonicalPipelineVersion": "canonical-alloy-pipeline-v43-rexgen-relations",
+      "diagnosticHeaders": 2,
+      "fastRewriteMetricVersion": "typed-fast-distance-v50-rexgen-relations",
+      "quotientMetricVersion": "certified-fast-rewrite-repair-distance-v34-rexgen-relations",
+      "ruleSetVersion": "canonical-equivalences-v3-explicit-laws"
+    },
+    "projected": {
+      "armManifests": 16,
+      "canonicalPipelineVersion": "canonical-alloy-pipeline-v45-projected-support",
+      "diagnosticHeaders": 2,
+      "fastRewriteMetricVersion": "typed-fast-distance-v52-projected-support",
+      "quotientMetricVersion": "certified-fast-rewrite-repair-distance-v36-projected-support",
+      "ruleSetVersion": "canonical-equivalences-v4-current-universe"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "commit": "28621cc2863742a7bb260411f938510a2987a97f",
+  "completedStages": [
+    "historical-native-controls",
+    "canonical-batch",
+    "augmenter",
+    "rank-score-parity",
+    "historical-rank-witnesses",
+    "semantic",
+    "capability-report",
+    "slot-typing-natural"
+  ],
+  "exitCode": 1,
+  "historicalCoverageSha256": "5698c64e6aea3976188866c62ca9aff860a48b82e31c06be9153f3f2af5790e8",
+  "jarSha256": "6890804aa626bfe77123ddd914a8f3ff7a368272f63fad1c570b51d97994f7f6",
+  "manifestSha256": "9cb870f37930f0fe59a5ef7dd849ef82d4ae101a33bdf97780a801f0830758fd",
+  "nativeRankingCensusRows": 0,
+  "naturalReferencePairs": 132032,
+  "naturalStudentRows": 61598,
+  "rankingRows": 1894168,
+  "runId": "fe5a74e0-ff8a-4e61-8b73-c2e4c25cc7ac",
+  "sevenArmCapabilityRows": 38500,
+  "sevenArmNaturalRows": 431186,
+  "status": "STOPPED_PARTIAL_CONTROL",
+  "stoppedReceiptSha256": "3ee1c2837ef7f6a4c59d7db76b5ebe9a558bf334ba3e8f5e2f43836e09b18d7d",
+  "syntheticRows": 0,
+  "twoArmSlotRows": 123196
+}

@@ -1,0 +1,64 @@
+# CanDis v3.7 full-corpus results
+
+CanDis v3.7 recognized **5,249 of 19,212 AST-distinct correct submissions** as structurally equal to their oracle. It retained all 5,137 student–oracle matches from v3.6 and gained 112. Every one of the 42,386 incorrect submissions had positive distance. Across 181 invariant pools, 4,496 AST-distinct correct references yielded **1,741 structural canonical forms**, down from 1,816. [Student comparisons](verification/student-guard-changes.md) · [Reference comparisons](verification/reference-guard-changes.md) · [All 181 invariant pools](comparison-v3.6/all-invariant-pools.csv)
+
+## Supported canonicalization rewrites
+
+The [full catalog beyond alpha-renaming and ACI](canonicalization-rewrites.md) covers Boolean and temporal duals, scope and multiplicity, typed operator laws, relational algebra, source guards and binder exchange. It explains which rules the ablation uses and which run in the production engines. [Formula equations](formula-rewrite-inventory.md) · [Relational equations](relational-rewrite-inventory.md)
+
+Four production families generalize the pruning and containment rules in Wang et al. to typed relational equivalences. The row-by-row correspondence includes the additional premises required for intersections of joins and state-relative identity. The new families run in both source normalization and e-class saturation. [Wang et al., ABZ 2018](https://doi.org/10.1007/978-3-319-91271-4_8) · [Equations, counterexamples and paper coverage](../../rexgen-relational-rewrites.md) · [Lean and Java traceability](../../section3-repair-audit/rewrite-rule-traceability.tsv)
+
+The four families reference 66 distinct Lean declarations, including counterexamples to unsound generalizations. The pinned Lean 4.35.0 gate compiled all 11 modules in the rewrite register. The bounded Java suite ran all 89 registered test entry points, including parser-to-engine positives, guard failures and union-find checks. The Lean proofs establish the stated mathematics. The tests exercise the Java recognizers and their evidence checks. [Lean compilation](verification/lean.log) · [Bounded Java test log](verification/bounded-java.log.gz)
+
+The release includes counterexamples and regression controls for two premises of membership rewrites. First, `A' in univ` can be false when a mutable signature gains an atom. Before the repair, five ablation arms folded it to true. Second, Alloy can pass `none` to an ostensibly singleton formal, or a wider actual that overlaps the declared signature. On the earlier producer both production engines could fold `x in none` to false or `x in B` to true on those calls. The corrected rules require evidence about the actual value, its carrier and the state where membership is observed. [Changing-universe countermodel and corpus example](verification/mutable-univ.md) · [Open-call counterexamples and repaired round trips](verification/open-actuals.md) · [New guards in Lean](../../section3-repair-audit/formal/RelativeRelation.lean) · [Seven-arm regression](../../../src/is/fivefivefive/CanDis/ablation/AblationUniverseMembershipTest.java) · [Open-call and endpoint controls](../../../src/is/fivefivefive/CanDis/RexGenJoinsTest.java)
+
+## Natural corpus
+
+The study started with all 66,080 classified Alloy4Fun submissions from 17 exercises. The 4,482 AST-identical student–oracle pairs were excluded from the distance cohort. On the remaining 61,598 pairs Fast and Certified agreed on every distance and ordered repair. Alloy checked the 5,249 correct pairs assigned zero under their exercise commands and found no counterexample. [Measured pairs](headline/paired-comparisons.jsonl.gz) · [Prior release](../v3.6/README.md) · [Corpus provenance](../v3.5/inputs/corpus-provenance.json)
+
+Across 132,032 within-pool reference pairs, v3.7 retained all 19,271 previous direct structural zeros and gained 667, for a total of 19,938. Structural component counts changed in 43 of the 181 pools. Applying additional equivalences justified by the exercise’s Alloy command reduced the 1,741 structural forms by 57, to **1,684 command-scoped components**. These connections reduce counts in 26 invariant pools. For example, the 14 distinct correct ASTs for `classroom_fol/inv6` give six structural forms and five command-scoped groups. The corresponding v3.6 total was 1,743 command-scoped components. [Reference-pair counts and components](headline/correct-pools.csv) · [Every changed reference zero](comparison-v3.6/reference-zero-changes.jsonl.gz)
+
+Fast and Certified also agreed on the scalar distances for every one of the 1,894,168 ranked student–reference comparisons. Against v3.6, 128,421 ranking scores changed across 21,845 students. The minimum score changed for 2,895 students, and 6,712 had a different set of nearest references. A fresh native census checked all **1,894,168 ordered repairs**. Both engines agreed on every one, including 1,867,495 flat action programs and 26,673 temporal block programs. Each of the 1,059 shards completed. [Ranking comparison with v3.6](comparison-v3.6/results.json) · [Independent ordered-program recount](native/independent/summary.json)
+
+Against the preceding declaration-replay producer, 1,893,970 ordered programs were byte-identical. Another 197 temporal programs differed only in occurrence identifiers, and both engines’ source-bound traces verified the renaming in both directions. Every previously matching program was thus preserved. The one prior disagreement now matches the earlier Certified program at distance 18. Against the published v3.6 release, 1,738,218 programs were byte-identical and 109 more matched after source-bound renaming. The release records the remaining program and score changes by source and direction. [Full comparison with the preceding producer](comparison-replay-native/summary.json) · [Full comparison with v3.6](native/comparison-v3.6/summary.json)
+
+## Ablations and synthetic timing
+
+Among the 19,212 correct AST-distinct submissions, Raw E-Graph and JavaEgglog each recognized 820 zeros. Their De Bruijn variants each recognized 2,160. The Slotted arm recognized 2,228, and Fast and Certified each recognized 5,249. The matched comparisons retained all historical arm and Slotted zeros. [Seven natural arms](headline/natural-seven-arm.json) · [Arm changes by source](all-arm-review/summary.json)
+
+The capability benchmark evaluated 5,500 generated pairs in eleven families with all seven comparators. Both production comparators recognized every generated pair in each family. The release records 29 bounded capability checks separately. [Capability benchmark](headline/capability-run.md) · [Bounded checks](headline/bounded-capability-checks.json)
+
+The synthetic grid ran 540 typed and 540 untyped trials with a 300-second timeout. The typed arm completed 530 trials and timed out on 10. The untyped arm completed 442 and timed out on 98. All timeouts occurred at ten bindings, where the typed arm finished 90 of 100 trials and the untyped arm finished two. [Timed trials](headline/synthetic/trials.jsonl.gz) · [Synthetic summary](headline/synthetic/summary.md)
+
+## Intermediate guard check
+
+The first guarded producer, `28621cc2`, retained every student–oracle zero. Its historical gate stopped the study when ten v3.6 direct reference zeros acquired positive distances. There were twelve such losses against the initial v3.7 producer. All were in `coursesOld/inv13`, and SAT4J found no counterexample for any pair under the original command. The final producer proves a carrier bound from the surviving middle column of the field `grades`. Both metrics and the ordered native replay again recognize each pair. The stopped run completed the natural, ranking, ablation, semantic, capability and natural slot-typing measurements. Its synthetic grid and exhaustive native census have no measured rows. [Twelve source pairs](verification/reference-guard-changes.md) · [Student score changes](verification/student-guard-changes.md) · [Projected-column controls](../../../src/is/fivefivefive/CanDis/ProjectedJoinSupportTest.java)
+
+## Run provenance
+
+The final producer is `91d2e4dc79f6ea82de3e9b5cfaefbff2cf918c1d`. Two independent builds produced JAR SHA-256 `44a7884de9c91af4f4fa8398f3c15e9b22be49c7ca8c8b772f945efcad9c776a`. Its five-stage run is `924ec356-e39a-478d-8393-5ab1934518eb` and its independent native census is `02bd99f9-da49-4a68-9f2f-2f1c13bfd304`. The run uses canonical pipeline v45, Fast v53, Certified v36 and shared ablation rules v4. [Five-stage receipt](headline/run-receipt.json) · [Native enrollment](native/enrollment.json)
+
+The projected-column producer, `4c472e5b`, completed the five-stage study as `07ffdf65-df5f-44d5-bba0-9811cf0e309b`. Its native census stopped after 143 complete shards on two comparisons whose matrix no longer read a middle declaration. The two engines agreed on the distance, but the recorded declaration order was insufficient for independent replay. Testing all students compared with the same reference identified six affected pairs. Producer `26fca8c6ce90f2090c7338e7acf9085431d1396c` reconstructs both original declaration orders. Two independent builds gave JAR SHA-256 `dc5fd5e904dbd22c151b6aab801c42d98e5504e3d65b87ac8686769f9583250b`. Its five-stage run ID is `bff13833-44ff-4f9e-882b-dd196400b838` and its native registration is `522291db-d2cf-4bc0-902b-39f8742790cc`. The canonical pipeline is v45, Fast v52, Certified v36 and the shared ablation rules v4. [Source pairs, witness and regression](verification/native-declaration-incident.md)
+
+The natural study at `26fca8c6` reproduced every natural score and every structural and command-scoped reference decision from `4c472e5b`. Its native census passed the previously affected shard and completed 333 shards with 504,359 checked comparisons. It then found two genuine minimum-cost repairs at score 18 for one `productionLineNew/inv2` pair. The unary-converse rewrite is valid. A tie in declaration selection gave Fast a 20-action repair and Certified a 21-action repair. An independent replay of the remaining 726 shards confirmed this was the sole such disagreement in all 1,894,168 comparisons. [Source, costs and native evidence](verification/tied-declaration-programs.md) · [Natural comparison](replay-history/same-scores.json)
+
+Fast v53 preserves the earliest eligible target block when a target expression contains a local binder. On the repaired producer, all 12,255 directed comparisons for `productionLineNew/inv2` matched, including all 12,254 programs previously accepted. A 17,073-pair diagnostic also covers the six earlier declaration refusals, all remaining score changes at the two guard boundaries and stratified score changes since v3.6. [Full invariant and Alloy controls](verification/target-block-controls/README.md) · [Diagnostic selection and replay](verification/ordered-repair-preflight/README.md)
+
+The pre-repair producer is `68d6a5150883fdabf05f294a6e50e5caa96c6800`, with canonical pipeline v43, Fast v50 and Certified v34. The experiment JAR SHA-256 is `fee6e6754ff4853a3773d9a7d79d68aa5ffe3573abd24176174c86a3eb7111b7`. The classified corpus SHA-256 is `d6741fbf4c4a9b3714d012d068f84cc918052f1f55211bf4d0443b990736a689`. The five-stage run ID is `ee433d10-20e7-46ec-85e0-b681daffef31`.
+
+An earlier run exposed an association-sensitive subset simplification in the Certified producer on a temporal predicate. Both possible associations now reach the same observation before certification. The fix retained every previous match on the 1,440-file correct `trash_ltl` diagnostic. A subsequent 8 GiB attempt stopped at the host memory reserve. The reported experiment restarted from the first file with a 6 GiB natural heap and 16 requested workers. These settings matter for comparisons of wall time. [Temporal diagnostic](verification/temporal-diagnostic.json) · [Original incident](verification/observation-incident.json) · [Heap and host-memory receipt](verification/heap-incident.json)
+
+## Verification
+
+From the repository root, the following command checks the file inventory and its hashes, re-reads the classified corpus, reconstructs the five-stage results, compares the source-matched v3.6 and v3.7 scalar ledgers, and checks the complete compact native census. It requires Python 3.11 or later. The reproduction guide gives the exact JAR build, classpath, natural and synthetic commands, and a shard replay using the measured native driver. [Experiment reproduction](reproduction.md)
+
+```sh
+python3 -B docs/experimental-results/v3.7/verify.py --repo .
+```
+
+To rerun the Lean proofs and bounded Java suites at the measured source, use the following commands with the repository's Lean 4.35.0 and JDK 17 toolchains.
+
+```sh
+bash scripts/run_rewrite_rule_lean_checks.sh
+bash scripts/run_bounded_ci_java_tests.sh
+```

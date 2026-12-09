@@ -24,3 +24,7 @@ For run `07ffdf65-df5f-44d5-bba0-9811cf0e309b`, the SHA-256 of `default_correct_
 ## Fresh run at `26fca8c6`
 
 The rerun reproduced every direct structural and command-scoped pair decision across the 181 invariant pools. It again counted **1,741 structural canonical forms** from 4,496 distinct correct ASTs, followed by **1,684 command-scoped components**. All 12 restored `coursesOld/inv13` pairs remained direct structural matches. [Source-matched comparison with the projected-column producer](../replay-history/same-scores.json) · [All pools against v3.6](../comparison-v3.6/all-invariant-pools.csv)
+
+## Ordered-repair run at `91d2e4dc`
+
+The final run reproduced each of the 132,032 within-pool reference decisions and all 181 per-invariant counts. Fast and Certified each gave 19,938 directly matching pairs and 1,741 structural forms. The common-command rules again gave 1,684 components. [Final source-matched comparison](../comparison-replay/same-scores.json) · [Per-pool results](../headline/correct-pools.csv)

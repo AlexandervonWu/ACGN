@@ -1,0 +1,16 @@
+{
+  "changeLedgerSha256": "49fc27ca77866acf03fecae1ebec8d48cff331f2d5e1d4c0b7d896a36a0d1e00",
+  "changedBestScore": 2731,
+  "changedNearestReferenceSets": 6541,
+  "changedScores": 122562,
+  "freshIndexSha256": "a934700c86d3cd37b23a4ac3a48b6091c90556302e943a2f16a34169829785cf",
+  "freshJar": "fee6e6754ff4853a3773d9a7d79d68aa5ffe3573abd24176174c86a3eb7111b7",
+  "freshRunId": "ee433d10-20e7-46ec-85e0-b681daffef31",
+  "freshSource": "68d6a5150883fdabf05f294a6e50e5caa96c6800",
+  "priorScoresSha256": "d2e711efc659f546ba48cf6343989a59adc2dd33ad739d8bc3177428b36dd229",
+  "referenceScores": 1894168,
+  "references": 4496,
+  "status": "VERIFIED",
+  "submissions": 42386,
+  "submissionsWithChangedScores": 21627
+}

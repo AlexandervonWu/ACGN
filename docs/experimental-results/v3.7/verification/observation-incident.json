@@ -1,0 +1,27 @@
+{
+  "runId": "1f0c7212-a0a2-4f61-895a-25694bfd2ed8",
+  "git": {
+    "commit": "8363973d14d1ff1d29f0daa905ebba794289d8fc",
+    "dirty": false
+  },
+  "jarSha256": "56e44e3a6930f462655b6b987470be5b5e6714593b61defcacb60ddb56348402",
+  "stoppedStage": "canonical-batch",
+  "file": "/home/augustus/.codex/worktrees/v37-rexgen/ACGN/classified-data/trash_ltl/correct/4f48GoHsnP2knffog_inv17.als",
+  "sourceSha256": "465374d3be8c33feee3cda6d456eed9c3bc039421fbf42859ccab08cd182794e",
+  "completedComparisons": {
+    "schema": "acgn-native-operation-comparison-v1",
+    "mismatches": 0,
+    "uncheckedReasons": {},
+    "examples": [],
+    "invalidReplay": 0,
+    "unchecked": 0,
+    "matched": 57315,
+    "attempted": 57315,
+    "certificationStatus": "BLOCKED",
+    "errors": 0,
+    "coverageUnit": "completed pair comparison attempts; workers may finish ahead of ordered result writing"
+  },
+  "error": "A zero repair distance lacks producer-observation equality",
+  "status": "STOPPED",
+  "bulkArtifacts": "/media/augustus/Shitgames/slopcache/v3.7-full-20261207T223405Z/headline/artifacts"
+}

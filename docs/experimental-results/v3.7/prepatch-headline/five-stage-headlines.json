@@ -1,0 +1,1756 @@
+{
+  "additionalStructuralZerosVersusSlotted": 3021,
+  "additionalStructuralZerosVersusV31": 836,
+  "armStats": {
+    "canonical": {
+      "averageCorrectDistance": 8.41140953570685,
+      "averageDistance": 13.367836618072015,
+      "averageEclasses": 24.72872495860255,
+      "averageEngineNanos": 3130428.5377284978,
+      "averageEnodes": 24.72872495860255,
+      "averageEstimatedBytes": 1841.818760349362,
+      "averageIncorrectDistance": 15.614400981456141,
+      "averageRepresentationUnits": 28.778418130458782,
+      "correctCoverage": 0.2732146575057256,
+      "correctEquivalentPairs": 5249,
+      "correctPairs": 19212,
+      "description": "Fast Rewrite IR temporal/prenex/slotted method with bounded rewrite saturation",
+      "distancePairs": 61598,
+      "eligiblePairs": 61598,
+      "engine": "canonical",
+      "engineCpuNanos": 163962405695,
+      "engineTaskNanos": 192828137067,
+      "equivalentPairs": 5249,
+      "failures": 0,
+      "files": 66080,
+      "incorrectEquivalentPairs": 0,
+      "incorrectPairs": 42386,
+      "incorrectZeroRate": 0,
+      "maxFileWallSeconds": 0.382553886,
+      "maximumRssKb": 1955148,
+      "p50Distance": 11,
+      "p50EngineNanos": 2096276,
+      "p95Distance": 33,
+      "p95EngineNanos": 8669775,
+      "peakEstimatedBytes": 12480,
+      "peakUsedHeapBytes": 960722208,
+      "processElapsedSeconds": 27.62,
+      "processSystemSeconds": 8.51,
+      "processUserSeconds": 420.51,
+      "skippedIdenticalRawAstPairs": 4482,
+      "slotObservations": null,
+      "successes": 61598,
+      "threadCount": 16,
+      "throughputPairsPerSecond": 2264.347559455274,
+      "totalDistance": 823432,
+      "verifiedEquivalentPairsPerEngineCpuSecond": 32.01343611513055,
+      "verifiedEquivalentPairsPerGiBMaximumRss": 2815.1195837859846,
+      "verifiedEquivalentPairsPerProcessCpuSecond": 12.234860845648223,
+      "verifiedEquivalentPairsPerWallSecond": 190.0434467776973,
+      "wallNanos": 27203421022
+    },
+    "java-egglog": {
+      "averageCorrectDistance": 12.810691234645013,
+      "averageDistance": 16.476882366310594,
+      "averageEclasses": 35.756891457514854,
+      "averageEngineNanos": 57736.45378096691,
+      "averageEnodes": 38.26494366700218,
+      "averageEstimatedBytes": 6310.698821390305,
+      "averageIncorrectDistance": 18.13863067994149,
+      "averageRepresentationUnits": 38.26494366700218,
+      "correctCoverage": 0.04268165729752238,
+      "correctEquivalentPairs": 820,
+      "correctPairs": 19212,
+      "description": "Java egglog core replica with shared variadic rules and rebuilding",
+      "distancePairs": 61598,
+      "eligiblePairs": 61598,
+      "engine": "java-egglog",
+      "engineCpuNanos": 3432517309,
+      "engineTaskNanos": 3556450080,
+      "equivalentPairs": 820,
+      "failures": 0,
+      "files": 66080,
+      "incorrectEquivalentPairs": 0,
+      "incorrectPairs": 42386,
+      "incorrectZeroRate": 0,
+      "maxFileWallSeconds": 0.141855456,
+      "maximumRssKb": 1171200,
+      "p50Distance": 14,
+      "p50EngineNanos": 40460,
+      "p95Distance": 36,
+      "p95EngineNanos": 123511,
+      "peakEstimatedBytes": 30750,
+      "peakUsedHeapBytes": 613496448,
+      "processElapsedSeconds": 18.62,
+      "processSystemSeconds": 6.59,
+      "processUserSeconds": 177.73,
+      "skippedIdenticalRawAstPairs": 4482,
+      "slotObservations": null,
+      "successes": 61598,
+      "threadCount": 16,
+      "throughputPairsPerSecond": 3383.191277123829,
+      "totalDistance": 1014943,
+      "verifiedEquivalentPairsPerEngineCpuSecond": 238.89173052382705,
+      "verifiedEquivalentPairsPerGiBMaximumRss": 734.1464480874317,
+      "verifiedEquivalentPairsPerProcessCpuSecond": 4.448784722222222,
+      "verifiedEquivalentPairsPerWallSecond": 44.03866809881847,
+      "wallNanos": 18207069880
+    },
+    "java-egglog-debruijn": {
+      "averageCorrectDistance": 12.421559442015408,
+      "averageDistance": 16.01782525406669,
+      "averageEclasses": 35.761372122471506,
+      "averageEngineNanos": 72393.13627065814,
+      "averageEnodes": 38.25028410013312,
+      "averageEstimatedBytes": 6320.610799051918,
+      "averageIncorrectDistance": 17.647879016656443,
+      "averageRepresentationUnits": 38.25028410013312,
+      "correctCoverage": 0.11242973141786383,
+      "correctEquivalentPairs": 2160,
+      "correctPairs": 19212,
+      "description": "Java egglog core storing bound variables as De Bruijn indices",
+      "distancePairs": 61598,
+      "eligiblePairs": 61598,
+      "engine": "java-egglog-debruijn",
+      "engineCpuNanos": 4330137494,
+      "engineTaskNanos": 4459272408,
+      "equivalentPairs": 2160,
+      "failures": 0,
+      "files": 66080,
+      "incorrectEquivalentPairs": 0,
+      "incorrectPairs": 42386,
+      "incorrectZeroRate": 0,
+      "maxFileWallSeconds": 0.112918609,
+      "maximumRssKb": 1250828,
+      "p50Distance": 14,
+      "p50EngineNanos": 49710,
+      "p95Distance": 36,
+      "p95EngineNanos": 158751,
+      "peakEstimatedBytes": 31990,
+      "peakUsedHeapBytes": 651293840,
+      "processElapsedSeconds": 18.51,
+      "processSystemSeconds": 6.74,
+      "processUserSeconds": 177.99,
+      "skippedIdenticalRawAstPairs": 4482,
+      "slotObservations": null,
+      "successes": 61598,
+      "threadCount": 16,
+      "throughputPairsPerSecond": 3409.116524457437,
+      "totalDistance": 986666,
+      "verifiedEquivalentPairsPerEngineCpuSecond": 498.82942585379254,
+      "verifiedEquivalentPairsPerGiBMaximumRss": 1810.7398938942845,
+      "verifiedEquivalentPairsPerProcessCpuSecond": 11.692740756780164,
+      "verifiedEquivalentPairsPerWallSecond": 116.69367909238248,
+      "wallNanos": 18068610902
+    },
+    "raw-egraph": {
+      "averageCorrectDistance": 12.905683947532792,
+      "averageDistance": 16.606172278320724,
+      "averageEclasses": 36.59644793662132,
+      "averageEngineNanos": 59553.644826130716,
+      "averageEnodes": 39.154095912204944,
+      "averageEstimatedBytes": 6453.875969999026,
+      "averageIncorrectDistance": 18.28346623885245,
+      "averageRepresentationUnits": 39.154095912204944,
+      "correctCoverage": 0.04268165729752238,
+      "correctEquivalentPairs": 820,
+      "correctPairs": 19212,
+      "description": "Conventional fixed-arity e-graph with the shared Alloy rewrite program",
+      "distancePairs": 61598,
+      "eligiblePairs": 61598,
+      "engine": "raw-egraph",
+      "engineCpuNanos": 3564229886,
+      "engineTaskNanos": 3668385414,
+      "equivalentPairs": 820,
+      "failures": 0,
+      "files": 66080,
+      "incorrectEquivalentPairs": 0,
+      "incorrectPairs": 42386,
+      "incorrectZeroRate": 0,
+      "maxFileWallSeconds": 0.113262672,
+      "maximumRssKb": 1319268,
+      "p50Distance": 14,
+      "p50EngineNanos": 40690,
+      "p95Distance": 37,
+      "p95EngineNanos": 140811,
+      "peakEstimatedBytes": 38200,
+      "peakUsedHeapBytes": 682120208,
+      "processElapsedSeconds": 18.94,
+      "processSystemSeconds": 6.85,
+      "processUserSeconds": 176.76,
+      "skippedIdenticalRawAstPairs": 4482,
+      "slotObservations": null,
+      "successes": 61598,
+      "threadCount": 16,
+      "throughputPairsPerSecond": 3330.870345469057,
+      "totalDistance": 1022907,
+      "verifiedEquivalentPairsPerEngineCpuSecond": 230.0637237852957,
+      "verifiedEquivalentPairsPerGiBMaximumRss": 651.7495459603356,
+      "verifiedEquivalentPairsPerProcessCpuSecond": 4.465987691302217,
+      "verifiedEquivalentPairsPerWallSecond": 43.294614572333685,
+      "wallNanos": 18493064458
+    },
+    "raw-egraph-debruijn": {
+      "averageCorrectDistance": 12.507807620237351,
+      "averageDistance": 16.14534562810481,
+      "averageEclasses": 36.60350985421604,
+      "averageEngineNanos": 76305.31423098153,
+      "averageEnodes": 39.14201759797396,
+      "averageEstimatedBytes": 6464.222929315887,
+      "averageIncorrectDistance": 17.794106544613786,
+      "averageRepresentationUnits": 39.14201759797396,
+      "correctCoverage": 0.11242973141786383,
+      "correctEquivalentPairs": 2160,
+      "correctPairs": 19212,
+      "description": "Fixed-arity e-graph storing bound variables as De Bruijn indices",
+      "distancePairs": 61598,
+      "eligiblePairs": 61598,
+      "engine": "raw-egraph-debruijn",
+      "engineCpuNanos": 4560900363,
+      "engineTaskNanos": 4700254746,
+      "equivalentPairs": 2160,
+      "failures": 0,
+      "files": 66080,
+      "incorrectEquivalentPairs": 0,
+      "incorrectPairs": 42386,
+      "incorrectZeroRate": 0,
+      "maxFileWallSeconds": 0.149162182,
+      "maximumRssKb": 1312360,
+      "p50Distance": 14,
+      "p50EngineNanos": 50831,
+      "p95Distance": 36,
+      "p95EngineNanos": 186522,
+      "peakEstimatedBytes": 39776,
+      "peakUsedHeapBytes": 675852864,
+      "processElapsedSeconds": 19.32,
+      "processSystemSeconds": 6.89,
+      "processUserSeconds": 188.96,
+      "skippedIdenticalRawAstPairs": 4482,
+      "slotObservations": null,
+      "successes": 61598,
+      "threadCount": 16,
+      "throughputPairsPerSecond": 3263.09561137708,
+      "totalDistance": 994521,
+      "verifiedEquivalentPairsPerEngineCpuSecond": 473.59070097712635,
+      "verifiedEquivalentPairsPerGiBMaximumRss": 1725.8405925203451,
+      "verifiedEquivalentPairsPerProcessCpuSecond": 11.028848608629053,
+      "verifiedEquivalentPairsPerWallSecond": 111.80124223602485,
+      "wallNanos": 18877166757
+    },
+    "slotted-egraph": {
+      "averageCorrectDistance": 12.637778471788465,
+      "averageDistance": 16.324296243384527,
+      "averageEclasses": 31.844394298516185,
+      "averageEngineNanos": 317167.87746355403,
+      "averageEnodes": 34.31121140296763,
+      "averageEstimatedBytes": 9465.067047631417,
+      "averageIncorrectDistance": 17.995257868164018,
+      "averageRepresentationUnits": 34.31121140296763,
+      "correctCoverage": 0.11596918592546325,
+      "correctEquivalentPairs": 2228,
+      "correctPairs": 19212,
+      "description": "Retained slotted e-graph with shared variadic rules, renamed IDs, and permutation groups",
+      "distancePairs": 61598,
+      "eligiblePairs": 61598,
+      "engine": "slotted-egraph",
+      "engineCpuNanos": 18855519599,
+      "engineTaskNanos": 19536906916,
+      "equivalentPairs": 2228,
+      "failures": 0,
+      "files": 66080,
+      "incorrectEquivalentPairs": 0,
+      "incorrectPairs": 42386,
+      "incorrectZeroRate": 0,
+      "maxFileWallSeconds": 1.438373902,
+      "maximumRssKb": 1672172,
+      "p50Distance": 14,
+      "p50EngineNanos": 110041,
+      "p95Distance": 37,
+      "p95EngineNanos": 611985,
+      "peakEstimatedBytes": 41286,
+      "peakUsedHeapBytes": 937098496,
+      "processElapsedSeconds": 19.59,
+      "processSystemSeconds": 7.07,
+      "processUserSeconds": 202.13,
+      "skippedIdenticalRawAstPairs": 4482,
+      "slotObservations": {
+        "adapterCpuNanos": 441529693,
+        "comparisonCpuNanos": 18378068916,
+        "interfaceSlotsByType": {
+          "<erased>": 1549823
+        },
+        "leftSourceSlots": 106382,
+        "rightSourceSlots": 63730,
+        "slotCensusPairs": 61598,
+        "sourceSlotsByType": {
+          "EMPTY_RELATION[arity=1]": 91,
+          "EMPTY_RELATION[arity=2]": 3,
+          "RELATION[10:Influencer]": 5434,
+          "RELATION[11:Institution]": 28,
+          "RELATION[11:Institution][4:User]": 3,
+          "RELATION[11:Workstation]": 5602,
+          "RELATION[2:Ad]": 2829,
+          "RELATION[2:Id]": 92,
+          "RELATION[3:Day]": 1670,
+          "RELATION[4:File]": 10002,
+          "RELATION[4:Node]": 3423,
+          "RELATION[4:User]": 28971,
+          "RELATION[4:Work2:Id]": 1,
+          "RELATION[4:Work4:Work4:Work6:Source]": 1,
+          "RELATION[4:Work]": 2493,
+          "RELATION[4:univ]": 977,
+          "RELATION[5:Class6:Person]": 3,
+          "RELATION[5:Class]": 7518,
+          "RELATION[5:Event5:State]": 7,
+          "RELATION[5:Event]": 1503,
+          "RELATION[5:Grade]": 1388,
+          "RELATION[5:Group]": 1807,
+          "RELATION[5:Human]": 214,
+          "RELATION[5:Human][5:Robot]": 3,
+          "RELATION[5:Photo]": 6740,
+          "RELATION[5:Robot]": 170,
+          "RELATION[5:Speed]": 210,
+          "RELATION[5:State5:Event]": 13,
+          "RELATION[5:State5:State]": 789,
+          "RELATION[5:State]": 5288,
+          "RELATION[5:Track]": 14213,
+          "RELATION[5:Train]": 954,
+          "RELATION[6:Course]": 11851,
+          "RELATION[6:Person5:Class]": 3,
+          "RELATION[6:Person]": 32354,
+          "RELATION[6:Signal]": 1199,
+          "RELATION[6:Source]": 77,
+          "RELATION[6:Worker]": 1512,
+          "RELATION[7:Product]": 1388,
+          "RELATION[7:Project]": 11702,
+          "RELATION[8:Junction]": 21,
+          "RELATION[8:Material]": 817,
+          "RELATION[8:Position]": 42,
+          "RELATION[9:Component7:Product]": 1,
+          "RELATION[9:Component]": 6180,
+          "RELATION[9:Semaphore]": 525
+        },
+        "totalInterfaceSlots": 1549823,
+        "totalSourceSlots": 170112
+      },
+      "successes": 61598,
+      "threadCount": 16,
+      "throughputPairsPerSecond": 3234.0689132281586,
+      "totalDistance": 1005544,
+      "verifiedEquivalentPairsPerEngineCpuSecond": 118.16168673061449,
+      "verifiedEquivalentPairsPerGiBMaximumRss": 1397.121425307923,
+      "verifiedEquivalentPairsPerProcessCpuSecond": 10.650095602294456,
+      "verifiedEquivalentPairsPerWallSecond": 113.73149566105155,
+      "wallNanos": 19046594755
+    },
+    "typed-slotted-port-egraph": {
+      "averageCorrectDistance": 8.41140953570685,
+      "averageDistance": 13.367836618072015,
+      "averageEclasses": 18.730884119614274,
+      "averageEngineNanos": 96340606.05061853,
+      "averageEnodes": 16.27838566187214,
+      "averageEstimatedBytes": 3391.7719406474234,
+      "averageIncorrectDistance": 15.614400981456141,
+      "averageRepresentationUnits": 28.778418130458782,
+      "correctCoverage": 0.2732146575057256,
+      "correctEquivalentPairs": 5249,
+      "correctPairs": 19212,
+      "description": "Complete CanonicalAlloyPipeline over the exact TypedSlottedPortEGraph",
+      "distancePairs": 61598,
+      "eligiblePairs": 61598,
+      "engine": "typed-slotted-port-egraph",
+      "engineCpuNanos": 5311271839350,
+      "engineTaskNanos": 5934388651506,
+      "equivalentPairs": 5249,
+      "failures": 0,
+      "files": 66080,
+      "incorrectEquivalentPairs": 0,
+      "incorrectPairs": 42386,
+      "incorrectZeroRate": 0,
+      "maxFileWallSeconds": 3.61632284,
+      "maximumRssKb": 6965376,
+      "p50Distance": 11,
+      "p50EngineNanos": 65357724,
+      "p95Distance": 33,
+      "p95EngineNanos": 275813852,
+      "peakEstimatedBytes": 17264,
+      "peakUsedHeapBytes": 5612077760,
+      "processElapsedSeconds": 381.13,
+      "processSystemSeconds": 9.76,
+      "processUserSeconds": 6102.07,
+      "skippedIdenticalRawAstPairs": 4482,
+      "slotObservations": null,
+      "successes": 61598,
+      "threadCount": 16,
+      "throughputPairsPerSecond": 161.8446766695162,
+      "totalDistance": 823432,
+      "verifiedEquivalentPairsPerEngineCpuSecond": 0.9882755315047815,
+      "verifiedEquivalentPairsPerGiBMaximumRss": 790.1907124611794,
+      "verifiedEquivalentPairsPerProcessCpuSecond": 0.8588262435309882,
+      "verifiedEquivalentPairsPerWallSecond": 13.772203710020204,
+      "wallNanos": 380599481352
+    }
+  },
+  "armZeroCounts": {
+    "canonical": 5249,
+    "java-egglog": 820,
+    "java-egglog-debruijn": 2160,
+    "raw-egraph": 820,
+    "raw-egraph-debruijn": 2160,
+    "slotted-egraph": 2228,
+    "typed-slotted-port-egraph": 5249
+  },
+  "astIdentical": 4482,
+  "capabilityBoundedChecks": 29,
+  "capabilityPairs": 5500,
+  "command": {
+    "additionalCorrectPairs": 256,
+    "commandsEvaluated": 61598,
+    "eligibleWithCommand": 61598,
+    "matchedCommands": 347,
+    "matchedPaths": 347,
+    "ruleCommandHits": {
+      "classifier": 254,
+      "difference": 1,
+      "fiber": 56,
+      "mixedRole": 6,
+      "role": 30
+    }
+  },
+  "correct": 19212,
+  "correctPools": {
+    "commandScopedComponents": 1684,
+    "groups": 181,
+    "historicalNativeCounterexamplesKeptSeparate": 105,
+    "matches": 1234,
+    "pairs": 132032,
+    "pairsWithMissingContext": 0,
+    "poolsWithMissingContext": 0,
+    "references": 4496,
+    "rulePairHits": {
+      "classifier": 1087,
+      "difference": 2,
+      "fiber": 128,
+      "mixedRole": 4,
+      "role": 13
+    },
+    "structuralClasses": 1741,
+    "structuralZeros": 19938,
+    "v31StructuralZerosGained": 8056,
+    "v31StructuralZerosLost": 0,
+    "v31StructuralZerosRetained": 11882,
+    "v32ScopedRuleMatchesRetained": 1234
+  },
+  "dataset": {
+    "byteCount": 30141317,
+    "fileCount": 66080,
+    "root": "/home/augustus/.codex/worktrees/v37-rexgen/ACGN/classified-data",
+    "sha256": "d6741fbf4c4a9b3714d012d068f84cc918052f1f55211bf4d0443b990736a689"
+  },
+  "edition": "v3.7",
+  "freshHistoricalPaidGate": {
+    "directions": 938,
+    "jarSha256": "fee6e6754ff4853a3773d9a7d79d68aa5ffe3573abd24176174c86a3eb7111b7",
+    "matched": 938,
+    "pairs": 469,
+    "runId": "ee433d10-20e7-46ec-85e0-b681daffef31"
+  },
+  "identitySha256": "1f1da4ebd5dea797995f0ce63be13e71cae3057c8802697cd6473a2fca2b8f38",
+  "incorrect": 42386,
+  "measured": 61598,
+  "nativeCommandOutcomes": {
+    "SAT": 105,
+    "UNSAT": 1234
+  },
+  "naturalSemanticClaims": 5249,
+  "nearest": {
+    "augmenterSummary": {
+      "averageCandidateReward": 0.352766,
+      "averageNearestCertificateIntegratedDistance": 11.466522,
+      "averageNearestFastRewriteDistance": 11.466522,
+      "averageRelativeNearestCertificateIntegratedDistance": 0.68484,
+      "averageRelativeNearestFastRewriteDistance": 0.68484,
+      "averageRewardError": 0.647234,
+      "correctModels": 19212,
+      "correctPoolCertificateIntegratedEquivalentPairs": 19938,
+      "correctPoolFastRewriteEquivalentPairs": 19938,
+      "groups": 181,
+      "incorrectModels": 42386,
+      "incorrectModelsWithNearestDistances": 42386,
+      "incorrectModelsWithoutAstDistinctReference": 0,
+      "incorrectModelsWithoutCorrectReference": 0,
+      "incorrectNearestCertificateIntegratedZeroes": 0,
+      "incorrectNearestFastRewriteZeroes": 0,
+      "incorrectRankingFailures": 0,
+      "oracleReferences": 181,
+      "parseFailures": 0,
+      "parsedModels": 61598,
+      "referencePoolFailures": 0,
+      "rewardFailures": 0,
+      "rewardSuccesses": 42386,
+      "uniqueCorrectStudentReferences": 4315
+    },
+    "comparisons": 1894168,
+    "coverage": {
+      "canonicalDistance": {
+        "1": 1602,
+        "2": 3999,
+        "5": 12539,
+        "10": 25080
+      },
+      "legacyCanonicalDistance": {
+        "1": 1602,
+        "2": 3999,
+        "5": 12539,
+        "10": 25080
+      },
+      "levenshteinDistance": {
+        "1": 434,
+        "2": 976,
+        "5": 3277,
+        "10": 9127
+      },
+      "rawAstDistance": {
+        "1": 3565,
+        "2": 5895,
+        "5": 12915,
+        "10": 23087
+      }
+    },
+    "means": {
+      "canonicalDistance": 11.466521964799698,
+      "legacyCanonicalDistance": 11.466521964799698,
+      "levenshteinDistance": 28.054923795592885,
+      "rawAstDistance": 12.267140093427075
+    },
+    "numericRankingDisagreements": 0,
+    "relativeCoverage": {
+      "canonicalDistance": {
+        "5": 213,
+        "10": 1007,
+        "20": 4218,
+        "50": 14514
+      },
+      "legacyCanonicalDistance": {
+        "5": 213,
+        "10": 1007,
+        "20": 4218,
+        "50": 14514
+      },
+      "levenshteinDistance": {
+        "5": 968,
+        "10": 2822,
+        "20": 8052,
+        "50": 29963
+      },
+      "rawAstDistance": {
+        "5": 906,
+        "10": 3305,
+        "20": 6620,
+        "50": 17088
+      }
+    },
+    "submissions": 42386
+  },
+  "pairedSummary": {
+    "averageCandidateReward": 0.554601,
+    "averageCanonicalFormSize": 17.451557,
+    "averageCanonicalRepresentativeTreeDistance": 31.122147,
+    "averageCanonicalRepresentativeTreeDistanceNanos": 381027.832154,
+    "averageCanonicalRepresentativeTreeSize": 32.617293,
+    "averageCertificateIntegratedCanonicalDistance": 13.367837,
+    "averageCertificateIntegratedFormSize": 17.451557,
+    "averageDistance": 13.367837,
+    "averageFastRewriteCanonicalDistance": 13.367837,
+    "averageFastRewriteCanonicalFormSize": 17.451557,
+    "averageGroundTruthReward": 1.0,
+    "averageLegacyCanonicalDistance": 13.367837,
+    "averageLegacyCanonicalFormSize": 17.451557,
+    "averageNormalizedCanonicalDistance": 0.69462,
+    "averageNormalizedCanonicalRepresentativeTreeDistance": 0.892034,
+    "averageNormalizedCertificateIntegratedDistance": 0.69462,
+    "averageNormalizedFastRewriteCanonicalDistance": 0.69462,
+    "averageNormalizedLegacyCanonicalDistance": 0.69462,
+    "averageNormalizedLevenshteinDistance": 0.547644,
+    "averageNormalizedRawAstDistance": 0.833664,
+    "averagePredicateBodyLevenshteinDistance": 39.261064,
+    "averageQuotientDistanceNanos": 95926065.087113,
+    "averageRawAstSize": 19.668561,
+    "averageRawAstTreeDistance": 17.086902,
+    "averageRewardGap": 0.445399,
+    "averageStudentCanonicalFormSize": 16.08661,
+    "averageStudentRawAstSize": 18.520147,
+    "canonicalRepresentativeTedCandidateRewardPearson": -0.064792,
+    "correctCanonicalZeroRawAstNonzero": 5249,
+    "discrepancyFindings": {
+      "certificationStatus": "BLOCKED",
+      "directory": null,
+      "events": 0,
+      "policy": "STOP_FIRST",
+      "reasons": {},
+      "unit": "finding events, not unique pairs; one pair can have multiple findings"
+    },
+    "distanceCandidateRewardPearson": -0.065533,
+    "distanceCandidateRewardPearsonSamples": 42386,
+    "failures": 0,
+    "incorrectCanonicalZero": 0,
+    "inexactAlphaSearches": 0,
+    "legacyCanonicalCandidateRewardPearson": -0.065533,
+    "levenshteinCandidateRewardPearson": -0.090795,
+    "maxDistance": 166,
+    "minDistance": 0,
+    "nativeOperationReplay": {
+      "attempted": 61598,
+      "certificationStatus": "BLOCKED",
+      "coverageUnit": "completed pair comparison attempts; workers may finish ahead of ordered result writing",
+      "errors": 0,
+      "examples": [],
+      "invalidReplay": 0,
+      "matched": 61598,
+      "mismatches": 0,
+      "schema": "acgn-native-operation-comparison-v1",
+      "unchecked": 0,
+      "uncheckedReasons": {}
+    },
+    "normalizedCanonicalCandidateRewardPearson": -0.092461,
+    "normalizedCanonicalRepresentativeTedCandidateRewardPearson": -0.105476,
+    "normalizedLegacyCanonicalCandidateRewardPearson": -0.092461,
+    "normalizedRawAstCandidateRewardPearson": -0.07116,
+    "rawAstCandidateRewardPearson": -0.087821,
+    "representationByProblemClassAndStatus": [
+      {
+        "averageCanonicalFormSize": 22.024175,
+        "averageRawAstSize": 25.447524,
+        "compressionRatePercent": 13.452582,
+        "modelCount": 1696,
+        "problemClass": "classroom_fol",
+        "statusFolder": "BOTH",
+        "totalCanonicalFormSize": 37353,
+        "totalRawAstSize": 43159
+      },
+      {
+        "averageCanonicalFormSize": 14.607564,
+        "averageRawAstSize": 17.719777,
+        "compressionRatePercent": 17.563502,
+        "modelCount": 1613,
+        "problemClass": "classroom_fol",
+        "statusFolder": "CORRECT",
+        "totalCanonicalFormSize": 23562,
+        "totalRawAstSize": 28582
+      },
+      {
+        "averageCanonicalFormSize": 17.073107,
+        "averageRawAstSize": 19.600522,
+        "compressionRatePercent": 12.894632,
+        "modelCount": 383,
+        "problemClass": "classroom_fol",
+        "statusFolder": "OVERCONSTRAINED",
+        "totalCanonicalFormSize": 6539,
+        "totalRawAstSize": 7507
+      },
+      {
+        "averageCanonicalFormSize": 20.877814,
+        "averageRawAstSize": 26.649518,
+        "compressionRatePercent": 21.657819,
+        "modelCount": 311,
+        "problemClass": "classroom_fol",
+        "statusFolder": "UNDERCONSTRAINED",
+        "totalCanonicalFormSize": 6493,
+        "totalRawAstSize": 8288
+      },
+      {
+        "averageCanonicalFormSize": 13.805578,
+        "averageRawAstSize": 14.843314,
+        "compressionRatePercent": 6.991268,
+        "modelCount": 1219,
+        "problemClass": "classroom_rl",
+        "statusFolder": "BOTH",
+        "totalCanonicalFormSize": 16829,
+        "totalRawAstSize": 18094
+      },
+      {
+        "averageCanonicalFormSize": 10.783542,
+        "averageRawAstSize": 11.77102,
+        "compressionRatePercent": 8.389058,
+        "modelCount": 1118,
+        "problemClass": "classroom_rl",
+        "statusFolder": "CORRECT",
+        "totalCanonicalFormSize": 12056,
+        "totalRawAstSize": 13160
+      },
+      {
+        "averageCanonicalFormSize": 11.588665,
+        "averageRawAstSize": 11.683729,
+        "compressionRatePercent": 0.813644,
+        "modelCount": 547,
+        "problemClass": "classroom_rl",
+        "statusFolder": "OVERCONSTRAINED",
+        "totalCanonicalFormSize": 6339,
+        "totalRawAstSize": 6391
+      },
+      {
+        "averageCanonicalFormSize": 13.036072,
+        "averageRawAstSize": 15.248497,
+        "compressionRatePercent": 14.509134,
+        "modelCount": 499,
+        "problemClass": "classroom_rl",
+        "statusFolder": "UNDERCONSTRAINED",
+        "totalCanonicalFormSize": 6505,
+        "totalRawAstSize": 7609
+      },
+      {
+        "averageCanonicalFormSize": 20.193012,
+        "averageRawAstSize": 23.073766,
+        "compressionRatePercent": 12.484977,
+        "modelCount": 1803,
+        "problemClass": "coursesNew",
+        "statusFolder": "BOTH",
+        "totalCanonicalFormSize": 36408,
+        "totalRawAstSize": 41602
+      },
+      {
+        "averageCanonicalFormSize": 13.880419,
+        "averageRawAstSize": 18.127055,
+        "compressionRatePercent": 23.427064,
+        "modelCount": 1338,
+        "problemClass": "coursesNew",
+        "statusFolder": "CORRECT",
+        "totalCanonicalFormSize": 18572,
+        "totalRawAstSize": 24254
+      },
+      {
+        "averageCanonicalFormSize": 14.492355,
+        "averageRawAstSize": 18.122324,
+        "compressionRatePercent": 20.030375,
+        "modelCount": 327,
+        "problemClass": "coursesNew",
+        "statusFolder": "OVERCONSTRAINED",
+        "totalCanonicalFormSize": 4739,
+        "totalRawAstSize": 5926
+      },
+      {
+        "averageCanonicalFormSize": 19.008259,
+        "averageRawAstSize": 21.972471,
+        "compressionRatePercent": 13.490572,
+        "modelCount": 1453,
+        "problemClass": "coursesNew",
+        "statusFolder": "UNDERCONSTRAINED",
+        "totalCanonicalFormSize": 27619,
+        "totalRawAstSize": 31926
+      },
+      {
+        "averageCanonicalFormSize": 21.415896,
+        "averageRawAstSize": 23.503624,
+        "compressionRatePercent": 8.882579,
+        "modelCount": 4001,
+        "problemClass": "coursesOld",
+        "statusFolder": "BOTH",
+        "totalCanonicalFormSize": 85685,
+        "totalRawAstSize": 94038
+      },
+      {
+        "averageCanonicalFormSize": 12.076816,
+        "averageRawAstSize": 16.009777,
+        "compressionRatePercent": 24.565995,
+        "modelCount": 2148,
+        "problemClass": "coursesOld",
+        "statusFolder": "CORRECT",
+        "totalCanonicalFormSize": 25941,
+        "totalRawAstSize": 34389
+      },
+      {
+        "averageCanonicalFormSize": 15.697248,
+        "averageRawAstSize": 17.989515,
+        "compressionRatePercent": 12.742241,
+        "modelCount": 763,
+        "problemClass": "coursesOld",
+        "statusFolder": "OVERCONSTRAINED",
+        "totalCanonicalFormSize": 11977,
+        "totalRawAstSize": 13726
+      },
+      {
+        "averageCanonicalFormSize": 18.212733,
+        "averageRawAstSize": 21.341615,
+        "compressionRatePercent": 14.660943,
+        "modelCount": 2576,
+        "problemClass": "coursesOld",
+        "statusFolder": "UNDERCONSTRAINED",
+        "totalCanonicalFormSize": 46916,
+        "totalRawAstSize": 54976
+      },
+      {
+        "averageCanonicalFormSize": 18.255814,
+        "averageRawAstSize": 20.422481,
+        "compressionRatePercent": 10.609224,
+        "modelCount": 258,
+        "problemClass": "cv_v1",
+        "statusFolder": "BOTH",
+        "totalCanonicalFormSize": 4710,
+        "totalRawAstSize": 5269
+      },
+      {
+        "averageCanonicalFormSize": 15.981132,
+        "averageRawAstSize": 18.990566,
+        "compressionRatePercent": 15.846995,
+        "modelCount": 106,
+        "problemClass": "cv_v1",
+        "statusFolder": "CORRECT",
+        "totalCanonicalFormSize": 1694,
+        "totalRawAstSize": 2013
+      },
+      {
+        "averageCanonicalFormSize": 17.417778,
+        "averageRawAstSize": 21.773333,
+        "compressionRatePercent": 20.004082,
+        "modelCount": 225,
+        "problemClass": "cv_v1",
+        "statusFolder": "OVERCONSTRAINED",
+        "totalCanonicalFormSize": 3919,
+        "totalRawAstSize": 4899
+      },
+      {
+        "averageCanonicalFormSize": 14.388128,
+        "averageRawAstSize": 15.365297,
+        "compressionRatePercent": 6.359584,
+        "modelCount": 219,
+        "problemClass": "cv_v1",
+        "statusFolder": "UNDERCONSTRAINED",
+        "totalCanonicalFormSize": 3151,
+        "totalRawAstSize": 3365
+      },
+      {
+        "averageCanonicalFormSize": 27.450704,
+        "averageRawAstSize": 27.169014,
+        "compressionRatePercent": -1.036807,
+        "modelCount": 71,
+        "problemClass": "cv_v2",
+        "statusFolder": "BOTH",
+        "totalCanonicalFormSize": 1949,
+        "totalRawAstSize": 1929
+      },
+      {
+        "averageCanonicalFormSize": 19.701754,
+        "averageRawAstSize": 20.421053,
+        "compressionRatePercent": 3.522337,
+        "modelCount": 57,
+        "problemClass": "cv_v2",
+        "statusFolder": "CORRECT",
+        "totalCanonicalFormSize": 1123,
+        "totalRawAstSize": 1164
+      },
+      {
+        "averageCanonicalFormSize": 26.447619,
+        "averageRawAstSize": 25.980952,
+        "compressionRatePercent": -1.796188,
+        "modelCount": 105,
+        "problemClass": "cv_v2",
+        "statusFolder": "OVERCONSTRAINED",
+        "totalCanonicalFormSize": 2777,
+        "totalRawAstSize": 2728
+      },
+      {
+        "averageCanonicalFormSize": 23.9,
+        "averageRawAstSize": 22.9,
+        "compressionRatePercent": -4.366812,
+        "modelCount": 40,
+        "problemClass": "cv_v2",
+        "statusFolder": "UNDERCONSTRAINED",
+        "totalCanonicalFormSize": 956,
+        "totalRawAstSize": 916
+      },
+      {
+        "averageCanonicalFormSize": 12.110803,
+        "averageRawAstSize": 12.34072,
+        "compressionRatePercent": 1.863075,
+        "modelCount": 361,
+        "problemClass": "graphs",
+        "statusFolder": "BOTH",
+        "totalCanonicalFormSize": 4372,
+        "totalRawAstSize": 4455
+      },
+      {
+        "averageCanonicalFormSize": 11.980488,
+        "averageRawAstSize": 13.404878,
+        "compressionRatePercent": 10.62591,
+        "modelCount": 820,
+        "problemClass": "graphs",
+        "statusFolder": "CORRECT",
+        "totalCanonicalFormSize": 9824,
+        "totalRawAstSize": 10992
+      },
+      {
+        "averageCanonicalFormSize": 11.697674,
+        "averageRawAstSize": 13.258915,
+        "compressionRatePercent": 11.775023,
+        "modelCount": 645,
+        "problemClass": "graphs",
+        "statusFolder": "OVERCONSTRAINED",
+        "totalCanonicalFormSize": 7545,
+        "totalRawAstSize": 8552
+      },
+      {
+        "averageCanonicalFormSize": 10.527607,
+        "averageRawAstSize": 12.941718,
+        "compressionRatePercent": 18.653709,
+        "modelCount": 326,
+        "problemClass": "graphs",
+        "statusFolder": "UNDERCONSTRAINED",
+        "totalCanonicalFormSize": 3432,
+        "totalRawAstSize": 4219
+      },
+      {
+        "averageCanonicalFormSize": 14.261261,
+        "averageRawAstSize": 15.396396,
+        "compressionRatePercent": 7.372733,
+        "modelCount": 555,
+        "problemClass": "lts",
+        "statusFolder": "BOTH",
+        "totalCanonicalFormSize": 7915,
+        "totalRawAstSize": 8545
+      },
+      {
+        "averageCanonicalFormSize": 12.453815,
+        "averageRawAstSize": 14.987952,
+        "compressionRatePercent": 16.907824,
+        "modelCount": 249,
+        "problemClass": "lts",
+        "statusFolder": "CORRECT",
+        "totalCanonicalFormSize": 3101,
+        "totalRawAstSize": 3732
+      },
+      {
+        "averageCanonicalFormSize": 11.70524,
+        "averageRawAstSize": 13.665939,
+        "compressionRatePercent": 14.34734,
+        "modelCount": 458,
+        "problemClass": "lts",
+        "statusFolder": "OVERCONSTRAINED",
+        "totalCanonicalFormSize": 5361,
+        "totalRawAstSize": 6259
+      },
+      {
+        "averageCanonicalFormSize": 12.665354,
+        "averageRawAstSize": 15.562992,
+        "compressionRatePercent": 18.618771,
+        "modelCount": 254,
+        "problemClass": "lts",
+        "statusFolder": "UNDERCONSTRAINED",
+        "totalCanonicalFormSize": 3217,
+        "totalRawAstSize": 3953
+      },
+      {
+        "averageCanonicalFormSize": 17.89939,
+        "averageRawAstSize": 20.971037,
+        "compressionRatePercent": 14.647089,
+        "modelCount": 656,
+        "problemClass": "productionLineNew",
+        "statusFolder": "BOTH",
+        "totalCanonicalFormSize": 11742,
+        "totalRawAstSize": 13757
+      },
+      {
+        "averageCanonicalFormSize": 16.989899,
+        "averageRawAstSize": 19.378066,
+        "compressionRatePercent": 12.324075,
+        "modelCount": 693,
+        "problemClass": "productionLineNew",
+        "statusFolder": "CORRECT",
+        "totalCanonicalFormSize": 11774,
+        "totalRawAstSize": 13429
+      },
+      {
+        "averageCanonicalFormSize": 18.234375,
+        "averageRawAstSize": 20.76875,
+        "compressionRatePercent": 12.202829,
+        "modelCount": 320,
+        "problemClass": "productionLineNew",
+        "statusFolder": "OVERCONSTRAINED",
+        "totalCanonicalFormSize": 5835,
+        "totalRawAstSize": 6646
+      },
+      {
+        "averageCanonicalFormSize": 16.321364,
+        "averageRawAstSize": 20.48474,
+        "compressionRatePercent": 20.324277,
+        "modelCount": 557,
+        "problemClass": "productionLineNew",
+        "statusFolder": "UNDERCONSTRAINED",
+        "totalCanonicalFormSize": 9091,
+        "totalRawAstSize": 11410
+      },
+      {
+        "averageCanonicalFormSize": 12.392523,
+        "averageRawAstSize": 14.280374,
+        "compressionRatePercent": 13.219895,
+        "modelCount": 107,
+        "problemClass": "productionLine_v1",
+        "statusFolder": "BOTH",
+        "totalCanonicalFormSize": 1326,
+        "totalRawAstSize": 1528
+      },
+      {
+        "averageCanonicalFormSize": 12.510345,
+        "averageRawAstSize": 14.151724,
+        "compressionRatePercent": 11.598441,
+        "modelCount": 145,
+        "problemClass": "productionLine_v1",
+        "statusFolder": "CORRECT",
+        "totalCanonicalFormSize": 1814,
+        "totalRawAstSize": 2052
+      },
+      {
+        "averageCanonicalFormSize": 13.12,
+        "averageRawAstSize": 15.45,
+        "compressionRatePercent": 15.080906,
+        "modelCount": 100,
+        "problemClass": "productionLine_v1",
+        "statusFolder": "OVERCONSTRAINED",
+        "totalCanonicalFormSize": 1312,
+        "totalRawAstSize": 1545
+      },
+      {
+        "averageCanonicalFormSize": 7.254902,
+        "averageRawAstSize": 7.960784,
+        "compressionRatePercent": 8.866995,
+        "modelCount": 153,
+        "problemClass": "productionLine_v1",
+        "statusFolder": "UNDERCONSTRAINED",
+        "totalCanonicalFormSize": 1110,
+        "totalRawAstSize": 1218
+      },
+      {
+        "averageCanonicalFormSize": 17.596552,
+        "averageRawAstSize": 20.481609,
+        "compressionRatePercent": 14.086088,
+        "modelCount": 870,
+        "problemClass": "productionLine_v2",
+        "statusFolder": "BOTH",
+        "totalCanonicalFormSize": 15309,
+        "totalRawAstSize": 17819
+      },
+      {
+        "averageCanonicalFormSize": 17.578292,
+        "averageRawAstSize": 19.501779,
+        "compressionRatePercent": 9.863139,
+        "modelCount": 1124,
+        "problemClass": "productionLine_v2",
+        "statusFolder": "CORRECT",
+        "totalCanonicalFormSize": 19758,
+        "totalRawAstSize": 21920
+      },
+      {
+        "averageCanonicalFormSize": 19.147335,
+        "averageRawAstSize": 21.119122,
+        "compressionRatePercent": 9.3365,
+        "modelCount": 638,
+        "problemClass": "productionLine_v2",
+        "statusFolder": "OVERCONSTRAINED",
+        "totalCanonicalFormSize": 12216,
+        "totalRawAstSize": 13474
+      },
+      {
+        "averageCanonicalFormSize": 17.104478,
+        "averageRawAstSize": 19.852103,
+        "compressionRatePercent": 13.840476,
+        "modelCount": 737,
+        "problemClass": "productionLine_v2",
+        "statusFolder": "UNDERCONSTRAINED",
+        "totalCanonicalFormSize": 12606,
+        "totalRawAstSize": 14631
+      },
+      {
+        "averageCanonicalFormSize": 19.215175,
+        "averageRawAstSize": 24.202328,
+        "compressionRatePercent": 20.606091,
+        "modelCount": 4982,
+        "problemClass": "socialMedia",
+        "statusFolder": "BOTH",
+        "totalCanonicalFormSize": 95730,
+        "totalRawAstSize": 120576
+      },
+      {
+        "averageCanonicalFormSize": 14.897363,
+        "averageRawAstSize": 18.673626,
+        "compressionRatePercent": 20.222445,
+        "modelCount": 4550,
+        "problemClass": "socialMedia",
+        "statusFolder": "CORRECT",
+        "totalCanonicalFormSize": 67783,
+        "totalRawAstSize": 84965
+      },
+      {
+        "averageCanonicalFormSize": 20.715091,
+        "averageRawAstSize": 24.428929,
+        "compressionRatePercent": 15.202625,
+        "modelCount": 1597,
+        "problemClass": "socialMedia",
+        "statusFolder": "OVERCONSTRAINED",
+        "totalCanonicalFormSize": 33082,
+        "totalRawAstSize": 39013
+      },
+      {
+        "averageCanonicalFormSize": 17.741553,
+        "averageRawAstSize": 22.559387,
+        "compressionRatePercent": 21.356225,
+        "modelCount": 2871,
+        "problemClass": "socialMedia",
+        "statusFolder": "UNDERCONSTRAINED",
+        "totalCanonicalFormSize": 50936,
+        "totalRawAstSize": 64768
+      },
+      {
+        "averageCanonicalFormSize": 18.311398,
+        "averageRawAstSize": 19.703656,
+        "compressionRatePercent": 7.065989,
+        "modelCount": 2325,
+        "problemClass": "trainStationNew",
+        "statusFolder": "BOTH",
+        "totalCanonicalFormSize": 42574,
+        "totalRawAstSize": 45811
+      },
+      {
+        "averageCanonicalFormSize": 15.617739,
+        "averageRawAstSize": 15.620237,
+        "compressionRatePercent": 0.015995,
+        "modelCount": 1601,
+        "problemClass": "trainStationNew",
+        "statusFolder": "CORRECT",
+        "totalCanonicalFormSize": 25004,
+        "totalRawAstSize": 25008
+      },
+      {
+        "averageCanonicalFormSize": 16.460087,
+        "averageRawAstSize": 17.805515,
+        "compressionRatePercent": 7.556244,
+        "modelCount": 689,
+        "problemClass": "trainStationNew",
+        "statusFolder": "OVERCONSTRAINED",
+        "totalCanonicalFormSize": 11341,
+        "totalRawAstSize": 12268
+      },
+      {
+        "averageCanonicalFormSize": 12.264209,
+        "averageRawAstSize": 13.921659,
+        "compressionRatePercent": 11.90555,
+        "modelCount": 1302,
+        "problemClass": "trainStationNew",
+        "statusFolder": "UNDERCONSTRAINED",
+        "totalCanonicalFormSize": 15968,
+        "totalRawAstSize": 18126
+      },
+      {
+        "averageCanonicalFormSize": 21.753501,
+        "averageRawAstSize": 20.532213,
+        "compressionRatePercent": -5.948158,
+        "modelCount": 357,
+        "problemClass": "trainStationOld",
+        "statusFolder": "BOTH",
+        "totalCanonicalFormSize": 7766,
+        "totalRawAstSize": 7330
+      },
+      {
+        "averageCanonicalFormSize": 15.477477,
+        "averageRawAstSize": 14.342342,
+        "compressionRatePercent": -7.914573,
+        "modelCount": 111,
+        "problemClass": "trainStationOld",
+        "statusFolder": "CORRECT",
+        "totalCanonicalFormSize": 1718,
+        "totalRawAstSize": 1592
+      },
+      {
+        "averageCanonicalFormSize": 16.054726,
+        "averageRawAstSize": 14.069652,
+        "compressionRatePercent": -14.108911,
+        "modelCount": 201,
+        "problemClass": "trainStationOld",
+        "statusFolder": "OVERCONSTRAINED",
+        "totalCanonicalFormSize": 3227,
+        "totalRawAstSize": 2828
+      },
+      {
+        "averageCanonicalFormSize": 16.985507,
+        "averageRawAstSize": 19.42029,
+        "compressionRatePercent": 12.537313,
+        "modelCount": 207,
+        "problemClass": "trainStationOld",
+        "statusFolder": "UNDERCONSTRAINED",
+        "totalCanonicalFormSize": 3516,
+        "totalRawAstSize": 4020
+      },
+      {
+        "averageCanonicalFormSize": 10.392573,
+        "averageRawAstSize": 12.64191,
+        "compressionRatePercent": 17.792698,
+        "modelCount": 377,
+        "problemClass": "trash_fol",
+        "statusFolder": "BOTH",
+        "totalCanonicalFormSize": 3918,
+        "totalRawAstSize": 4766
+      },
+      {
+        "averageCanonicalFormSize": 8.60048,
+        "averageRawAstSize": 11.346131,
+        "compressionRatePercent": 24.199006,
+        "modelCount": 1667,
+        "problemClass": "trash_fol",
+        "statusFolder": "CORRECT",
+        "totalCanonicalFormSize": 14337,
+        "totalRawAstSize": 18914
+      },
+      {
+        "averageCanonicalFormSize": 11.658986,
+        "averageRawAstSize": 13.382488,
+        "compressionRatePercent": 12.878788,
+        "modelCount": 217,
+        "problemClass": "trash_fol",
+        "statusFolder": "OVERCONSTRAINED",
+        "totalCanonicalFormSize": 2530,
+        "totalRawAstSize": 2904
+      },
+      {
+        "averageCanonicalFormSize": 12.798077,
+        "averageRawAstSize": 17.336538,
+        "compressionRatePercent": 26.178591,
+        "modelCount": 104,
+        "problemClass": "trash_fol",
+        "statusFolder": "UNDERCONSTRAINED",
+        "totalCanonicalFormSize": 1331,
+        "totalRawAstSize": 1803
+      },
+      {
+        "averageCanonicalFormSize": 14.559219,
+        "averageRawAstSize": 11.643338,
+        "compressionRatePercent": -25.043348,
+        "modelCount": 1486,
+        "problemClass": "trash_ltl",
+        "statusFolder": "BOTH",
+        "totalCanonicalFormSize": 21635,
+        "totalRawAstSize": 17302
+      },
+      {
+        "averageCanonicalFormSize": 12.676709,
+        "averageRawAstSize": 10.899189,
+        "compressionRatePercent": -16.308739,
+        "modelCount": 863,
+        "problemClass": "trash_ltl",
+        "statusFolder": "CORRECT",
+        "totalCanonicalFormSize": 10940,
+        "totalRawAstSize": 9406
+      },
+      {
+        "averageCanonicalFormSize": 13.250916,
+        "averageRawAstSize": 10.882784,
+        "compressionRatePercent": -21.76035,
+        "modelCount": 546,
+        "problemClass": "trash_ltl",
+        "statusFolder": "OVERCONSTRAINED",
+        "totalCanonicalFormSize": 7235,
+        "totalRawAstSize": 5942
+      },
+      {
+        "averageCanonicalFormSize": 12.82515,
+        "averageRawAstSize": 10.937725,
+        "compressionRatePercent": -17.256104,
+        "modelCount": 835,
+        "problemClass": "trash_ltl",
+        "statusFolder": "UNDERCONSTRAINED",
+        "totalCanonicalFormSize": 10709,
+        "totalRawAstSize": 9133
+      },
+      {
+        "averageCanonicalFormSize": 8.739425,
+        "averageRawAstSize": 8.737733,
+        "compressionRatePercent": -0.019365,
+        "modelCount": 591,
+        "problemClass": "trash_rl",
+        "statusFolder": "BOTH",
+        "totalCanonicalFormSize": 5165,
+        "totalRawAstSize": 5164
+      },
+      {
+        "averageCanonicalFormSize": 7.673935,
+        "averageRawAstSize": 8.536174,
+        "compressionRatePercent": 10.10101,
+        "modelCount": 1009,
+        "problemClass": "trash_rl",
+        "statusFolder": "CORRECT",
+        "totalCanonicalFormSize": 7743,
+        "totalRawAstSize": 8613
+      },
+      {
+        "averageCanonicalFormSize": 8.233533,
+        "averageRawAstSize": 8.149701,
+        "compressionRatePercent": -1.028655,
+        "modelCount": 334,
+        "problemClass": "trash_rl",
+        "statusFolder": "OVERCONSTRAINED",
+        "totalCanonicalFormSize": 2750,
+        "totalRawAstSize": 2722
+      },
+      {
+        "averageCanonicalFormSize": 11.310606,
+        "averageRawAstSize": 13.515152,
+        "compressionRatePercent": 16.311659,
+        "modelCount": 132,
+        "problemClass": "trash_rl",
+        "statusFolder": "UNDERCONSTRAINED",
+        "totalCanonicalFormSize": 1493,
+        "totalRawAstSize": 1784
+      }
+    ],
+    "representationSamples": 61598,
+    "rewardFailures": 0,
+    "rewardSuccesses": 61598,
+    "skippedIdenticalRawAstPairs": 4482,
+    "studentCanonicalCompressionRatePercent": 13.139943,
+    "successes": 61598,
+    "total": 66080
+  },
+  "previousEdition": {
+    "edition": "v3.4",
+    "identityChanges": {
+      "ablation": {
+        "afterSha256": "f8e06cea3ce576b31948e408550d9855fafe9a01c37c4fff699fc7f061109b73",
+        "beforeSha256": "63ac08b2e7b6cdc5b9a340bc422c1f66c19f6089c8c72bb20e2f951530bae9a7",
+        "changedByField": {
+          "canonical": 4018,
+          "typed-slotted-port-egraph": 4018
+        },
+        "changedPairs": 4018,
+        "changesSha256": "f0b2f9c81d63e21484f664e6cfd35933142c429140adfbc40a472bf8e1e9a77d",
+        "compared": 61598
+      },
+      "references": {
+        "afterSha256": "d79463c92d7edaad621b8424cbd7912da72bb1f04e41022538cc010e0073a51d",
+        "beforeSha256": "6a97ce071cdd7e220f56e94fb0ccf3507c42317591c432302082ffb9711c4812",
+        "changedByField": {
+          "equivalent": 623,
+          "structuralZero": 667
+        },
+        "changedPairs": 667,
+        "changesSha256": "4fa00f7c0b236dde172a4ae9fcace73a3afae3b8f3bc8727a8a3273bb0b6f90e",
+        "compared": 132032
+      },
+      "students": {
+        "afterSha256": "9cc5bfce1e79b480a1b9ac7589ddb10260914eda11fe6c1cb1e55ebff695e027",
+        "beforeSha256": "01ae5f88fdd7c2d101388fbf16a5045b96018308b92aa4011de87826d74f52ca",
+        "changedByField": {
+          "decisions": 3999,
+          "distance": 4018
+        },
+        "changedPairs": 4018,
+        "changesSha256": "1df869c8202f0dc5ec1e9a5b40e4b5c82632f17271595ebb005e4bbbb6ce5ccd",
+        "compared": 61598
+      }
+    },
+    "publicationCommit": "9551f35d0f011ef1ac2c6382eaf32574d1322ff8",
+    "ranking": {
+      "changeLedgerSha256": "49fc27ca77866acf03fecae1ebec8d48cff331f2d5e1d4c0b7d896a36a0d1e00",
+      "changedBestScore": 2731,
+      "changedNearestReferenceSets": 6541,
+      "changedScores": 122562,
+      "freshIndexSha256": "a934700c86d3cd37b23a4ac3a48b6091c90556302e943a2f16a34169829785cf",
+      "freshJar": "fee6e6754ff4853a3773d9a7d79d68aa5ffe3573abd24176174c86a3eb7111b7",
+      "freshRunId": "ee433d10-20e7-46ec-85e0-b681daffef31",
+      "freshSource": "68d6a5150883fdabf05f294a6e50e5caa96c6800",
+      "priorScoresSha256": "d2e711efc659f546ba48cf6343989a59adc2dd33ad739d8bc3177428b36dd229",
+      "referenceScores": 1894168,
+      "references": 4496,
+      "status": "VERIFIED",
+      "submissions": 42386,
+      "submissionsWithChangedScores": 21627
+    }
+  },
+  "protocol": {
+    "capabilityTarget": 500,
+    "heap": "6g",
+    "limit": 0,
+    "rewardPool": 100,
+    "seed": 55520260811,
+    "workers": 16
+  },
+  "provenance": {
+    "path": "/media/augustus/Shitgames/slopcache/v3.7-full-6g-20261207T234700Z/headline/artifacts/build/acgn-experiments.jar",
+    "sha256": "fee6e6754ff4853a3773d9a7d79d68aa5ffe3573abd24176174c86a3eb7111b7",
+    "sizeBytes": 5307732
+  },
+  "publicationStatus": "FIVE_STAGE_VERIFIED",
+  "rejectedProbes": 4,
+  "restoredSlottedPaths": [
+    "trainStationNew/correct/4mNN3z28SdwhfHtn2_inv8.als",
+    "trainStationNew/correct/7yf6otwpXhRdBn4Da_inv8.als",
+    "trainStationNew/correct/8YFbrPvDWYWciWG29_inv8.als",
+    "trainStationNew/correct/AEnqk4jM6mRwkWYQd_inv8.als",
+    "trainStationNew/correct/JfuyLyzR2QpPBuv7j_inv8.als",
+    "trainStationNew/correct/ZJR9GqfpqjJoThccT_inv8.als",
+    "trainStationNew/correct/aM4CAZYi4mPtGQmbW_inv8.als",
+    "trainStationNew/correct/vE6z9RXND8gZzbdgS_inv8.als",
+    "trainStationNew/correct/wFJJkTwS2M6tLmHGF_inv8.als",
+    "trainStationNew/correct/yS9bdPRSYkRtLGBSS_inv8.als"
+  ],
+  "runId": "ee433d10-20e7-46ec-85e0-b681daffef31",
+  "runtime": {
+    "cpu": "x86_64",
+    "host": "augustus-x870e",
+    "java": "Picked up JAVA_TOOL_OPTIONS: -Xmx1g -XX:ActiveProcessorCount=16 -Djava.io.tmpdir=/home/augustus/.local/state/acgn-experiments/v3.7-full-6g-20261207T234700Z/headline/work/tmp\nopenjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment (build 17.0.21.1+2-1-24.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.21.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)",
+    "logicalProcessors": 32,
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]"
+  },
+  "schema": "acgn-five-stage-edition-v1",
+  "slottedReferenceZeros": 8952,
+  "source": {
+    "commit": "68d6a5150883fdabf05f294a6e50e5caa96c6800",
+    "dirty": false
+  },
+  "sourceScopeRetention": {
+    "astIdentical": {
+      "gained": 0,
+      "historical": 4482,
+      "lost": [],
+      "observed": 4482
+    },
+    "pairedCohort": {
+      "gained": 0,
+      "historical": 61598,
+      "lost": [],
+      "observed": 61598
+    },
+    "pairedFixedCommand": {
+      "gained": 0,
+      "historical": 347,
+      "lost": [],
+      "observed": 347
+    },
+    "pairedStructural": {
+      "gained": 112,
+      "historical": 5137,
+      "lost": [],
+      "observed": 5249
+    },
+    "poolCohort": {
+      "gained": 0,
+      "historical": 132032,
+      "lost": [],
+      "observed": 132032
+    },
+    "poolCommandContexts": {
+      "gained": 0,
+      "historical": 1234,
+      "lost": [],
+      "observed": 1234
+    },
+    "poolFixedCommand": {
+      "gained": 0,
+      "historical": 1234,
+      "lost": [],
+      "observed": 1234
+    },
+    "poolFixedComponents": {
+      "gained": 532,
+      "historical": 20629,
+      "lost": [],
+      "observed": 21161
+    },
+    "poolStructural": {
+      "gained": 667,
+      "historical": 19271,
+      "lost": [],
+      "observed": 19938
+    },
+    "poolStructuralComponents": {
+      "gained": 667,
+      "historical": 19271,
+      "lost": [],
+      "observed": 19938
+    }
+  },
+  "statuses": {
+    "BOTH": 21715,
+    "CORRECT": 19212,
+    "OVERCONSTRAINED": 8095,
+    "UNDERCONSTRAINED": 12576
+  },
+  "structuralZeros": 5249,
+  "synthetic": {
+    "all": {
+      "typed": {
+        "completed": 530,
+        "medianEngineSeconds": 0.030816760999999998,
+        "medianWallSeconds": 0.20059417200172902,
+        "timeouts": 10,
+        "trials": 540
+      },
+      "untyped": {
+        "completed": 442,
+        "medianEngineSeconds": 0.6998398235000001,
+        "medianWallSeconds": 0.8649097095076286,
+        "timeouts": 98,
+        "trials": 540
+      }
+    },
+    "byBinding": {
+      "10": {
+        "typed": {
+          "completed": 90,
+          "medianEngineSeconds": 0.040074990000000005,
+          "medianWallSeconds": 0.20087151150073623,
+          "timeouts": 10,
+          "trials": 100
+        },
+        "untyped": {
+          "completed": 2,
+          "medianEngineSeconds": 295.94574680200003,
+          "medianWallSeconds": 296.1110217250025,
+          "timeouts": 98,
+          "trials": 100
+        }
+      },
+      "2": {
+        "typed": {
+          "completed": 20,
+          "medianEngineSeconds": 0.0160588675,
+          "medianWallSeconds": 0.1640595185017446,
+          "timeouts": 0,
+          "trials": 20
+        },
+        "untyped": {
+          "completed": 20,
+          "medianEngineSeconds": 0.0137410435,
+          "medianWallSeconds": 0.16404464749939507,
+          "timeouts": 0,
+          "trials": 20
+        }
+      },
+      "3": {
+        "typed": {
+          "completed": 30,
+          "medianEngineSeconds": 0.019509132999999998,
+          "medianWallSeconds": 0.1640530025033513,
+          "timeouts": 0,
+          "trials": 30
+        },
+        "untyped": {
+          "completed": 30,
+          "medianEngineSeconds": 0.0159811225,
+          "medianWallSeconds": 0.164066419001756,
+          "timeouts": 0,
+          "trials": 30
+        }
+      },
+      "4": {
+        "typed": {
+          "completed": 40,
+          "medianEngineSeconds": 0.021315001,
+          "medianWallSeconds": 0.20045466750161722,
+          "timeouts": 0,
+          "trials": 40
+        },
+        "untyped": {
+          "completed": 40,
+          "medianEngineSeconds": 0.025554730499999997,
+          "medianWallSeconds": 0.20049592750001466,
+          "timeouts": 0,
+          "trials": 40
+        }
+      },
+      "5": {
+        "typed": {
+          "completed": 50,
+          "medianEngineSeconds": 0.024596451999999998,
+          "medianWallSeconds": 0.20047837199672358,
+          "timeouts": 0,
+          "trials": 50
+        },
+        "untyped": {
+          "completed": 50,
+          "medianEngineSeconds": 0.048168603500000004,
+          "medianWallSeconds": 0.2007753785001114,
+          "timeouts": 0,
+          "trials": 50
+        }
+      },
+      "6": {
+        "typed": {
+          "completed": 60,
+          "medianEngineSeconds": 0.028868655,
+          "medianWallSeconds": 0.2005584024991549,
+          "timeouts": 0,
+          "trials": 60
+        },
+        "untyped": {
+          "completed": 60,
+          "medianEngineSeconds": 0.206912774,
+          "medianWallSeconds": 0.36455793249842827,
+          "timeouts": 0,
+          "trials": 60
+        }
+      },
+      "7": {
+        "typed": {
+          "completed": 70,
+          "medianEngineSeconds": 0.031476943,
+          "medianWallSeconds": 0.20063721249607624,
+          "timeouts": 0,
+          "trials": 70
+        },
+        "untyped": {
+          "completed": 70,
+          "medianEngineSeconds": 0.7385767715,
+          "medianWallSeconds": 0.914516528006061,
+          "timeouts": 0,
+          "trials": 70
+        }
+      },
+      "8": {
+        "typed": {
+          "completed": 80,
+          "medianEngineSeconds": 0.036236074,
+          "medianWallSeconds": 0.20136714250475052,
+          "timeouts": 0,
+          "trials": 80
+        },
+        "untyped": {
+          "completed": 80,
+          "medianEngineSeconds": 4.166031103,
+          "medianWallSeconds": 4.365140941499703,
+          "timeouts": 0,
+          "trials": 80
+        }
+      },
+      "9": {
+        "typed": {
+          "completed": 90,
+          "medianEngineSeconds": 0.0408275845,
+          "medianWallSeconds": 0.20127106950531015,
+          "timeouts": 0,
+          "trials": 90
+        },
+        "untyped": {
+          "completed": 90,
+          "medianEngineSeconds": 39.423528448,
+          "medianWallSeconds": 39.596656613503,
+          "timeouts": 0,
+          "trials": 90
+        }
+      }
+    },
+    "cells": 54,
+    "completeCells": 44,
+    "heap": "768m",
+    "inputHashes": {
+      "manifest.json": "1501bf011d5f4ca36a0660e9633e7cda397196d855be725c0c993d7b53215167",
+      "summary.json": "e954fe7f43951aeca4ae0c3f75325f4d4f575b3affec29bb4094eaa4dd4e07ca",
+      "trials.jsonl": "a832464abb81224863001379886518bfa23f28d197f691cf884250305e2e9ed5",
+      "validation.json": "cc2005c359d2cbd7d661980d2f940852d04c823923f8f139c51a88aa35d1f5c6"
+    },
+    "jointlyCompleted": 442,
+    "matched": {
+      "typed": {
+        "completed": 442,
+        "medianEngineSeconds": 0.0293982915,
+        "medianWallSeconds": 0.20057106549938908,
+        "timeouts": 0,
+        "trials": 442
+      },
+      "untyped": {
+        "completed": 442,
+        "medianEngineSeconds": 0.6998398235000001,
+        "medianWallSeconds": 0.8649097095076286,
+        "timeouts": 0,
+        "trials": 442
+      }
+    },
+    "multiType": {
+      "typed": {
+        "completed": 450,
+        "medianEngineSeconds": 0.029806546,
+        "medianWallSeconds": 0.20056689900229685,
+        "timeouts": 0,
+        "trials": 450
+      },
+      "untyped": {
+        "completed": 362,
+        "medianEngineSeconds": 0.7466883049999999,
+        "medianWallSeconds": 0.9146104815008584,
+        "timeouts": 88,
+        "trials": 450
+      }
+    },
+    "predicates": 540,
+    "ratioOfMatchedMedians": {
+      "medianEngineSeconds": 23.80545901791606,
+      "medianWallSeconds": 4.312235702363874
+    },
+    "runId": "8659068c-6f08-404b-8d67-edd4124e7672",
+    "seed": 20261107,
+    "sourceCommit": "68d6a5150883fdabf05f294a6e50e5caa96c6800",
+    "sourceManifestSha256": "a885e298da79170aea98384cda15d85673ff760ec177c16fa52e9de2dfc3206c",
+    "sourceModels": 270,
+    "timeoutCells": {
+      "typed": [
+        {
+          "bindings": 10,
+          "count": 10,
+          "types": 1
+        }
+      ],
+      "untyped": [
+        {
+          "bindings": 10,
+          "count": 10,
+          "types": 1
+        },
+        {
+          "bindings": 10,
+          "count": 8,
+          "types": 2
+        },
+        {
+          "bindings": 10,
+          "count": 10,
+          "types": 3
+        },
+        {
+          "bindings": 10,
+          "count": 10,
+          "types": 4
+        },
+        {
+          "bindings": 10,
+          "count": 10,
+          "types": 5
+        },
+        {
+          "bindings": 10,
+          "count": 10,
+          "types": 6
+        },
+        {
+          "bindings": 10,
+          "count": 10,
+          "types": 7
+        },
+        {
+          "bindings": 10,
+          "count": 10,
+          "types": 8
+        },
+        {
+          "bindings": 10,
+          "count": 10,
+          "types": 9
+        },
+        {
+          "bindings": 10,
+          "count": 10,
+          "types": 10
+        }
+      ]
+    },
+    "timeoutSeconds": 300,
+    "trials": 1080,
+    "workers": 8
+  }
+}

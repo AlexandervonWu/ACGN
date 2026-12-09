@@ -1,0 +1,101 @@
+{
+  "approvedJar": "/home/augustus/.local/state/acgn-experiments/v3.7-full-projected-20261208T025839Z/acgn-experiments.jar",
+  "approvedJarSha256": "7ba80c7e05dd831b4ebaed0b6c57d0e3821bbe7f5da273499c996bafd3d04da8",
+  "bulk": "/media/augustus/Shitgames/slopcache/v3.7-full-projected-20261208T025839Z/headline",
+  "classpath": "/home/augustus/.local/state/acgn-experiments/v3.7-full-projected-20261208T025839Z/headline/runtime/lib/AlloyASG-Release.jar:/home/augustus/.local/state/acgn-experiments/v3.7-full-projected-20261208T025839Z/headline/runtime/lib/slf4j-simple-2.0.20.jar:/home/augustus/.local/state/acgn-experiments/v3.7-full-projected-20261208T025839Z/headline/runtime/lib/commons-cli-1.11.0.jar:/home/augustus/.local/state/acgn-experiments/v3.7-full-projected-20261208T025839Z/headline/runtime/lib/json-java.jar:/home/augustus/.local/state/acgn-experiments/v3.7-full-projected-20261208T025839Z/headline/runtime/lib/slf4j-api-2.0.20.jar:/home/augustus/.local/state/acgn-experiments/v3.7-full-projected-20261208T025839Z/headline/runtime/lib/AlloyParser.jar:/home/augustus/.local/state/acgn-experiments/v3.7-full-projected-20261208T025839Z/headline/runtime/lib/AlloyASG.jar:/home/augustus/.local/state/acgn-experiments/v3.7-full-projected-20261208T025839Z/headline/runtime/lib/alloy.jar",
+  "commit": "4c472e5b4b7e58bc9a10dcf69fb8d039902598aa",
+  "controlHashes": {
+    "check-ranking-scores.py": "79c22d10697b65adf4607ba1299c919a80576286c895f5894929aad0fbdee265",
+    "preflight/driver-hashes.json": "008c5597bbb9e7aec4d89c321369c2e4b5d1870482eb5c4c266d9631b5a12558",
+    "preflight/historical-inputs.json": "e00d6befc279dabdd572d84c7d86323f9da2a2706f149f28092c617bc8e1fdbf",
+    "preflight/independent-checks.json": "c754df526b8515d0d584541d063917bb7e4aca0d5da3085a8b11dbdc51a5d4dc",
+    "preflight/plan.json": "3afb1bfb040bf2e52667e8fdd6c27aba2346380848d2f13beca38f19bb2666c5",
+    "replay-controls.py": "b18564fc7d68e70ef1c6b371ad1a32d4ce0121cfef63105b015a0413f80c5bb8",
+    "run-once.py": "5cf9ce19d14666c8b878d78908b64f81eaad314622e75748d1155e36adf8b5f6",
+    "supervisor.py": "d1c18a8fa3294e16f310b711e65c0908d6c6c477e5c19af5eb8bef8d7bb6473f"
+  },
+  "cpuSet": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "datasetTree": "7c70211db739ab913d78b030d11d90b58c57df6c",
+  "dependencies": [
+    {
+      "path": "lib/AlloyASG-Release.jar",
+      "sha256": "fe672d7e54b75ce2e68fd512a3e0aa11f58cd8694b6b02b8da9606958a4847c4",
+      "sizeBytes": 85380
+    },
+    {
+      "path": "lib/slf4j-simple-2.0.20.jar",
+      "sha256": "8e701404786a4f87219d39d4853c86dfe4e86ae99376a39749df6c08e75022e0",
+      "sizeBytes": 15705
+    },
+    {
+      "path": "lib/commons-cli-1.11.0.jar",
+      "sha256": "8f7f8605d68e15bf32db61ec94eac6fdafc51b1bdbe1e0e0802b57d23f387792",
+      "sizeBytes": 110167
+    },
+    {
+      "path": "lib/json-java.jar",
+      "sha256": "7dd2de1533e766e2b6c07d8194da85145ad313a167a4760050f5c9b6839604fe",
+      "sizeBytes": 89800
+    },
+    {
+      "path": "lib/slf4j-api-2.0.20.jar",
+      "sha256": "7e1446499b359675d8aabe6af2de86b85e72ae8a2a932c0b40d0e5ba57097439",
+      "sizeBytes": 70255
+    },
+    {
+      "path": "lib/AlloyParser.jar",
+      "sha256": "be040bcd26ddcf042bb629f9c2a8c56e2f8bca0c829281c5cc0d07a047474fe3",
+      "sizeBytes": 121873
+    },
+    {
+      "path": "lib/AlloyASG.jar",
+      "sha256": "5adc247bae551739bb61db848eb8ba6ee3292300f126e2b286c3a298a22c9dc6",
+      "sizeBytes": 42535
+    },
+    {
+      "path": "lib/alloy.jar",
+      "sha256": "8a8746b89d95f28762903c9acbd2bee8aca5014fe49a522b7184ba32ffcc5b58",
+      "sizeBytes": 20971507
+    }
+  ],
+  "gitTree": "c09dfb50573ff32813f8d43b87e9403787fa92b1",
+  "historyCommit": "9551f35d0f011ef1ac2c6382eaf32574d1322ff8",
+  "mountUUID": "0DFB11BC0DFB11BC",
+  "source": "/home/augustus/.codex/worktrees/v37-projected-support/ACGN",
+  "startedAt": "2026-12-08T03:29:25.734263+00:00",
+  "syntheticTree": "2627b069f2e48599dff1d941dfdd771b8027cc37",
+  "systemdInvocation": "fdd2e4291368416ab30fa25fcef1dd69"
+}

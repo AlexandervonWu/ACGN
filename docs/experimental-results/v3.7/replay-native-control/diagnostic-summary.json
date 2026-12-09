@@ -1,0 +1,45 @@
+{
+  "diagnosticRunId": "295221ff-0fd8-443d-a90b-996be559fd27",
+  "diagnosticStatusCounts": {
+    "MATCHED": 1389808,
+    "MISMATCH": 1
+  },
+  "enrollmentSha256": "0fb76c314855586b46e5d877338105647ac5978a45022d7927d529630d81341d",
+  "failedPools": [
+    [
+      "productionLineNew",
+      "inv2",
+      1
+    ]
+  ],
+  "failureReasons": [
+    [
+      "MISMATCH",
+      "CHECKED_NATIVE_ACTIONS_DIFFER",
+      1
+    ]
+  ],
+  "failuresSha256": "73df458aa2a31603bd4999074f54dd2282f9e42caf4e4e6fda62618aad139856",
+  "newlyReplayedRows": 1389809,
+  "newlyReplayedShards": 726,
+  "officialCompletedRows": 504359,
+  "officialCompletedShards": 333,
+  "officialRunId": "522291db-d2cf-4bc0-902b-39f8742790cc",
+  "officialStageReceiptSha256": "7cf5cb1b930abfa0b49c208aaba3bea2ec37fa5c2cba13253dcadf336226c894",
+  "officialStatus": "STOPPED",
+  "officialStatusCounts": {
+    "MATCHED": 504359
+  },
+  "originalCommit": "26fca8c6ce90f2090c7338e7acf9085431d1396c",
+  "originalJar": "dc5fd5e904dbd22c151b6aab801c42d98e5504e3d65b87ac8686769f9583250b",
+  "producerReceiptSha256": "81f577712cf73f8c124b191dbb47c1bcf4224858f5d950452cb4869abd4282a1",
+  "registrationSha256": "f3109093ec75ab1b55ceefc6c5e000c89cc0b4654734f115aae1af12996de150",
+  "shardBindingsSha256": "437e9632249ddb56e8d2842352e2c5e4381c47754d662002da32db03cb647089",
+  "status": "VERIFIED_DIAGNOSTIC_CENSUS",
+  "unionRows": 1894168,
+  "unionStatusCounts": {
+    "MATCHED": 1894167,
+    "MISMATCH": 1
+  },
+  "unreferencedDiagnosticIncidentBlobs": []
+}

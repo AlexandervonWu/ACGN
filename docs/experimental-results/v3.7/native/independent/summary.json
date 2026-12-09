@@ -1,0 +1,192 @@
+{
+  "candidateBuildReceiptSha256": "e03b2acc81a7450b902dc9916acba99729702cf365f8aa4ad4bc0c773e01650b",
+  "candidateRunId": "02bd99f9-da49-4a68-9f2f-2f1c13bfd304",
+  "checkedOrderedNativeWitnesses": 1894168,
+  "checkerSha256": "e64aea1aba04628147a204edfcefa0edeff49e3406646f75a6165aed26c51b71",
+  "chunks": [
+    {
+      "bytes": 1119353,
+      "path": "native-ranking-000.jsonl.gz",
+      "rows": 99955,
+      "sha256": "c25b0647161da9ae1084bb58e71d308f7493c52072de153023815afeaa25f721",
+      "submissions": 4790
+    },
+    {
+      "bytes": 1453455,
+      "path": "native-ranking-001.jsonl.gz",
+      "rows": 99962,
+      "sha256": "419e19f2616e65b28d0c3e6500bbe8b9886e7675a0285779edfdb6c7e934834a",
+      "submissions": 3667
+    },
+    {
+      "bytes": 1363862,
+      "path": "native-ranking-002.jsonl.gz",
+      "rows": 99897,
+      "sha256": "7ed7acf7b7c759153d515ba76e615ac66d03f7458d10a3934ee302496c2b381a",
+      "submissions": 3332
+    },
+    {
+      "bytes": 1446536,
+      "path": "native-ranking-003.jsonl.gz",
+      "rows": 99975,
+      "sha256": "bf8cc735b26e85ce3d6b7e07897f92ce0d304a20034bbbf8dfeb7f9b17fd5f01",
+      "submissions": 645
+    },
+    {
+      "bytes": 1539136,
+      "path": "native-ranking-004.jsonl.gz",
+      "rows": 99991,
+      "sha256": "6895b778ea99fa0863e794af051529ffaa96e921059b944af97424480890ea66",
+      "submissions": 6033
+    },
+    {
+      "bytes": 1453934,
+      "path": "native-ranking-005.jsonl.gz",
+      "rows": 99999,
+      "sha256": "7859aed8f13f55df5eb4f30b6b88e6712f42a803fb7a679d2a3f96b2212fa7a2",
+      "submissions": 4076
+    },
+    {
+      "bytes": 2075698,
+      "path": "native-ranking-006.jsonl.gz",
+      "rows": 99914,
+      "sha256": "cac1b71649e1c2692723c0817a265085fab9fc2f1da923aeb9148b18b8775f78",
+      "submissions": 1233
+    },
+    {
+      "bytes": 1330571,
+      "path": "native-ranking-007.jsonl.gz",
+      "rows": 99902,
+      "sha256": "ef573d21a806a26f87116b2fe496ace12ee1b9691842ad2a7a111d66df5e8167",
+      "submissions": 879
+    },
+    {
+      "bytes": 1532148,
+      "path": "native-ranking-008.jsonl.gz",
+      "rows": 99876,
+      "sha256": "8e7c23f70468c2d780467d8576af3b0cf8aebd0b5c861cff3f42d72d30cf1993",
+      "submissions": 574
+    },
+    {
+      "bytes": 1522256,
+      "path": "native-ranking-009.jsonl.gz",
+      "rows": 99876,
+      "sha256": "37db2076ed65839731e8e3edea86c254226a6aa16fa124a8f3ee2134df9a0994",
+      "submissions": 574
+    },
+    {
+      "bytes": 1450214,
+      "path": "native-ranking-010.jsonl.gz",
+      "rows": 99924,
+      "sha256": "f1665be984587e205da7ce7abc170b9cab590621f38bde7354b9473d921543e4",
+      "submissions": 560
+    },
+    {
+      "bytes": 1251346,
+      "path": "native-ranking-011.jsonl.gz",
+      "rows": 99897,
+      "sha256": "dfe26269c41cbeff74b7649c6050987b31f3c90fd3aa4d5342ef204a85f6b841",
+      "submissions": 497
+    },
+    {
+      "bytes": 1091456,
+      "path": "native-ranking-012.jsonl.gz",
+      "rows": 99939,
+      "sha256": "5e02c90aef43835056e8e5f47ea62495ab8ac0c78ad321e83b35bd46d4c50c7a",
+      "submissions": 2556
+    },
+    {
+      "bytes": 1619906,
+      "path": "native-ranking-013.jsonl.gz",
+      "rows": 99906,
+      "sha256": "333615c343f67ed874cd235af90e67d9d583afe2063dc3f641e291169ebe7bba",
+      "submissions": 920
+    },
+    {
+      "bytes": 1709081,
+      "path": "native-ranking-014.jsonl.gz",
+      "rows": 99900,
+      "sha256": "7680530fcf87b4f091134681fd51592ec17be3e5bd0e1da4f1ca2b6fc0725a60",
+      "submissions": 925
+    },
+    {
+      "bytes": 1638560,
+      "path": "native-ranking-015.jsonl.gz",
+      "rows": 99920,
+      "sha256": "fa10693884962dfc68acb0c3e52182888c142646a605ec1bc09bfdde714ac086",
+      "submissions": 915
+    },
+    {
+      "bytes": 1359940,
+      "path": "native-ranking-016.jsonl.gz",
+      "rows": 99962,
+      "sha256": "9a8f2797e9e553b48c36535489491648b52c5af5c9c504ec3f66e4171bef9c79",
+      "submissions": 1622
+    },
+    {
+      "bytes": 1313413,
+      "path": "native-ranking-017.jsonl.gz",
+      "rows": 99955,
+      "sha256": "6da1f64b1d8700f1650cb42a531b95a2345fd8e638eef4e7c266aa728e7d4bc8",
+      "submissions": 2484
+    },
+    {
+      "bytes": 1125365,
+      "path": "native-ranking-018.jsonl.gz",
+      "rows": 95418,
+      "sha256": "37fa6ef73770a4bada8622ea64a37cc459835161b6956671d6c0a15ae177eda9",
+      "submissions": 6104
+    }
+  ],
+  "complete": true,
+  "declaredMatches": {
+    "endpointCorrespondenceChecked": true,
+    "fixedChoiceReplaysChecked": true,
+    "nativeSequencesEqual": true,
+    "reason": "CHECKED_NATIVE_ACTIONS_EQUAL",
+    "sourceCertificatesChecked": true,
+    "status": "MATCHED"
+  },
+  "executionPlansSha256": "eb003bad60d5e47eb8bc2bc225ee3b086d68a2fb083682d727a78fe2cee856c5",
+  "failures": [],
+  "freshScoreAuthority": {
+    "combinedInputsSha256": "912aeb17d509b5ea1e1b9fdb23242f6266f353140fb90f84344866861599b967",
+    "commit": "91d2e4dc79f6ea82de3e9b5cfaefbff2cf918c1d",
+    "completionSha256": "7976ae79375c83df8d30d2f3d95e4ed861a8962c36ebc331f658dee571b704c0",
+    "jarSha256": "44a7884de9c91af4f4fa8398f3c15e9b22be49c7ca8c8b772f945efcad9c776a",
+    "rawAugmenterSha256": "b70f35c7a2f839ab184e9d5d4bd191b15757040b1507fd9f9786c59f92409d38",
+    "runId": "924ec356-e39a-478d-8393-5ab1934518eb",
+    "scoreBindingSha256": "687dc512f08281f98ff2c78f748766ffd69730c267fd4eaec93e362ad1df812a"
+  },
+  "inputCheckerSha256": "9a397f8192c2d5cfbcef0d5d32dc9e99f048f13ea62bb0a878cab415cb7d8834",
+  "inputManifestSha256": "63edeeca4f967bb2632a5b3d7e32259e5e31a6074e3fcb85cde8d31ac2f2812e",
+  "matchedModes": {
+    "FLAT_ACTIONS": 1867495,
+    "TEMPORAL_BLOCK_EFFECTS": 26673
+  },
+  "measuredCommit": "91d2e4dc79f6ea82de3e9b5cfaefbff2cf918c1d",
+  "measuredJarSha256": "44a7884de9c91af4f4fa8398f3c15e9b22be49c7ca8c8b772f945efcad9c776a",
+  "nonconforming": 0,
+  "nonmatchingSha256": "ac73670af3abed54ac6fb4695131f4099be9fbe39d6076c5d0264a6bbdae9d83",
+  "orderedProgramCheckerSha256": "7e1b99c660cdd98ffa5b294eb7338f81685419949246d930dfe69588766cbc6d",
+  "originalScoreCommit": "91d2e4dc79f6ea82de3e9b5cfaefbff2cf918c1d",
+  "originalScoreJarSha256": "44a7884de9c91af4f4fa8398f3c15e9b22be49c7ca8c8b772f945efcad9c776a",
+  "originalScoreRunId": "924ec356-e39a-478d-8393-5ab1934518eb",
+  "producerIdentitySha256": "3ca6c28c8f2dd4e2bc8a981a891b6322afd28027ba69a34985274753280ef04c",
+  "references": 4496,
+  "releaseCommit": "91d2e4dc79f6ea82de3e9b5cfaefbff2cf918c1d",
+  "required": 1059,
+  "rows": 1894168,
+  "schema": "candidate-exhaustive-native-ranking-commitments-v1",
+  "sequences": {
+    "!": "nonconforming native replay, full incident digest follows",
+    "F": "FLAT_ACTIONS",
+    "T": "TEMPORAL_BLOCK_EFFECTS"
+  },
+  "shardBindingsSha256": "7963015489672c5b24a1b2100daef685d178b63d931f3cc286dc7b9c878e2027",
+  "shardsChecked": 1059,
+  "sourceIndexSha256": "e29b3b3fa570a4bb1894e43a5c508569cb5abdfc40bb359035504734a44bfb3b",
+  "sourceRunId": "924ec356-e39a-478d-8393-5ab1934518eb",
+  "status": "VERIFIED",
+  "submissions": 42386
+}

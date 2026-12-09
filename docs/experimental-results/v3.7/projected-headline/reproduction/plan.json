@@ -1,0 +1,86 @@
+{
+  "controlGates": {
+    "comparison": "Changes in historical paid magnitudes, including the 469 paid witnesses in each direction and the full Slotted reference-pair scalar ledger. Scores may move in either direction. Slotted gained/lost/preserved zero counts and score deltas are recorded by key.",
+    "fixed": "Current native and current fast and certified scores on the same endpoints, same-duration capability positives, solver SAT controls, endpoint and grid completeness, historical equality floors for approved natural/reference representatives, and live Slotted inclusion."
+  },
+  "edition": "v3.7",
+  "historical": {
+    "allHistoricalCoverage": true,
+    "fullRankingScalarComparisons": 1894168,
+    "nativeCommands": {
+      "SAT": 105,
+      "UNSAT": 1234
+    },
+    "newSlottedPoolReplay": true,
+    "paidNativeHistoricalDirections": 938
+  },
+  "natural": {
+    "comparisons": 61598,
+    "diagnosticNativeOperations": true,
+    "files": 66080,
+    "heap": "6g",
+    "rewardPool": 100,
+    "seed": 55520260811,
+    "workers": 16
+  },
+  "priorScalarComparison": "v3.6, prepatch 68d6a515, and guarded intermediate 28621cc2",
+  "recovery": "One attempt, freshly named output and preflight freeze. Preserve failed run, raw negative results and diagnostics for triage. A retry needs a separate fresh root and an explicit record of the corrected cause.",
+  "resourceChange": "Fresh patched candidate. Natural heap 6 GiB, 16 requested workers, and 6 GiB host reserve match the complete pre-patch comparator. Native retains the original 29-worker upper bound with a 6 GiB worker-retirement threshold.",
+  "resourceGuard": {
+    "heartbeatSeconds": 30,
+    "hostMinimumAvailableGiB": 6,
+    "minimumInternalDiskGiB": 10,
+    "minimumRunDiskGiB": 32,
+    "mountFilesystem": "ntfs3",
+    "mountUUID": "0DFB11BC0DFB11BC",
+    "serviceMemoryHighGiB": 10,
+    "serviceMemoryMaxGiB": 12,
+    "serviceSwapMax": 0,
+    "startupAvailableGiB": 14
+  },
+  "schema": "acgn-v37-five-stage-schedule-v1",
+  "separateExhaustiveNativeRankingReplay": true,
+  "stages": [
+    "CanonicalBatchTest plus full candidate-binary SAT/UNSAT archived native controls",
+    "Alloy4FunAugmenter plus all positive rank score pairs and both directions of the 469-pair floor",
+    "Seven natural ablation arms plus bounded semantic checks",
+    "Eleven capability families with 500 positives per family, each evaluated by all seven arms",
+    "Natural two-arm typed/untyped slot study then complete synthetic slot-typing grid"
+  ],
+  "synthetic": {
+    "cells": 54,
+    "generateFigures": true,
+    "heap": "768m",
+    "pairs": 270,
+    "predicates": 540,
+    "seed": 20261107,
+    "source": "synthetic-data/slot-typing-grid",
+    "successStates": [
+      "SUCCESS",
+      "TIMEOUT"
+    ],
+    "timedComparisons": 1080,
+    "timeoutSecondsPerPredicatePerArm": 300,
+    "workers": 8
+  },
+  "versionPins": {
+    "candidate": {
+      "canonicalPipelineVersion": "canonical-alloy-pipeline-v45-projected-support",
+      "fastRewriteMetricVersion": "typed-fast-distance-v52-projected-support",
+      "quotientMetricVersion": "certified-fast-rewrite-repair-distance-v36-projected-support",
+      "ruleSetVersion": "canonical-equivalences-v4-current-universe"
+    },
+    "intermediate": {
+      "canonicalPipelineVersion": "canonical-alloy-pipeline-v44-actual-support",
+      "fastRewriteMetricVersion": "typed-fast-distance-v51-actual-support",
+      "quotientMetricVersion": "certified-fast-rewrite-repair-distance-v35-actual-support",
+      "ruleSetVersion": "canonical-equivalences-v4-current-universe"
+    },
+    "prepatch": {
+      "canonicalPipelineVersion": "canonical-alloy-pipeline-v43-rexgen-relations",
+      "fastRewriteMetricVersion": "typed-fast-distance-v50-rexgen-relations",
+      "quotientMetricVersion": "certified-fast-rewrite-repair-distance-v34-rexgen-relations",
+      "ruleSetVersion": "canonical-equivalences-v3-explicit-laws"
+    }
+  }
+}

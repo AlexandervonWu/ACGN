@@ -1,0 +1,28 @@
+{
+  "origins": {
+    "diagnostic": {
+      "archives": 1,
+      "bytes": 53328,
+      "captureBytes": 53066,
+      "captures": 2,
+      "indexSha256": "641bc3591956a3f3b5b6d971acb8bbddcb9f82c10d3baf00d8aee5f6d0db68c7"
+    },
+    "projected": {
+      "archives": 1,
+      "bytes": 1520111,
+      "captureBytes": 1512189,
+      "captures": 66,
+      "indexSha256": "8f238a3e3e572b253c02176ad27df8b47885018a61bc7d0b149a368fc2d83006"
+    },
+    "stopped-official": {
+      "archives": 1,
+      "bytes": 5674726,
+      "captureBytes": 5651300,
+      "captures": 195,
+      "indexSha256": "feb07ce1a26b8c8013e8019be8d3331f91c0150696103f6466a835a6d235dfea"
+    }
+  },
+  "projectedComparisonSha256": "341b6d23eb7da8fd61c8d0afe4ff0faf0a6ebe5aa11b5abac47b1bfe8976d300",
+  "replayComparisonSha256": "3bd49a8a79d6c7e216399bb2dcdc5e8fd16987db590d4971d30fb43dbe1a1a59",
+  "schema": "acgn-historical-temporal-exceptions-v1"
+}

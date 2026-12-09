@@ -27,3 +27,7 @@ The projected-column run ID is `07ffdf65-df5f-44d5-bba0-9811cf0e309b`, at commit
 ## Fresh run at `26fca8c6`
 
 Run `bff13833-44ff-4f9e-882b-dd196400b838` reproduced the projected-column scores on all 61,598 student–oracle pairs and all 1,894,168 ranked comparisons. It also reproduced all 592,882 scores in the arm comparison. The 5,249 correct zeros include every v3.6 match, and all 42,386 incorrect cases retained positive scores. The full five-stage manifest SHA-256 is `cfc510951878f4a37919a5534f3cb8f858099869202b700ae2008595a8616ac4`. [Source-matched decisions](../replay-history/same-scores.json) · [Measured run receipt](../replay-headline/run-receipt.json)
+
+## Ordered-repair run at `91d2e4dc`
+
+The attested five-stage run `924ec356-e39a-478d-8393-5ab1934518eb` preserved all 61,598 paired decisions, all 1,894,168 ranked scores and all 592,882 individual arm scores relative to `26fca8c6`. It retained every previous correct zero and gave every incorrect submission a positive score. The synthetic grid retained each success or timeout across all 1,080 trials. Its full manifest SHA-256 is `e03b2acc81a7450b902dc9916acba99729702cf365f8aa4ad4bc0c773e01650b`. [Paired, ranking, arm and synthetic decisions](../comparison-replay/same-scores.json) · [Run receipt](../headline/run-receipt.json)

@@ -1,0 +1,17 @@
+{
+  "runId": "0af7cd39-083d-43a7-8162-835ae87f16d5",
+  "commit": "68d6a5150883fdabf05f294a6e50e5caa96c6800",
+  "jarSha256": "fee6e6754ff4853a3773d9a7d79d68aa5ffe3573abd24176174c86a3eb7111b7",
+  "stoppedStage": "canonical-batch",
+  "lastPublishedFiles": 18000,
+  "totalFiles": 66080,
+  "reason": "The monitored host ran below the 6 GiB MemAvailable reserve. No cgroup OOM was observed.",
+  "replacementControl": "/home/augustus/.local/state/acgn-experiments/v3.7-full-6g-20261207T234700Z",
+  "change": "Same executable and full enrollment, fresh 6g heap run with 16 workers",
+  "removed": {
+    "path": "/media/augustus/Shitgames/slopcache/v3.7-full-repair-20261207T231700Z/headline/artifacts/distance_results/diagnostic-operations-distances.partial.json",
+    "sizeBytes": 85123072,
+    "sha256": "275e3847aa557d4c28ea5b73ee778450f4daddc2346ea8e341a2c82382a6bfa9"
+  },
+  "recordedAt": "2026-12-07T23:48:18.829172+00:00"
+}

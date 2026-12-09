@@ -1,0 +1,32 @@
+{
+  "changedCases": [
+    {
+      "after": {
+        "certified": 0,
+        "fast": 0,
+        "source": "trash_ltl/correct/4f48GoHsnP2knffog_inv17.als",
+        "sourceSha256": "465374d3be8c33feee3cda6d456eed9c3bc039421fbf42859ccab08cd182794e",
+        "state": "MATCHED"
+      },
+      "before": {
+        "error": "is.fivefivefive.CanDis.BatchParityGate$Violation: TRACE_EXTRACTION_FAILED: /home/augustus/.codex/worktrees/v37-rexgen/ACGN/classified-data/trash_ltl/correct/4f48GoHsnP2knffog_inv17.als (inv17, inv17c)",
+        "source": "trash_ltl/correct/4f48GoHsnP2knffog_inv17.als",
+        "sourceSha256": "465374d3be8c33feee3cda6d456eed9c3bc039421fbf42859ccab08cd182794e",
+        "state": "GATE_FAILURE"
+      },
+      "source": "trash_ltl/correct/4f48GoHsnP2knffog_inv17.als"
+    }
+  ],
+  "driverSha256": "869b50bc05f849e62d505075031efc3cabbaaa4c3861d90527c0992d8fd0c4db",
+  "originalRows": "79d45ed4bbae9b13059c320b1c8b6e0ef6cd01d80f0a93d96610394076144702",
+  "originalSha256": "56e44e3a6930f462655b6b987470be5b5e6714593b61defcacb60ddb56348402",
+  "repairedRows": "a66c8241743ea17a19848c8e71f5079ead6703ed12eee4d32e84c6c388d46798",
+  "repairedSha256": "fee6e6754ff4853a3773d9a7d79d68aa5ffe3573abd24176174c86a3eb7111b7",
+  "sourceCount": 1440,
+  "status": "VERIFIED",
+  "transitions": {
+    "AST_IDENTICAL->AST_IDENTICAL": 577,
+    "GATE_FAILURE->MATCHED": 1,
+    "MATCHED->MATCHED": 862
+  }
+}

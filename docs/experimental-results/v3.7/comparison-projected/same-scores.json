@@ -1,0 +1,76 @@
+{
+  "after": "91d2e4dc79f6ea82de3e9b5cfaefbff2cf918c1d",
+  "afterRunId": "924ec356-e39a-478d-8393-5ab1934518eb",
+  "allArmReviewSha256": "5aa22fbb20d08911de7bb6402c86e65716c56277a5e0b65ed28c7e7cae83a814",
+  "armScores": 592882,
+  "before": "4c472e5b4b7e58bc9a10dcf69fb8d039902598aa",
+  "beforeRunId": "07ffdf65-df5f-44d5-bba0-9811cf0e309b",
+  "counts": {
+    "ablation-distances.csv.gz": 61598,
+    "correct-pool-pairs.jsonl.gz": 132032,
+    "correct-pools.csv": 181,
+    "historical-native-controls.jsonl": 1339,
+    "nearest-distances.csv.gz": 42386,
+    "paid-rank-witnesses-measured.jsonl": 469,
+    "paid-rank-witnesses-replays.jsonl": 938,
+    "paired-comparisons.jsonl.gz": 61598,
+    "paired-native-replays.csv.gz": 61598,
+    "ranking-scores.jsonl.gz": 42386,
+    "slotted-reference-pairs.csv.gz": 132032
+  },
+  "differences": {},
+  "rankingPairs": 1894168,
+  "sources": {
+    "ablation-distances.csv.gz": {
+      "afterSha256": "1711808ecc4f8bbbad91a53613bd696d13be8bdc4ee935586aa97c7cba9ad503",
+      "beforeSha256": "76edba7c7bb63a290301b40126695dbd3719f1297af170f8521c96de4406e0e7"
+    },
+    "correct-pool-pairs.jsonl.gz": {
+      "afterSha256": "1f2a6190e8529760d71e8730c4213a6059176b83bbe6708c67d65b350e45b660",
+      "beforeSha256": "c7294f86b850a7fee41d7c4cfe08963557b534e115608480816059cf95537c9f"
+    },
+    "correct-pools.csv": {
+      "afterSha256": "3b5df2ae172eda8ad188494b3dbd8c0255b8a15bb8df488a1a8b893a9a3ad6c2",
+      "beforeSha256": "3b5df2ae172eda8ad188494b3dbd8c0255b8a15bb8df488a1a8b893a9a3ad6c2"
+    },
+    "historical-native-controls.jsonl": {
+      "afterSha256": "dbcba7ce6c13fca1ad37ec94e150bdba15145fc52e7405fc1b77bbbd7ed194f9",
+      "beforeSha256": "dbcba7ce6c13fca1ad37ec94e150bdba15145fc52e7405fc1b77bbbd7ed194f9"
+    },
+    "nearest-distances.csv.gz": {
+      "afterSha256": "ecce9eab73fd21610383183369073949ec1ce77f354422d14b23b76684c651cb",
+      "beforeSha256": "678cba16849910faec4d2f53fd2808473eddc91968893a74b1b8387b5166a3c4"
+    },
+    "paid-rank-witnesses-measured.jsonl": {
+      "afterSha256": "0add67e558a03b21c4a471d4d88fc6fc9f5f5e911a34dc631cadc35242ae8bcc",
+      "beforeSha256": "0add67e558a03b21c4a471d4d88fc6fc9f5f5e911a34dc631cadc35242ae8bcc"
+    },
+    "paid-rank-witnesses-replays.jsonl": {
+      "afterSha256": "e0f509bac69c4cef6f87b78820478917759f3d9a829ef29d8e3f3af60e7db41e",
+      "beforeSha256": "e0f509bac69c4cef6f87b78820478917759f3d9a829ef29d8e3f3af60e7db41e"
+    },
+    "paired-comparisons.jsonl.gz": {
+      "afterSha256": "f1d145e9b2e77904b1aea178e4d1975a67b068da4ed22723c103b0561e8ea89e",
+      "beforeSha256": "fef57ea5f93da3edfe1414add5df183d80bbd28bc36a4f98a9de85d840f3c50a"
+    },
+    "paired-native-replays.csv.gz": {
+      "afterSha256": "9353884ee413b5f307f77253dde5880b7a1172db3488a6926a50c5574e1d383e",
+      "beforeSha256": "0ba7a92e69eab71e6405e89ac875b948f4818e680647ba2395d4ddfcfa22ef2c"
+    },
+    "ranking-scores.jsonl.gz": {
+      "afterSha256": "fc547e33038067a8d8805123c2d2ba072eba19db20d6b46e02f795027d552571",
+      "beforeSha256": "33dd001fb1d66ce67cf97688f260b2522ac10a77ea222e37a4d44b970aabd1e8"
+    },
+    "slotted-reference-pairs.csv.gz": {
+      "afterSha256": "372e5e26ddda280573308f54c3dafd1ec05a4f671d7365f7d1f9ba677bd33a71",
+      "beforeSha256": "372e5e26ddda280573308f54c3dafd1ec05a4f671d7365f7d1f9ba677bd33a71"
+    }
+  },
+  "status": "VERIFIED",
+  "syntheticOutcomeTransitions": {
+    "typed/SUCCESS/SUCCESS": 530,
+    "typed/TIMEOUT/TIMEOUT": 10,
+    "untyped/SUCCESS/SUCCESS": 442,
+    "untyped/TIMEOUT/TIMEOUT": 98
+  }
+}

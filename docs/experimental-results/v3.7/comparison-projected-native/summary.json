@@ -1,0 +1,24 @@
+{
+  "comparedPrograms": {
+    "literal": 211723,
+    "sourceBoundTemporalTranslation": 66
+  },
+  "completedShards": 143,
+  "differencesSha256": "b7a7f8fbb3b74956b20f01cbfd0a2677f5d9ad2f19014081fd4465e7c7d79a86",
+  "finalReceiptSha256": "0f03e207da8f1780bc59ddc215ca4a2c3b0fe71f92d0d98e0f99c0f6300b096a",
+  "previousReceiptSha256": "88de23023587e2015073650854ad49add45106b636fe6f72927e1027e46261a4",
+  "repairedIncidents": {
+    "173": {
+      "certified": "64a73d49af236d7d562a1c8884076f29a0159a2b0c8483009102137e16585a07",
+      "fast": "64a73d49af236d7d562a1c8884076f29a0159a2b0c8483009102137e16585a07",
+      "score": 11
+    },
+    "81": {
+      "certified": "64a73d49af236d7d562a1c8884076f29a0159a2b0c8483009102137e16585a07",
+      "fast": "64a73d49af236d7d562a1c8884076f29a0159a2b0c8483009102137e16585a07",
+      "score": 11
+    }
+  },
+  "rows": 211789,
+  "status": "VERIFIED"
+}

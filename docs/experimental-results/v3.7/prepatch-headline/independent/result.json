@@ -1,0 +1,14 @@
+{
+  "commit": "68d6a5150883fdabf05f294a6e50e5caa96c6800",
+  "completedAt": "2026-12-08T02:01:12.341056+00:00",
+  "evidence": {
+    "grid.json": "de4c7f4b4375a9f7b3a64c2de2961290d584cbd4e59774dc29543defb16a09df",
+    "natural.json": "1937d312a8f8ce182a637492bc0254787107ec309092625b104dd075c39e8e47",
+    "ranking-score-changes.jsonl": "49fc27ca77866acf03fecae1ebec8d48cff331f2d5e1d4c0b7d896a36a0d1e00",
+    "ranking.json": "1ebb66a9e58414bbde13996adbf5a83a42517c3bc71454affeb8c981cbceab56"
+  },
+  "jarSha256": "fee6e6754ff4853a3773d9a7d79d68aa5ffe3573abd24176174c86a3eb7111b7",
+  "manifestSha256": "1b2ab44e19882f077093cc63acd9f5577321d6e7b01164ebd68b94ee9e51149b",
+  "runId": "ee433d10-20e7-46ec-85e0-b681daffef31",
+  "status": "VERIFIED"
+}

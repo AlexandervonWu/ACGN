@@ -1,0 +1,66 @@
+{
+  "edition": "v3.7",
+  "historical": {
+    "allHistoricalCoverage": true,
+    "fullRankingScalarComparisons": 1894168,
+    "nativeCommands": {
+      "SAT": 105,
+      "UNSAT": 1234
+    },
+    "newSlottedPoolReplay": true,
+    "paidNativeHistoricalDirections": 938
+  },
+  "natural": {
+    "comparisons": 61598,
+    "diagnosticNativeOperations": true,
+    "files": 66080,
+    "heap": "6g",
+    "rewardPool": 100,
+    "seed": 55520260811,
+    "workers": 16
+  },
+  "priorScalarComparison": "v3.6",
+  "recovery": "One attempt, freshly named output and preflight freeze. Preserve failed run, raw negative results and diagnostics for triage. A retry needs a separate fresh root and an explicit record of the corrected cause.",
+  "resourceGuard": {
+    "heartbeatSeconds": 30,
+    "hostMinimumAvailableGiB": 6,
+    "minimumInternalDiskGiB": 10,
+    "minimumRunDiskGiB": 32,
+    "serviceMemoryHighGiB": 10,
+    "serviceMemoryMaxGiB": 12,
+    "serviceSwapMax": 0,
+    "startupAvailableGiB": 14,
+    "mountUUID": "0DFB11BC0DFB11BC",
+    "mountFilesystem": "ntfs3"
+  },
+  "schema": "acgn-v37-five-stage-schedule-v1",
+  "separateExhaustiveNativeRankingReplay": true,
+  "stages": [
+    "CanonicalBatchTest plus full candidate-binary SAT/UNSAT archived native controls",
+    "Alloy4FunAugmenter plus all positive rank score pairs and both directions of the 469-pair floor",
+    "Seven natural ablation arms plus bounded semantic checks",
+    "Eleven capability families with 500 positives per family, each evaluated by all seven arms",
+    "Natural two-arm typed/untyped slot study then complete synthetic slot-typing grid"
+  ],
+  "synthetic": {
+    "cells": 54,
+    "generateFigures": true,
+    "heap": "768m",
+    "pairs": 270,
+    "predicates": 540,
+    "seed": 20261107,
+    "source": "synthetic-data/slot-typing-grid",
+    "successStates": [
+      "SUCCESS",
+      "TIMEOUT"
+    ],
+    "timedComparisons": 1080,
+    "timeoutSecondsPerPredicatePerArm": 300,
+    "workers": 8
+  },
+  "controlGates": {
+    "fixed": "Current native and current fast and certified scores on the same endpoints, same-duration capability positives, solver SAT controls, endpoint and grid completeness, historical equality floors for approved natural/reference representatives, and live Slotted inclusion.",
+    "comparison": "Changes in historical paid magnitudes, including the 469 paid witnesses in each direction and the full Slotted reference-pair scalar ledger. Scores may move in either direction. Slotted gained/lost/preserved zero counts and score deltas are recorded by key."
+  },
+  "resourceChange": "The 8 GiB run stopped at its 6 GiB host MemAvailable reserve. This fresh run retains all observations and the same source, byte-identical executable and fixed worker counts. The natural JVM cap is now 6 GiB; compare natural timings with that configuration in view."
+}

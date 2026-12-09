@@ -1,0 +1,55 @@
+{
+  "catalogSha256": "d2ffb181e2921e8536db9d2836f22f50a2faf9a22edebf83552ce68bb44bf5b1",
+  "commit": "91d2e4dc79f6ea82de3e9b5cfaefbff2cf918c1d",
+  "distances": [
+    {
+      "certified": 7,
+      "fast": 7,
+      "sourceId": 192,
+      "targetId": 193
+    },
+    {
+      "certified": 7,
+      "fast": 7,
+      "sourceId": 193,
+      "targetId": 192
+    }
+  ],
+  "driverSha256": "3330b071b3b8ff67f1df36b28e843ae6f298bbd234f28145222d6720af068d07",
+  "endpoints": [
+    {
+      "invariantId": "inv6",
+      "kind": "oracle",
+      "name": "inv6_oracle",
+      "predicate": "inv6c",
+      "questionSet": "classroom_fol",
+      "referenceId": "192",
+      "source": "classroom_fol/correct/2BRLfeMLJKgThEuJS_inv6.als",
+      "sourceSha256": "16cfdf938a88100fe6e4d26267e1bdcda1df9f387ef91608811ed73581f2f0f3"
+    },
+    {
+      "invariantId": "inv6",
+      "kind": "correct-student",
+      "name": "inv6_correct_0",
+      "predicate": "inv6",
+      "questionSet": "classroom_fol",
+      "referenceId": "193",
+      "source": "classroom_fol/correct/2BRLfeMLJKgThEuJS_inv6.als",
+      "sourceSha256": "16cfdf938a88100fe6e4d26267e1bdcda1df9f387ef91608811ed73581f2f0f3"
+    }
+  ],
+  "jarSha256": "44a7884de9c91af4f4fa8398f3c15e9b22be49c7ca8c8b772f945efcad9c776a",
+  "nativeControlsSha256": "dbcba7ce6c13fca1ad37ec94e150bdba15145fc52e7405fc1b77bbbd7ed194f9",
+  "originalCommand": {
+    "moduleSha256": "424f90357dc04ce0be157dda044e7d1717148772163f1af38fdba32791459faa",
+    "native": "UNSAT",
+    "pair": [
+      192,
+      193
+    ],
+    "rules": [
+      "fiber"
+    ]
+  },
+  "runId": "924ec356-e39a-478d-8393-5ab1934518eb"
+}

@@ -1,0 +1,36 @@
+{
+  "baselineRegistrationSha256": "f7405b0795a0bd145afef790dcd4b6415623e903878970efea3e0b6c2d4b1ff6",
+  "baselineTemporalAssetSha256": "f3cb8d82b24f8c88d186f63642fa7cd4597aaacb891f63e3791a0683f56e295b",
+  "candidateIdentitySha256": "3ca6c28c8f2dd4e2bc8a981a891b6322afd28027ba69a34985274753280ef04c",
+  "candidateRecountSha256": "ee15ca13812418d1a5c814fb7f89bd9f097793430b3a7c211a065193992b8755",
+  "categories": {
+    "changedFlatProgram": 155266,
+    "changedTemporalProgram": 514,
+    "differentTemporalCommitment": 61,
+    "literal": 1738218,
+    "sourceBoundTemporalTranslation": 109
+  },
+  "checkedV36TemporalCaptures": 26673,
+  "checkedV37FlatCommitments": 1867495,
+  "checkedV37TemporalCaptures": 26673,
+  "exceptionRows": 155950,
+  "exceptionsSha256": "6d4525230c6c5104c7504ab64e09164ee6a40734f6a8763b45aee0b3f303532e",
+  "note": "differentTemporalCommitment means the published single-offset test did not establish identical programs.",
+  "rows": 1894168,
+  "scoreChanges": {
+    "certifiedDistance": 128421,
+    "fastDistance": 128421
+  },
+  "sourceBoundTranslationCheckerSha256": "c31a4a416658dbb1273e1f37ce66fb228f7700872bb148fb13a8a56bb77fc9e6",
+  "status": "VERIFIED",
+  "v36Modes": {
+    "FLAT_ACTIONS": 1867495,
+    "TEMPORAL_BLOCK_EFFECTS": 26673
+  },
+  "v36RunId": "d9996a71-0f68-4af0-96e2-810795b67692",
+  "v37Modes": {
+    "FLAT_ACTIONS": 1867495,
+    "TEMPORAL_BLOCK_EFFECTS": 26673
+  },
+  "v37RunId": "02bd99f9-da49-4a68-9f2f-2f1c13bfd304"
+}

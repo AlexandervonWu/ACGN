@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-08T19:25:14.619217+00:00",
+  "attemptedRows": 1894168,
+  "candidateRunId": "295221ff-0fd8-443d-a90b-996be559fd27",
+  "completedShardStatusCounts": {
+    "MATCHED": 1894167,
+    "MISMATCH": 1
+  },
+  "completedShards": 1059,
+  "diagnosticOnly": true,
+  "hostAvailableBytes": 18532823040,
+  "identitySha256": "f3109093ec75ab1b55ceefc6c5e000c89cc0b4654734f115aae1af12996de150",
+  "newlyEvaluatedCompletedRows": 1389809,
+  "newlyEvaluatedCompletedShards": 726,
+  "newlyEvaluatedStatusCounts": {
+    "MATCHED": 1389808,
+    "MISMATCH": 1
+  },
+  "officialOriginalRows": 504359,
+  "officialOriginalShards": 333,
+  "originalScoreRunId": "bff13833-44ff-4f9e-882b-dd196400b838",
+  "pendingShards": 0,
+  "running": [],
+  "targetRows": 1894168,
+  "volumeFree": 612225486848
+}

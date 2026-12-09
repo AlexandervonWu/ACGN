@@ -16,7 +16,7 @@ The default runner downloads the v3.6 JAR and verifies its SHA-256. It uses meas
 
 <a id="measured-results"></a>
 
-The v3.7 workspace adds Lean-checked relational rewrites from RexGen, including closure composition, product projection and guarded containment. [Supported rules and side conditions](docs/rexgen-relational-rewrites.md)
+The v3.7 workspace adds Lean-checked relational rewrites from RexGen, including closure composition, product projection and guarded containment. [RexGen equations and side conditions](docs/rexgen-relational-rewrites.md) · [Full v3.7 results](docs/experimental-results/v3.7/README.md) · [All canonicalization rules beyond alpha and ACI](docs/experimental-results/v3.7/canonicalization-rewrites.md)
 
 ## Measured results · v3.6
 

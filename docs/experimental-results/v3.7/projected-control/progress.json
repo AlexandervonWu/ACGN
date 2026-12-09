@@ -1,0 +1,191 @@
+{
+  "at": "2026-12-08T06:23:13.897727+00:00",
+  "attemptedRows": 229781,
+  "candidateRunId": "2498db0f-81a0-4ab5-aafd-0202f85a62fc",
+  "completedShardStatusCounts": {
+    "MATCHED": 209216
+  },
+  "completedShards": 141,
+  "hostAvailableBytes": 10228748288,
+  "identitySha256": "cb35eb5ab06efb43974dc79dfe0b9c0f659d05abacdd3c4654202dfb67752397",
+  "originalScoreRunId": "07ffdf65-df5f-44d5-bba0-9811cf0e309b",
+  "pendingShards": 889,
+  "running": [
+    {
+      "goal": 1064,
+      "rows": 513,
+      "shard": "shard-1020",
+      "slot": 0
+    },
+    {
+      "goal": 1944,
+      "rows": 1593,
+      "shard": "shard-0720",
+      "slot": 1
+    },
+    {
+      "goal": 576,
+      "rows": 137,
+      "shard": "shard-1026",
+      "slot": 2
+    },
+    {
+      "goal": 1624,
+      "rows": 593,
+      "shard": "shard-0020",
+      "slot": 3
+    },
+    {
+      "goal": 1350,
+      "rows": 657,
+      "shard": "shard-0284",
+      "slot": 4
+    },
+    {
+      "goal": 1188,
+      "rows": 193,
+      "shard": "shard-1027",
+      "slot": 5
+    },
+    {
+      "goal": 192,
+      "rows": 9,
+      "shard": "shard-1029",
+      "slot": 6
+    },
+    {
+      "goal": 1711,
+      "rows": 1401,
+      "shard": "shard-0329",
+      "slot": 7
+    },
+    {
+      "goal": 1702,
+      "rows": 121,
+      "shard": "shard-1017",
+      "slot": 8
+    },
+    {
+      "goal": 873,
+      "rows": 457,
+      "shard": "shard-0330",
+      "slot": 9
+    },
+    {
+      "goal": 1164,
+      "rows": 145,
+      "shard": "shard-1028",
+      "slot": 10
+    },
+    {
+      "goal": 1586,
+      "rows": 1537,
+      "shard": "shard-0012",
+      "slot": 11
+    },
+    {
+      "goal": 1892,
+      "rows": 649,
+      "shard": "shard-0256",
+      "slot": 12
+    },
+    {
+      "goal": 930,
+      "rows": 361,
+      "shard": "shard-0299",
+      "slot": 13
+    },
+    {
+      "goal": 1881,
+      "rows": 1201,
+      "shard": "shard-0255",
+      "slot": 14
+    },
+    {
+      "goal": 2048,
+      "rows": 1113,
+      "shard": "shard-0153",
+      "slot": 15
+    },
+    {
+      "goal": 1880,
+      "rows": 361,
+      "shard": "shard-1024",
+      "slot": 16
+    },
+    {
+      "goal": 1500,
+      "rows": 1161,
+      "shard": "shard-0995",
+      "slot": 17
+    },
+    {
+      "goal": 987,
+      "rows": 945,
+      "shard": "shard-1007",
+      "slot": 18
+    },
+    {
+      "goal": 2044,
+      "rows": 1825,
+      "shard": "shard-0111",
+      "slot": 19
+    },
+    {
+      "goal": 2048,
+      "rows": 1385,
+      "shard": "shard-0116",
+      "slot": 20
+    },
+    {
+      "goal": 2041,
+      "rows": 1345,
+      "shard": "shard-0321",
+      "slot": 21
+    },
+    {
+      "goal": 882,
+      "rows": 481,
+      "shard": "shard-1019",
+      "slot": 22
+    },
+    {
+      "goal": 1104,
+      "rows": 529,
+      "shard": "shard-0261",
+      "slot": 23
+    },
+    {
+      "goal": 572,
+      "rows": 17,
+      "shard": "shard-1030",
+      "slot": 24
+    },
+    {
+      "goal": 608,
+      "rows": 281,
+      "shard": "shard-1023",
+      "slot": 25
+    },
+    {
+      "goal": 1386,
+      "rows": 833,
+      "shard": "shard-1008",
+      "slot": 26
+    },
+    {
+      "goal": 1194,
+      "rows": 617,
+      "shard": "shard-0079",
+      "slot": 27
+    },
+    {
+      "goal": 1305,
+      "rows": 105,
+      "shard": "shard-0155",
+      "slot": 28
+    }
+  ],
+  "targetRows": 1894168,
+  "volumeFree": 617078345728
+}

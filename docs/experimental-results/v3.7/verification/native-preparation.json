@@ -1,0 +1,63 @@
+{
+  "commit": "91d2e4dc79f6ea82de3e9b5cfaefbff2cf918c1d",
+  "controlInventorySha256": "9ec867b5e0271002832be8ec011aca865e5fa778ebb9515ce328fd538e41062c",
+  "expectedCompactRanking": "/home/augustus/.local/state/acgn-experiments/v3.7-full-ordered-20261208T105800Z/headline/compact/ranking-scores.jsonl.gz",
+  "expectedRawAugmenter": "/home/augustus/.local/state/acgn-experiments/v3.7-full-ordered-20261208T105800Z/headline/run/artifacts/alloy4fun-augmented/index.json",
+  "freshBulkEmpty": true,
+  "frozenHeadlineHeap": "6g",
+  "headlineControlHashesSha256": "e522857496d61c301c44bd993a5006eb16c0ebc09d68b58dbf0b9d3ea2cc6839",
+  "headlinePlanSha256": "9601ea2b8c755ecf47a8c581e8d0bcf08d5fe9eee53d1ba173769fea174dbee8",
+  "hostReserveGiB": 6,
+  "incompleteHeadlineRejected": true,
+  "jarSha256": "44a7884de9c91af4f4fa8398f3c15e9b22be49c7ca8c8b772f945efcad9c776a",
+  "nativeOutput": "/media/augustus/Shitgames/slopcache/v3.7-full-ordered-20261208T105800Z/native",
+  "nativeRunId": "02bd99f9-da49-4a68-9f2f-2f1c13bfd304",
+  "noCandidatePairsExecuted": true,
+  "orderedDependencies": [
+    {
+      "path": "lib/AlloyASG-Release.jar",
+      "sha256": "fe672d7e54b75ce2e68fd512a3e0aa11f58cd8694b6b02b8da9606958a4847c4",
+      "sizeBytes": 85380
+    },
+    {
+      "path": "lib/slf4j-simple-2.0.20.jar",
+      "sha256": "8e701404786a4f87219d39d4853c86dfe4e86ae99376a39749df6c08e75022e0",
+      "sizeBytes": 15705
+    },
+    {
+      "path": "lib/commons-cli-1.11.0.jar",
+      "sha256": "8f7f8605d68e15bf32db61ec94eac6fdafc51b1bdbe1e0e0802b57d23f387792",
+      "sizeBytes": 110167
+    },
+    {
+      "path": "lib/json-java.jar",
+      "sha256": "7dd2de1533e766e2b6c07d8194da85145ad313a167a4760050f5c9b6839604fe",
+      "sizeBytes": 89800
+    },
+    {
+      "path": "lib/slf4j-api-2.0.20.jar",
+      "sha256": "7e1446499b359675d8aabe6af2de86b85e72ae8a2a932c0b40d0e5ba57097439",
+      "sizeBytes": 70255
+    },
+    {
+      "path": "lib/AlloyParser.jar",
+      "sha256": "be040bcd26ddcf042bb629f9c2a8c56e2f8bca0c829281c5cc0d07a047474fe3",
+      "sizeBytes": 121873
+    },
+    {
+      "path": "lib/AlloyASG.jar",
+      "sha256": "5adc247bae551739bb61db848eb8ba6ee3292300f126e2b286c3a298a22c9dc6",
+      "sizeBytes": 42535
+    },
+    {
+      "path": "lib/alloy.jar",
+      "sha256": "8a8746b89d95f28762903c9acbd2bee8aca5014fe49a522b7184ba32ffcc5b58",
+      "sizeBytes": 20971507
+    }
+  ],
+  "originalNativeDriverSha256": "d6eaa295c5351d82fe2c159d20f61f523fec671b4f02443a5102c8c65afed711",
+  "positiveAndWrongScoreControls": "Enforced against the registered repaired JAR and fresh score authority after headline completion.",
+  "previousControlInventorySha256": "8bcc75e9bf37b66cb7c3116886695a96cb0550cea97fa58c5c24d6445078a6a9",
+  "source": "/home/augustus/.codex/worktrees/v37-ordered-repair/ACGN",
+  "status": "VERIFIED_PREPARATION_ONLY"
+}

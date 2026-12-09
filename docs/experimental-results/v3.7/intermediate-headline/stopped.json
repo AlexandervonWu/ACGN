@@ -1,0 +1,9 @@
+{
+  "commit": "28621cc2863742a7bb260411f938510a2987a97f",
+  "endedAt": "2026-12-08T03:05:37.875864+00:00",
+  "exitCode": 1,
+  "freezeSha256": "81a277f3822b3c7bbea928b086870de0d522b13c51818b62fdbd6a40bee1568c",
+  "jarSha256": "6890804aa626bfe77123ddd914a8f3ff7a368272f63fad1c570b51d97994f7f6",
+  "startedAt": "2026-12-08T02:14:41.110493+00:00",
+  "status": "STOPPED"
+}

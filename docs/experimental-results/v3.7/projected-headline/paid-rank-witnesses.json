@@ -1,0 +1,21 @@
+{
+  "archiveSha256": {
+    "exhaustive-ranking-replay": "f7e666fb7b1d0d8863c5514c3d8549d749c708cc7a44a8758cfc839f7e21f57f",
+    "historical-retention": "10c66cfbb1dc54736db337da524936eca5e8b758ad67928405ce96b14d1ed915",
+    "v3.4": "f7e666fb7b1d0d8863c5514c3d8549d749c708cc7a44a8758cfc839f7e21f57f"
+  },
+  "directions": 938,
+  "driverSha256": "0b936c3f0eaf710199114bde6ab8f72e2e891550bd0075f0a915b3268aa0e177",
+  "failures": [],
+  "floorSha256": "f7e666fb7b1d0d8863c5514c3d8549d749c708cc7a44a8758cfc839f7e21f57f",
+  "indexSha256": "3ec916fb1e9e32f8cdb01da633008d69b70be6a34d107c4c120f14eff46c3026",
+  "jarSha256": "7ba80c7e05dd831b4ebaed0b6c57d0e3821bbe7f5da273499c996bafd3d04da8",
+  "manifestIdentity": "ecbc1207cccfd1829e22a4065fbf928f33b6707d0d14f6009db1ac853b9d8d01",
+  "matched": 938,
+  "measuredSha256": "0add67e558a03b21c4a471d4d88fc6fc9f5f5e911a34dc631cadc35242ae8bcc",
+  "pairs": 469,
+  "replaysSha256": "e0f509bac69c4cef6f87b78820478917759f3d9a829ef29d8e3f3af60e7db41e",
+  "runId": "07ffdf65-df5f-44d5-bba0-9811cf0e309b",
+  "status": "PASS",
+  "verifierSha256": "59a45486abfe080ff54454f7c24adce90df9a909c1ecef57b44e2305d1824e6e"
+}
