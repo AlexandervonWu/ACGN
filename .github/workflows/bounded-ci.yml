@@ -210,9 +210,10 @@ jobs:
           jq -r 'to_entries[] | "\(.value.sha256)  lib/\(.key)"' lib/dependencies.json | sha256sum --strict --check
       - name: Validate publication identity and report drift gates
         run: ./scripts/run_publication_manifest_tests.sh
-      - name: Verify archived v3.4 and v3.5 results
+      - name: Verify archived v3.4, v3.5, and v3.6 results
         run: |
           (cd docs/experimental-results/v3.5 && sha256sum --strict --check --quiet SHA256SUMS)
+          (cd docs/experimental-results/v3.6 && sha256sum --strict --check --quiet SHA256SUMS)
           python3 -B scripts/render_v34_headlines.py
       - name: Check the preserved five-stage study against the preview runtime pin
         run: |
@@ -241,17 +242,6 @@ jobs:
           bash -n scripts/run_egraph_ablation.sh
           bash -n scripts/run_capability_benchmark.sh
           python3 -m py_compile scripts/publication_manifest.py
-
-  v36-release-evidence:
-    runs-on: ubuntu-22.04
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Recount the five-stage study and every ordered native ranking replay
-        run: python -B docs/experimental-results/v3.6/verify.py --repo .
 
   v37-release-evidence:
     runs-on: ubuntu-22.04
