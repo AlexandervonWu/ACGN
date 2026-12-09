@@ -115,6 +115,12 @@ that supplies it. If a ternary field has middle column \(P\), joining away
 both outer columns leaves a subset of \(P\) for any two unary selectors.
 The tests exercise the Java implementation separately from the algebraic proofs.
 
+Across the same 181 invariant pools as the v3.6 evaluation, both v3.7 engines
+grouped the 4,496 AST-distinct correct predicates into 1,741 structural forms,
+down from 1,816. Applying the additional rules justified by each exercise's
+fixed Alloy command reduced the group count to 1,684. These totals measure
+the complete v3.7 rule set.
+
 \subsection{Operator Profiles}
 
 The Alloy operator profile assigns carriers as follows:

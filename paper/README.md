@@ -2,7 +2,7 @@
 
 The manuscript *Typed Flexible-Arity Slotted E-Graphs: Soundness and an Alloy Case Study* reports the v3.6 Alloy4Fun study. Across 181 invariant pools, 4,496 AST-distinct correct references yielded 1,816 structural forms and 1,743 components under the fixed exercise commands. Fast Rewrite and Certificate-Integrated matched scores and ordered edits on all 1,894,168 enrolled student-to-reference comparisons. [Paper and appendices (PDF)](https://github.com/AlexandervonWu/ACGN/releases/download/v3.6/paper-v3.6.pdf) · [Measured results](../docs/experimental-results/v3.6/README.md)
 
-The working manuscript also describes the v3.7 RexGen rule families in the background and Appendix C. The published measurements use v3.6. [Rewrite coverage](../docs/rexgen-relational-rewrites.md)
+The working manuscript describes the v3.7 RexGen rule families in the background and Appendix C. The main evaluation uses v3.6. Appendix C reports the v3.7 counts on the same pools, with 1,741 structural forms and 1,684 command-scoped groups. The separate v3.7 results include the full rewrite inventory and the corresponding experiment. [RexGen coverage](../docs/rexgen-relational-rewrites.md) · [v3.7 release results](../docs/experimental-results/v3.7/README.md)
 
 ## Manuscript sources
 
