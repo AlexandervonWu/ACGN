@@ -26,7 +26,7 @@ The default runner downloads the measured **v3.7** JAR (SHA-256 `44a7884de9c91af
 For a bounded smoke run or to test local workspace edits (or select an earlier release such as `v3.6`, `v3.5`, or `v3.4`):
 
 ```bash
-LIMIT=100 CAPABILITY_TARGET=2 ./scripts/run_experiments_serial.sh
+ACGN_PIPELINE=v3.7 LIMIT=100 CAPABILITY_TARGET=2 ./scripts/run_experiments_serial.sh
 ACGN_PIPELINE=workspace LIMIT=100 CAPABILITY_TARGET=2 ./scripts/run_experiments_serial.sh
 ```
 

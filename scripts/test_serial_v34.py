@@ -6,4 +6,4 @@ from test_serial_runner import main
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]).resolve())
+    main(Path(sys.argv[1]).resolve(), pipelines=("v3.4", "workspace"))

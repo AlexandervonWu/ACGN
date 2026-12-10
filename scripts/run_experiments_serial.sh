@@ -57,6 +57,7 @@ fail() {
 
 pipeline_root="$ROOT"
 measured=false
+rule_set_version=""
 if [[ -n "${ACGN_EXPERIMENT_JAR:-}" ]]; then
   [[ -z "${ACGN_PIPELINE:-}" ]] || fail "select either ACGN_PIPELINE or ACGN_EXPERIMENT_JAR"
   [[ -f "$ACGN_EXPERIMENT_JAR" ]] || fail "ACGN_EXPERIMENT_JAR is missing: $ACGN_EXPERIMENT_JAR"
@@ -68,12 +69,15 @@ else
     v3.4|v3.5|v3.6-preview|v3.6|v3.7)
       measured=true
       source "$ROOT/scripts/pipelines/$pipeline.env"
+      if [[ "$pipeline" == v3.7 && -z "$rule_set_version" ]]; then
+        fail "missing shared ablation rule set pin for $pipeline"
+      fi
       runtime="$("$ROOT/scripts/prepare_measured_runtime.sh" "$pipeline")"
       pipeline_root="$runtime/source"
       ACGN_EXPERIMENT_JAR="$runtime/acgn-experiments.jar"
       ;;
     workspace) ;;
-    *) fail "unknown ACGN_PIPELINE '$pipeline' (expected v3.4, v3.5, v3.6-preview, v3.6 or workspace)" ;;
+    *) fail "unknown ACGN_PIPELINE '$pipeline' (expected v3.4, v3.5, v3.6-preview, v3.6, v3.7 or workspace)" ;;
   esac
 fi
 # Resolve caller paths before changing to the pipeline revision.
@@ -120,7 +124,7 @@ validate_ablation_manifest() {
   require_file "$1"
   require_text "${1%/*}/typed-slotted-port-egraph/manifest.json" "\"canonicalPipelineVersion\": \"$canonical_version\""
   if "$measured"; then
-    python3 - "$1" "$producer_commit" "$source_sha256" "$pipeline" <<'PY'
+    python3 - "$1" "$producer_commit" "$source_sha256" "$pipeline" "$rule_set_version" <<'PY'
 import json
 from pathlib import Path
 import sys
@@ -130,6 +134,12 @@ manifest = json.loads(path.read_bytes())
 if (manifest["gitSha"] != sys.argv[2] or manifest["dirtyTree"] is not False
         or manifest["javaSourceSha256"] != sys.argv[3]):
     sys.exit(f"{path} does not identify the clean {sys.argv[4]} pipeline")
+expected_rules = sys.argv[5]
+if expected_rules:
+    comparison = path.with_name("comparison.json")
+    if (manifest["ruleSetVersion"] != expected_rules
+            or json.loads(comparison.read_bytes())["sharedBaselineRuleSet"] != expected_rules):
+        sys.exit(f"{path.parent} does not report the pinned rule set {expected_rules}")
 PY
   fi
 }
@@ -208,6 +218,9 @@ write_serial_summary() {
     if "$measured"; then
       printf -- '- Measured source commit: `%s`\n' "$producer_commit"
     fi
+    if [[ -n "$rule_set_version" ]]; then
+      printf -- '- Shared ablation rule set: `%s`\n' "$rule_set_version"
+    fi
     printf -- '- Experiment JAR SHA-256: `%s`\n' "$jar_sha256"
     printf -- '- Dataset: `%s`\n' "$DATASET"
     printf -- '- Workers: %s\n' "$THREADS"
@@ -256,8 +269,8 @@ fi
 export ACGN_EXPERIMENT_JAR
 classpath="$ACGN_EXPERIMENT_JAR:$pipeline_root/lib/*"
 loaded_constant() {
-  javap -classpath "$classpath" -public -constants "$1" |
-    sed -n "s/^[[:space:]]*public static final java.lang.String $2 = \"\(.*\)\";$/\1/p"
+  javap -classpath "$classpath" -constants "$1" |
+    sed -nE "s/^[[:space:]]*(public )?static final java\.lang\.String $2 = \"([^\"]*)\";$/\2/p"
 }
 canonical_version=$(loaded_constant is.fivefivefive.CanDis.CanonicalAlloyPipeline PIPELINE_VERSION)
 fast_version=$(loaded_constant is.fivefivefive.CanDis.core.CanonicalDistance VERSION || true)
@@ -266,6 +279,10 @@ certified_version=$(loaded_constant is.fivefivefive.CanDis.metric.QuotientRepair
 if "$measured"; then
   [[ "$canonical_version" == "$canonical_pipeline_version" && "$fast_version" == "$fast_metric_version" &&
      "$certified_version" == "$certified_metric_version" ]] || fail "unexpected engine versions in the $pipeline runtime"
+fi
+if [[ -n "$rule_set_version" ]]; then
+  actual_rules=$(loaded_constant is.fivefivefive.CanDis.core.egraph.AlloyRewriteSystem RULE_SET_VERSION)
+  [[ "$actual_rules" == "$rule_set_version" ]] || fail "unexpected shared ablation rule set in the $pipeline runtime: $actual_rules"
 fi
 jar_sha256="$(sha256sum < "$ACGN_EXPERIMENT_JAR")"
 jar_sha256="${jar_sha256%% *}"

@@ -230,6 +230,10 @@ jobs:
           jq -e --arg sha "$jar_sha256" --arg commit "$producer_commit" --arg source "$source_sha256" \
             '.git.commit == $commit and .git.dirty == false and .experimentJar.sha256 == $sha and .source.sha256 == $source' \
             headline/run-receipt.json
+          jq -e --arg canonical "$canonical_pipeline_version" --arg fast "$fast_metric_version" \
+            --arg certified "$certified_metric_version" --arg rules "$rule_set_version" \
+            '.versionPins.candidate == {canonicalPipelineVersion: $canonical, fastRewriteMetricVersion: $fast,
+              quotientMetricVersion: $certified, ruleSetVersion: $rules}' headline/reproduction/plan.json
       - name: Verify the historical JAR, current workspace ranking and measured runtime pins
         run: python3 -B scripts/test_serial_runner.py --prepublication "$RUNNER_TEMP/candis-runtime-test"
       - name: Replay the published default JAR on the default branch

@@ -44,12 +44,17 @@ def verify(run, pipeline, commit, release):
     for suite in (run / "egraph_ablation", run / "capability_benchmark/arms"):
         arms = sorted(suite.glob("*/manifest.json"))
         assert len(arms) == 7, (suite, arms)
+        if pipeline == DEFAULT_PIPELINE:
+            comparison = json.loads((suite / "comparison.json").read_bytes())
+            assert comparison["sharedBaselineRuleSet"] == release["rule_set_version"], suite
         for path in [suite / "run-manifest.json", *arms]:
             manifest = json.loads(path.read_text())
             assert manifest["gitSha"] == commit, (path, manifest["gitSha"])
             if release:
                 assert manifest["javaSourceSha256"] == release["source_sha256"], (path, manifest["javaSourceSha256"])
                 assert manifest["dirtyTree"] is False, path
+            if pipeline == DEFAULT_PIPELINE:
+                assert manifest["ruleSetVersion"] == release["rule_set_version"], path
             if path.parent.name == "typed-slotted-port-egraph":
                 assert manifest["engine"]["canonicalPipelineVersion"] == expected_version, path
     summary = (run / "experiment_results_summary.md").read_text()
@@ -58,6 +63,8 @@ def verify(run, pipeline, commit, release):
     if release:
         for key in ("producer_commit", "jar_sha256"):
             assert release[key] in summary, (pipeline, key, summary)
+    if pipeline == DEFAULT_PIPELINE:
+        assert release["rule_set_version"] in summary, summary
 
 
 def reject_wrong_jar(work, env):
@@ -78,7 +85,30 @@ def reject_wrong_jar(work, env):
     assert checked.returncode != 0 and error in checked.stderr, checked.stderr
 
 
-def main(work, pipelines=("v3.4", "workspace"), check_pins=False, prepublication=False):
+def reject_invalid_rule_pins(work, env):
+    # Change only a scratch copy of the pin. The launcher still verifies the real cached release.
+    scripts = work / "rule-pin-control" / "scripts"
+    manifests = scripts / "pipelines"
+    manifests.mkdir(parents=True)
+    for name in ("prepare_measured_runtime.sh", "run_experiments_serial.sh"):
+        shutil.copy2(ROOT / "scripts" / name, scripts / name)
+    release = pins(DEFAULT_PIPELINE)
+    for label, value in (("missing", None), ("empty", ""), ("different", "incorrect-rule-set")):
+        values = dict(release)
+        if value is None:
+            del values["rule_set_version"]
+        else:
+            values["rule_set_version"] = value
+        (manifests / f"{DEFAULT_PIPELINE}.env").write_text("".join(f"{k}={v}\n" for k, v in values.items()))
+        checked = subprocess.run([scripts / "run_experiments_serial.sh"],
+                                 env={**env, "ACGN_RUN_ROOT": str(work / f"rejected-{label}")},
+                                 capture_output=True, text=True)
+        reason = "unexpected shared ablation rule set" if value else "missing shared ablation rule set pin"
+        assert checked.returncode != 0 and reason in checked.stderr, (label, checked.stderr)
+        assert "1/4 CanonicalBatchTest" not in checked.stdout, label
+
+
+def main(work, pipelines=(DEFAULT_PIPELINE,), check_pins=False, prepublication=False):
     work.mkdir(parents=True, exist_ok=False)
     dataset = work / "classified-data"
     for relative in (STUDENT, REFERENCE):
@@ -108,6 +138,8 @@ def main(work, pipelines=("v3.4", "workspace"), check_pins=False, prepublication
             run_env["ACGN_PIPELINE"] = pipeline
         subprocess.run([ROOT / "scripts/run_experiments_serial.sh"], cwd=ROOT, env=run_env, check=True)
         verify(run, pipeline, release["producer_commit"] if release else workspace_commit, release)
+        if check_pins and pipeline == DEFAULT_PIPELINE:
+            reject_invalid_rule_pins(work, env)
     print("Verified both scores of 14, native replay and both seven-arm studies for " + ", ".join(pipelines))
 
 

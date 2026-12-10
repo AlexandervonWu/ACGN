@@ -14,7 +14,7 @@ On Linux, run the four core stages from the repository root with Bash, JDK 17, G
 
 The launcher verifies the measured **v3.7** JAR (SHA-256 `44a7884de9c91af4f4fa8398f3c15e9b22be49c7ca8c8b772f945efcad9c776a`) and caches the matching source checkout, dependency JARs, and stage scripts from commit `91d2e4dc`. It reuses local Git objects when present and fetches the pinned sparse checkout from GitHub automatically in cold blob-filtered clones. Subsequent runs verify and reuse the cached runtime under `${XDG_CACHE_HOME:-$HOME/.cache}/acgn`.
 
-Each run records the canonical pipeline (`canonical-alloy-pipeline-v45-projected-support`), Fast metric (`typed-fast-distance-v53-local-target-block-order`), Certified metric (`certified-fast-rewrite-repair-distance-v36-projected-support`), producer commit, and JAR digest in `experiment_results_summary.md`. Outputs default to a fresh directory under `${XDG_STATE_HOME:-$HOME/.local/state}/acgn-experiments`.
+The default run verifies the canonical pipeline (`canonical-alloy-pipeline-v45-projected-support`), Fast metric (`typed-fast-distance-v53-local-target-block-order`), Certified metric (`certified-fast-rewrite-repair-distance-v36-projected-support`), and shared rules (`canonical-equivalences-v4-current-universe`). The run records these versions, the producer commit, and the JAR digest in `experiment_results_summary.md`. Outputs default to a fresh directory under `${XDG_STATE_HOME:-$HOME/.local/state}/acgn-experiments`.
 
 References: [v3.7 runtime pin](../scripts/pipelines/v3.7.env) · [Serial launcher](../scripts/run_experiments_serial.sh) · [Runtime preparation](../scripts/prepare_measured_runtime.sh)
 
