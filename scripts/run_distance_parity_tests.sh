@@ -160,9 +160,9 @@ if [[ $mode == --measured-v34 ]]; then
         name=${entry%% *}
         source_path="src/is/fivefivefive/CanDis/${name//.//}.java"
         case "$name" in
-            # Use the producer's tests for its projection, typed owner partitions
-            # and grouped permutation admission signature.
-            CanonicalAlloyPipelineTest|metric.QuotientRepairDistanceTest|GroupedPaidOrbitReplayTest|SeparatePrefixOrbitReplayTest)
+            # These assertions describe the producer's projection, universe
+            # membership, typed owner partitions and grouped permutation API.
+            CanonicalAlloyPipelineTest|EGraphSaturationTest|metric.QuotientRepairDistanceTest|GroupedPaidOrbitReplayTest|SeparatePrefixOrbitReplayTest)
                 sources+=("$runtime/source/$source_path") ;;
             *) sources+=("$ROOT/$source_path") ;;
         esac
