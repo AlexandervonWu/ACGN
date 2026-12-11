@@ -2,8 +2,8 @@
 
 Relational specification languages such as Alloy~\cite{alloy,kodkod} let users
 express the same constraint in many syntactically distinct ways. Consider two
-Alloy predicates describing the same social-media visibility rule—a photo seen
-by a user must either come from a followed user or be an advertisement:
+Alloy predicates stating the same social-media visibility rule—a photo seen by
+a user must either come from a followed user or be an advertisement:
 \begin{center}
 \footnotesize
 \begin{tabular}{@{}p{0.47\linewidth}@{\hspace{1.2em}}p{0.47\linewidth}@{}}
@@ -37,9 +37,11 @@ allowing idempotence and commutativity to collapse \texttt{left} and
 \texttt{right} to the same canonical shape once their typed variables are
 aligned.
 
-This example illustrates a general coupling in e-graphs~\cite{ogEgraphs1,egraphsOG,egg,eqsat,eqsat-lmcs}
-between \emph{algebraic normalization} and \emph{open-term sharing}. Suppose an
-open expression is the conjunction
+\paragraph{The core technical tension.}
+This example illustrates a general coupling in
+e-graphs~\cite{ogEgraphs1,egraphsOG,egg,eqsat,eqsat-lmcs} between
+\emph{algebraic normalization} and \emph{open-term sharing}. Suppose an open
+expression is the conjunction
 \[
  P(x,y)\land P(y,x),
 \]
@@ -47,57 +49,93 @@ such as \texttt{u in v.follows and v in u.follows} inside a quantifier over
 \texttt{u, v: User}. Associativity and commutativity suggest storing
 conjunction as a flat container, and idempotence suggests a set. Yet
 \texttt{u in v.follows} and \texttt{v in u.follows} share the same open-term
-shape while assigning different caller variables to its argument positions. They
-can collapse into one set element only if the graph has proved $P(x,y)=P(y,x)$;
-otherwise, equating them would falsely turn an asymmetric relation into a
-symmetric one. Similarly, when simplification eliminates a variable (for
-instance, removing an unused binder), the canonical shape should contract to the
-remaining \emph{effective support} while preserving its embedding into the
-original caller context.
+shape while assigning different caller variables to its argument positions.
+They can collapse into one set element only if the graph has proved
+$P(x,y)=P(y,x)$; otherwise, equating them would falsely turn an asymmetric
+relation into a symmetric one. Similarly, when simplification eliminates a
+variable (for instance, removing an unused binder), the canonical shape should
+contract to the remaining \emph{effective support} while preserving its
+embedding into the original caller context.
 
+\paragraph{Our approach.}
 We compose flexible-arity sequence, bag, and set ports with typed slotted
 interfaces. An invocation $m*a$ pairs an e-class $a$ with an injective,
-type-preserving map $m$ into the caller context, while recorded class symmetries
-justify specific slot rearrangements. Canonicalization extracts a kernel over
-its effective support, normalizes local invocation and binder-block orbits
-before deduplicating bags and sets, and selects a least representative modulo
-typed renaming. Types partition the renaming search space by variable sort, and
-separate licenses govern sibling laws and recursive flattening.
+type-preserving map $m$ into the caller context, while recorded class
+symmetries justify specific slot rearrangements. Canonicalization extracts a
+kernel over its effective support, normalizes local invocation and binder-block
+orbits before deduplicating bags and sets, and selects a least representative
+modulo typed renaming. Types partition the renaming search space by variable
+sort, and separate licenses govern sibling laws and recursive flattening.
 
-Our formal argument establishes two guarantees over this abstract model:
-canonical shapes identify exactly the declared structural equivalence classes
-over effective supports (Theorem~\ref{thm:shape-exactness}), and equality
-judgments extracted from finite unfoldings hold in every model of the source
-equational theory (Propositions~\ref{thm:structural-soundness}
-and~\ref{thm:collision-soundness}, Theorem~\ref{thm:semantic-sound}). All four
-proofs appear in the main text, and Appendix~\ref{app:formal-details} records
-the exact mapping to our Lean~4.33.0 formalization.
+In Alloy, our canonical distance pipeline \CanDis{} separates three layers so
+that command-specific assumptions never pollute global canonical keys:
+(1)~unconditional \emph{canonical equality} ($d=0$),
+(2)~structural \emph{repair distance} ($d>0$) over a normalized repair
+projection when canonical equality fails (e.g., if a student omits
+\texttt{or photo in Ad} above), and
+(3)~\emph{command-scoped rules} checked under an exercise's fixed Alloy command
+and scope bounds (e.g., relating \texttt{some t.Teaches} to
+\texttt{\#t.Teaches > 0} without merging global structural keys).
+Beyond alpha-renaming, prenexing, and associative-commutative-idempotent (ACI)
+laws, Alloy specifications frequently differ by relational-algebra identities
+involving joins, products, converse, and closures. Building on the static
+relational-algebra pruning rules and syntactic containment tests introduced by
+Wang et al.\ in RexGen~\cite{wang2018rexgen}, \CanDis{} lifts those patterns
+into generalized, typed rewrite rules inside normalization and slotted e-graph
+saturation, backed by Lean~4.35.0 proofs and explicit soundness guards for
+Alloy's temporal universe and callable-argument semantics.
 
-In Alloy, our canonical distance pipeline \CanDis{} distinguishes three layers:
-unconditional \emph{canonical equality} ($d=0$), structural \emph{repair
-distance} ($d>0$), and \emph{command-scoped rules} checked under an exercise's
-fixed Alloy command and scope bounds. For \texttt{left} and \texttt{right}
-above, both predicates reach structural distance zero under the implemented
-rewrite theory. If a student instead omits \texttt{or photo in Ad}, canonical
-equality fails because the predicate is overconstrained, and \CanDis{} computes
-a positive edit distance over its normalized repair projection to rank nearby
-correct references. Conversely, equivalences that depend on a command's carrier
-bounds or integer bitwidth—such as relating \texttt{some t.Teaches} to
-\texttt{\#t.Teaches > 0}—are checked per command without merging unconditional
-structural keys.
+\paragraph{Contributions.}
+This paper makes four main contributions:
+\begin{enumerate}
+\item \textbf{Typed flexible-arity slotted e-graphs and Lean-checked soundness
+  (Sections~\ref{sec:formalism}--\ref{sec:metatheory}).}
+  We formalize typed slotted e-graphs with licensed $\Seq$, $\Bag$, and $\Set$
+  ports and prove four results over the abstract model (formalized in
+  Lean~4.33.0, mapped in Appendix~\ref{app:formal-details}): complete finite
+  quotient presentations yield exact canonical shapes
+  (Theorem~\ref{thm:shape-exactness}); structural realization and compatible
+  shape collisions preserve source equations
+  (Propositions~\ref{thm:structural-soundness}
+  and~\ref{thm:collision-soundness}); and locally coherent graph updates give
+  sound judgments between finite unfoldings (Theorem~\ref{thm:semantic-sound}).
+\item \textbf{Guarded relational-algebra rewriting for Alloy
+  (Section~\ref{sec:background} and Appendix~\ref{app:rexgen}).}
+  Generalizing the relational-algebra rules of RexGen~\cite{wang2018rexgen}, we
+  prove four production rewrite families in Lean~4.35.0 together with
+  countermodels and guards for five Alloy-specific soundness boundaries:
+  binary-join converse order, unary-singleton join--intersection witnesses,
+  state-relative universe support for mutable signatures and primed relations,
+  actual-argument callable bounds, and projected join-column support.
+\item \textbf{Co-maintained fast and certified \CanDis{} engines
+  (Section~\ref{sec:eval-setup}).}
+  We pair a high-throughput \textsf{Fast Rewrite} pipeline with a
+  \textsf{Certificate-Integrated} slotted e-graph engine over the same rewrite
+  theory and repair distance objective, separating unconditional structural
+  keys from five fixed-command rule families.
+\item \textbf{Large-scale empirical evaluation and exhaustive native replay
+  (Section~\ref{sec:evaluation}).}
+  Across 66,080 Alloy4Fun files (61,598 eligible distinct-AST pairs), both
+  \CanDis{} engines recognized 5,249 of 19,212 correct student--oracle pairs at
+  $d=0$ (3,021 beyond untyped Slotted) with zero false merges across 42,386
+  incorrect submissions; fixed-command rules recognized 256 additional correct
+  pairs. Across 181 invariant pools, 4,496 unique correct ASTs consolidated
+  into 1,741 structural forms and 1,684 fixed-command components; mean
+  nearest-reference distance dropped from 12.267 raw-AST edits to 11.476
+  \CanDis{} edits. Exhaustive native replay confirmed operation-level agreement
+  on all 61,598 paired and all 1,894,168 ranked reference comparisons. On a
+  1,080-trial synthetic grid, typed slot partitioning lifted 300-second
+  completion from 442/540 to 530/540 predicates with a 23.38$\times$
+  untyped-to-typed median engine-time ratio on jointly completed cases.
+\end{enumerate}
 
-We evaluate \CanDis{} across 66,080 Alloy4Fun student--oracle files, a
-5,500-pair controlled transformation suite, and a 1,080-trial synthetic
-slot-typing grid (Section~\ref{sec:evaluation}). On the natural corpus, both
-co-maintained \CanDis{} implementations recognized 5,249 of 19,212 distinct-AST
-correct student--oracle pairs at structural distance zero (3,021 beyond the
-untyped Slotted baseline) with zero incorrect merges, and command-scoped rules
-identified 256 additional correct pairs. Across 181 invariant pools, 4,496
-unique correct reference ASTs consolidated into 1,741 structural forms and
-1,684 fixed-command components; mean distance from an incorrect submission to
-its nearest correct reference dropped from 12.267 raw-AST edits to 11.476
-\CanDis{} edits. Exhaustive native replay confirmed operation-level agreement
-across all 61,598 paired comparisons and all 1,894,168 ranked reference
-comparisons, while the synthetic grid confirmed that typed slot partitioning
-raises 300-second completion from 442/540 to 530/540 predicates with a
-23.38$\times$ ratio of untyped to typed median engine time on jointly completed cases.
+\paragraph{Paper organization.}
+Section~\ref{sec:background} reviews e-graphs, slotted binding, Alloy, and the
+relationship to RexGen~\cite{wang2018rexgen}. Section~\ref{sec:formalism}
+defines typed flexible-arity slotted e-graphs and proves canonical-shape
+exactness; Section~\ref{sec:metatheory} proves realization, collision, and
+finite-unfolding soundness. Section~\ref{sec:evaluation} presents the
+implementation and six-part empirical study, and Section~\ref{sec:conclusion}
+concludes. Appendices~\ref{app:formal-details}--\ref{app:canon-rules} provide
+the Lean theorem map, full empirical tables and reproduction receipts, and the
+complete Alloy rewrite policy.

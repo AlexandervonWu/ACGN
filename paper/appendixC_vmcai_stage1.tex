@@ -80,46 +80,122 @@ permuting slots of matching types.
 \subsection{Relational Algebra Equivalences}
 \label{app:rexgen}
 
-Tables 1 and 2 of Wang et al. (ABZ 2018) supply set identities, product and
-join rules, and tests for containment. CanDis uses these identities to select
-a representative for a typed expression. Its Lean 4.35 proofs interpret
-relations as predicates over tuples and positive closure as paths of length at
-least one. In a state with universe $U$, reflexive closure is
-$r^*_U=I_U\cup r^+$, where $I_U=\{(x,x)\mid x\in U\}$. For example,
-$r^+ \mathbin{.} r^+ = r \mathbin{.} r^+$ requires paths of length at least two.
-A graph with just one directed edge distinguishes this expression from $r^+$.
+Tables~1 and~2 of Wang et al.~\cite{wang2018rexgen} (RexGen) organize over
+40 static relational-algebra pruning rules (covering set absorption,
+difference, products, joins, converse, and closures) together with eight
+syntactic approximations for containment $a\subseteq b$. While RexGen applies
+these rules during bottom-up expression generation and validates them
+empirically over bounded scopes on 12 Alloy models, \CanDis{} lifts them into
+four generalized, Lean~4.35.0-proved production rewrite families
+(\texttt{R0-REL-035}--\texttt{R0-REL-038}) that run during both typed
+normalization and e-class saturation (Table~\ref{tab:rexgen-families}).
 
-These equations apply to families of expressions. If two relations differ
-only on $I_U$, their reflexive closures on $U$ agree. Thus
-$(r^*_U\setminus s)^*_U=(r^+\setminus s)^*_U$ for arbitrary $s$.
-For heterogeneous relations $r\subseteq s$ and $r\subseteq A\times B$,
-the domain projection $r.(A.s)$ equals $r.B$. Each edge $(x,y)\in r$
-already supplies a witness $x\in A$ with $(x,y)\in s$.
-The familiar $r.r^*_U=r^+$ requires the endpoints used by the identity
-to belong to $U$. A primed Alloy edge may reach an atom outside the current
-universe, in which case its one-step path need not survive the composition.
+\paragraph{Semantic model and generalized equations.}
+Our Lean~4.35.0 proofs interpret relations as predicates over tuples and
+positive transitive closure $r^+$ as nonempty directed paths. In a state with
+universe $U$, reflexive transitive closure is $r^*_U=I_U\cup r^+$, where
+$I_U=\{(x,x)\mid x\in U\}$. Lifting RexGen's syntactic shapes to arbitrary
+well-typed expressions yields general algebraic families:
+\begin{itemize}
+\item \emph{Long paths:} $r^+\mathbin{.}r^+=r\mathbin{.}r^+$ and
+  $r^+\mathbin{.}r=r\mathbin{.}r^+$ describe paths of length at least two
+  (a single-edge graph distinguishes $r^+\mathbin{.}r^+$ from $r^+$), and
+  $(r\mathbin{.}r^+)^+=r\mathbin{.}r^+$.
+\item \emph{Off-diagonal star invariance:} whenever two relations differ only
+  on $I_U$, their reflexive closures on $U$ agree. In particular,
+  $(r^*_U\setminus s)^*_U=(r^+\setminus s)^*_U$ for arbitrary $s$, and
+  $(r\setminus D)^*_U=(r\cup D)^*_U=r^*_U$ for any $D\subseteq I_U$.
+  Likewise, if every diagonal pair in $p\cap I_U$ lies in $r^+$ (e.g.,
+  $p=\mathord{\sim}s$ with $s\subseteq r$), then $p\cap r^*_U=p\cap r^+$.
+\item \emph{Heterogeneous projections:} for $r\subseteq s$ and
+  $r\subseteq A\times B$ (even with $A\ne B$), $r.(A.s)=r.B$ and
+  $(s.B).r=A.r$, because every edge $(x,y)\in r$ already supplies
+  $x\in A$ and $(x,y)\in s$.
+\end{itemize}
 
-Two guards matter when transferring the rules to Alloy. Transposing a binary
-join reverses its operands, so $\mathord{\sim}(r.s) =
-(\mathord{\sim}s).(\mathord{\sim}r)$. Also, $A.r \cap A.s$ can use a
-different witness in $A$ for each image, whereas $A.(r\cap s)$ requires one
-witness for both. The latter factoring is valid for a unary $A$ with at most
-one atom. The catalog links these statements and their counterexamples to the
-production matchers and tests. Exact parser types, slot mappings and available
-multiplicity evidence determine which occurrences a matcher can admit.
-For a callable, the guard concerns its actual argument. Alloy can pass an
-empty relation to a singleton formal, or a relation that overlaps the declared
-signature and also contains other atoms.
-A bound on a surviving join column can still be proved from the operand
-that supplies it. If a ternary field has middle column \(P\), joining away
-both outer columns leaves a subset of \(P\) for any two unary selectors.
-The tests exercise the Java implementation separately from the algebraic proofs.
+\begin{table}[H]
+\centering
+\caption{Mapping of RexGen~\cite{wang2018rexgen} static relational-algebra
+rules (Tables~1--2) and running examples to \CanDis{} production families and
+soundness guards.}
+\label{tab:rexgen-families}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}%
+>{\raggedright\arraybackslash}p{1.85cm}%
+>{\raggedright\arraybackslash}p{4.35cm}%
+>{\raggedright\arraybackslash}p{5.55cm}@{}}
+\toprule
+Family & Representative equations & Required Alloy soundness guard\\
+\midrule
+\texttt{R0-REL-035} &
+  $r\mathbin{.}r^*_U=r^+$, $r^+\mathbin{.}r^+=r\mathbin{.}r^+$,
+  $(r^*)^+=r^*$, $(r^+)^*=r^*$, $(a\times b)^+=a\times b$ &
+  Endpoint adjacent to $r^*_U$ must lie in the observing state's universe $U$;
+  product operands $a,b$ unary.\\[3pt]
+\texttt{R0-REL-036} &
+  $a\mathbin{.}(a\times b)=b$, $a\mathbin{.}(\mathord{\sim}r)=r\mathbin{.}a$,
+  $A\mathbin{.}r^*_U=A$, $A\mathbin{.}r^+=A\mathbin{.}r$,
+  $a\mathbin{.}(r\cap s)=a\mathbin{.}r\cap a\mathbin{.}s$,
+  $(a\setminus b)\mathbin{.}(b\times c)=\varnothing$ &
+  Nonempty unary boundary or authenticated static column witness;
+  current-state carrier $A$; \textbf{unary $\mathrm{card}(a)\le 1$ for
+  join--intersection factoring}; projected column bounds checked per state.\\[3pt]
+\texttt{R0-REL-037} &
+  $(a\setminus b)\cup b=a\cup b$, difference laws,
+  Table~2 containment ($r^+\subseteq r^*$, join chains in $r^+$,
+  $c\times c\subseteq d^*_U$) &
+  Exact typed slot matching for open terms; unary $\mathrm{card}(c)\le 1$
+  atoms must belong to the star's observing universe $U$ (actual value, not
+  bare callable formal).\\[3pt]
+\texttt{R0-REL-038} &
+  $(r^*_U\setminus s)^*_U=(r^+\setminus s)^*_U$,
+  $(\mathord{\sim}r)\cap r^*_U=(\mathord{\sim}r)\cap r^+$,
+  $(r^+\cap s^+)^+=r^+\cap s^+$, $r\mathbin{.}(A\mathbin{.}s)=r\mathbin{.}B$ &
+  State-relative identity $I_U$ at evaluation state; authenticated carrier
+  containment $r\subseteq A\times B$ and $r\subseteq s$.\\
+\bottomrule
+\end{tabular}
+\end{table}
 
-Across the 181 invariant pools evaluated in Section~\ref{sec:scoped-pools},
-both \CanDis{} engines grouped the 4,496 AST-distinct correct predicates into
-1,741 structural forms under the full unconditional rule set, and applying the
-additional rules justified by each exercise's fixed Alloy command reduced the
-group count to 1,684 fixed-command components.
+\paragraph{Five Alloy soundness boundaries.}
+Transferring RexGen's printed rules into Alloy~6 requires five guards backed by
+Lean countermodels and bounded Java regressions:
+\begin{enumerate}
+\item \emph{Converse of binary join:} transposing a binary join reverses
+  operands, $\mathord{\sim}({r\mathbin{.}s})={(\mathord{\sim}s)\mathbin{.}(\mathord{\sim}r)}$
+  (\texttt{R0-REL-015}); the same-order form printed in rows~8 and~27 of
+  Table~1 of~\cite{wang2018rexgen} is unsound in general.
+\item \emph{Join--intersection factoring:} $A\mathbin{.}r\cap A\mathbin{.}s$
+  can select different witnesses in $A$, whereas $A\mathbin{.}(r\cap s)$
+  requires a single shared witness; factoring is admitted only when unary $A$
+  has cardinality at most one.
+\item \emph{State-relative universe $U$:} in temporal Alloy, mutable signatures
+  and primed edges can reference atoms outside the observing state's universe,
+  falsifying unguarded $r\mathbin{.}r^*_U=r^+$, $\texttt{A' in univ}$, and
+  $c\times c\subseteq d^*_U$.
+\item \emph{Callable actual arguments:} at a call site, Alloy can pass
+  \texttt{none} or a wider overlapping relation to a \texttt{one}-declared
+  formal parameter, so formal annotations alone cannot license nonemptiness or
+  carrier-containment folds.
+\item \emph{Projected join-column support:} a surviving column of a join
+  retains any bound established for every tuple of its supplying relation
+  (e.g., joining away both outer columns of a ternary field with middle column
+  $P$ leaves a subset of $P$ for arbitrary unary selectors), provided the bound
+  holds in the observing state.
+\end{enumerate}
+
+\paragraph{Boundary against model-specific equivalences.}
+Five of the six directed-tree equivalences discovered by dynamic pruning in
+Section~2 of~\cite{wang2018rexgen} admit general typed proofs under
+\texttt{R0-REL-036} and \texttt{R0-REL-038}, whereas the sixth
+($\texttt{Node->Node}=\texttt{univ->univ}$) relies on the model-specific
+assumption $\texttt{Node}=\texttt{univ}$. \CanDis{} intentionally leaves
+model- and scope-dependent equivalences out of global structural keys (using
+fixed-command checks instead). Across the 181 invariant pools evaluated in
+Section~\ref{sec:scoped-pools}, both \CanDis{} engines grouped the 4,496
+AST-distinct correct predicates into 1,741 structural forms under the complete
+unconditional rule set and 1,684 fixed-command components.
 
 \subsection{Operator Profiles}
 

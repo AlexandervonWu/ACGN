@@ -1,13 +1,25 @@
 # CanDis Rewrite System
 
-This specification documents the structural equivalence theory used by canonical pipeline v45 in **CanDis v3.7**. It describes how an Alloy predicate is normalized into a temporal tree of prenex normal forms whose matrices are saturated slotted e-graphs, how the **Fast Rewrite IR** and **Certificate-Integrated IR** relate, and where the unconditional rewrite theory stops.
+This specification documents the structural equivalence theory used by canonical pipeline `v45` (`canonical-alloy-pipeline-v45-projected-support`) in **CanDis v3.7**. It defines how an Alloy predicate normalizes into a temporal tree of prenex normal forms whose matrices are saturated slotted e-graphs, how **Fast Rewrite IR** and **Certificate-Integrated IR** relate, and where the unconditional rewrite theory stops.
 
-- **Fast Rewrite IR** executes the staged normalization pipeline described below and computes the reference repair distance (`D = D_temporal + D_bindings + D_matrix`).
-- **Certificate-Integrated IR** adapts the normalized phases through `TheoryAlloyAdapter` into typed flexible-arity slotted e-graphs (`Seq`, `Bag`, `Set`, `One` ports), admitting A, AC, ACI, binder-orbit, and congruence transitions only with checked evidence. Certificate integration strengthens the fail-closed assurance boundary; it shares the same structural equality relation and repair objective.
+> **Contents:**
+> [Bootstrap Theory](#bootstrap-theory-and-optional-augmentation) ·
+> [Canonical Representation](#canonical-representation) ·
+> [Ordered 15-Step Pipeline](#ordered-15-step-pipeline) ·
+> [Structural Rewrites](#structural-rewrites) ·
+> [Negation Normal Form](#negation-normal-form) ·
+> [Quantifier Rules](#quantifier-rules) ·
+> [Flexible-Arity Port Algebra](#flexible-arity-port-algebra) ·
+> [Bounded Matrix Saturation](#bounded-matrix-saturation) ·
+> [Relational Algebra from RexGen (ABZ '18)](#relational-algebra-from-rexgen) ·
+> [Traceability & Scope](#rewrite-rule-traceability-and-assurance-boundary)
+
+- **Fast Rewrite IR** executes the staged normalization pipeline below and computes the reference repair distance (`D = D_temporal + D_bindings + D_matrix`).
+- **Certificate-Integrated IR** adapts the normalized phases through `TheoryAlloyAdapter` into typed flexible-arity slotted e-graphs (`Seq`, `Bag`, `Set`, `One` ports), admitting A, AC, ACI, binder-orbit, and congruence transitions only with checked evidence. Both paths share the same structural equality relation and repair objective.
 
 The rewrite theory is intentionally incomplete. A structural distance of zero certifies equality under the rules below; semantically equivalent predicates outside these rules retain positive structural distance. Equivalences that depend on a particular Alloy command's bounds or integer bitwidth are handled separately by fixed-command checks rather than unconditional canonical keys ([proven rewrite rules](../docs/proven-rewrite-rules.md)).
 
-The v3.7 release inventory lists the supported equations, their guards and source dispatch paths, including the earlier families. [Canonicalization beyond alpha-renaming and ACI](../docs/experimental-results/v3.7/canonicalization-rewrites.md)
+The complete v3.7 inventory lists every supported equation, guard, and dispatch path: [Canonicalization beyond alpha-renaming and ACI](../docs/experimental-results/v3.7/canonicalization-rewrites.md) · [RexGen ABZ '18 mapping](../docs/rexgen-relational-rewrites.md)
 
 ## Bootstrap Theory and Optional Augmentation
 
@@ -293,9 +305,20 @@ Removing a restriction to `univ` requires support in the current universe. A mut
 
 The unsound converses (`R in S + T` or `R & S in T` splitting into disjunctions) are never admitted.
 
-### Relational algebra from RexGen
+### Relational Algebra from RexGen (ABZ '18)
 
-CanDis v3.7 applies four additional production families during typed normalization and e-class saturation. They generalize the set, product, join and path equations in Wang et al. For example, `(^r).(^r)` and `(^r).r` both normalize to `r.(^r)`, which describes paths of length at least two. For any binary `s`, `*((*r)-s)` and `*((^r)-s)` agree because the inner closures differ only on the current identity. The catalog lists the type, endpoint and witness premises for every covered rule. [Published chapter](https://doi.org/10.1007/978-3-319-91271-4_8) · [Equations and table coverage](../docs/rexgen-relational-rewrites.md)
+<a id="relational-algebra-from-rexgen"></a>
+
+CanDis v3.7 adds four production rule families—running in both source normalization and e-class saturation—that generalize the static relational-algebra pruning rules (Table 1), syntactic containment tests (Table 2), and running-example equations of **Wang, Sullivan, Koukoutos, Marinov, and Khurshid** (*Systematic Generation of Non-Equivalent Expressions for Relational Algebra*, ABZ 2018, LNCS 10817, pp. 105–120, [DOI: 10.1007/978-3-319-91271-4_8](https://doi.org/10.1007/978-3-319-91271-4_8)).
+
+| Family | Java Matcher | Lean 4.35.0 Module(s) | Key Generalized Laws & Soundness Guards |
+| --- | --- | --- | --- |
+| **`R0-REL-035`** | `RexGenClosureRules` | `RexGenClosure.lean` | Closure composition & nesting (`r.(*r) = ^r`, `(^r).(^r) = r.(^r)`, `*(^r) = ^(*r) = *r`, `^(a->b) = a->b`), guarded by current-state universe support at endpoints adjacent to `*` |
+| **`R0-REL-036`** | `RexGenJoinRules` | `RexGenJoins.lean` | Product projection (`a.(a->b) = b`), unary converse joins (`a.(~r) = r.a`), carrier images (`A.(*r) = A`, `A.(^r) = A.r`), disjoint join boundaries, singleton join–intersection factoring (`lone a`), and projected join-column support |
+| **`R0-REL-037`** | `RexGenSetRules` | `RexGenSets.lean` | Restored unions (`(a-b)+b = a+b`), difference/intersection cleanup, and Table 2 syntactic containment witnesses (join chains in `^r`/`*r`, unary `lone` diagonal in `*d` within current universe $U$) |
+| **`R0-REL-038`** | `RelationalAlgebraRules` | `RelationalAlgebra.lean`, `RelativeRelation.lean` | Transitive intersections, off-diagonal star invariance (`*((^r)-s) = *((*r)-s)`), converse–star intersection (`(~r)&(*r) = (~r)&(^r)`), long-path transitivity (`^(r.(^r)) = r.(^r)`), and heterogeneous domain/range projections (`r.(A.s) = r.B`) |
+
+Where RexGen validated rules empirically over finite scopes on 12 models, CanDis proves every admitted equation—and explicit countermodels to unsound generalizations (same-order join converse, unrestricted join–intersection factoring, out-of-universe primed endpoints, and callable formal-only bounds)—in Lean 4.35.0. Model-specific equivalences such as `Node->Node = univ->univ` are never merged globally. [Full rule-by-rule Table 1/2 coverage and counterexamples](../docs/rexgen-relational-rewrites.md)
 
 ## Slotted E-Graph Equivalence
 

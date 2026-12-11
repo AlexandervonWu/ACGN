@@ -237,6 +237,7 @@ exercises support contraction, collision, union, symmetry, rebuilding, path
 compression, container laws, binder orbits, and rejection of incomplete
 evidence.
 
+\paragraph{Co-scope binder proofs (v3.6).}
 The v3.6 Lean~4.35.0 model treats the co-scope size as a parameter. For
 homogeneous universal or existential scopes it proves that projecting
 declarations with their domain guards preserves the formula. It proves edit
@@ -245,27 +246,61 @@ ownership of inherited reads. Cross-selection assumes equal matrix costs per
 fixed mapping. Java's paid-alignment search admits up to 64 declarations per
 side and 100,000 visits.
 
-\begingroup
-\sloppy
-In v3.7, five additional Lean~4.35.0 modules under
+\paragraph{Relational-algebra and guard models (v3.7).}
+Generalizing the static relational-algebra pruning rules and syntactic
+containment tests of Wang et al.~\cite{wang2018rexgen} to typed Alloy
+canonicalization, v3.7 adds five Lean~4.35.0 modules under
 \texttt{docs/\allowbreak section3-\allowbreak repair-\allowbreak audit/\allowbreak formal/}
-(\texttt{Relational\allowbreak Algebra.lean},
-\texttt{Relative\allowbreak Relation.lean},
-\texttt{RexGen\allowbreak Closure.lean},
-\texttt{RexGen\allowbreak Joins.lean}, and
-\texttt{RexGen\allowbreak Sets.lean}) formalize four generalized relational
-rewrite families (\texttt{R0-REL-035}--\texttt{R0-REL-038}) together with
-countermodels to unsound generalizations: state-relative universe membership
-when a mutable signature grows across states (\texttt{A' in univ}), open-call
-actual arguments that may be empty or wider than a formal's declared signature,
-join-intersection factoring without a unary singleton witness, and projected
-join-column support bounds recovered from a surviving relation column. Across
-the rewrite-rule register, the pinned Lean~4.35.0 gate compiles all 11 modules
-covering 66 distinct Lean declarations (69 traceability catalog rows: 24 shared
-ablation and 45 production-only), while the bounded Java test suite exercises
-all 89 registered test entry points.
-\endgroup
+covering four production rewrite families
+(\texttt{R0-REL-035}--\texttt{R0-REL-038}) alongside countermodels to unsound
+generalizations (Table~\ref{tab:lean-rexgen}). Across the rewrite-rule
+register, the pinned Lean~4.35.0 gate compiles all 11 modules covering 66
+distinct Lean declarations (69 traceability catalog rows: 24 shared ablation
+and 45 production-only), while the bounded Java test suite exercises all 89
+registered test entry points.
 
+\begin{table}[ht]
+\centering
+\caption{Lean~4.35.0 modules formalizing generalized relational-algebra rewrite
+families and Alloy-specific soundness guards under
+\texttt{docs/section3-repair-audit/formal/}.}
+\label{tab:lean-rexgen}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}%
+>{\raggedright\arraybackslash}p{2.95cm}%
+>{\raggedright\arraybackslash}p{2.0cm}%
+>{\raggedright\arraybackslash}p{6.8cm}@{}}
+\toprule
+Lean module & Rule family & Formalized equations and countermodels\\
+\midrule
+\texttt{RexGen\allowbreak Closure.lean} & \texttt{R0-REL-035} &
+  Closure composition and nesting ($r\mathbin{.}r^*_U=r^+$,
+  $r^+\mathbin{.}r^+=r\mathbin{.}r^+$, $(r^*)^+=r^*$, $(r^+)^*=r^*$),
+  binary-product closure, plus \texttt{plus\_\allowbreak plus\_\allowbreak is\_\allowbreak not\_\allowbreak always\_\allowbreak plus} and \texttt{missing\_\allowbreak current\_\allowbreak identity}.\\[3pt]
+\texttt{RexGen\allowbreak Joins.lean} & \texttt{R0-REL-036} &
+  Product projection ($a\mathbin{.}(a\times b)=b$), unary converse joins,
+  carrier images, disjoint join boundaries, singleton join--intersection
+  factoring, projected join-column bounds, plus
+  \texttt{noncurrent\_\allowbreak star\_\allowbreak counterexample} and
+  \texttt{unrestricted\_\allowbreak intersection\_\allowbreak counterexample}.\\[3pt]
+\texttt{RexGen\allowbreak Sets.lean} & \texttt{R0-REL-037} &
+  Restored unions ($(a\setminus b)\cup b=a\cup b$), set-difference laws,
+  path-chain and unary-diagonal containment witnesses, plus
+  \texttt{stale\_\allowbreak diagonal\_\allowbreak counterexample}.\\[3pt]
+\texttt{Relational\allowbreak Algebra.lean} & \texttt{R0-REL-038} &
+  Transitive intersections, off-diagonal star invariance
+  ($(r^*_U\setminus s)^*_U=(r^+\setminus s)^*_U$), converse--star intersection,
+  long-path transitivity, and heterogeneous domain/range projections.\\[3pt]
+\texttt{Relative\allowbreak Relation.lean} & Guards &
+  State-relative universe $U$ semantics, guarded \texttt{univ}/\texttt{none}
+  membership, mutable-signature (\texttt{A' in univ}) and open-call
+  actual-argument counterexamples.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Empirical and bounded verification scope.}
 At \texttt{91d2e4dc}, Alloy checked 5,249 natural zero claims and 29 sampled
 capability subtypes (including 8 temporal formulas). Native traces matched on
 61,598 student--oracle pairs, 938 historical directions, and 1,894,168 ranked

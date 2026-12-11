@@ -37,27 +37,29 @@ realization and compatible shape collisions preserve source equations; and
 graph updates preserving a local coherence invariant give sound judgments
 between finite unfoldings.
 
-We evaluate \CanDis{} on 66,080 classified Alloy4Fun
-student--oracle specification files (61,598 eligible distinct-AST comparisons
-and 4,482 AST-identical paired rows), a 5,500-pair controlled transformation
-suite, and a 1,080-trial synthetic slot-typing grid. Both co-maintained
-implementations (\textsf{Fast Rewrite} and \textsf{Certificate-Integrated})
-assigned structural distance zero to 5,249 of 19,212 correct distinct-AST
-student--oracle pairs—retaining all 2,228 original Slotted zeros and adding
-3,021 more—while assigning zero to none of the 42,386 incorrect pairs. Five
-families of rules checked under each exercise's fixed Alloy command recognized
-256 further correct pairs at positive structural distance. Across 181
-correct-reference pools, 4,496 unique raw ASTs consolidated into 1,741
-structural forms and 1,684 fixed-command components. On the controlled suite,
-both \CanDis{} paths recognized all 5,500 transformations versus 3,628 for the
-De Bruijn baselines. On the synthetic grid with a 300-second deadline per
-predicate, typed slots completed 530 of 540 predicates versus 442 for untyped
-slots (23.38$\times$ ratio of untyped to typed median engine time on the 442 jointly completed
-predicates). Exhaustive native replay matched ordered flat actions or ordered
-temporal block effects across all 61,598 paired comparisons and all 1,894,168
-ranked reference comparisons.
-\keywords{E-graphs \and Binding \and AC rewriting \and Alloy \and
-Canonical intermediate representations}
+We evaluate \CanDis{}—our Alloy canonicalization and repair-distance pipeline,
+which combines typed flexible-arity slotted e-graphs with Lean-checked
+relational-algebra rewrites generalizing RexGen's pruning rules under
+state-relative and callable-argument guards—on 66,080 classified Alloy4Fun
+student--oracle files (61,598 eligible distinct-AST comparisons and 4,482
+AST-identical paired rows), a 5,500-pair controlled transformation suite, and a
+1,080-trial synthetic slot-typing grid. Both co-maintained implementations
+(\textsf{Fast Rewrite} and \textsf{Certificate-Integrated}) assigned structural
+distance zero to 5,249 of 19,212 correct distinct-AST student--oracle
+pairs—retaining all 2,228 original Slotted zeros and adding 3,021 more—while
+assigning zero to none of the 42,386 incorrect pairs. Five families of
+fixed-command rules recognized 256 further correct pairs at positive structural
+distance. Across 181 correct-reference pools, 4,496 unique raw ASTs
+consolidated into 1,741 structural forms and 1,684 fixed-command components. On
+the controlled suite, both \CanDis{} paths recognized all 5,500 transformations
+versus 3,628 for the De Bruijn baselines. On the synthetic grid (300\,s
+deadline per predicate), typed slots completed 530/540 predicates versus
+442/540 for untyped slots (23.38$\times$ untyped-to-typed median engine-time
+ratio on the 442 jointly completed predicates). Exhaustive native replay
+matched ordered flat actions or ordered temporal block effects across all
+61,598 paired comparisons and all 1,894,168 ranked reference comparisons.
+\keywords{E-graphs \and Binding \and AC rewriting \and Relational algebra \and
+Alloy \and Canonical intermediate representations}
 \end{abstract}
 \input{intro_compressed}
 \input{prelims_compressed}

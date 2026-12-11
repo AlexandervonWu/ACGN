@@ -1,47 +1,76 @@
 # CanDis Documentation Index
 
-CanDis **v3.7** uses the measured JAR built from source `91d2e4dc` (SHA-256 `44a7884de9c91af4f4fa8398f3c15e9b22be49c7ca8c8b772f945efcad9c776a`, canonical pipeline v45, Fast metric v53, Certified metric v36, shared ablation rules v4) for the five-stage Alloy4Fun study (`924ec356-e39a-478d-8393-5ab1934518eb`) and exhaustive native replay of all 1,894,168 ranked pairs (`02bd99f9-da49-4a68-9f2f-2f1c13bfd304`). Both engines recognized **5,249 of 19,212** correct AST-distinct student–oracle pairs at structural distance zero (0/42,386 incorrect) and consolidated 4,496 unique correct references across 181 invariant pools into **1,741 structural canonical forms** and **1,684 command-scoped components**.
+Navigation hub for **CanDis v3.7** (measured producer `91d2e4dc`, JAR SHA-256 `44a7884de9c91af4f4fa8398f3c15e9b22be49c7ca8c8b772f945efcad9c776a`, canonical pipeline v45, Fast metric v53, Certified metric v36, shared ablation rules v4).
 
-## v3.7 Results and Reproduction
+## Quick Navigation by Goal
 
-- [v3.7 full-corpus report and verification](experimental-results/v3.7/README.md) · [Step-by-step reproduction guide](experimental-results/v3.7/reproduction.md) · [Run the pinned v3.7 experiment](../documentation/README.md#run-the-pinned-v37-experiment)
-- [Five-stage headline ledger](experimental-results/v3.7/headline/five-stage-headlines.json) · [Reference-pool counts](experimental-results/v3.7/headline/correct-pools.csv) · [All 181 pools vs. v3.6](experimental-results/v3.7/comparison-v3.6/all-invariant-pools.csv) · [Independent native recount](experimental-results/v3.7/native/independent/summary.json)
-- Stage reports:
+| If you want to… | Start here |
+| --- | --- |
+| **Run the pinned v3.7 experiments or use the Java APIs** | [CanDis Implementation & Runner Guide](../documentation/README.md) |
+| **Understand what changed from v3.6 → v3.7 (ABZ '18 RexGen rules)** | [RexGen Relational Algebra Equivalences](rexgen-relational-rewrites.md) |
+| **Inspect or verify the v3.7 corpus & native-replay results** | [v3.7 Release Report & Verifier](experimental-results/v3.7/README.md) · [Reproduction Guide](experimental-results/v3.7/reproduction.md) |
+| **Read the full canonicalization specification** | [Rewrite-System Specification](../documentation/REWRITE_SYSTEM.md) · [Catalog Beyond Alpha & ACI](experimental-results/v3.7/canonicalization-rewrites.md) |
+| **Read or build the manuscript & appendices** | [Paper PDF (v3.7)](https://github.com/AlexandervonWu/ACGN/releases/download/v3.7/paper-v3.7.pdf) · [Paper Build Guide](../paper/README.md) · [Provenance Note](../paper/PROVENANCE_NOTE.md) |
+
+---
+
+## 1. v3.7 Results & Reproduction
+
+Five-stage Alloy4Fun study (`924ec356-e39a-478d-8393-5ab1934518eb`) + exhaustive native replay of all 1,894,168 ranked pairs (`02bd99f9-da49-4a68-9f2f-2f1c13bfd304`): **5,249 / 19,212** correct student–oracle structural zeros (0 / 42,386 incorrect) and **1,741** structural forms / **1,684** fixed-command components across 181 pools.
+
+- **Overview & verification:** [Release report](experimental-results/v3.7/README.md) · [Step-by-step reproduction](experimental-results/v3.7/reproduction.md) · [Five-stage headline JSON](experimental-results/v3.7/headline/five-stage-headlines.json) · [Independent native recount](experimental-results/v3.7/native/independent/summary.json)
+- **v3.6 → v3.7 comparison:** [Scalar & ranking diff](experimental-results/v3.7/comparison-v3.6/results.json) · [All 181 invariant pools](experimental-results/v3.7/comparison-v3.6/all-invariant-pools.csv) · [Native program diff](experimental-results/v3.7/native/comparison-v3.6/summary.json)
+- **Per-stage reports:**
   [Paired comparisons](experimental-results/v3.7/headline/canonical-run.md) ·
   [Reference ranking](experimental-results/v3.7/headline/augmenter-run.md) ·
-  [Natural ablation](experimental-results/v3.7/headline/seven-arm-run.md) ·
+  [Seven-arm ablation](experimental-results/v3.7/headline/seven-arm-run.md) ·
   [Controlled capability](experimental-results/v3.7/headline/capability-run.md) ·
   [Natural slot typing](experimental-results/v3.7/headline/slot-typing-run.md) ·
-  [Synthetic grid](experimental-results/v3.7/headline/synthetic/summary.md)
-- Rewrite catalogs and guard evidence:
-  [RexGen relational algebra equivalences](rexgen-relational-rewrites.md) ·
-  [Canonicalization beyond alpha and ACI](experimental-results/v3.7/canonicalization-rewrites.md) ·
-  [Formula equations](experimental-results/v3.7/formula-rewrite-inventory.md) ·
-  [Relational equations](experimental-results/v3.7/relational-rewrite-inventory.md)
+  [Synthetic slot-typing grid](experimental-results/v3.7/headline/synthetic/summary.md)
 
-## Paper and Formal Verification
+---
 
-- [v3.7 paper and appendices (PDF)](https://github.com/AlexandervonWu/ACGN/releases/download/v3.7/paper-v3.7.pdf) · [Editable sources and build guide](../paper/README.md) · [Paper provenance note](../paper/PROVENANCE_NOTE.md)
-- The repository pins **Lean 4.35.0** ([`lean-toolchain`](../lean-toolchain)). The rewrite register compiles 11 modules referencing 66 distinct Lean declarations for the four RexGen relational algebra families alongside state-relative membership and projected join-column support; the archived Lean 4.33.0 audit of [`paper-claims/formal/`](../paper-claims/formal/) covers 146 active mapped units over the core e-graph model ([archived audit](../paper-claims/formal/foundation-impact-report.md)).
-- [Proven rewrite rules and fixed-command checks](proven-rewrite-rules.md)
-- [Independent certificate verifier](../certificate-verifier/README.md)
+## 2. Relational Algebra (ABZ '18) & Rewrite Catalogs
 
-## Implementation and Architecture
+CanDis v3.7 generalizes the static relational-algebra pruning rules and syntactic containment tests of Wang et al. (*Systematic Generation of Non-Equivalent Expressions for Relational Algebra*, ABZ 2018, [DOI](https://doi.org/10.1007/978-3-319-91271-4_8)) into four Lean 4.35.0-proved production families (`R0-REL-035`–`R0-REL-038`) with state-relative, callable-actual, and projected-column guards.
 
-- [CanDis implementation guide, Java APIs, and experiment runners](../documentation/README.md)
-- [CanDis rewrite-system specification](../documentation/REWRITE_SYSTEM.md)
+- [RexGen (ABZ '18) equations, Table 1/2 coverage, and counterexamples](rexgen-relational-rewrites.md)
+- [Canonicalization beyond alpha-renaming and ACI](experimental-results/v3.7/canonicalization-rewrites.md)
+- [Formula rewrite inventory](experimental-results/v3.7/formula-rewrite-inventory.md) · [Relational rewrite inventory](experimental-results/v3.7/relational-rewrite-inventory.md)
+- [Rewrite-rule Lean & Java traceability register (69 rows)](section3-repair-audit/rewrite-rule-traceability.tsv)
+- [Command-scoped rules and fixed-command CLI](proven-rewrite-rules.md)
+
+---
+
+## 3. Paper & Formal Verification
+
+- **Manuscript:** [v3.7 paper and appendices (PDF)](https://github.com/AlexandervonWu/ACGN/releases/download/v3.7/paper-v3.7.pdf) · [Editable LaTeX sources](../paper/README.md) · [Table/figure provenance note](../paper/PROVENANCE_NOTE.md)
+- **Core e-graph Lean 4.33.0 audit:** [`paper-claims/formal/`](../paper-claims/formal/) covers 146 active mapped units over the abstract typed flexible-arity slotted e-graph model using Lean's standard foundational axioms only ([archived audit](../paper-claims/formal/foundation-impact-report.md)).
+- **Rewrite-register Lean 4.35.0 gate:** [`lean-toolchain`](../lean-toolchain) pins Lean 4.35.0 and compiles 11 rewrite modules referencing 66 distinct Lean declarations for `R0-REL-035`–`R0-REL-038`, state-relative universe membership, callable actuals, and projected join-column support ([`verification/lean.log`](experimental-results/v3.7/verification/lean.log)).
+- **Standalone certificate checker:** [Independent certificate verifier](../certificate-verifier/README.md)
+
+---
+
+## 4. Architecture & Implementation
+
+- [Implementation guide, runner options, and Java APIs](../documentation/README.md)
+- [Rewrite-system specification](../documentation/REWRITE_SYSTEM.md)
 - [Three-layer canonical repair architecture](three-layer-canonical-repair-architecture.md)
 - [Adaptive equivalence augmentation design](adaptive-equivalence-augmentation.md)
 - [Pinned dependency JARs and checksums](../lib/README.md)
 
-## Historical Results and Design Records
+---
 
-Earlier releases, measurements, and assurance studies remain preserved with their original commit and run context. See the [experiment diary](experiment-diary.md) for the chronological record.
+## 5. Historical Archive & Assurance Records
 
-- [v3.6 official report and native census](experimental-results/v3.6/README.md) · [v3.6-preview five-stage report](experimental-results/v3.6-preview/README.md)
-- [v3.5 experiment report and native census](experimental-results/v3.5/README.md) · [v3.5 headline data](experimental-results/v3.5/headlines.json) · [v3.5 checksums](experimental-results/v3.5/SHA256SUMS)
-- [v3.4 experiment report](experimental-results/v3.4/README.md) · [v3.4 headline data](experimental-results/v3.4/headlines.json)
-- **November 2026 v3 study:** [Full report](experimental-results/2026-11-16/README.md) · [Headline data](experimental-results/2026-11-16/headlines.json) · [Release summary and assurance scope](release-v3.md) · [Release assets](https://github.com/AlexandervonWu/ACGN/releases/tag/v3)
-- **Earlier corpus and benchmark reports:** [Paired student–oracle comparisons](../distance_results/summary.md) · [Nearest correct references](../alloy4fun-augmented/summary.md) · [Ablation](../egraph_ablation/summary.md) · [Controlled capabilities](../capability_benchmark/REPORT.md)
-- **Focused studies:** [Slot-typing ablation](slot-typing-ablation/README.md) · [Repair-learning findings](repair-search/MULTISTEP-ITERATION-ANALYSIS.md)
-- **Assurance and refinement records:** [Section 3 assurance audit](section3-repair-audit/README.md) · [Java–Lean refinement](java-lean-refinement/README.md) · [Bounded obligation repairs](obligation-repair/README.md) · [Historical Fast Rewrite vs. Certificate-Integrated disagreements](fast-rewrite-certificate-equality-disagreements.md)
+Earlier releases and focused studies remain preserved with their original commit and run context. See the [experiment diary](experiment-diary.md) for the chronological log.
+
+| Era / Study | Links |
+| --- | --- |
+| **v3.6 (co-scoped binder alignment)** | [v3.6 report & native census](experimental-results/v3.6/README.md) · [v3.6-preview five-stage report](experimental-results/v3.6-preview/README.md) |
+| **v3.5 (guarded prenex & native census)** | [v3.5 report](experimental-results/v3.5/README.md) · [Headlines](experimental-results/v3.5/headlines.json) · [Checksums](experimental-results/v3.5/SHA256SUMS) |
+| **v3.4 (baseline publication snapshot)** | [v3.4 report](experimental-results/v3.4/README.md) · [Headlines](experimental-results/v3.4/headlines.json) |
+| **v3 (Nov 2026 study)** | [Full report](experimental-results/2026-11-16/README.md) · [Headlines](experimental-results/2026-11-16/headlines.json) · [Assurance summary](release-v3.md) · [Release assets](https://github.com/AlexandervonWu/ACGN/releases/tag/v3) |
+| **Focused studies** | [Slot-typing ablation](slot-typing-ablation/README.md) · [Repair-learning analysis](repair-search/MULTISTEP-ITERATION-ANALYSIS.md) · [Binder multiplicity regressions](distance-parity-20261107/BINDER_MULTIPLICITY.md) |
+| **Assurance & refinement** | [Section 3 assurance audit](section3-repair-audit/README.md) · [Java–Lean refinement](java-lean-refinement/README.md) · [Bounded obligation repairs](obligation-repair/README.md) · [Historical engine disagreements](fast-rewrite-certificate-equality-disagreements.md) |
+| **Legacy corpus summaries** | [Paired comparisons](../distance_results/summary.md) · [Nearest references](../alloy4fun-augmented/summary.md) · [Ablation](../egraph_ablation/summary.md) · [Capabilities](../capability_benchmark/REPORT.md) |

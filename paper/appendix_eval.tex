@@ -59,7 +59,7 @@ Slotted & ordered invocations and integer slots & frontier plus bounded slot can
 \label{fig:synthetic-wall-surface}
 \end{figure}
 
-\subsection{Bounded Semantic Checks and Native Replay}
+\subsection{Bounded Semantic Checks, Relational-Algebra Delta, and Native Replay}
 
 \paragraph{Bounded Alloy validation.}
 Under the exercises' recorded Alloy commands, bounded model checking tested all
@@ -68,6 +68,35 @@ All seven ablation arms rejected all 4 negative probes. On the controlled
 capability suite, bounded checks tested 29 sampled family/subtype cases
 (including 8 temporal formulas) with zero conclusive failures and zero
 inconclusive checks.
+
+\paragraph{Incremental impact of the generalized relational-algebra families (v3.6 $\to$ v3.7).}
+The semantic difference between \CanDis{} v3.6 (\texttt{8361da8f}) and v3.7
+(\texttt{91d2e4dc}) is the addition of the four RexGen-generalized
+relational-algebra families~\cite{wang2018rexgen} together with the
+state-relative universe, open-call actual-argument, and projected join-column
+guards. Table~\ref{tab:rexgen-delta} summarizes the exact source-matched
+comparison across the full Alloy4Fun corpus.
+
+\begin{table}[H]
+\centering
+\caption{Source-matched corpus impact of adding the four generalized
+relational-algebra rewrite families and soundness guards.}
+\label{tab:rexgen-delta}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Metric (61,598 pairs / 181 pools) & Baseline & Full theory & Delta\\
+\midrule
+Correct student--oracle zeros ($d=0$) & 5,137 (26.74\%) & 5,249 (27.32\%) & $+112$ (0 lost)\\
+Incorrect student--oracle false zeros & 0 / 42,386 & 0 / 42,386 & $0$\\
+Within-pool direct reference zeros & 19,271 & 19,938 & $+667$ (0 lost)\\
+Structural forms (of 4,496 unique ASTs) & 1,816 & 1,741 & $-75$ (43 pools)\\
+Fixed-command components & 1,743 & 1,684 & $-59$ (26 pools)\\
+Nearest-ref.\ radius $\le 10$ (42,386 inc.) & 25,036 & 25,061 & $+25$\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \paragraph{Native ranking replay.}
 The five-stage experiment checked all 61,598 eligible student--oracle traces
@@ -86,30 +115,26 @@ source-bound temporal occurrence translation.
 \begingroup
 \def\UrlBreaks{\do\-\do\_\do\/\do0\do1\do2\do3\do4\do5\do6\do7\do8\do9}
 \Urlmuskip=0mu plus 1mu\relax
-\begin{itemize}
-\item \textbf{Measured source revision:} \path{91d2e4dc79f6ea82de3e9b5cfaefbff2cf918c1d}
-  (clean checkout, canonical pipeline \path{canonical-alloy-pipeline-v45-projected-support},
-  Fast metric \path{typed-fast-distance-v53-local-target-block-order},
-  Certified metric \path{certified-fast-rewrite-repair-distance-v36-projected-support},
-  shared ablation rules \path{canonical-equivalences-v4-current-universe}).
-  The experiment JAR SHA-256 is
-  \path{44a7884de9c91af4f4fa8398f3c15e9b22be49c7ca8c8b772f945efcad9c776a} (5,337,932 bytes).
-\item \textbf{Published empirical evidence:} five-stage measurement ledger SHA-256
-  \path{331bf5c347e8609457b995d078db66c82630eb607327e9222d3aec96c1a6797a}.
-  The release records inputs, checksums, runner configuration, and verification receipts.
-\item \textbf{Natural and controlled run:} run UUID \path{924ec356-e39a-478d-8393-5ab1934518eb};
-  corpus SHA-256 \path{d6741fbf4c4a9b3714d012d068f84cc918052f1f55211bf4d0443b990736a689} (66,080 files, 30,141,317 bytes);
-  16 workers, 6\,GiB heap, reward pool 100, seed \texttt{55520260811}.
-\item \textbf{Matched natural slot-typing run:} run UUID \path{1ac89768-633f-4162-8525-b7e50d81de69}
-  (same corpus, 6\,GiB heap, and build).
-\item \textbf{Synthetic slot-typing grid:} run UUID \path{759bc7e1-8127-4dd7-b628-e18824269029};
-  source-manifest SHA-256 \path{a885e298da79170aea98384cda15d85673ff760ec177c16fa52e9de2dfc3206c};
-  uncompressed 1,080-trial ledger SHA-256 \path{0ab50765ef08180d5844379d8393e49243608556759e783b69e459214106c5b2};
-  8 isolated JVMs (768\,MiB heap), seed \texttt{20261107}, 300\,s deadline per predicate and arm.
-\item \textbf{Exhaustive native ranking replay census:} run UUID \path{02bd99f9-da49-4a68-9f2f-2f1c13bfd304};
-  cohort-manifest SHA-256 \path{63edeeca4f967bb2632a5b3d7e32259e5e31a6074e3fcb85cde8d31ac2f2812e};
-  1,894,168 verified ordered witnesses across 1,059 shards (1,867,495 flat actions and
-  26,673 temporal captures archived in \path{acgn-v3.7-temporal-witnesses.zip},
-  412,199,201 bytes, SHA-256 \path{0453da2c060a272367c857d2b008ab3f37063a69fe525468844faa5068779e60}).
-\end{itemize}
+\begin{table}[H]
+\centering
+\caption{Pinned build, corpus, run UUID, and SHA-256 verification identifiers.}
+\label{tab:repro-receipts}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}%
+>{\raggedright\arraybackslash}p{3.15cm}%
+>{\raggedright\arraybackslash}p{8.6cm}@{}}
+\toprule
+Artifact / Stage & Verified identifier\\
+\midrule
+Measured producer & Commit \path{91d2e4dc79f6ea82de3e9b5cfaefbff2cf918c1d} (clean tree; pipeline \path{canonical-alloy-pipeline-v45-projected-support}, Fast \path{typed-fast-distance-v53-local-target-block-order}, Certified \path{certified-fast-rewrite-repair-distance-v36-projected-support}, ablation rules \path{canonical-equivalences-v4-current-universe})\\[3pt]
+Experiment JAR & SHA-256 \path{44a7884de9c91af4f4fa8398f3c15e9b22be49c7ca8c8b772f945efcad9c776a} (5,337,932 bytes)\\[3pt]
+Alloy4Fun corpus & SHA-256 \path{d6741fbf4c4a9b3714d012d068f84cc918052f1f55211bf4d0443b990736a689} (66,080 files, 30,141,317 bytes)\\[3pt]
+Five-stage headline run & UUID \path{924ec356-e39a-478d-8393-5ab1934518eb}; ledger SHA-256 \path{331bf5c347e8609457b995d078db66c82630eb607327e9222d3aec96c1a6797a} (16 workers, 6\,GiB heap, reward pool 100, seed \texttt{55520260811})\\[3pt]
+Natural slot typing & UUID \path{1ac89768-633f-4162-8525-b7e50d81de69} (same corpus, 6\,GiB heap, and JAR)\\[3pt]
+Synthetic slot grid & UUID \path{759bc7e1-8127-4dd7-b628-e18824269029}; source manifest \path{a885e298da79170aea98384cda15d85673ff760ec177c16fa52e9de2dfc3206c}; uncompressed 1,080-trial ledger \path{0ab50765ef08180d5844379d8393e49243608556759e783b69e459214106c5b2} (8 JVMs, 768\,MiB heap, seed \texttt{20261107}, 300\,s deadline)\\[3pt]
+Exhaustive native census & UUID \path{02bd99f9-da49-4a68-9f2f-2f1c13bfd304}; cohort manifest \path{63edeeca4f967bb2632a5b3d7e32259e5e31a6074e3fcb85cde8d31ac2f2812e} (1,059 shards, 1,894,168 witnesses: 1,867,495 flat + 26,673 temporal captures in \path{acgn-v3.7-temporal-witnesses.zip}, 412,199,201 bytes, SHA-256 \path{0453da2c060a272367c857d2b008ab3f37063a69fe525468844faa5068779e60})\\
+\bottomrule
+\end{tabular}
+\end{table}
 \endgroup

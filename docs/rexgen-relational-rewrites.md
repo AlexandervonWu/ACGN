@@ -1,68 +1,159 @@
-# Relational algebra equivalences in CanDis v3.7
+# Relational Algebra Equivalences in CanDis v3.7 (RexGen / ABZ '18)
 
-Kaiyuan Wang, Allison Sullivan, Manos Koukoutos, Darko Marinov and Sarfraz Khurshid give static pruning rules in Table 1 and eight sufficient tests for containment in Table 2 of *Systematic Generation of Non-equivalent Expressions for Relational Algebra* (ABZ 2018, LNCS 10817, pp. 105–120). CanDis uses the equations in its typed normalization and e-class saturation passes. Where the printed formula needs an extra premise or a change of operand order, the entries below give the version that was proved. [Published chapter](https://doi.org/10.1007/978-3-319-91271-4_8)
+**CanDis v3.7** generalizes the static relational-algebra pruning rules (Table 1), syntactic containment tests (Table 2), and running-example identities from:
 
-## Equations over relations
+> Kaiyuan Wang, Allison Sullivan, Manos Koukoutos, Darko Marinov, and Sarfraz Khurshid.
+> *Systematic Generation of Non-Equivalent Expressions for Relational Algebra.*
+> In ABZ 2018, LNCS 10817, pp. 105–120, Springer, 2018.
+> [DOI: 10.1007/978-3-319-91271-4_8](https://doi.org/10.1007/978-3-319-91271-4_8)
 
-Let $P,Q$ be sets of tuples of a common arity. Let $R,S$ be relations, $R^\smile$ be converse, and $R\mathbin{;}S$ be composition in left-to-right order. For Alloy relations of higher arity, join consumes the last column on the left and the first on the right. Cartesian product concatenates tuples. The symbols below stand for arbitrary well-typed expressions, including subexpressions built by earlier rewrites.
+These four generalized production families (`R0-REL-035`–`R0-REL-038`)—together with their machine-checked **Lean 4.35.0** proofs and soundness guards—constitute the semantic diff of **CanDis v3.7 over v3.6**.
 
-- **Containment and difference.** If $P\subseteq Q$, then $P\cup Q=Q$, $P\cap Q=P$ and $P\setminus Q=\varnothing$. More generally, if $Q\subseteq T$, then $(P\setminus Q)\cup T=P\cup T$. If $P\subseteq Q$, then $P\setminus(Q\cap T)=P\setminus T$. These statements apply to tuples of any fixed width.
-- **Product, join and converse.** A common product factor can be factored through union, intersection or difference on its other coordinate. Composition distributes over union on either side. Intersection requires a shared join witness, for instance an at-most-one unary boundary. Converse satisfies $(R\mathbin{;}S)^\smile=S^\smile\mathbin{;}R^\smile$.
-- **Positive paths and transitivity.** $R^+$ relates the endpoints of paths of one or more edges. If $T$ is transitive, then $T^+=T$. An intersection of transitive relations is transitive, as is $R\mathbin{;}R^+$. Hence $(R^+\cap S^+)^+=R^+\cap S^+$ and $(R\mathbin{;}R^+)^+=R\mathbin{;}R^+$ even when $R$ and $S$ differ.
-- **Reflexive paths and observation.** Write $I_U=\{(x,x)\mid x\in U\}$ and $R^*_U=I_U\cup R^+$. If every diagonal pair seen by $P\cap I_U$ belongs to $R^+$, then $P\cap R^*_U=P\cap R^+$. One witness is $P=S^\smile$ with $S\subseteq R$. If two relations differ only by pairs in $I_U$, their stars on $U$ agree. In particular, $(R^*_U\setminus S)^*_U=(R^+\setminus S)^*_U$ for **any** $S$, and $(R\setminus D)^*_U=(R\cup D)^*_U=R^*_U$ for every $D\subseteq I_U$. Such a $D$ also satisfies $D^*_U=I_U$. The matcher recognizes subrelations of the current identity through intersection, restriction, difference and union.
-- **Endpoint support.** If the range of $R$ is contained in $U$, then $R\mathbin{;}R^*_U=R^+$. Domain support gives the mirror equation. The same range and domain conditions give $R^+\mathbin{;}R^*_U=R^+$ and $R^*_U\mathbin{;}R^+=R^+$ respectively. Either endpoint condition gives $R^*_U\mathbin{;}R^*_U=R^*_U$. In static relational algebra, taking $R\subseteq U\times U$ discharges both premises. In temporal Alloy, a primed edge can point to an atom absent from the current $U$. A single such edge can distinguish $R\mathbin{;}R^*_U$ from $R^+$.
-- **Domain and range across different carriers.** Suppose $R\subseteq S$ and $R\subseteq A\times B$. In Alloy notation, `R.(A.S) = R.B` and `(S.B).R = A.R`. The domain and range carriers may differ. To see the first equation, take $(x,y)\in R$. Then $x\in A$ and $(x,y)\in S$, so $y\in A.S$. The mirror uses $y\in B$. Product projection uses a related witness condition: `A.(A->P) = P` whenever every tuple in $P$ guarantees an atom in the unary $A$.
+> **Quick links:**
+> [v3.6 → v3.7 Impact](#impact-summary) ·
+> [Algebraic Foundations & Soundness Guards](#foundations-and-guards) ·
+> [Table 1 Coverage](#table-1-coverage) ·
+> [Table 2 Containment Tests](#table-2-containment-tests) ·
+> [Six Running Examples](#the-six-running-examples) ·
+> [Lean Modules & Verification](#verification)
 
-A quantifier can establish a bound on the actual value it introduces. At a call site, Alloy can pass an empty relation or a wider relation that overlaps the declared signature. The formal parameter declaration alone therefore supplies neither a nonemptiness proof nor a carrier bound. For a universe test, the matcher also needs support in the state where it observes the relation. [Guarded membership laws and two-state counterexamples](section3-repair-audit/formal/RelativeRelation.lean)
+---
 
-A callable formal read beneath a temporal operator still has a certificate-reader boundary. For example, with `var sig A {}` and `sig B {}`, preparing the certified comparison of `pred p[x:B] { after (x in univ) }` with `pred q[x:B] { no none }` reaches `An inherited repaired binding has no certified owner phase`. The repair projection looks up inherited reads in the index of quantified-prefix owners. This root parameter has no entry there, so the comparison finishes without a certified distance. An unused formal can also trigger this boundary when a local quantifier captures atoms. For mutable top-level signatures `T` and `M`, `pred p[x:A] { all t:T, m:M | after (T.(t->m) in M) }` versus true gives a SAT4J counterexample and Fast distance 12, while Certified cannot establish the inherited binding’s owner phase.
+<a id="impact-summary"></a>
 
-The Lean statements quantify over relations and atom types. The executable matchers discharge sufficient premises from the available expression, slot, type and declaration evidence. [General algebra](section3-repair-audit/formal/RelationalAlgebra.lean) · [State-relative identity](section3-repair-audit/formal/RelativeRelation.lean) · [Set and subset laws](section3-repair-audit/formal/RexGenSets.lean) · [Join and product laws](section3-repair-audit/formal/RexGenJoins.lean) · [Path composition](section3-repair-audit/formal/RexGenClosure.lean)
+## From RexGen Pruning to Verified E-Graph Rewriting
 
-A join can preserve a column bound even when the selector on its other side is opaque. For `R.S`, every retained column of `R` comes from a tuple of `R`, and likewise for `S`. For example, if a ternary field `grades` has middle column `Person`, every member of `c.grades.last` is a `Person` for arbitrary unary selectors `c` and `last`. The bound must hold for every tuple of the supplying relation. If that carrier changes over time, the bound must also hold at the state where it is used. [Column support, two successive joins and counterexamples](section3-repair-audit/formal/RexGenJoins.lean#L174)
+RexGen (ABZ '18) introduced three pruning modes for bottom-up generation of non-equivalent relational expressions: **static pruning** (40+ algebraic rules in Table 1 + 8 syntactic containment approximations in Table 2), **dynamic pruning** (incremental scope-bounded Alloy Analyzer checks), and **modulo-instance pruning** (equivalence on AUnit test valuations). RexGen validated its static rules empirically by checking that dynamic pruning after `Static Pr.` matched `AC Pr.` across 12 Alloy models within finite scopes.
 
-## Table 1 coverage
+CanDis v3.7 adapts this relational-algebra theory to **unconditional canonicalization and slotted e-graph saturation**:
+- Every equation is lifted from syntactic pruning patterns to **generalized, well-typed open expressions** (including results of earlier normalization rounds).
+- Every rule and every counterexample to an unsound generalization is **proved in Lean 4.35.0** over arbitrary relation types and state universes.
+- Model-specific or scope-bounded equivalences (such as RexGen's dynamic/modulo pruning or `Node->Node = univ->univ`) are **never** merged into unconditional structural keys; command-dependent equivalences remain isolated in the separate fixed-command layer.
 
-The row numbers below count main equations from the top of Table 1. Indented symmetric cases belong to their preceding equation. Expressions use Alloy notation. In the rule IDs below, REL abbreviates the catalog prefix R0-REL. The catalog gives Lean declarations, Java methods and regression tests for each family. [Machine-checked catalog](section3-repair-audit/rewrite-rule-traceability.tsv)
+### Measured Corpus Effect (v3.6 → v3.7)
 
-- **Rows 1–2 and 9, association, commutation and repeated operands.** The existing R0-CORE-017–019 families flatten licensed operator instances, canonicalize commutative operands and deduplicate union or intersection. Product order and join order are significant. Join reassociation requires a valid intermediate relation and a licensed middle operand.
-- **Rows 3–6, inclusion and restored union.** A proved inclusion absorbs a union or intersection operand, or reduces a difference to typed empty. Restoring the removed set in a union turns `(a-b)+b` into `a+b`. REL-021, 024, 026, 027, 032 and 037 cover the set and carrier cases, including both operand orders. Repetition of an existing summand also follows from the union's idempotence.
-- **Row 7, factoring.** REL-002–004 handle product and intersection factors. REL-006 factors a shared operand out of a union of joins on either side. For an intersection of joins the printed formula needs a common witness. REL-036 allows it for a shared unary operand with at most one atom. For a counterexample to unrestricted factoring, take two distinct atoms in the shared set and use different atoms to reach the same target in the two relations.
-- **Rows 8 and 27, transpose through a binary operation.** REL-001 distributes transpose through union, intersection and difference. REL-015 reverses the order of a binary join. Thus `~(r.(~s)) = s.(~r)`. The same-order join variants printed in these two rows have Lean counterexamples.
-- **Rows 10–16, subtraction.** REL-005, 008–011, 025–027 and 037 cover successive removals, removing a repeated intersection factor, subtracting nested differences, subtracting a summand, factoring a shared product or intersection coordinate and moving difference across intersection. For instance, `a-(b-a)=a` and `a-(a-b)=a&b`. CanDis orients these laws toward a common expression when their guards match. Earlier rewrites in a surrounding expression can affect which patterns remain visible.
-- **Rows 17 and 37, projection from a product.** REL-036 admits `a.(a->b)=b` and its mirror when the boundary is unary and proved nonempty. For row 37, the matcher can also prove projection when the boundary is an authenticated static primitive signature and every parser type alternative of the retained relation has a column bounded by that signature. Every retained tuple then supplies its own boundary witness, including the case where an empty boundary forces an empty retained relation.
-- **Rows 18 and 30, unary joins with transpose.** With unary `a` and binary `r`, REL-036 admits both `a.(~r)=r.a` and `(~r).a=a.r`.
-- **Rows 19–21, full carrier and paths.** REL-036 admits `A.(^r)=A.r` and its mirror when either endpoint of `r` is supported in `A`. For a current carrier `A`, range support gives `A.(*r)=A` and domain support gives `(*r).A=A`. A subset signature can omit atoms of its Alloy upper type, so the matcher checks the actual carrier.
-- **Rows 22–26, composition, nesting and transpose of closures.** REL-035 admits `r.(*r)=^r` and its mirror. Nesting gives `^(*r)=*r` and `*(^r)=*r`. Double converse cancels, and REL-016 commutes converse with either closure. The identity part of star ranges over the universe at the state of evaluation. Mixed products require endpoint support there.
-- **Row 28, closure of a product.** The positive closure of a binary rectangle `A->B` equals that rectangle, including when it is empty. REL-035 admits an ordinary product of two unary operands.
-- **Row 29, join next to a product.** REL-036 moves `a.(b->c)` to `(a.b)->c` and handles the mirrored placement when the inner join has positive arity. Two unary boundary operands would produce an illegal zero-arity intermediate.
-- **Rows 31–34, path length.** REL-035 normalizes `(^r).r` and `(^r).(^r)` to `r.(^r)`. Both sides require at least two edges. Two stars compose to one star when either endpoint of the relation is supported in the current universe. Composing star and positive closure requires support at the endpoint adjacent to the star.
-- **Rows 35–36, difference on a join boundary.** REL-036 produces typed empty for `(a-b).(b->c)`, `a.((b-a)->c)` and their mirrors when the disjoint operands are unary. For tuples of higher arity, disjointness of whole tuples can coexist with matching join columns.
+| Metric (Alloy4Fun, 61,598 distinct-AST pairs / 181 pools) | v3.6 | v3.7 | Change |
+| --- | ---: | ---: | ---: |
+| Correct student–oracle structural zeros (`d = 0`) | 5,137 | **5,249** | **+112** (0 lost, 0 incorrect) |
+| Within-pool direct reference zeros (132,032 pairs) | 19,271 | **19,938** | **+667** (0 lost) |
+| Structural canonical forms (out of 4,496 unique ASTs) | 1,816 | **1,741** | **−75** (changed in 43/181 pools) |
+| Fixed-command consolidated components | 1,743 | **1,684** | **−59** (changed in 26/181 pools) |
+| Machine-checked rewrite-register scope | — | **66 Lean decls (11 modules)** | **89** bounded Java test entry points |
 
-## Table 2 containment tests
+---
 
-1. An authenticated full signature contains relations supported by its actual carrier. CanDis checks signature identity or parser-owned type ancestry and temporal availability (REL-032, 037).
-2. A relation contains itself. Matching an open term uses its occurrence's slot map (REL-020, 021).
-3. Either summand is contained in a union (REL-021).
-4. An intersection is contained in either factor (REL-021).
-5. A difference is contained in its left operand (REL-021).
-6. `^r` is contained in `*r` (REL-037).
-7. A nonempty join chain made solely of the same binary relation is contained in its positive and reflexive closures. The proof appends paths at each matched join (REL-037).
-8. The square of a unary relation with at most one atom lies on the identity diagonal of any binary relation's reflexive closure. The square’s atoms must belong to the universe at the state of the star. This also covers an empty square (REL-037). Authenticated one/lone signatures and live unary quantified declarations can supply the upper bound. A callable can receive an actual argument outside its formal parameter’s declared multiplicity, so that annotation alone cannot supply this evidence.
+<a id="foundations-and-guards"></a>
 
-## The six running examples
+## Algebraic Foundations and Soundness Guards
 
-Five of the six observations in section 2 have general proofs, with carrier bounds where needed. REL-036 covers unary converse. REL-038 covers intersection of a converse with star, star of a difference after removing the original edges, positive closure of paths of length at least two, and `r.(A.r)=r.A` when both columns of `r` lie in `A`. The sixth observation uses the example's assumption that `Node=univ`. CanDis retains distinct products for `Node->Node` and `univ->univ` in general. The native Alloy control supplies a countermodel. Finite-scope equivalence and agreement on a sample of instances do not authorize a global merge.
+Let $P, Q$ be tuple sets of common arity, $R, S$ be relations, $R^\smile$ (`~R`) be converse, and $R\mathbin{;}S$ (`R.S`) be left-to-right relational join (consuming the last column of the left operand and the first column of the right operand). Write $I_U = \{(x,x) \mid x \in U\}$ for the identity relation on the current state's universe $U$, and $R^*_U = I_U \cup R^+$ for reflexive transitive closure in that state.
 
-The complete release inventory also includes the earlier relational, Boolean, temporal and binder families. [Canonicalization beyond alpha-renaming and ACI](experimental-results/v3.7/canonicalization-rewrites.md)
+### Core Algebraic Laws Proved in Lean 4.35.0
 
-## Verification
+- **Containment and difference (`RexGenSets.lean`):** If $P \subseteq Q$, then $P \cup Q = Q$, $P \cap Q = P$, and $P \setminus Q = \varnothing$. More generally, $Q \subseteq T \implies (P \setminus Q) \cup T = P \cup T$, and $P \subseteq Q \implies P \setminus (Q \cap T) = P \setminus T$ for tuples of any fixed arity.
+- **Product, join, and converse (`RexGenJoins.lean`):** A common product factor distributes over union, intersection, and difference on the complementary coordinate. Composition distributes over union on either side. Converse reverses binary composition: $(R \mathbin{;} S)^\smile = S^\smile \mathbin{;} R^\smile$.
+- **Positive paths and transitivity (`RexGenClosure.lean`, `RelationalAlgebra.lean`):** If $T$ is transitive, $T^+ = T$. Intersections of transitive relations and long-path compositions $R \mathbin{;} R^+$ are transitive, yielding $(R^+ \cap S^+)^+ = R^+ \cap S^+$ and $(R \mathbin{;} R^+)^+ = R \mathbin{;} R^+$.
+- **Off-diagonal star invariance (`RelationalAlgebra.lean`, `RelativeRelation.lean`):** If every diagonal pair in $P \cap I_U$ lies in $R^+$, then $P \cap R^*_U = P \cap R^+$ (witnessed e.g. by $P = S^\smile$ with $S \subseteq R$). If two relations differ only on $I_U$, their stars on $U$ agree: $(R^*_U \setminus S)^*_U = (R^+ \setminus S)^*_U$ for arbitrary $S$, and $(R \setminus D)^*_U = (R \cup D)^*_U = R^*_U$ and $D^*_U = I_U$ for any $D \subseteq I_U$.
+- **Heterogeneous domain/range projections (`RelationalAlgebra.lean`):** For $R \subseteq S$ and $R \subseteq A \times B$ (even with $A \ne B$), `R.(A.S) = R.B` and `(S.B).R = A.R`, because each $(x,y) \in R$ witnesses both $x \in A$ and $(x,y) \in S$.
 
-The Lean gate compiles the catalog with the repository's pinned Lean 4.35.0 and inspects the dependencies of its theorem declarations. The Java tests exercise the parsed Fast Rewrite and Certificate-Integrated paths, e-class retention and negative controls. SAT4J supplies bounded checks separate from the proofs. The implementation's guards are sufficient tests. A positive distance can remain when the available evidence does not establish a premise.
+### Five Soundness Boundaries Where Alloy Requires Extra Guards
 
-```sh
+Translating RexGen's printed identities into Alloy 6 revealed five critical soundness boundaries, each backed by Lean countermodels and Java regression controls:
+
+| # | Boundary | Why Naive Rule Fails in Alloy | CanDis v3.7 Guard | Lean / Java Evidence |
+| --- | --- | --- | --- | --- |
+| 1 | **Converse of binary join** | `(r.s)~` reverses operand order; `(~r).(~s) ≠ ~(r.s)` in general | Orient strictly as `~(r.s) = (~s).(~r)` (`R0-REL-015`) | `Phase5SourceRules.lean`, `RexGenJoins.lean` |
+| 2 | **Join–intersection factoring** | `A.r & A.s` can match different witnesses in `A`, whereas `A.(r & s)` requires one shared witness | Admit only when unary `A` has cardinality $\le 1$ (`R0-REL-036`) | `unrestricted_intersection_counterexample` (`RexGenJoins.lean`) |
+| 3 | **State-relative universe $U$** | In temporal Alloy, mutable signatures (`var sig`) or primed relations (`A'`, `r'`) can contain atoms outside the observing state's `univ`, falsifying `A' in univ`, `r.(*r) = ^r`, and `(c->c) in d*` | Require endpoint/carrier support in the *observing state*; fixes five ablation arms (`v4`) + both production engines | `RelativeRelation.lean`, `missing_current_identity`, `stale_diagonal_counterexample`, [mutable-univ audit](experimental-results/v3.7/verification/mutable-univ.md) |
+| 4 | **Callable actual arguments** | Alloy can pass `none` or a wider overlapping relation to a `one`-declared formal parameter, falsifying `x in none -> false` and `x in B -> true` | Derive nonemptiness/carrier bounds from actual-value evidence (quantifiers / static sigs), never bare callable formal annotations | `RelativeRelation.lean`, [open-actuals audit](experimental-results/v3.7/verification/open-actuals.md), `RexGenJoinsTest.java` |
+| 5 | **Projected join-column support** | After tightening callable guards, opaque selectors lost column bounds on `c.grades.last` (12 pairs in `coursesOld/inv13`) | Recover surviving column bounds from every tuple of the supplying relation at the observing state | [`RexGenJoins.lean#L174`](section3-repair-audit/formal/RexGenJoins.lean#L174), `ProjectedJoinSupportTest.java` |
+
+> **Known certificate-reader boundary:** A callable formal read beneath a temporal operator (e.g., `pred p[x:B] { after (x in univ) }` vs. `pred q[x:B] { no none }`, or an unused formal `x:A` alongside `all t:T, m:M | after (T.(t->m) in M)` on mutable signatures `T, M`) hits `An inherited repaired binding has no certified owner phase` during certified repair-projection lookup because root callable parameters have no entry in the quantified-prefix owner index. Fast Rewrite still returns a distance; Certificate-Integrated declines to emit a certified distance on that boundary.
+
+---
+
+<a id="table-1-coverage"></a>
+
+## RexGen Table 1 Coverage
+
+Row numbers follow main equations from top to bottom of Table 1 in Wang et al. (ABZ 2018, p. 111 / PDF p. 7); indented symmetric variants belong to their preceding row. `REL` abbreviates `R0-REL`. Full Lean declaration and Java test links live in [`rewrite-rule-traceability.tsv`](section3-repair-audit/rewrite-rule-traceability.tsv).
+
+| Table 1 Rows | Pattern (Alloy Notation) | CanDis Rule Family | Guard / Restriction |
+| --- | --- | --- | --- |
+| **1–2, 9** | Associativity, commutativity, repeated union/intersection operands | `R0-CORE-017`–`019` | Licensed container ports (`Set`/`Bag`/`Seq`); join flattening requires interior arity $\ge 2$ |
+| **3–6** | Inclusion absorption (`a+b=b`, `a&b=a`, `a-b=none`) & restored union (`(a-b)+b = a+b`) | `REL-021, 024, 026, 027, 032, 037` | Proved equal-arity containment (`Table 2`) and carrier support in both operand orders |
+| **7** | Factoring (`×`, `&`, `.` over `+`, `&`) | `REL-002`–`004, 006, 036` | Union of joins factors unconditionally; **intersection of joins requires unary `lone`/`one` shared operand** (`REL-036`) |
+| **8, 27** | Transpose through binary ops (`+`, `&`, `-`, `.`) | `REL-001, 015` | Distributes in order over `+`, `&`, `-`; **reverses operand order for binary join** (`~(r.(~s)) = s.(~r)`) |
+| **10–16** | Difference laws (`a-(b+c)`, `a-(a&b)`, `a-(a-b)`, `a-(b-a)`, `(a+b)-a`, `(a op b)-(a op c)`, `(a&b)-c`) | `REL-005, 008`–`011, 025`–`027, 037` | Oriented toward a canonical form when guards match |
+| **17, 37** | Product projection (`a.(a->b) = b`, `A.(A->b) = b`, mirrors) | `REL-036` | Unary nonempty boundary (`card(a) >= 1`), OR authenticated static primitive signature `A` bounding a column of every type alternative of `b` (handles empty `A` cleanly) |
+| **18, 30** | Unary join with transpose (`a.(~r) = r.a`, `(~r).a = a.r`) | `REL-036` | `arity(a) = 1`, binary `r` |
+| **19–21** | Full carrier with closures (`A.(*r) = A`, `A.(^r) = A.r`, mirrors) | `REL-036` | Actual carrier support checked (`subset` sigs may omit atoms of Alloy upper type); star requires current-state carrier `A` |
+| **22–26** | Closure composition, nesting, double converse, converse–closure (`r.(*r)=^r`, `^(*r)=*r`, `*(^r)=*r`, `~~r=r`, `~(*r)=*(~r)`, `~(^r)=^(~r)`) | `REL-016, 035` | Mixed star products (`r.(*r)`, `(*r).r`) require endpoint support in the observing state's universe $U$ |
+| **28** | Closure of binary product (`^(a->b) = a->b`) | `REL-035` | Unary operands `a`, `b` (including empty relations) |
+| **29** | Join next to product (`a.(b->c) = (a.b)->c`, mirror) | `REL-036` | `arity(a) + arity(b) > 2` (prevents illegal zero-arity intermediate) |
+| **31–34** | Path-length & closure composition (`(^r).r = r.(^r)`, `(^r).(^r) = r.(^r)`, `(*r).(*r) = *r`, `(*r).(^r) = ^r`) | `REL-035` | Both `(^r).r` and `(^r).(^r)` normalize to `r.(^r)` (paths of length $\ge 2$); star compositions require support at the endpoint adjacent to `*` |
+| **35–36** | Disjoint difference on join boundary (`(a-b).(b->c) = none`, `a.((b-a)->c) = none`, mirrors) | `REL-036` | Disjoint boundary operands must be unary (higher-arity tuple disjointness does not prevent matching join columns) |
+
+---
+
+<a id="table-2-containment-tests"></a>
+
+## RexGen Table 2 Containment Tests ($a \subseteq b$)
+
+| # | RexGen Table 2 Test | CanDis Family | Implementation Evidence & Soundness Guard |
+| --- | --- | --- | --- |
+| **1** | $b \cong A,\; a : A$ | `REL-032, 037` | Authenticated full signature identity, parser-owned type ancestry, and temporal availability at the observing state |
+| **2** | $a \cong b$ | `REL-020, 021` | Open-term matching respects each occurrence's typed slot map |
+| **3** | $b \cong a \cup c$ or $c \cup a$ | `REL-021` | Structural member of union container |
+| **4** | $a \cong b \cap c$ or $c \cap b$ | `REL-021` | Structural factor of intersection container |
+| **5** | $a \cong b \setminus c$ | `REL-021` | Left operand of difference |
+| **6** | $a \cong c^+,\; b \cong c^*$ | `REL-037` | Positive closure contained in reflexive closure (`positive_subset_reflexive`) |
+| **7** | $a \cong c \mathbin{.} c \mathbin{.} \cdots \mathbin{.} c,\; b \cong c^+$ or $c^*$ | `REL-037` | Nonempty homogeneous binary join chain (`edge_subset_positive`, `join_subset_positive`) |
+| **8** | $a \cong c \times c,\; b \cong d^*$, $\mathrm{card}(a) \le 1$, $\mathrm{arity}(c)=1$ | `REL-037` | Unary `one`/`lone` square lies on $I_U$ (`diagonal_subset_reflexive`, including empty `c`); atoms must belong to the star's observing universe $U$, and callable formal annotations alone do not supply the bound |
+
+---
+
+<a id="the-six-running-examples"></a>
+
+## The Six Running Examples (ABZ '18 Section 2)
+
+Page 4 of Wang et al. (ABZ 2018) lists six equivalences discovered by dynamic pruning on the directed-tree model (`sig Node { edges: set Node }`):
+
+| ABZ '18 Section 2 Equivalence | CanDis v3.7 Status | Rule Family & Reason |
+| --- | --- | --- |
+| `(~edges).Node = Node.edges` | **Proved & admitted** | `R0-REL-036` (unary converse join) |
+| `edges.(Node.edges) = edges.Node` | **Proved & admitted** | `R0-REL-038` (heterogeneous domain projection when both columns of `edges` lie in `Node`) |
+| `(~edges)&(^edges) = (~edges)&(*edges)` | **Proved & admitted** | `R0-REL-038` (every diagonal pair of `~edges` is already in `^edges`) |
+| `*((^edges)-edges) = *((*edges)-edges)` | **Proved & admitted** | `R0-REL-038` (inner closures differ only on $I_U$) |
+| `^(edges.(^edges)) = edges.(^edges)` | **Proved & admitted** | `R0-REL-038` (long paths `r.(^r)` are already transitive) |
+| `Node->Node = univ->univ` | **Intentionally NOT merged** | Depends on the single-signature assumption `Node = univ`; rejected unconditionally with a native Alloy countermodel |
+
+This sixth example illustrates CanDis's core architectural boundary: finite-scope dynamic pruning or test-suite agreement cannot authorize an unconditional structural merge.
+
+---
+
+<a id="verification"></a>
+
+## Lean 4.35.0 Modules and Verification
+
+The four new production families reference **66 distinct Lean declarations** across 11 compiled rewrite-register modules (69 catalog rows: 24 shared ablation + 45 production-only), paired with **89 bounded Java test entry points** and separate SAT4J bounded checks.
+
+| Lean 4.35.0 Module | Scope |
+| --- | --- |
+| [`RelationalAlgebra.lean`](section3-repair-audit/formal/RelationalAlgebra.lean) | Transitive intersections, off-diagonal star invariance, converse–star intersections, heterogeneous domain/range projections (`R0-REL-038`) |
+| [`RelativeRelation.lean`](section3-repair-audit/formal/RelativeRelation.lean) | State-relative universe $U$, guarded `univ`/`none` membership, mutable-signature & open-call counterexamples |
+| [`RexGenClosure.lean`](section3-repair-audit/formal/RexGenClosure.lean) | Closure composition, nesting, converse, identity, binary-product closure, and endpoint-support countermodels (`R0-REL-035`) |
+| [`RexGenJoins.lean`](section3-repair-audit/formal/RexGenJoins.lean) | Product projection, unary converse joins, carrier images, singleton join-intersection factoring, projected join-column support (`R0-REL-036`) |
+| [`RexGenSets.lean`](section3-repair-audit/formal/RexGenSets.lean) | Difference/restored-union rewrites, path-chain and diagonal subset witnesses, stale-diagonal counterexample (`R0-REL-037`) |
+
+```bash
+# Compile all 11 Lean 4.35.0 rewrite modules and check theorem dependencies
 bash scripts/run_rewrite_rule_lean_checks.sh
+
+# Run all 89 bounded Java test entry points (positives, guard failures, union-find checks)
 bash scripts/run_bounded_ci_java_tests.sh
 ```
 
-The default release runner selects the published **v3.7** JAR (`91d2e4dc`), and the manuscript reports the full v3.7 corpus, ablation, synthetic, and exhaustive native-replay measurements. To test local source edits, set `ACGN_PIPELINE=workspace`. [v3.7 results and verification](experimental-results/v3.7/README.md) · [Runner options](../documentation/README.md) · [Manuscript sources](../paper/README.md)
+The default release runner selects the published **v3.7** JAR (`91d2e4dc`), and the manuscript reports the full v3.7 corpus, ablation, synthetic, and exhaustive native-replay measurements. To test local source edits, set `ACGN_PIPELINE=workspace`.
+
+[Full v3.7 results & verifier](experimental-results/v3.7/README.md) · [Complete rewrite catalog](experimental-results/v3.7/canonicalization-rewrites.md) · [Traceability TSV](section3-repair-audit/rewrite-rule-traceability.tsv) · [Runner guide](../documentation/README.md) · [Manuscript sources](../paper/README.md)

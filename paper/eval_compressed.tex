@@ -1,14 +1,33 @@
 \section{Implementation and Evaluation}
 \label{sec:evaluation}
 
-We evaluate \CanDis{} (built
-with Alloy~6, Kodkod, SAT4J, and Pardinus) through a five-stage experimental
-suite covering student--oracle comparisons, full-reference repair ranking, a
-seven-arm natural ablation, a controlled capability benchmark, and both natural
-and synthetic slot-typing ablations, followed by an exhaustive native-replay
-supplement across all ranked reference pairs. Appendix~\ref{app:evaluation-detail}
-records the full per-problem tables, per-invariant consolidation plots, and
-SHA-256 reproduction receipts.
+We evaluate \CanDis{} (built with Alloy~6, Kodkod, SAT4J, and Pardinus) through
+a five-stage experimental suite plus an exhaustive native-replay census
+covering all ranked reference comparisons. To guide the reader, the evaluation
+addresses six questions:
+\begin{itemize}
+\item \textbf{EQ1 (Section~\ref{sec:eval-paired}):} How many distinct-AST
+  correct student--oracle pairs does \CanDis{} recognize at $d=0$ with zero
+  false merges, and what is the incremental impact of the generalized
+  relational-algebra rewrites~\cite{wang2018rexgen}?
+\item \textbf{EQ2 (Section~\ref{sec:eval-augmenter}):} How does canonical
+  normalization affect nearest-reference repair distances across incorrect
+  submissions, and do the two co-maintained engines agree on every ordered
+  native repair witness?
+\item \textbf{EQ3 (Section~\ref{sec:scoped-pools}):} How much further do
+  verified fixed-command rules consolidate correct-reference pools without
+  contaminating unconditional structural keys?
+\item \textbf{EQ4 (Section~\ref{sec:eval-capability}):} How do \CanDis{} and
+  five internal representation baselines compare on both the natural corpus and
+  a controlled 11-family transformation suite?
+\item \textbf{EQ5 (Section~\ref{sec:eval-synthetic}):} How much does typed slot
+  partitioning accelerate canonicalization on both a synthetic scaling grid and
+  the natural corpus?
+\item \textbf{EQ6 (Section~\ref{sec:eval-cost}):} What runtime and memory cost
+  does in-process certificate construction add over the fast rewrite path?
+\end{itemize}
+Appendix~\ref{app:evaluation-detail} records the full per-problem tables,
+per-invariant consolidation plots, and SHA-256 reproduction receipts.
 
 \subsection{Implementations, Baselines, Metric, and Setup}
 \label{sec:eval-setup}
@@ -81,10 +100,24 @@ Across the 61,598 eligible student--oracle pairs, both \CanDis{} paths assigned
 structural distance zero to \textbf{5,249} of 19,212 correct pairs (27.32\%)
 and to \textbf{0} of 42,386 incorrect pairs. These 5,249 structural zeros
 retain all 2,228 pairs recognized by the untyped Slotted baseline and recover
-3,021 additional equivalences, including typed relational-algebra identities
-guarded by state-relative universe, actual-argument, and projected-column
-evidence (Appendix~\ref{app:rexgen}).
+3,021 additional equivalences.
 
+\paragraph{Impact of generalized relational-algebra rewrites.}
+Comparing the full pipeline against the identical engine prior to adding the
+four RexGen-generalized relational-algebra families~\cite{wang2018rexgen} and
+their state-relative, callable-actual, and projected-column guards
+(Appendix~\ref{app:rexgen}) isolates their contribution on the same corpus:
+structural student--oracle zeros rise by \textbf{112} (from 5,137 to 5,249,
+with zero previously matched pairs lost and zero incorrect merges), within-pool
+direct reference zeros rise by \textbf{667} (from 19,271 to 19,938 across
+132,032 pairs), and 43 of 181 invariant pools consolidate further—reducing
+structural forms from 1,816 to 1,741 and fixed-command components from 1,743 to
+1,684. Across the 1,894,168 ranked student-to-reference pairs, 128,421 pairwise
+distances change across 21,845 incorrect submissions (updating the best score
+for 2,895 submissions and the nearest-reference set for 6,712) while raising
+radius $\le 10$ coverage from 25,036 to 25,061 with zero engine disagreements.
+
+\paragraph{Representation sizes and paired distances.}
 Across all 61,598 pairs, the larger endpoint averaged 19.669 raw Alloy AST
 nodes, 17.456 \CanDis{} repair-projection units, and 32.621 representative-tree
 nodes (Table~\ref{tab:compact}). Mean paired distance was 13.373 repair units

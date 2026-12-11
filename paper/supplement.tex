@@ -22,13 +22,21 @@ Supplementary Material}
 \begin{document}
 \raggedbottom
 \maketitle
-Appendix~\ref{app:formal-details} maps the paper's theorems to the v3.4
-Lean~4.33.0 development and states the scope of the v3.6--v3.7 Lean~4.35.0
-binder, relational-rewrite, and guard proofs.
-Appendix~\ref{app:evaluation-detail} gives the v3.7 measurements, per-invariant
-figures, and reproduction identifiers. Appendix~\ref{app:canon-rules} records
-the Alloy rewrite policy, generalized relational equivalences, and operator
-profiles.
+This supplementary document provides the formal proof correspondence, full
+empirical data, and Alloy rewrite specification accompanying the main paper:
+\begin{itemize}
+\item \textbf{Appendix~\ref{app:formal-details}} maps the main paper's four
+  core theorems to the v3.4 Lean~4.33.0 development and documents the v3.6--v3.7
+  Lean~4.35.0 binder, relational-algebra~\cite{wang2018rexgen}, and soundness-guard
+  models.
+\item \textbf{Appendix~\ref{app:evaluation-detail}} provides the complete v3.7
+  tables, per-invariant truth-pool consolidation plots, incremental
+  relational-algebra impact, and SHA-256 reproduction receipts.
+\item \textbf{Appendix~\ref{app:canon-rules}} records the ordered Alloy rewrite
+  policy, the generalized relational-algebra families derived from
+  RexGen~\cite{wang2018rexgen} with their soundness boundaries, and operator
+  container profiles.
+\end{itemize}
 \appendix
 \input{appendix_formal}
 \clearpage

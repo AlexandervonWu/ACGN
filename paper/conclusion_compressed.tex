@@ -10,16 +10,24 @@ structural realization and compatible shape collisions preserve source
 equations, and that locally coherent graph transitions give sound equality
 judgments between finite unfoldings.
 
-In our Alloy case study (\CanDis{}), both co-maintained implementations
-recognized 5,249 distinct-AST correct student--oracle pairs at structural
-distance zero (3,021 beyond untyped Slotted) with zero false merges across
-42,386 incorrect submissions, consolidated 4,496 unique correct references into
-1,741 structural forms and 1,684 fixed-command components, and recovered all
-5,500 controlled transformations. Exhaustive native replay confirmed
-operation-level witness agreement on all 61,598 paired comparisons and all
-1,894,168 ranked reference comparisons, while the synthetic grid demonstrated
-that typed slot partitioning improves 300-second completion from 442/540 to
-530/540 predicates with a 23.38$\times$ ratio of untyped to typed median engine time on jointly
-completed cases.
+In our Alloy case study (\CanDis{}), lifting the static relational-algebra
+pruning rules and containment tests of RexGen~\cite{wang2018rexgen} into
+Lean~4.35.0-proved, guarded rewrite families—enforcing binary-join converse
+order, unary-singleton intersection witnesses, state-relative universe support,
+actual-argument callable bounds, and projected join-column bounds—demonstrates
+how domain-specific algebraic theories compose cleanly with typed slotted
+e-graphs. Both co-maintained implementations recognized 5,249 distinct-AST
+correct student--oracle pairs at structural distance zero (3,021 beyond untyped
+Slotted, including 112 from the relational-algebra extension) with zero false
+merges across 42,386 incorrect submissions, consolidated 4,496 unique correct
+references into 1,741 structural forms and 1,684 fixed-command components, and
+recovered all 5,500 controlled transformations. Exhaustive native replay
+confirmed operation-level witness agreement on all 61,598 paired comparisons and
+all 1,894,168 ranked reference comparisons, while the synthetic grid
+demonstrated that typed slot partitioning improves 300-second completion from
+442/540 to 530/540 predicates with a 23.38$\times$ untyped-to-typed median
+engine-time ratio on jointly completed cases. End-to-end Java-to-Lean frontend
+refinement and public repair-sequence linkage remain open directions for future
+work.
 
 \label{end:main-text}
