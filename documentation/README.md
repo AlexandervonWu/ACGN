@@ -312,8 +312,7 @@ bash scripts/proven-rules/test.sh
 bash scripts/predicate_rules/check.sh --development
 
 # Recount the v3.8 headline and check the packaged regressions
-python3 -B docs/experimental-results/v3.8/headline/verify_headline.py --repo .
-python3 -B scripts/predicate_rules/package_regressions.py --check
+bash scripts/verify_v38_release.sh
 ```
 
 The [CI workflow](../.github/workflows/bounded-ci.yml) includes a cold-cache

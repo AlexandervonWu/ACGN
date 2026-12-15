@@ -66,9 +66,11 @@ The [study report](docs/experimental-results/v3.8/README.md) and [reproduction g
 
 ## Verification Commands
 
+The v3.8 source digest includes test fixtures under `src/`. Use a full Git checkout to verify that exact revision alongside current tests. The [release archives](https://github.com/AlexandervonWu/ACGN/releases/tag/v3.8) support a separate offline recount without Git.
+
 ```bash
 # Recount the v3.8 experiment and regression evidence with Python 3.12
-python3 -B docs/experimental-results/v3.8/verify.py --repo .
+bash scripts/verify_v38_release.sh
 
 # Rebuild the predicate rules with Lean 4.36.0 and exercise the corpus reader
 bash scripts/predicate_rules/check.sh --development

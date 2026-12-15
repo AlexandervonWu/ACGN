@@ -299,4 +299,4 @@ jobs:
         with:
           python-version: "3.12"
       - name: Verify v3.8 pins, commands, distances and ordered native replay on the corrected cohort
-        run: python -B docs/experimental-results/v3.8/verify.py --repo .
+        run: bash scripts/verify_v38_release.sh

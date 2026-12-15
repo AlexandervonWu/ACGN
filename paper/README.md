@@ -18,7 +18,7 @@ The build creates the main paper (`paper/main_compressed.pdf`), the supplement (
 
 ## Check the data
 
-Run the following from the repository root with Python 3.12 and Matplotlib 3.10.9. The figure checks compare rendered PDF bytes and depend on the plotting library and fonts.
+Run the following from the root of the v3.8 tag or its extracted results and paper archives with Python 3.12 and Matplotlib 3.10.9. The figure checks compare rendered PDF bytes and depend on the plotting library and fonts.
 
 ```sh
 study=docs/experimental-results/v3.8/headline
