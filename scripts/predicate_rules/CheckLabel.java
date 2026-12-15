@@ -19,6 +19,7 @@ public final class CheckLabel {
     public static void main(String[] args) throws Exception {
         Path file = Path.of(args[0]).toRealPath();
         int scope = Integer.parseInt(args[1]);
+        int width = args.length > 3 ? Integer.parseInt(args[3]) : 4;
         boolean under = switch (args[2]) {
             case "under" -> true;
             case "over" -> false;
@@ -41,7 +42,7 @@ public final class CheckLabel {
                 (a.fun.getBody().hasTemporal() || b.fun.getBody().hasTemporal()))
             formula = formula.and(ExprConstant.TRUE.after());
         String method = "direct";
-        if (scope==19 && a.fun.label.equals("this/inv9")) {
+        if (width==4 && scope==19 && a.fun.label.equals("this/inv9")) {
             if (under) {
                 // SAT witness search only. A four-bit count of 17 is 1.
                 method = "fan";
@@ -57,21 +58,21 @@ public final class CheckLabel {
                     "no succ.begin and (all w : Workstation - begin | one succ.w) and " +
                     "(all w : Workstation | w not in w.^succ and w not in ^succ.w)"));
             }
-        } else if (scope==16 && under && a.fun.label.equals("this/inv9")) {
+        } else if (width==4 && scope==16 && under && a.fun.label.equals("this/inv9")) {
             method = "square";
             formula = formula.and(CompUtil.parseOneExpression_fromString(m,
                     "some File and link = File -> File"));
         }
-        var solve = new Command(c.pos,c.nameExpr,c.label,false,scope,4,c.maxseq,c.minprefix,c.maxprefix,
+        var solve = new Command(c.pos,c.nameExpr,c.label,false,scope,width,c.maxseq,c.minprefix,c.maxprefix,
                 c.expects,c.scope,c.additionalExactScopes,c.commandKeyword,formula,null);
         var opts = new A4Options();
         opts.noOverflow = false;
         var bounds = new Bounds();
         var sol = TranslateAlloyToKodkod.execute_command(bounds,m.getAllReachableSigs(),solve,opts);
-        if (sol.getBitwidth()!=4 || bounds.sizes.isEmpty()) throw new IllegalStateException("Missing bounds");
+        if (sol.getBitwidth()!=width || bounds.sizes.isEmpty()) throw new IllegalStateException("Missing bounds");
         var result = new JSONObject().put("sha256",HexFormat.of().formatHex(
                 MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file))))
-                .put("method",method).put("scope",scope).put("bitwidth",4).put("bounds",bounds.sizes)
+                .put("method",method).put("scope",scope).put("bitwidth",width).put("bounds",bounds.sizes)
                 .put("direction",args[2]).put("sat",sol.satisfiable());
         if (sol.satisfiable()) {
             if (!Boolean.valueOf(under).equals(sol.eval(a)) || !Boolean.valueOf(!under).equals(sol.eval(b)))
