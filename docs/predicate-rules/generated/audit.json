@@ -5,8 +5,48 @@
     "propext"
   ],
   "compiled_negative_controls": 2,
-  "declarations": 5199,
+  "declarations": 5282,
+  "generalizations": {
+    "0b8b77be731f5bc82d2cc6740d746716cf0f2e520e05887c16a3460badb96ed7": "ANY_TIME",
+    "0bd29b71efb8cf345f2d7fc45517d04c19dd7559cf8254f200cdc260d4863275": "ANY_TIME",
+    "2c15e4ea057c927f0c021a007fd77b96f2f2720790791f9e4d34725a7bf96aed": "ANY_TIME",
+    "31ef12d023a6620039ec61c269155676d98248308e877646a2ac9dc3ef1411a7": "POSITIVE_WIDTH",
+    "3235716d0bf0a170b486c31b07ee875e5fb0e02f49560abfefb9223efcf9c6fe": "ANY_TIME",
+    "380e694e4c7ed61e0c44ce0e8daa22c0b17d01958ba24cef58d613302312ac97": "WIDTH_AT_LEAST_THREE",
+    "685eb9603cc7a55976e344382fbd44bb19a6316410f79700c1537ab30f11ac0f": "ANY_TIME",
+    "6e246020476b7add491e9549f94442dc80bf90262bb13bf88be42cac566c070b": "ANY_TIME",
+    "842a04efe561fac7238b170b9550474451b8b1bb597f208ebcee9098634296d0": "ANY_TIME",
+    "86b7ef3655fe32fb79aca29e1bed5447895663a59b674019af185b70e90f2e8b": "POSITIVE_WIDTH",
+    "9110129336e567ff41fb40914f832a8ddf9470490fb69bed0aef8a8a20db4bf5": "ANY_TIME",
+    "93dbcd324eec3d94f7ee24fdb639212285f1493a5982cf763688a77fc0c0c1f4": "ANY_TIME",
+    "9732da44d67cbe546fb1fc4f706d64a0c5dfb39ac99b4cdc6a5155b7a5953a84": "ANY_TIME",
+    "e563118ef81e7330b93d358836ddcb7f96bca6e70432ec6d27bb31f94dfeca00": "ANY_TIME",
+    "e75c12bc7a13dfab5829ad620944b7492e12df2d4915f28d6f3f5af536f9130b": "ANY_TIME"
+  },
   "kernel_replay": true,
+  "later_time_refutations": [
+    "0e63baedc45d7a6f17950290596b86912db7df1f30f1f04caf23ea87b0c8373c",
+    "1e7f3978cd048c4f970d15dacb7ab6bb9559ac9dd66a4e5be6faf56106915a59",
+    "23fe3df36d477292dc822e117fcd5c9051d412c44fede275b91d5b881ddca972",
+    "2a54c0b2772cd77f4056ffa2435fea42ab2a503b50ef9197577fb2e237caeaa6",
+    "3e3909816004aed3af811508b6524e2d2bf85708bd495caa2e4f40332187edc0",
+    "4f6efb01853cf768c3efc744a454fa3e2c6d13a6e6464bca6c327a77d73b8238",
+    "6dfd897c1ca649fa43f294ffe2350964632abc7874317aab5071d699fedc2488",
+    "91aa27ebd72c8f72d286f58e0ec2981f8b2cb20627d2a0fb0857b1102bc41fa7",
+    "a04c2dc18c42f41290139a103ae582ce80b160b0d57bf340b52cab0a38a15d0f",
+    "a0e59eadcf53b5e5f8c1cc5c840eb5480521aabdbb57361e3f50002664577ce9",
+    "a689685bae2e92734dea0d2bff381b47eed15cb81a849dbd6086c95cece65307",
+    "b9ea9015cd8f746002d410bf27949bd1ec4b153ba7c86c88949844903cecf70b",
+    "bc08b4c9356efdfcedf473a800a9e5633905539713bd67d8010b7aa14728f73a",
+    "bfcfe86ab909cf0caa8c968cc621af3e11c7d75415f2f56a23d6d7f35c87f15f",
+    "c038f3a0e1bf2946e6771643b4b0242a67031069bcab7f7f55aa14057ecd0b53",
+    "c683042382d86d44ff7444aa4689ace3b1691d080af9a61e7567652c49433dcb",
+    "d10e09ab7a69187c3f565e5beb630ff2fedaca5088ec5aae60af7aeb2693990e",
+    "dd0fb5c4244249a202a4d874c696bd6a8754880b90fb4634e2a0cf1fc9bfea9f",
+    "e2d6fa14954f6b1e9b0891b14591c6613af70525c0be8ddf36d013daef21270e",
+    "e6be7265e684c86680cd2506a0abdb13348fe0e50bc2229cc8b89113748d52ae",
+    "ee2e4553190b4b1f69338f65bbb9901c2301027113c13b70b73241956270c032"
+  ],
   "lean": "4.36.0",
   "modules": {
     "Continuation": {
@@ -68,6 +108,30 @@
       "named_theorems": 7,
       "runtime_helpers": [],
       "source_sha256": "2ab654fa05fd53e1d77dded2d730e3cd0d2ec93a58bcf3270e347f66dc507435"
+    },
+    "GeneralCount": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 25,
+      "inventory_sha256": "5232c87e03369827f1b28feee731aed58a84988d24eb9bbf26dbfa28833d2f87",
+      "named_theorems": 10,
+      "runtime_helpers": [],
+      "source_sha256": "3cac58fdf80d1ae811c8fde0fa1909af2d7cefa5d689a90330113d05e8043a2f"
+    },
+    "LaterTimeCounterexamples": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 39,
+      "inventory_sha256": "9ab9792bd519447a256df5b83d7a470d1af3017a6156471048df9a2520657931",
+      "named_theorems": 21,
+      "runtime_helpers": [],
+      "source_sha256": "36a618fdd95d2838b3a80b639be8a20640d8b7cd8199d44231d475a0cad79b7a"
     },
     "MoreRules": {
       "axiom_union": [
@@ -176,6 +240,18 @@
       "named_theorems": 3,
       "runtime_helpers": [],
       "source_sha256": "ad5d99ba35154237f75dd17285b7e8196bc193be2a79c144bad12ad2addfa32a"
+    },
+    "PastPatterns": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 19,
+      "inventory_sha256": "a31b1dc41c1063d7fd24b58b710b4aea30e09471395eaa57c7cf8fbc03ee1504",
+      "named_theorems": 14,
+      "runtime_helpers": [],
+      "source_sha256": "9c83cd25c1f5c27e3536f0c7790134049d538d1da9aca79688972f7c34a80b94"
     },
     "Products": {
       "axiom_union": [
@@ -433,7 +509,7 @@
       "source_sha256": "a1aef33f1630092ee7d4b04ea1fe2b0885dcbf3701cebb2973ab6207dd5d0de5"
     }
   },
-  "named_theorems": 1967,
+  "named_theorems": 2012,
   "source_negative_controls": 5,
   "statement_counts": {
     "CONTINUATION": 87,

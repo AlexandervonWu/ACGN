@@ -8,12 +8,12 @@ fresh temporary directories.
 python3 -B scripts/predicate_rules/proofs.py
 ```
 
-The [checker](../../../scripts/predicate_rules/proofs.py) compiles all 35
+The [checker](../../../scripts/predicate_rules/proofs.py) compiles all 38
 modules here and in [proofs](../proofs) with warnings as errors. It replays
 each module with `leanchecker`, inspects transitive axiom dependencies and
 compares the source and declaration digests with [audit.json](audit.json).
-The 1,967 named theorems include supporting lemmas and countermodels.
-The audit covers 5,199 declarations including compiler-generated auxiliaries.
+The 2,012 named theorems include supporting lemmas and countermodels.
+The audit covers 5,282 declarations including compiler-generated auxiliaries.
 It permits only `Classical.choice`, `Quot.sound` and `propext` as axiom
 dependencies. Two generated constructor-index implementations in
 `SideRules` have no axiom dependencies and are the only allowed unsafe
@@ -44,7 +44,9 @@ The residual statements are sorted by digest in batches of 72. Each file's
 suffix gives the zero-based offset of its first statement. All 20 generated
 source digests agree with their original proof receipts.
 
-Only the 1,354 equivalences can justify positive matches. The four
+The audit checks generalized headers against the original keys. It checks 12 [arbitrary-time proofs](../proofs/PastPatterns.lean) and three [width generalizations](../proofs/GeneralCount.lean). It separately checks 21 [refutations of arbitrary-time extensions](../proofs/LaterTimeCounterexamples.lean). These refutations preserve the underlying laws at time zero.
+
+Only the 1,354 indexed equivalences can justify positive matches through this index. The four
 existential refutations give counterexamples to proposed equivalences.
 The proofs establish the translated statements under their hypotheses.
 The mapping from Alloy syntax and command context to Lean, including
