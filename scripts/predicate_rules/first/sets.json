@@ -1,0 +1,114 @@
+{
+  "addOnRight": {
+    "source": "((S0 - S2) in S1)",
+    "candidate": "((S0 - S2) in (S1 + S2))",
+    "contexts": {
+      "isolated": "sig S3 {} sig S0 in S3 {} sig S1 in S3 {} sig S2 in S3 {}",
+      "original": "sig S0 { F0 : set S0 } sig S1 in S0 { } sig S2 in S0 { }"
+    }
+  },
+  "carrierCover": {
+    "source": "((S0 - S2) in S1)",
+    "candidate": "((S1 + S2) = S0)",
+    "contexts": {
+      "isolated": "sig S3 {} sig S0 in S3 {} sig S1 in S0 {} sig S2 in S0 {}",
+      "omit-S1": "sig S3 {} sig S0 in S3 {} sig S1 in S3 {} sig S2 in S0 {}",
+      "omit-S2": "sig S3 {} sig S0 in S3 {} sig S1 in S0 {} sig S2 in S3 {}",
+      "original": "sig S0 { F0 : set S0 } sig S1 in S0 { } sig S2 in S0 { }"
+    }
+  },
+  "carrierCoverInter": {
+    "source": "((S0 - (S0 & S2)) in S1)",
+    "candidate": "((S1 + S2) = S0)",
+    "contexts": {
+      "isolated": "sig S3 {} sig S0 in S3 {} sig S1 in S0 {} sig S2 in S0 {}",
+      "omit-S1": "sig S3 {} sig S0 in S3 {} sig S1 in S3 {} sig S2 in S0 {}",
+      "omit-S2": "sig S3 {} sig S0 in S3 {} sig S1 in S0 {} sig S2 in S3 {}",
+      "original": "sig S0 { F0 : set S0 } sig S1 in S0 { } sig S2 in S0 { }"
+    }
+  },
+  "disjointImage": {
+    "source": "(no ((S0 . F0) & S1))",
+    "candidate": "(all V0 : S0 | no ((V0 . F0) & S1))",
+    "contexts": {
+      "isolated": "sig S3 { F0 : set S3 } sig S0 in S3 {} sig S1 in S3 {}",
+      "original": "sig S0 { F0 : set S0 } sig S1 in S0 { } sig S2 in S0 { }"
+    }
+  },
+  "emptyImage": {
+    "source": "(no (S0 . F0))",
+    "candidate": "(no F0)",
+    "contexts": {
+      "isolated": "sig S3 {} sig S0 in S3 { F0 : set S3 }",
+      "omit-domain": "sig S3 { F0 : set S3 } sig S0 in S3 {}",
+      "original": "sig S0 { F0 : set S0 } sig S1 in S0 { } sig S2 in S0 { }"
+    }
+  },
+  "forbiddenRow": {
+    "source": "(all V0, V1 : S0 | (((V0 -> V1) in F0) => (V1 !in S1)))",
+    "candidate": "(all V0, V1 : S0 | (((V0 -> V1) in F0) => (all V2 : S1 | not ((V0 -> V2) in F0))))",
+    "contexts": {
+      "isolated": "sig S3 { F0 : set S3 } sig S0 in S3 {} sig S1 in S0 {}",
+      "isolated-range": "sig S3 { F0 : set S0 } sig S0 in S3 {} sig S1 in S3 {}",
+      "omit-target-bound": "sig S3 { F0 : set S3 } sig S0 in S3 {} sig S1 in S3 {}",
+      "original": "sig S0 { F0 : set S0 } sig S1 in S0 { } sig S2 in S0 { }"
+    }
+  },
+  "imageAsExcludedPairs": {
+    "source": "(all V0 : (S0 . F0) | (V0 !in S1))",
+    "candidate": "(all V0 : S0 | (all V1 : S1 | (V1 !in (V0 . F0))))",
+    "contexts": {
+      "isolated": "sig S3 { F0 : set S3 } sig S0 in S3 {} sig S1 in S3 {}",
+      "original": "sig S0 { F0 : set S0 } sig S1 in S0 { } sig S2 in S0 { }"
+    }
+  },
+  "imageAsNoWitness": {
+    "source": "(all V0 : (S0 . F0) | (V0 !in S1))",
+    "candidate": "(all V0 : S0 | (no V1 : S1 | (V1 in (V0 . F0))))",
+    "contexts": {
+      "isolated": "sig S3 { F0 : set S3 } sig S0 in S3 {} sig S1 in S3 {}",
+      "original": "sig S0 { F0 : set S0 } sig S1 in S0 { } sig S2 in S0 { }"
+    }
+  },
+  "liftRows": {
+    "source": "(all V0 : S0 | ((V0 in S1) => ((V0 . (^ F0)) in S1)))",
+    "candidate": "(all V0 : S0 | ((V0 in S1) => ((S1 . (^ F0)) in S1)))",
+    "contexts": {
+      "isolated": "sig S3 { F0 : set S3 } sig S0 in S3 {} sig S1 in S0 {}",
+      "omit-S1": "sig S3 { F0 : set S3 } sig S0 in S3 {} sig S1 in S3 {}",
+      "original": "sig S0 { F0 : set S0 } sig S1 in S0 { } sig S2 in S0 { }"
+    }
+  },
+  "missingProduct": {
+    "source": "(all V0 : S0, V1 : S0 | ((V0 -> V1) !in F0))",
+    "candidate": "(all V0 : S0, V1 : S0 | one ( ( ( V0 -> V1 ) ) - ( F0 ) ))",
+    "contexts": {
+      "isolated": "sig S3 { F0 : set S3 } sig S0 in S3 {}",
+      "original": "sig S0 { F0 : set S0 } sig S1 in S0 { } sig S2 in S0 { }"
+    }
+  },
+  "subtractOnRight": {
+    "source": "((S0 - S2) in S1)",
+    "candidate": "((S0 - S2) in (S1 - S2))",
+    "contexts": {
+      "isolated": "sig S3 {} sig S0 in S3 {} sig S1 in S3 {} sig S2 in S3 {}",
+      "original": "sig S0 { F0 : set S0 } sig S1 in S0 { } sig S2 in S0 { }"
+    }
+  },
+  "subtractTwice": {
+    "source": "((S0 - S2) in S1)",
+    "candidate": "(((S0 - S1) - S2) in S1)",
+    "contexts": {
+      "isolated": "sig S3 {} sig S0 in S3 {} sig S1 in S3 {} sig S2 in S3 {}",
+      "original": "sig S0 { F0 : set S0 } sig S1 in S0 { } sig S2 in S0 { }"
+    }
+  },
+  "subtractUnion": {
+    "source": "((S0 - S2) in S1)",
+    "candidate": "((S0 - (S1 + S2)) in S1)",
+    "contexts": {
+      "isolated": "sig S3 {} sig S0 in S3 {} sig S1 in S3 {} sig S2 in S3 {}",
+      "original": "sig S0 { F0 : set S0 } sig S1 in S0 { } sig S2 in S0 { }"
+    }
+  }
+}

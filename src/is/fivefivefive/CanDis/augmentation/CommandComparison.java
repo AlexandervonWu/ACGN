@@ -8,7 +8,7 @@ import org.json.JSONObject;
 /** A pair-level equality in a single command, never a replacement global canonical key. */
 public final class CommandComparison {
     private CommandComparison() {}
-    public static final String VERSION = "fixed-command-source-v1";
+    public static final String VERSION = "fixed-command-source-v2-predicate-rules";
 
     public record Decision(String check, int ordinal, int bitwidth, int traceMin, int traceMax,
                            Map<String,Integer> carrierBounds, List<String> rules) {
@@ -52,10 +52,10 @@ public final class CommandComparison {
     }
 
     static Decision evaluate(CompModule module, int index, Func[] pair, ScopedFiberRun frame) {
-        var hits=ProvenRulesCommand.rules(frame,pair[0],pair[1]);
+        var hits=ProvenRulesCommand.rules(module,index,frame,pair[0],pair[1]);
         if (!hits.isEmpty()) {
             var nativeRun=ScopedFiberRun.execute(module,index);
-            if (nativeRun.solution().satisfiable() || !hits.equals(ProvenRulesCommand.rules(nativeRun,pair[0],pair[1]))
+            if (nativeRun.solution().satisfiable() || !hits.equals(ProvenRulesCommand.rules(module,index,nativeRun,pair[0],pair[1]))
                     || !frame.carrierBounds().equals(nativeRun.carrierBounds())
                     || frame.solution().getBitwidth()!=nativeRun.solution().getBitwidth()
                     || frame.solution().getMinTrace()!=nativeRun.solution().getMinTrace()

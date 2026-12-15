@@ -1,0 +1,447 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "compiled_negative_controls": 2,
+  "declarations": 5199,
+  "kernel_replay": true,
+  "lean": "4.36.0",
+  "modules": {
+    "Continuation": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 816,
+      "inventory_sha256": "ecb0b187fc6fee6970fff512da699a34aa28ae489cda4c69c69f510b9be370d0",
+      "named_theorems": 87,
+      "runtime_helpers": [],
+      "source_sha256": "931f3b899efa861a107be48368f91d298f31464b958315e24b2af3d7afdb4c61"
+    },
+    "Countermodels": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 41,
+      "inventory_sha256": "614c956b950d3c8a7bfd247b8b40440a82f9780fade284b3c3ed7410507f0e59",
+      "named_theorems": 7,
+      "runtime_helpers": [],
+      "source_sha256": "c30df6969a5c5f02ff38b326fa3e54530f222e924fa228294eb9c7c429788e05"
+    },
+    "EscapeLaws": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 22,
+      "inventory_sha256": "3553ee014b936dad86a2e5986ba3db151f5ac51328f93344bd4ee24ebb64ca57",
+      "named_theorems": 10,
+      "runtime_helpers": [],
+      "source_sha256": "2426fbaa409001253d7c79165f00e2069934e69e3da9f54c786d3ab7fda3a9a4"
+    },
+    "EscapeLawsV37": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 24,
+      "inventory_sha256": "d5ea89b7ed46d358ed76f8078f20b3b63c1f970d21c50619ebf0872c5db089e5",
+      "named_theorems": 14,
+      "runtime_helpers": [],
+      "source_sha256": "26f7ba4e29915e0b8b5f440c78b37673a5b38d7cb1c5836042bdf81c1a6c7b58"
+    },
+    "FiniteWalks": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 8,
+      "inventory_sha256": "1833ece0fbf2c8bce8ee4da5fe5d61603930e6ee5148ca5a697ca6504d699716",
+      "named_theorems": 7,
+      "runtime_helpers": [],
+      "source_sha256": "2ab654fa05fd53e1d77dded2d730e3cd0d2ec93a58bcf3270e347f66dc507435"
+    },
+    "MoreRules": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 542,
+      "inventory_sha256": "a454103aad94ccecab05ca33b938d5abaa5ccd4ad39c9028b0e98d6bae84fe64",
+      "named_theorems": 271,
+      "runtime_helpers": [],
+      "source_sha256": "0daed0f4dbf521477f731e855aae72f87a97e747ea4063343a131746f7dc3bb7"
+    },
+    "OpenCertificates": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 405,
+      "inventory_sha256": "4cff765823b077b25d47ac4957e8e12aa90386586a81c9f1b77fab7474c85015",
+      "named_theorems": 83,
+      "runtime_helpers": [],
+      "source_sha256": "00668a60a3d21a54fbc5bf6299a90b33186945944c7ce30074301e0939ffbb91"
+    },
+    "OpenCount": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 8,
+      "inventory_sha256": "06a56e44eaa926458831b4a45d343d5fd28c7b628a6d86224daf288cc4f40a78",
+      "named_theorems": 5,
+      "runtime_helpers": [],
+      "source_sha256": "41a5c02eed38a75d954ddbf7181b94d474d9ce9e7f836f201dafce7afa2ef500"
+    },
+    "OpenGraph": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 14,
+      "inventory_sha256": "c14438f13a65f4c4332f19996bffb71eca58425216e8a5f6679bfe85a7f94e28",
+      "named_theorems": 12,
+      "runtime_helpers": [],
+      "source_sha256": "e1faa1fea824771819593c07841282bd4e6983842b25427b63cd0a9e85ee2223"
+    },
+    "OpenLine": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 7,
+      "inventory_sha256": "3f034e04aec01ada16e8e7c5ce8737db01c1d032a8d4b32bc73e148ff6720b70",
+      "named_theorems": 5,
+      "runtime_helpers": [],
+      "source_sha256": "3ab635791c32e28373b70cceab42c6634a3aeef5c5be9d29fe7adc88a5bbfa0c"
+    },
+    "OpenSets": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 8,
+      "inventory_sha256": "4698130592c01dfefb34c8b38face2aba552d367dd5037ccb1aa98b32380b5cf",
+      "named_theorems": 5,
+      "runtime_helpers": [],
+      "source_sha256": "3ae36d5bfdfdf0c3ed746547579b2a8fa4c59b4dcc1dfad795e4b41c12932b5c"
+    },
+    "OpenTime": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 9,
+      "inventory_sha256": "4844c79cc6cfc0c58f906637fd1e2c1b782548f86b660a7bd26aea8fc772c52d",
+      "named_theorems": 3,
+      "runtime_helpers": [],
+      "source_sha256": "15463d67e0c007b34a50c1a21e8fbcc10e7c2db9b19311bfd4f5788057b9d3e8"
+    },
+    "OrderedPairs": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 160,
+      "inventory_sha256": "ab2f655f40671f2ef6b4ff41f6f4d2dfb9e745b642acd02ed0fd9bfbe002d441",
+      "named_theorems": 28,
+      "runtime_helpers": [],
+      "source_sha256": "105cf74f4d25296820afa32c09473c63a6ae15b8371f9c962602b69649900910"
+    },
+    "OrderedRules": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 6,
+      "inventory_sha256": "d830ee052406f8757347d3b3050166feba6d940a6f25140821a49c4700fb7cd1",
+      "named_theorems": 3,
+      "runtime_helpers": [],
+      "source_sha256": "ad5d99ba35154237f75dd17285b7e8196bc193be2a79c144bad12ad2addfa32a"
+    },
+    "Products": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 4,
+      "inventory_sha256": "a8095f36854b15f83033ce9c2766b5927518cffe78b0dc59511c6665e2e33236",
+      "named_theorems": 2,
+      "runtime_helpers": [],
+      "source_sha256": "47d3f8e6a76048ddeefc35ba43f9ac810f5492df73aae4184e11e9de013329a8"
+    },
+    "RankedRules": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 474,
+      "inventory_sha256": "cb2c413a9743fdd81ad58a8bc5bdaad8d2d65af6430337df1bac2ca3ed467727",
+      "named_theorems": 232,
+      "runtime_helpers": [],
+      "source_sha256": "52a487f2460ac1226250ff373b9ab75dd97f82c1d05ce88f9b29aaa484b00ff5"
+    },
+    "ResidualLemmas": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 9,
+      "inventory_sha256": "7d1c2c3803948944261f0be45d5237e86dc8f19fe7cc00e48db0f8f36cece1b7",
+      "named_theorems": 8,
+      "runtime_helpers": [],
+      "source_sha256": "7bf5eff542ccf542f093e2db47ac4609d325c79e1d33ea7ca13a24ddcb21e9bb"
+    },
+    "SideRules": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 309,
+      "inventory_sha256": "248dee3d2e5d4b97f31ca4f407c06ceed9c1c93cdf7d78d2c8a3cd1a775cdde5",
+      "named_theorems": 27,
+      "runtime_helpers": [
+        "SideRules.Guard.ctorIdx._impl",
+        "SideRules.Rule.ctorIdx._impl"
+      ],
+      "source_sha256": "0da2112851b6ce20a95048f67d773deeb287ca300cebd359bf176466d0166970"
+    },
+    "Statements00000": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 149,
+      "inventory_sha256": "73235ad3ac26cbde553358af1a45c366660731f25789d1b4258fac45d759dd03",
+      "named_theorems": 72,
+      "runtime_helpers": [],
+      "source_sha256": "4c0f607466a6652ecdc0a406ed54d92dcb2d28278166e278de6355f8db0882af"
+    },
+    "Statements00072": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 144,
+      "inventory_sha256": "cd99594debda17337b5bd156df8d358ff026f368e942987ff20036e2e96c9fda",
+      "named_theorems": 72,
+      "runtime_helpers": [],
+      "source_sha256": "af1a1cba909e40c6a4ed05e5642d5ae7bd9386ede4a96ee19f4e4d72035cae91"
+    },
+    "Statements00144": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 146,
+      "inventory_sha256": "3ad77e57f0cbf54018a87dbb097600490c008f8a8c42bb21495da3fb026561b6",
+      "named_theorems": 72,
+      "runtime_helpers": [],
+      "source_sha256": "4ac14f08fb5368b831e65bd8cba5c0e17e2b6e1620ae162294e65929602156b0"
+    },
+    "Statements00216": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 144,
+      "inventory_sha256": "e87caa93aee271e1317c5c8dda7b1f0407be3361ac9346d098d611cfcb297fcd",
+      "named_theorems": 72,
+      "runtime_helpers": [],
+      "source_sha256": "313ed4ad9ea88ecc85573ff2b496ac4cc13f96a9b5f08577f655daa9e96f862e"
+    },
+    "Statements00288": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 143,
+      "inventory_sha256": "e5782ef7c78c3d0c6eea39e03cec8e2db72c0d4b0b7cb2809e1882c4dcabb8b1",
+      "named_theorems": 72,
+      "runtime_helpers": [],
+      "source_sha256": "386c92748b8ec9dedbe846cd5c91eb5f7cd3a67140949b5adfd3e9cd69e9ea37"
+    },
+    "Statements00360": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 145,
+      "inventory_sha256": "f7288cec7737f510001f659464e63f1c961855d07e2f200730a773027182a5c2",
+      "named_theorems": 72,
+      "runtime_helpers": [],
+      "source_sha256": "b86681530b14504bf55cf418dfd0dfb59ca4fb1315cb5b7cace5ef36c02d213a"
+    },
+    "Statements00432": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 144,
+      "inventory_sha256": "11ccd6df5b97d3c5261c22925c7152c9c37cf3df02aa7599b4747fc332d3770d",
+      "named_theorems": 72,
+      "runtime_helpers": [],
+      "source_sha256": "77c98259d0afd9fef7fe0d97369e4ef4e900dc87368b3a81f743ceb40cfe4319"
+    },
+    "Statements00504": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 145,
+      "inventory_sha256": "71c3ea5a01a412fae501a3f43f50d8cb77f39f4d73f31ec0fb19fbae91880482",
+      "named_theorems": 72,
+      "runtime_helpers": [],
+      "source_sha256": "e6da603b99bfa3cdac91cdc6095c610ee6f13e37f5076579da20f7fdf58c60a4"
+    },
+    "Statements00576": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 149,
+      "inventory_sha256": "0b83deca1b9abf6f4d3910c47206fb6457ca733d55aeb9221aa7aa767923047f",
+      "named_theorems": 72,
+      "runtime_helpers": [],
+      "source_sha256": "d3500fbc31531894086869b6fb340848b8c9bacc1050f606def434a88bf902ae"
+    },
+    "Statements00648": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 144,
+      "inventory_sha256": "40fcf4e9625e79827c034b463e89a06bca527b9d081980dde877d3db2ae9076a",
+      "named_theorems": 72,
+      "runtime_helpers": [],
+      "source_sha256": "43e98e765a570ebe33217e3867ce1a85d4517520f322cb2cd8483deef0975bc0"
+    },
+    "Statements00720": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 144,
+      "inventory_sha256": "bc2742f9df23d61b0138103d4ed345efd4d22e4951e0b58a499c5f2ebf1abd42",
+      "named_theorems": 72,
+      "runtime_helpers": [],
+      "source_sha256": "df5303844148852969c25e7013699be5f3a7b0c81b2876303c0aa6469fddc78b"
+    },
+    "Statements00792": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 144,
+      "inventory_sha256": "4944aa800e1e3b00fcaa9cc278bd43d879b6fe8967024fdc3d98c5aa4239894d",
+      "named_theorems": 72,
+      "runtime_helpers": [],
+      "source_sha256": "196cdcc0cd93b5312f6ba44c2dba955a855ee514ba0c9526b2395574a3c046f5"
+    },
+    "Statements00864": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 144,
+      "inventory_sha256": "18940a50baa30b3cafe887391b4541cc8f9f9651805412edee176165e4bd3b48",
+      "named_theorems": 72,
+      "runtime_helpers": [],
+      "source_sha256": "92e2294ea5e156bb9064f54dfdba746b781c4075b688a59b5d10dcbd2afa50c0"
+    },
+    "Statements00936": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 147,
+      "inventory_sha256": "918c10b4a8d0d356eceef6d4c29bd94dafcaa2ab2caa73c21341e95ee3ad6ebd",
+      "named_theorems": 72,
+      "runtime_helpers": [],
+      "source_sha256": "6509d27aad0a4322b2b414dd36403990f0558bb28c2fcb82869e10e6321d40db"
+    },
+    "Statements01008": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 143,
+      "inventory_sha256": "b55fc5f6951f9514024fd6a8ef7caa25e5ff29a42fc52754584840ce9fa09d08",
+      "named_theorems": 72,
+      "runtime_helpers": [],
+      "source_sha256": "59db80f99b8cc76186596f650b57f266e44e0d1090dbd7babfee564a6fb2a2a0"
+    },
+    "Statements01080": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 146,
+      "inventory_sha256": "b4ed3c9ea3149372824b2eacf146c7bdf29277cd41c63b46b6ea2ed9986091b7",
+      "named_theorems": 72,
+      "runtime_helpers": [],
+      "source_sha256": "3a12e07340c359de76efc4419c8f72a5cc2a4f8f672e6f61fc37fca3a76207d2"
+    },
+    "Statements01152": {
+      "axiom_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 12,
+      "inventory_sha256": "d6e2a9be7d904ac79a6dc9126be8282364535d5ea5bf3a2891c3d32c6f5aca53",
+      "named_theorems": 6,
+      "runtime_helpers": [],
+      "source_sha256": "a1aef33f1630092ee7d4b04ea1fe2b0885dcbf3701cebb2973ab6207dd5d0de5"
+    }
+  },
+  "named_theorems": 1967,
+  "source_negative_controls": 5,
+  "statement_counts": {
+    "CONTINUATION": 87,
+    "FOUR_BIT_CERTIFICATE": 3,
+    "OPEN_CERTIFICATE": 76,
+    "ORDERED": 28,
+    "PRODUCT": 2,
+    "RESIDUAL": 1158,
+    "WIDER_SAT": 4
+  }
+}
