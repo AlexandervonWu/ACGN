@@ -4,6 +4,8 @@ import edu.mit.csail.sdg.alloy4.Err;
 import edu.mit.csail.sdg.alloy4.Pos;
 import edu.mit.csail.sdg.ast.*;
 import edu.mit.csail.sdg.parser.CompModule;
+import is.fivefivefive.CanDis.augmentation.ScopedClassifier;
+import is.fivefivefive.CanDis.theory.SemanticProfile;
 import java.util.*;
 
 /**
@@ -34,6 +36,10 @@ public final class PredicateNormalizer {
 
     /** Check a root edge without computing a command scope or invoking a solver. */
     public static List<String> structural(CompModule m, Func left, Func right) {
+        return structural(m,left,right,SemanticProfile.alloyOverflowForbidding());
+    }
+
+    public static List<String> structural(CompModule m, Func left, Func right, SemanticProfile profile) {
         if (!left.isPred || !right.isPred || left.count() != 0 || right.count() != 0
                 || !m.getAllFunc().contains(left) || !m.getAllFunc().contains(right)) return List.of();
         var proofs = new TreeSet<String>();
@@ -48,11 +54,16 @@ public final class PredicateNormalizer {
         } catch (IllegalArgumentException unsupported) {
             // The independent theorem translation can still support the original AST.
         }
-        proofs.addAll(PredicateTheorems.structural(m,left.getBody(),right.getBody()));
+        if (ScopedClassifier.structural(m,left,right)) proofs.add("CLASSIFIER:tuples");
+        proofs.addAll(PredicateTheorems.atRoot(m,left.getBody(),right.getBody(),profile.bitwidth()>0));
         return List.copyOf(proofs);
     }
 
     public static Optional<Replacement> normalize(CompModule m, Func source) {
+        return normalize(m,source,SemanticProfile.alloyOverflowForbidding());
+    }
+
+    public static Optional<Replacement> normalize(CompModule m, Func source, SemanticProfile profile) {
         if (!source.isPred || source.count() != 0 || !m.getAllFunc().contains(source)) return Optional.empty();
         var expr = source.getBody();
         FormulaShape term;
@@ -63,6 +74,24 @@ public final class PredicateNormalizer {
         }
         Builder builder = null;
         List<String> steps = new ArrayList<>();
+        // First choose the same universal spelling for all forms of a tuple
+        // classifier. Do this once, before descending extraction. A set
+        // comprehension can be shorter than its universal spelling.
+        var classifier = ScopedClassifier.structuralKey(m,expr);
+        if (classifier.isPresent()) {
+            builder = new Builder(m);
+            try {
+                var body = builder.classifier(classifier.get());
+                if (classifier.equals(ScopedClassifier.structuralKey(m,body))
+                        && !term.equals(FormulaShape.of(body))) {
+                    expr = body;
+                    term = FormulaShape.of(body);
+                    steps.add("CLASSIFIER:tuples");
+                }
+            } catch (IllegalArgumentException | Err unsupported) {
+                // Keep the source when the local binding cannot be rebuilt.
+            }
+        }
         // Strictly descending extraction prevents cycles, including symmetric rules.
         while (true) {
             var side = SideRules.candidates(m,term);
@@ -87,7 +116,7 @@ public final class PredicateNormalizer {
                 List<String> proof = side.contains(candidate) ? SideRules.structural(m,term,candidate) : List.of();
                 if (proof.isEmpty()) proof = escape.getOrDefault(candidate,List.of());
                 if (proof.isEmpty() && indexed.contains(candidate))
-                    proof = PredicateTheorems.structural(m,expr,body);
+                    proof = PredicateTheorems.atRoot(m,expr,body,profile.bitwidth()>0);
                 if (proof.isEmpty()) continue;
                 steps.addAll(proof);
                 expr = body;
@@ -125,6 +154,16 @@ public final class PredicateNormalizer {
             String name = "acgnBound"+i;
             while (reserved.contains(name)) name = name + "_";
             return ExprVar.make(P,name,domain.type());
+        }
+
+        Expr classifier(ScopedClassifier.TupleKey k) {
+            var domain = k.domain().oneOf();
+            var x = fresh(0,domain);
+            var binder = new Decl(null,null,null,null,List.of(x),domain);
+            var member = (k.negated() ? ExprBinary.Op.NOT_IN : ExprBinary.Op.IN)
+                    .make(P,P,x,k.selected());
+            var fiber = k.column() ? k.field().join(x) : x.join(k.field());
+            return member.iff(k.multiplicity().make(P,fiber)).forAll(binder);
         }
 
         Expr read(FormulaShape t, List<ExprVar> env) {

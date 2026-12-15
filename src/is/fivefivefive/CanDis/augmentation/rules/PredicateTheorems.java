@@ -23,15 +23,18 @@ public final class PredicateTheorems {
     private static void require(boolean condition) { if (!condition) throw MISS; }
 
     private final CompModule module;
-    private final boolean temporal, mutable, dynamicUniverse, structural;
+    private enum Context { DECLARATIONS, MODEL_ROOT, COMMAND }
+    private final Context context;
+    private final boolean temporal, mutable, dynamicUniverse;
+    private boolean observesPast;
     private final int width;
     private final Map<Expr,String> symbols = new LinkedHashMap<>();
     private final Set<Func> expanding = new HashSet<>();
     private int next, fuel = 8192;
 
-    private PredicateTheorems(CompModule m, boolean temporal, int width, boolean structural) {
+    private PredicateTheorems(CompModule m, boolean temporal, int width, Context context) {
         module = m;
-        this.structural = structural;
+        this.context = context;
         this.width = width;
         boolean varies = false, dynamic = false;
         for (var s : m.getAllReachableSigs()) {
@@ -42,7 +45,7 @@ public final class PredicateTheorems {
         }
         mutable = varies;
         dynamicUniverse = dynamic;
-        this.temporal = temporal || (structural && mutable);
+        this.temporal = temporal || (context != Context.COMMAND && mutable);
     }
 
     public static List<String> match(CompModule m, Func a, Func b, boolean temporal, int width) {
@@ -58,13 +61,23 @@ public final class PredicateTheorems {
      * Alloy carrier is finite, but no particular bound or fact may be assumed.
      */
     public static List<String> structural(CompModule m, Expr left, Expr right) {
+        return bothOrders(m,left,right,Context.DECLARATIONS,0);
+    }
+
+    /** Whole predicates with resolved, time-invariant model facts. No check or
+     * carrier cap is consulted. The integer profile supplies only positivity. */
+    public static List<String> atRoot(CompModule m, Expr left, Expr right, boolean positiveWidth) {
+        return bothOrders(m,left,right,Context.MODEL_ROOT,positiveWidth ? 1 : 0);
+    }
+
+    private static List<String> bothOrders(CompModule m, Expr left, Expr right, Context context, int width) {
         if (m == null || left == null || right == null || !left.errors.isEmpty() || !right.errors.isEmpty()
                 || !left.type().is_bool || !right.type().is_bool) return List.of();
         boolean temporal = left.hasTemporal() || right.hasTemporal();
         var proofs = new TreeSet<String>();
         for (boolean swap : new boolean[]{false, true}) {
             try {
-                var t = new PredicateTheorems(m, temporal, 0, true);
+                var t = new PredicateTheorems(m, temporal, width, context);
                 String hit = swap ? t.lookup(right, left) : t.lookup(left, right);
                 if (hit != null) proofs.add(hit);
             } catch (Unsupported ignored) {
@@ -76,7 +89,7 @@ public final class PredicateTheorems {
 
     private static String lookup(CompModule m, Func a, Func b, boolean temporal, int width) {
         try {
-            var t = new PredicateTheorems(m, temporal, width, false);
+            var t = new PredicateTheorems(m, temporal, width, Context.COMMAND);
             return t.lookup(a.getBody(), b.getBody());
         } catch (Unsupported ignored) {
             return null;
@@ -305,7 +318,9 @@ public final class PredicateTheorems {
             Expr left=b.left.deNOP(), right=b.right.deNOP();
             if (left instanceof ExprUnary u && u.op == ExprUnary.Op.CARDINALITY && right instanceof ExprConstant c
                     && c.op == ExprConstant.Op.NUMBER) {
-                require(!temporal && width == 4);
+                // The complete keyed proposition and its width theorem are
+                // checked in registered(). Syntax alone never enables a count.
+                require(!temporal && width > 0);
                 Rel r=rel(u.sub);
                 String v=fresh(), pred="(fun "+v+" => "+r.apply(v)+")";
                 if (b.op == ExprBinary.Op.LT && c.num == 2) return "(BelowTwo "+pred+")";
@@ -339,7 +354,7 @@ public final class PredicateTheorems {
             require(temporal);
             // A proof anchored at time zero is shift-invariant for the
             // future-only fragment. A past operator can observe that origin.
-            if (structural) require(!Set.of("BEFORE", "ONCE", "HISTORICALLY", "SINCE", "TRIGGERED").contains(op));
+            observesPast |= Set.of("BEFORE", "ONCE", "HISTORICALLY", "SINCE", "TRIGGERED").contains(op);
             if (op.equals("AFTER") || op.equals("BEFORE")) {
                 boolean future=op.equals("AFTER");
                 String body=at("("+time+(future ? " + 1)" : " - 1)")).prop(args.get(0));
@@ -516,13 +531,28 @@ public final class PredicateTheorems {
             premises.add("(layout : ∀ y, "+at(carrier)+" y → ∃ x, "+at(f)+" x y)");
         }
     }
+    // A declared singleton (or some signature) contained in a distinct
+    // top-level signature supplies an outside atom even with zero Int atoms.
+    private static boolean outside(Sig s, Sig.PrimSig target) {
+        if (s.builtin || variable(s)) return false;
+        if (s instanceof Sig.PrimSig p && p.parent == Sig.UNIV) return p != target;
+        var ps = parents(s);
+        return !ps.isEmpty() && ps.stream().allMatch(p -> outside(p,target));
+    }
+
+    private boolean foreignAtom(Sig.PrimSig target) {
+        if (context == Context.COMMAND && width > 0) return true;
+        for (var sig : module.getAllReachableSigs())
+            if ((sig.isSome != null || sig.isOne != null) && outside(sig,target)) return true;
+        return false;
+    }
+
     private List<String> extras(List<Expr> keys) {
         var premises=new ArrayList<String>();
         if (temporal) layout(module.getAllReachableFacts(),premises);
         if (!temporal) for (Expr key : keys) {
             if (!(key instanceof Sig.PrimSig s) || variable(s)) continue;
-            // Every nonempty Int carrier supplies an atom outside a top-level user signature.
-            if (s.parent == Sig.UNIV && width > 0) premises.add("(foreignAtom : ∃ a, ¬ "+at(s)+" a)");
+            if (s.parent == Sig.UNIV && foreignAtom(s)) premises.add("(foreignAtom : ∃ a, ¬ "+at(s)+" a)");
             if (s.isOne == null) continue;
             for (var fact : s.getFacts()) {
                 if (!(fact.deNOP() instanceof ExprList l) || l.op != ExprList.Op.TOTALORDER || l.args.size() != 3
@@ -537,12 +567,21 @@ public final class PredicateTheorems {
         return premises;
     }
 
-    private static String registered(String statement) {
+    private String registered(String statement) {
         try {
             String hash=HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                     .digest(statement.getBytes(StandardCharsets.UTF_8)));
             String group=TheoremIndex.BASIS.get(hash);
-            return group == null ? null : group+":"+hash;
+            if (group == null) return null;
+            String guard=TheoremIndex.GENERALIZATIONS.get(hash);
+            if (observesPast && context != Context.COMMAND && !"ANY_TIME".equals(guard)) return null;
+            if (group.equals("FOUR_BIT_CERTIFICATE") && !(context == Context.COMMAND && width == 4)) {
+                if ("POSITIVE_WIDTH".equals(guard) && width > 0
+                        || "WIDTH_AT_LEAST_THREE".equals(guard) && context == Context.COMMAND && width >= 3)
+                    return "GENERAL_COUNT:"+hash;
+                return null;
+            }
+            return group+":"+hash;
         } catch (NoSuchAlgorithmException impossible) {
             throw new AssertionError(impossible);
         }
@@ -570,12 +609,12 @@ public final class PredicateTheorems {
             hit=registered(header(params,stronger)+tail);
             if (hit != null) return hit;
         }
-        if (structural) return null;
+        if (context == Context.DECLARATIONS) return null;
         for (String extra : extras(keys)) {
             hit=registered(basic+" "+extra+tail);
             if (hit != null) return hit;
         }
-        if (!temporal && width > 0 && left.deNOP() instanceof ExprQt q && q.op == ExprQt.Op.ALL
+        if (context == Context.COMMAND && !temporal && width > 0 && left.deNOP() instanceof ExprQt q && q.op == ExprQt.Op.ALL
                 && q.decls.get(0).expr.deNOP() instanceof ExprUnary u && u.op == ExprUnary.Op.ONEOF
                 && u.sub.deNOP() == Sig.UNIV && lhs.startsWith("(∀ x1,"))
             return registered(basic+" (inh : Nonempty U)"+tail.replaceFirst("∀ x1,", "∀ _x1 : U,"));

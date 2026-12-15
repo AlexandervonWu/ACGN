@@ -2,6 +2,7 @@
 
 Run python3 -B scripts/predicate_rules/test_pool_forms.py CLASSES with compiled Java classes.
 """
+import csv
 import hashlib
 import itertools
 import json
@@ -15,6 +16,9 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def fixture(source):
+    # Keep the original pool fixture membership after corpus corrections.
+    with (ROOT / "docs/predicate-rules/reclassified.csv").open() as ledger:
+        moves = {r["old_path"]:r["new_path"] for r in csv.DictReader(ledger)}
     for name in ("classroom_fol/correct/26zQNscBsyC5uxWLb_inv15.als",
                  "classroom_fol/correct/CtBnAWQniM2NLmKmp_inv15.als",
                  "classroom_fol/both/4J8sS2Kr8KrhgsN6R_inv4.als",
@@ -24,7 +28,7 @@ def fixture(source):
                  "productionLineNew/correct/4nHmS6XbFhhamgofv_inv4.als"):
         target = source / name
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(ROOT / "classified-data" / name, target)
+        shutil.copyfile(ROOT / "classified-data" / moves.get(name,name), target)
     # The two pools have identical formulas. One member has a different
     # command in the second pool, so even the compatible subset gets no key.
     for problem in ("same", "missing"):

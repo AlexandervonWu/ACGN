@@ -12,7 +12,7 @@ paths=("${jars[@]/#/$PWD/lib/}")
 classpath=$(IFS=:; echo "${paths[*]}")
 find src -name '*.java' | LC_ALL=C sort > "$out/sources"
 javac -J-Xmx850m --release 17 -encoding UTF-8 -cp "$classpath" -d "$out" @"$out/sources" \
-    scripts/predicate_rules/{PredicateRuleTest,StructuralSideTest,EscapeTest,NormalizationTest,SideFormTest}.java
+    scripts/predicate_rules/{PredicateRuleTest,ClassifierFormTest,ResidualReviewTest,StructuralSideTest,EscapeTest,NormalizationTest,SideFormTest}.java
 java -Xmx750m -Dorg.slf4j.simpleLogger.defaultLogLevel=warn -cp "$out:$classpath" is.fivefivefive.CanDis.NormalizationTest | tail -n 1
 python3 -B - <<'PY' | java -Xmx750m -Dorg.slf4j.simpleLogger.defaultLogLevel=warn -cp "$out:$classpath" is.fivefivefive.CanDis.SideFormTest | tail -n 1
 import json, sys
@@ -25,6 +25,8 @@ for request, names in test_cases()[0]:
             print(json.dumps(dict(request, name=name)))
             seen.add(name)
 PY
+java -Xmx950m -Dorg.slf4j.simpleLogger.defaultLogLevel=warn -cp "$out:$classpath" is.fivefivefive.CanDis.augmentation.ClassifierFormTest | tail -n 1
+java -Xmx1600m -Dorg.slf4j.simpleLogger.defaultLogLevel=warn -cp "$out:$classpath" is.fivefivefive.CanDis.augmentation.ResidualReviewTest | tail -n 1
 python3 -B scripts/predicate_rules/test_pool_forms.py "$out"
 java -Xmx512m -cp "$out:$classpath" is.fivefivefive.CanDis.augmentation.rules.StructuralSideTest | tail -n 1
 java -Xmx512m -cp "$out:$classpath" is.fivefivefive.CanDis.augmentation.rules.EscapeTest

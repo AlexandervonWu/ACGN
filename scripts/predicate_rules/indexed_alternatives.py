@@ -22,9 +22,9 @@ DEST = SOURCE / "IndexedPatterns.java"
 JARS = ("AlloyASG-Release.jar", "slf4j-simple-2.0.20.jar", "commons-cli-1.11.0.jar",
         "json-java.jar", "slf4j-api-2.0.20.jar", "AlloyParser.jar", "AlloyASG.jar", "alloy.jar")
 ROLE = r"(?:[SV]|[FM]\d+|(?:P|R\d+)(?:\.\d+)*)"
-TOKEN = re.compile(rf"\d+:(?:[A-Z_]+|@\d+:{ROLE}(?:\.ref\d+:{ROLE})*"
+TOKEN = re.compile(rf"\d+:(?:[A-Z_]+|@\d+:{ROLE}(?:\.(?:ref|ord)\d+:{ROLE})*"
                    r"(?:\.(?:owner|range|col\d+|parent):[SV])*|sig:(?:univ|none)"
-                   r"|bound:\d+|decl:\d+(?::(?:true|false)){3}|qt:[A-Z_]+|ite|let|const:IDEN:0:)")
+                   r"|bound:\d+|decl:\d+(?::(?:true|false)){3}|qt:[A-Z_]+|ite|let|const:IDEN:0:|const:NUMBER:[01]:)")
 
 
 def render(rows):
@@ -47,11 +47,13 @@ final class IndexedPatterns {{
 def witnesses():
     index = statement_index()
     check_ledger(index)
+    with (DOC / "reclassified.csv").open() as ledger:
+        moved = {r["old_path"]:r["new_path"] for r in csv.DictReader(ledger)}
     with gzip.open(DOC / "development.csv.gz", "rt", encoding="utf-8") as source:
         for row in csv.DictReader(source):
             key = row["rule_or_schema"]
             if key in index and index[key]["basis"] != "WIDER_SAT":
-                yield row["path"] + "\t" + row["basis"] + ":" + key + "\n"
+                yield moved.get(row["path"],row["path"]) + "\t" + row["basis"] + ":" + key + "\n"
 
 
 def build(tmp, write):

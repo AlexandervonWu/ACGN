@@ -7,6 +7,23 @@ import java.util.Map;
 final class TheoremIndex {
     private TheoremIndex() {}
     static final Map<String,String> BASIS;
+    static final Map<String,String> GENERALIZATIONS = Map.ofEntries(
+        Map.entry("0b8b77be731f5bc82d2cc6740d746716cf0f2e520e05887c16a3460badb96ed7", "ANY_TIME"),
+        Map.entry("0bd29b71efb8cf345f2d7fc45517d04c19dd7559cf8254f200cdc260d4863275", "ANY_TIME"),
+        Map.entry("2c15e4ea057c927f0c021a007fd77b96f2f2720790791f9e4d34725a7bf96aed", "ANY_TIME"),
+        Map.entry("31ef12d023a6620039ec61c269155676d98248308e877646a2ac9dc3ef1411a7", "POSITIVE_WIDTH"),
+        Map.entry("3235716d0bf0a170b486c31b07ee875e5fb0e02f49560abfefb9223efcf9c6fe", "ANY_TIME"),
+        Map.entry("380e694e4c7ed61e0c44ce0e8daa22c0b17d01958ba24cef58d613302312ac97", "WIDTH_AT_LEAST_THREE"),
+        Map.entry("685eb9603cc7a55976e344382fbd44bb19a6316410f79700c1537ab30f11ac0f", "ANY_TIME"),
+        Map.entry("6e246020476b7add491e9549f94442dc80bf90262bb13bf88be42cac566c070b", "ANY_TIME"),
+        Map.entry("842a04efe561fac7238b170b9550474451b8b1bb597f208ebcee9098634296d0", "ANY_TIME"),
+        Map.entry("86b7ef3655fe32fb79aca29e1bed5447895663a59b674019af185b70e90f2e8b", "POSITIVE_WIDTH"),
+        Map.entry("9110129336e567ff41fb40914f832a8ddf9470490fb69bed0aef8a8a20db4bf5", "ANY_TIME"),
+        Map.entry("93dbcd324eec3d94f7ee24fdb639212285f1493a5982cf763688a77fc0c0c1f4", "ANY_TIME"),
+        Map.entry("9732da44d67cbe546fb1fc4f706d64a0c5dfb39ac99b4cdc6a5155b7a5953a84", "ANY_TIME"),
+        Map.entry("e563118ef81e7330b93d358836ddcb7f96bca6e70432ec6d27bb31f94dfeca00", "ANY_TIME"),
+        Map.entry("e75c12bc7a13dfab5829ad620944b7492e12df2d4915f28d6f3f5af536f9130b", "ANY_TIME")
+    );
     static {
         var values = new HashMap<String,String>();
         values.put("004da4658f1b750faa31dc39977080b6fb775e8af94b29f511d8c57ce245a090", "RESIDUAL");

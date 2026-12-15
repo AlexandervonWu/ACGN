@@ -19,6 +19,7 @@ final class IndexedAlternatives {
         private final Map<String,String> names = new LinkedHashMap<>();
         private final Map<String,String> values = new HashMap<>();
         private final Map<String,Expr> declarations = new HashMap<>();
+        private final Map<Func,List<Func>> orderings = new IdentityHashMap<>();
 
         Slots(CompModule module) {
             for (Sig s : module.getAllReachableSigs()) {
@@ -32,6 +33,14 @@ final class IndexedAlternatives {
                 }
             }
             for (var m : module.getAllReachableModules()) {
+                // Connect only the exports of this exact imported instance.
+                // An alias, another ordering of a different carrier, or the
+                // order of predicates in the calling module cannot select one.
+                if (m != module && "util/ordering".equals(m.getModuleName()) && hasOrder(m)) {
+                    var siblings = m.getAllFunc().makeCopy();
+                    siblings.sort(Comparator.comparing(f -> f.label));
+                    for (var f : siblings) orderings.put(f, siblings);
+                }
                 for (Func f : m.getAllFunc()) {
                     StringBuilder type = new StringBuilder(f.isPred ? "P" : "R" + f.returnDecl.type().arity());
                     for (int i = 0; i < f.count(); i++) type.append('.').append(f.get(i).type().arity());
@@ -39,6 +48,16 @@ final class IndexedAlternatives {
                     declarations.put("call:" + f.label, f);
                 }
             }
+        }
+
+        private static boolean hasOrder(CompModule module) {
+            for (var sig : module.getAllSigs()) {
+                if (sig.isOne == null || sig.isVariable != null) continue;
+                for (var fact : sig.getFacts())
+                    if (fact.deNOP() instanceof ExprList list && list.op == ExprList.Op.TOTALORDER
+                            && list.args.size() == 3) return true;
+            }
+            return false;
         }
 
         private void put(String tag, String type) {
@@ -82,6 +101,7 @@ final class IndexedAlternatives {
 
         void close() {
             List<String> queue = new ArrayList<>(names.keySet());
+            var expanded = Collections.newSetFromMap(new IdentityHashMap<List<Func>,Boolean>());
             for (int i = 0; i < queue.size(); i++) {
                 String key = queue.get(i), path = names.get(key);
                 Expr declaration = declarations.get(key);
@@ -102,6 +122,12 @@ final class IndexedAlternatives {
                     include(queue, path + ".parent", s.parents.get(0));
                 } else if (declaration instanceof Func f) {
                     bodySymbols(queue, path, f);
+                    // A sibling is a proposal only. The rebuilt expression
+                    // still needs the entire theorem and its own Line premise.
+                    var siblings = orderings.get(f);
+                    if (siblings != null && expanded.add(siblings))
+                        for (int j = 0; j < siblings.size(); j++)
+                            include(queue, path + ".ord" + j, siblings.get(j));
                 }
             }
         }

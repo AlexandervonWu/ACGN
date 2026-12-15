@@ -32,10 +32,10 @@ public final class EGraphAblationSuite {
     // Fingerprints of the corrected natural corpus and its sorted, LF-terminated slotted zero paths.
     // The paths are taken from the 2026-11-21 natural ablation's pair-distances.csv.gz.
     private static final String NATURAL_CORPUS_SHA256 =
-            "0354ac89cf5b230da9ce20bcd86a437161d7b83c6223e3cb029deef5d8ebe22a";
+            "12443944f3545e4dc1fa49d5ad27017541a40a13a713d7a21b32088a72446af3";
     // Sorted path, status, left predicate, right predicate, NUL-delimited with LF per row.
     private static final String MEASURED_COHORT_SHA256 =
-            "ba78f268c739369333f27cbc980310a6c065c656717d0bece40ea092460dca78";
+            "ad5ded1ba90a64cbe5a8acaf7f1b5f727b3b7caa50315604e48161a6ba00f957";
     private static final String ORIGINAL_ZEROS_SHA256 =
             "b4ef549c055166745174c1856e7efa46ed1dfc75c422c07d8c85086d12917cf5";
     // DatasetConventions.normalizeStatusFolder maps the corpus's negative labels to these values.

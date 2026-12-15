@@ -1,11 +1,13 @@
 """Embed only proved equivalences in the default command reader."""
 import argparse
-from proofs import ROOT, statement_index
+from proofs import ROOT, statement_index, sources, generalizations
 
 OUT = ROOT / "src/is/fivefivefive/CanDis/augmentation/rules/TheoremIndex.java"
 
 
 def render():
+    files = sources()
+    guards = generalizations(files)
     lines = [
         "package is.fivefivefive.CanDis.augmentation.rules;",
         "",
@@ -16,11 +18,14 @@ def render():
         "final class TheoremIndex {",
         "    private TheoremIndex() {}",
         "    static final Map<String,String> BASIS;",
+        "    static final Map<String,String> GENERALIZATIONS = Map.ofEntries(",
+        ",\n".join(f'        Map.entry("{key}", "{guard}")' for key,guard in sorted(guards.items())),
+        "    );",
         "    static {",
         "        var values = new HashMap<String,String>();",
     ]
     entries = [f'        values.put("{key}", "{row["basis"]}");'
-               for key, row in sorted(statement_index().items()) if row["basis"] != "WIDER_SAT"]
+               for key, row in sorted(statement_index(files).items()) if row["basis"] != "WIDER_SAT"]
     return "\n".join(lines) + "\n" + "\n".join(entries) + "\n        BASIS = Map.copyOf(values);\n    }\n}\n"
 
 

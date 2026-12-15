@@ -32,7 +32,30 @@ public final class IndexedTemplates {
                 "Scoped premise entered a structural proof: " + basis);
     }
 
+    private static String orderingDestination(String declarations) {
+        var m = CompUtil.parseEverything_fromString(A4Reporter.NOP, declarations);
+        var slots = new IndexedAlternatives.Slots(m);
+        require(slots.encode(FormulaShape.of(local(m,"a").getBody()), true) != null,
+                "Unresolved ordering input");
+        slots.close();
+        var result = slots.encode(FormulaShape.of(local(m,"b").getBody()), false);
+        require(result != null && result.contains(".ord"), "Missing sibling of ordering function");
+        require(slots.encode(FormulaShape.of(local(m,"c").getBody()), false) == null,
+                "Bound a function from a different ordering instance");
+        require(slots.encode(FormulaShape.of(local(m,"d").getBody()), false) == null,
+                "Bound an unrelated local predicate");
+        return result;
+    }
+
     private static void controls() {
+        String orders = "open util/ordering[Mark] as seqA\nopen util/ordering[Stamp] as seqB\n"
+                + "sig Mark, Stamp {}\n";
+        String source = "pred a { seqA/last in Mark }\n";
+        String others = "pred b { seqA/max[Mark] in Mark }\npred c { some seqB/last }\npred d { b }\n";
+        require(orderingDestination(orders + source + others).equals(
+                        orderingDestination((orders + others + source).replace("seqA","renamed"))),
+                "Ordering slots depend on alias or local declaration order");
+
         // The input alone must supply exactly the same proposals as a model
         // containing an additional predicate and a check.
         String input = "sig Vertex { step: set Vertex } sig Final in Vertex {}\n"
@@ -93,9 +116,10 @@ public final class IndexedTemplates {
         String proof = parts[1];
         var actual = PredicateTheorems.match(module, a.fun, b.fun, temporal, scope.getBitwidth());
         require(actual.equals(List.of(proof)), path + " expected " + proof + " got " + actual);
-        var checked = PredicateTheorems.structural(module, x, y);
-        require(checked.equals(PredicateTheorems.structural(module, y, x)), "Asymmetric proof: " + path);
-        if (!checked.contains(proof)) return new Entry(proof, false, List.of());
+        var checked = PredicateTheorems.atRoot(module, x, y, true);
+        require(checked.equals(PredicateTheorems.atRoot(module, y, x, true)), "Asymmetric proof: " + path);
+        if (!checked.contains(proof.replace("FOUR_BIT_CERTIFICATE:", "GENERAL_COUNT:")))
+            return new Entry(proof, false, List.of());
         FormulaShape left = FormulaShape.of(x), right = FormulaShape.of(y);
         var rows = new ArrayList<String>();
         orientation(module, left, right, rows, verify);
@@ -127,9 +151,11 @@ public final class IndexedTemplates {
             rows.addAll(item.rows());
         }
         require(observed.size() == TheoremIndex.BASIS.size(), "Incomplete indexed theorem census");
-        require(eligible.size() == 1286 && covered.equals(eligible)
-                && Arrays.equals(directions, new int[]{0, 92, 3054}), "Changed structural substitution coverage");
-        System.err.printf("Indexed %d witnesses, %d theorems, %d declaration-only, %d with substitutions. "
+        require(eligible.size() == 1331 && covered.equals(eligible)
+                && Arrays.equals(directions, new int[]{0, 92, 3186}) && rows.size() == 2812,
+                "Changed model-root coverage: " + covered.size() + "/" + eligible.size()
+                        + ", orientations " + Arrays.toString(directions) + ", templates " + rows.size());
+        System.err.printf("Indexed %d witnesses, %d theorems, %d model-root, %d with substitutions. "
                         + "Eligible witnesses with 0/1/2 orientations: %s. Distinct directed templates: %d.%n",
                 results.size(), observed.size(), eligible.size(), covered.size(), Arrays.toString(directions), rows.size());
         rows.forEach(System.out::println);

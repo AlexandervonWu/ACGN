@@ -8,11 +8,11 @@ public final class ReleaseRulesTest {
     private static void need(boolean ok,String why) { if(!ok) throw new AssertionError(why); }
     public static void main(String[] args) throws Exception {
         var data=Path.of("classified-data");
-        var expected=Map.of("classroom_rl/correct/6SaKTDtHbkfiD6pbh_inv8.als","fiber",
-                "trainStationNew/correct/2j59AQ2mBXJ3HFHRu_inv5.als","classifier",
-                "coursesNew/correct/YrQBtYjxRadc3HhJi_inv1.als","role",
-                "socialMedia/correct/8PX5zdXt3Q226DThH_inv4.als","mixedRole",
-                "graphs/correct/Xj8o4rH8bNcE7oZ5A_inv2.als","difference");
+        var expected=Map.of("classroom_rl/under/6SaKTDtHbkfiD6pbh_inv8.als","fiber",
+                "trainStationNew/both/2j59AQ2mBXJ3HFHRu_inv5.als","classifier",
+                "coursesNew/under/YrQBtYjxRadc3HhJi_inv1.als","role",
+                "socialMedia/under/8PX5zdXt3Q226DThH_inv4.als","mixedRole",
+                "graphs/under/Xj8o4rH8bNcE7oZ5A_inv2.als","difference");
         for(var e:expected.entrySet()){
             var row=ProvenRulesCommand.check(data.resolve(e.getKey()),"correct");
             need(row.getString("native").equals("UNSAT") && row.getJSONArray("rules").toList().equals(List.of(e.getValue())),e.getKey());

@@ -37,7 +37,7 @@ public final class PredicateRuleTest {
         }
         need(lines.size()==19212,"Incomplete development inventory");
         Map<String,String> moved=new HashMap<>();
-        for (String line:Files.readAllLines(Path.of("docs/predicate-rules/reclassified.csv")).subList(1,132)) {
+        for (String line:Files.readAllLines(Path.of("docs/predicate-rules/reclassified.csv")).stream().skip(1).toList()) {
             String[] cells=line.split(",",-1);
             need(moved.put(cells[0],cells[1])==null,"Duplicate move");
         }
@@ -67,7 +67,7 @@ public final class PredicateRuleTest {
                 // Use one resolved source example for each complete indexed theorem.
                 // Check the actual extracted bytes before invoking a distance metric.
                 if (!expected.isEmpty() && !expected.endsWith(":")) {
-                    var ordinary=PredicateNormalizer.structural(m,pair[0],pair[1]).contains(expected);
+                    var ordinary=PredicateNormalizer.structural(m,pair[0],pair[1]).contains(expected.replace("FOUR_BIT_CERTIFICATE:", "GENERAL_COUNT:"));
                     var covered=ordinary ? structural : scoped;
                     if (covered.add(expected)) {
                         var left=pair[0].label.replaceFirst("^this/","");
@@ -86,9 +86,9 @@ public final class PredicateRuleTest {
                 return rules.isEmpty() ? 0 : 1;
             }).sum()).get();
             need(hits==13576,"Development matches "+hits);
-            need(structural.size()==1286 && scoped.size()==68 && Collections.disjoint(structural,scoped),
+            need(structural.size()==1331 && scoped.size()==23 && Collections.disjoint(structural,scoped),
                     "Incomplete canonical form checks "+structural.size()+" / "+scoped.size());
-            System.out.println("Equal canonical forms for 1286 structural and 68 command-scoped indexed proofs");
+            System.out.println("Equal canonical forms for 1331 structural and 23 command-scoped indexed proofs");
         } finally {
             workers.shutdown();
         }
@@ -112,7 +112,7 @@ public final class PredicateRuleTest {
                 + "pred a {all x: Worker - Human - Robot | #x = 0}\n"
                 + "pred b {Worker = Human + Robot}\n"+check;
         check(counts+" for 3 but 4 Int","FOUR_BIT_CERTIFICATE:");
-        check(counts+" for 3 but 5 Int","");
+        check(counts+" for 3 but 5 Int","GENERAL_COUNT:");
         check("sig Thing {} pred a { #Thing > 0 } pred b { some Thing } "+check+" for 8 but 4 Int","");
         check("sig Thing {} pred a { #Thing > 0 } pred b { some Thing } "+check+" for 7 but 4 Int","SIDE:");
         if (Arrays.asList(args).contains("--development")) ledger();

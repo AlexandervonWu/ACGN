@@ -81,7 +81,7 @@ public final class Canonical {
             var it = remaining.iterator();
             while (it.hasNext()) {
                 var other = it.next();
-                var edge = PredicateNormalizer.structural(start.module,root.source,other.source);
+                var edge = PredicateNormalizer.structural(start.module,root.source,other.source,profile);
                 if (edge.isEmpty()) {
                     // Two-root callers handle this witness directly. For a
                     // larger forest it can connect two different proof paths.

@@ -430,7 +430,7 @@ public class IRAgent {
 
     private IRAgent(Multigraph graph, SemanticProfile semanticProfile, boolean rewrite) {
         var replacement = rewrite && graph instanceof MASGVisitor.PredicateGraph p && p.source != null
-                ? PredicateNormalizer.normalize(p.module,p.source) : java.util.Optional.<PredicateNormalizer.Replacement>empty();
+                ? PredicateNormalizer.normalize(p.module,p.source,semanticProfile) : java.util.Optional.<PredicateNormalizer.Replacement>empty();
         if (replacement.isPresent()) {
             var selected = replacement.get();
             var name = selected.source.label.replaceFirst("^this/", "");
