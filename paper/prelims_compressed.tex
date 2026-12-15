@@ -81,6 +81,17 @@ reflexive transitive closure $r^*$ includes the identity relation on the
 entire universe. Its Alloy type is therefore
 $\texttt{univ}\times\texttt{univ}$.
 
+In equality saturation, theory-exploration systems such as
+Ruler~\cite{ruler} and Enumo~\cite{enumo} automatically infer compact
+rewrite libraries by enumerating terms, filtering candidate equalities
+via concrete evaluation or SMT queries, and minimizing redundant rules.
+Our discovery loop (Section~\ref{sec:discovery}) applies a related
+paradigm to guarded relational and temporal Alloy predicates: starting
+from residual pairs left distinct by the e-graph, it makes declaration,
+fact, bitwidth, and temporal hypotheses explicit, refutes invalid
+generalizations with Alloy countermodels, and requires a machine-checked
+Lean~4 proof before installing a law.
+
 \CanDis{} applies guarded generalizations of RexGen's equations during
 normalization and slotted e-graph saturation. The Lean proofs state the
 required hypotheses on the relations. Countermodels explain why particular rules

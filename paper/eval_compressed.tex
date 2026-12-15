@@ -230,11 +230,16 @@ entering the structural comparison.
 
 \paragraph{What the baselines isolate.}
 \label{sec:eval-capability}
-In a separate controlled suite we apply 500 transformations in each of eleven
-families. Slotted and both \CanDis{} engines recognize all
-\StudyCapPairs{} positive pairs. All seven arms reject the four
-negative probes. Tables~\ref{tab:ablation-natural}
-and~\ref{tab:capability-benchmark} give results by pipeline and family.
+To separate representation choices from the rewrite library, we also run a
+seven-arm pipeline ablation comparing five internal baselines
+(\textsf{Raw}, \textsf{Java egglog}, both with and without De~Bruijn
+indices, and untyped \textsf{Slotted}) against both \CanDis{} engines
+(Table~\ref{tab:engine-boundary}). In a separate controlled suite we apply
+500 transformations in each of eleven families. \textsf{Slotted} and both
+\CanDis{} engines recognize all \StudyCapPairs{} positive pairs, and all
+seven arms reject the four negative probes.
+Tables~\ref{tab:ablation-natural} and~\ref{tab:capability-benchmark} give
+complete results by pipeline and family.
 
 \subsection{The Effect of Slot Typing}
 \label{sec:eval-synthetic}
