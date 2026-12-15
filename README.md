@@ -58,7 +58,11 @@ The default launcher verifies the measured **v3.8** JAR (SHA-256 `c778e589a6a52d
 
 ## v3.8 study
 
-The [oracle replay](docs/experimental-results/v3.8/comparison-reduction/README.md) connected all 4,323 references within 181 invariant pools using **4,142 comparisons in place of 124,207** (96.67% fewer). Independent preparation gave 3,635 direct zeros. Model-valid whole-predicate proofs supplied the remaining 507 links. This reproduces the exhaustive grouping. Using one representative per pool for repair ranking would raise 12,760 nearest scores.
+The [revised manuscript](paper/README.md) pairs typed slotted e-graphs with certified equivalence discovery. The [four-tier replay](docs/experimental-results/v3.8-discovery/README.md) measures 2,228, 5,249, 15,626 and 18,778 matches on the corrected positives. With earlier tiers fixed and each exercise's own examples withheld from both indexed proof and template lookup, the engine matches 16,211 positives (86.33%).
+
+The [oracle replay](docs/experimental-results/v3.8/comparison-reduction/README.md) connected all 4,323 references within 181 invariant pools using **4,142 comparisons in place of 124,207** (96.67% fewer). Independent preparation gave 3,635 direct zeros. Model-valid whole-predicate proofs supplied the remaining 507 links.
+
+For ranking, grouping independently prepared references by their **383 digests** preserves all measured scores with 94.19% fewer scalar evaluations. Keeping one representative per proof-connected pool raises 12,760 nearest scores.
 
 Both engines produced equal structural keys for **all 18,778 correct pairs** and **none of the 42,820 incorrect pairs**. The corrected corpus contains 66,080 files, of which 4,482 already have identical ASTs and are excluded. Of the reclassified submissions, 303 receive a command-scoped zero despite a counterexample at another scope, integer width or trace state. Rule development used these submissions, so recognition measures agreement on the development corpus.
 
@@ -107,7 +111,7 @@ sh paper/build.sh
 
 ## Paper, Datasets & Citations
 
-- **Manuscript:** [v3.8 paper and appendices (PDF)](https://github.com/AlexandervonWu/ACGN/releases/download/v3.8/paper-v3.8.pdf) · [Editable sources and build guide](paper/README.md) · [Paper provenance note](paper/PROVENANCE_NOTE.md)
+- [Revised manuscript and build guide](paper/README.md) · [Paper provenance note](paper/PROVENANCE_NOTE.md) · [Original v3.8 release PDF](https://github.com/AlexandervonWu/ACGN/releases/download/v3.8/paper-v3.8.pdf)
 - **Relational-algebra theory:** Kaiyuan Wang, Allison Sullivan, Manos Koukoutos, Darko Marinov, and Sarfraz Khurshid, *Systematic Generation of Non-Equivalent Expressions for Relational Algebra* (ABZ 2018, LNCS 10817, pp. 105–120). [Published chapter](https://doi.org/10.1007/978-3-319-91271-4_8) · [Rule-by-rule CanDis mapping](docs/rexgen-relational-rewrites.md)
 - **Alloy4Fun corpus & novice classifications:** 66,080 submissions across 17 exercises from Ana Jovanovic and Allison Sullivan (*Right or Wrong – Understanding How Users Write Software Models in Alloy*, SEFM 2024), built on Nuno Macedo, Alcino Cunha, and Ana C. R. Paiva's *Alloy4Fun Dataset for 2022/23*. [Original dataset](https://doi.org/10.5281/zenodo.8123547) · [Classification paper](https://doi.org/10.1007/978-3-031-77382-2_18) · [Classified submissions](https://github.com/NoviceAlloyModels/NoviceAlloyStudy/tree/7ee0846bffdce3e46baf5ed79a4d964071805890/SubmissionsByClassification) · [Dataset provenance](docs/experimental-results/v3.5/inputs/corpus-provenance.json) · [v3.7 corpus receipt](docs/experimental-results/v3.7/headline/run-receipt.json)
 - **Navigation:** [Documentation index](docs/README.md) · [v3.8 release results](docs/experimental-results/v3.8/README.md) · [Binder regression cases](docs/distance-parity-20261107/BINDER_MULTIPLICITY.md) · [Experiment diary](docs/experiment-diary.md)

@@ -1,20 +1,17 @@
 \begin{table}[H]
 \centering
-\caption{Matches by pipeline. The first two counts split natural pairs by corrected label. The controlled pairs are all positive.}
+\caption{Structural matches by rule tier. Gains and losses compare correct pairs with the preceding row. Tier 4 measures certified closure on the development corpus.}
 \label{tab:eval-effectiveness}
 \scriptsize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrrr@{}}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Arm & Correct & Incorrect & Controlled\\
+Tier and available laws & Correct & Recall & Gain & Loss & Incorrect\\
 \midrule
-Raw & 820 & 0 & 2,585\\
-Raw + De Bruijn & 2,160 & 0 & 3,628\\
-Java egglog & 820 & 0 & 2,585\\
-Java egglog + De Bruijn & 2,160 & 0 & 3,628\\
-Slotted & 2,228 & 0 & 5,500\\
-\CanDis{} (Fast) & 18,778 & 0 & 5,500\\
-\CanDis{} (Certified) & 18,778 & 0 & 5,500\\
+1\quad Typed slotted e-graph, binders, ACI & 2,228 & 11.86\% & -- & -- & 0\\
+2\quad Relational core incl. RexGen (ABZ 2018) & 5,249 & 27.95\% & 3,021 & 0 & 0\\
+3\quad + Reusable predicate laws & 15,626 & 83.21\% & 10,377 & 0 & 0\\
+4\quad + 1,354 indexed predicate certificates & 18,778 & 100.00\% & 3,152 & 0 & 0\\
 \bottomrule
 \end{tabular}
 \end{table}

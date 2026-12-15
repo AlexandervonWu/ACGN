@@ -203,7 +203,10 @@ those items can omit an explicit \texttt{Work} test. The implication from
 visibility to membership suffices even when a carrier is empty.
 
 \paragraph{Whole-predicate correspondence.}
-Lean~4.36.0 checks the modules under \texttt{docs/predicate-rules/}.
+In \texttt{docs/predicate-rules/} we compile 38 modules in Lean~4.36.0
+and replay each with \texttt{leanchecker}. The audit checks declaration
+digests and transitive axiom dependencies. Its 2,012 named theorems
+include supporting lemmas and countermodels.
 \texttt{SideRules.sound} covers 42 guarded rules. \texttt{RankedRules}
 and \texttt{MoreRules} prove 501 equivalences in 58 families. Matching two
 variants requires a shared substitution satisfying the declaration guards
@@ -232,10 +235,11 @@ completing a selected path preserves the matrix program, cost and mapping.
 
 \subsection{Scope of Formal Proofs and Implementation Checks}
 
-Table~\ref{tab:lean-correspondence} establishes exactness, realization and
-collision soundness, and coherence-preserving finite unfolding in the abstract
-model, while \texttt{TraceEnvelopeWitness} supplies a machine-checked abstract
-trace. In Java, \textsf{Certificate-Integrated} enforces per-transition
+Table~\ref{tab:lean-correspondence} lists the proofs for the abstract model.
+They cover exactness, structural realization, compatible collisions and
+finite unfoldings under coherent updates. \texttt{TraceEnvelopeWitness}
+supplies a machine-checked abstract trace.
+In Java, \textsf{Certificate-Integrated} enforces per-transition
 invariants in process, and the standalone \texttt{certificate-verifier}
 exercises support contraction, collision, union, symmetry, rebuilding, path
 compression, container laws, binder orbits, and rejection of incomplete

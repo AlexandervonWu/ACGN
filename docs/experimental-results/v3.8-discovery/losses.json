@@ -1,0 +1,146 @@
+[
+  {
+    "fold": "exercise",
+    "path": "coursesOld/correct/KXecR4PxAcp6jMzeg_inv1.als",
+    "omit": "",
+    "score": 5,
+    "left": "[]",
+    "right": "[RESIDUAL:78ec28d4bc7e1de63bf149167de585c1e1881d49100f0e055d8a1e875bb4388f]",
+    "joint": "[]"
+  },
+  {
+    "fold": "exercise",
+    "path": "coursesOld/correct/KXecR4PxAcp6jMzeg_inv1.als",
+    "omit": "78ec28d4bc7e1de63bf149167de585c1e1881d49100f0e055d8a1e875bb4388f",
+    "score": 0,
+    "left": "[]",
+    "right": "[RANKED:fieldDomain:0-1, RANKED:fieldDomain:1-0]",
+    "joint": "[]"
+  },
+  {
+    "fold": "model",
+    "path": "coursesNew/correct/A58J5Ajkm2KCxjfjq_inv1.als",
+    "omit": "",
+    "score": 5,
+    "left": "[]",
+    "right": "[RESIDUAL:78ec28d4bc7e1de63bf149167de585c1e1881d49100f0e055d8a1e875bb4388f]",
+    "joint": "[]"
+  },
+  {
+    "fold": "model",
+    "path": "coursesNew/correct/He3o6qGGK3e7ZDxRA_inv1.als",
+    "omit": "",
+    "score": 5,
+    "left": "[]",
+    "right": "[RESIDUAL:78ec28d4bc7e1de63bf149167de585c1e1881d49100f0e055d8a1e875bb4388f]",
+    "joint": "[]"
+  },
+  {
+    "fold": "model",
+    "path": "coursesNew/correct/M82ge8ytT6FctiPgC_inv2.als",
+    "omit": "",
+    "score": 5,
+    "left": "[]",
+    "right": "[RESIDUAL:78ec28d4bc7e1de63bf149167de585c1e1881d49100f0e055d8a1e875bb4388f]",
+    "joint": "[]"
+  },
+  {
+    "fold": "model",
+    "path": "coursesNew/correct/SFbxEPDPcxqywhch7_inv1.als",
+    "omit": "",
+    "score": 5,
+    "left": "[]",
+    "right": "[RESIDUAL:78ec28d4bc7e1de63bf149167de585c1e1881d49100f0e055d8a1e875bb4388f]",
+    "joint": "[]"
+  },
+  {
+    "fold": "model",
+    "path": "coursesNew/correct/cqjkwarNSC23mxXMB_inv1.als",
+    "omit": "",
+    "score": 5,
+    "left": "[]",
+    "right": "[RESIDUAL:78ec28d4bc7e1de63bf149167de585c1e1881d49100f0e055d8a1e875bb4388f]",
+    "joint": "[]"
+  },
+  {
+    "fold": "model",
+    "path": "coursesNew/correct/jsDsfstPQsHdFmwjb_inv2.als",
+    "omit": "",
+    "score": 5,
+    "left": "[]",
+    "right": "[RESIDUAL:78ec28d4bc7e1de63bf149167de585c1e1881d49100f0e055d8a1e875bb4388f]",
+    "joint": "[]"
+  },
+  {
+    "fold": "model",
+    "path": "coursesNew/correct/oPpcnum2TQeAWmfWD_inv1.als",
+    "omit": "",
+    "score": 5,
+    "left": "[]",
+    "right": "[RESIDUAL:78ec28d4bc7e1de63bf149167de585c1e1881d49100f0e055d8a1e875bb4388f]",
+    "joint": "[]"
+  },
+  {
+    "fold": "model",
+    "path": "coursesNew/correct/A58J5Ajkm2KCxjfjq_inv1.als",
+    "omit": "78ec28d4bc7e1de63bf149167de585c1e1881d49100f0e055d8a1e875bb4388f",
+    "score": 0,
+    "left": "[]",
+    "right": "[RANKED:fieldDomain:0-1, RANKED:fieldDomain:1-0]",
+    "joint": "[]"
+  },
+  {
+    "fold": "model",
+    "path": "coursesNew/correct/He3o6qGGK3e7ZDxRA_inv1.als",
+    "omit": "78ec28d4bc7e1de63bf149167de585c1e1881d49100f0e055d8a1e875bb4388f",
+    "score": 0,
+    "left": "[]",
+    "right": "[RANKED:fieldDomain:0-1, RANKED:fieldDomain:1-0]",
+    "joint": "[]"
+  },
+  {
+    "fold": "model",
+    "path": "coursesNew/correct/M82ge8ytT6FctiPgC_inv2.als",
+    "omit": "78ec28d4bc7e1de63bf149167de585c1e1881d49100f0e055d8a1e875bb4388f",
+    "score": 0,
+    "left": "[]",
+    "right": "[RANKED:fieldDomain:0-1, RANKED:fieldDomain:1-0]",
+    "joint": "[]"
+  },
+  {
+    "fold": "model",
+    "path": "coursesNew/correct/SFbxEPDPcxqywhch7_inv1.als",
+    "omit": "78ec28d4bc7e1de63bf149167de585c1e1881d49100f0e055d8a1e875bb4388f",
+    "score": 0,
+    "left": "[]",
+    "right": "[RANKED:fieldDomain:0-1, RANKED:fieldDomain:1-0]",
+    "joint": "[]"
+  },
+  {
+    "fold": "model",
+    "path": "coursesNew/correct/cqjkwarNSC23mxXMB_inv1.als",
+    "omit": "78ec28d4bc7e1de63bf149167de585c1e1881d49100f0e055d8a1e875bb4388f",
+    "score": 0,
+    "left": "[]",
+    "right": "[RANKED:fieldDomain:0-1, RANKED:fieldDomain:1-0]",
+    "joint": "[]"
+  },
+  {
+    "fold": "model",
+    "path": "coursesNew/correct/jsDsfstPQsHdFmwjb_inv2.als",
+    "omit": "78ec28d4bc7e1de63bf149167de585c1e1881d49100f0e055d8a1e875bb4388f",
+    "score": 0,
+    "left": "[]",
+    "right": "[RANKED:fieldDomain:0-1, RANKED:fieldDomain:1-0]",
+    "joint": "[]"
+  },
+  {
+    "fold": "model",
+    "path": "coursesNew/correct/oPpcnum2TQeAWmfWD_inv1.als",
+    "omit": "78ec28d4bc7e1de63bf149167de585c1e1881d49100f0e055d8a1e875bb4388f",
+    "score": 0,
+    "left": "[]",
+    "right": "[RANKED:fieldDomain:0-1, RANKED:fieldDomain:1-0]",
+    "joint": "[]"
+  }
+]

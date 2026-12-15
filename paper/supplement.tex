@@ -13,8 +13,9 @@
 \input{macros_compressed}
 \input{tables/study_values}
 
-\title{Typed Flexible-Arity Slotted E-Graphs:\\
-Supplementary Material}
+\title{Typed Flexible-Arity Slotted E-Graphs for\\
+Certified Equivalence Discovery in Alloy\\
+\large Supplementary Material}
 \titlerunning{Typed Flexible-Arity Slotted E-Graphs: Supplement}
 \author{Anonymous Author(s)}
 \institute{}
@@ -24,19 +25,21 @@ Supplementary Material}
 \raggedbottom
 \maketitle
 The appendices document the formal model, the Alloy rewrite engine
-and the experiments on comparison counts and structural equality.
+and the experiments on discovery, comparison counts and repair ranking.
 \begin{itemize}
 \item Appendix~\ref{app:formal-details} maps the four core theorems to
   their Lean declarations and describes the models for binders, relational
   algebra~\cite{wang2018rexgen}, and whole predicates.
 \item Appendix~\ref{app:evaluation-detail} reports the \CanDis{} v3.8
-  results by invariant, the baseline comparisons, and the run identifiers.
+  results by invariant, the rule tiers, reuse and transfer measurements,
+  baseline comparisons and run identifiers.
 \item Appendix~\ref{app:canon-rules} specifies the Alloy rewrite policy,
   the guards for relational laws, and the operator profiles.
 \item Appendix~\ref{app:predicate-rules} describes how predicates acquire
   shared structural and command-specific representatives.
 \end{itemize}
 \appendix
+\SupplementNumbers
 \input{appendix_formal}
 \clearpage
 \input{appendix_eval}

@@ -1,8 +1,8 @@
-# CanDis v3.8 paper
+# Certified equivalence discovery in CanDis v3.8
 
-[Combined PDF](https://github.com/AlexandervonWu/ACGN/releases/download/v3.8/paper-v3.8.pdf) · [Study and verifier](../docs/experimental-results/v3.8/README.md) · [Data sources](PROVENANCE_NOTE.md)
+*Typed Flexible-Arity Slotted E-Graphs for Certified Equivalence Discovery in Alloy* pairs compositional canonicalization with a [discovery and refutation loop](discovery_compressed.tex). The [new measurements](../docs/experimental-results/v3.8-discovery/README.md) separate four rule tiers, count cross-exercise reuse and test what happens when the index loses the examples from each exercise. The original [v3.8 release PDF](https://github.com/AlexandervonWu/ACGN/releases/download/v3.8/paper-v3.8.pdf) predates these additions.
 
-*Typed Flexible-Arity Slotted E-Graphs: Soundness and a Rewrite Engine for Alloy* develops a formal model of open terms and a guarded rewrite engine. We ask how few comparisons suffice to group equivalent predicates, how often structural equality agrees with the corrected Alloy4Fun labels, and which groups preserve repair scores. The [comparison replay](../docs/experimental-results/v3.8/comparison-reduction/README.md) separates these questions. The [normalization appendix](appendix_v38.tex) explains which proofs apply to structural forms and which require the exercise command.
+The [comparison replay](../docs/experimental-results/v3.8/comparison-reduction/README.md) distinguishes grouping equivalent solutions from ranking repairs. Independent preparation compresses 4,323 reference ASTs into 383 digests across 181 pools. Reusing one score per query and digest preserves all 1,849,678 measured scores. Selecting one member of each proof-connected pool raises 12,760 minima. See the [provenance note](PROVENANCE_NOTE.md) for source records.
 
 ## Build the PDFs
 
@@ -18,11 +18,15 @@ The build creates the main paper (`paper/main_compressed.pdf`), the supplement (
 
 ## Check the data
 
-Run the following from the root of the v3.8 tag or its extracted results and paper archives with Python 3.12 and Matplotlib 3.10.9. The figure checks compare rendered PDF bytes and depend on the plotting library and fonts.
+Run the following in a full checkout of this revision with Python 3.12 and Matplotlib 3.10.9. The release verifier uses the original producer and checks the archived results separately from the new measurements. The figure checks compare rendered PDF bytes and depend on the plotting library and fonts.
 
 ```sh
 study=docs/experimental-results/v3.8/headline
-python3 -B docs/experimental-results/v3.8/verify.py --repo .
+bash scripts/verify_v38_release.sh
+discovery=docs/experimental-results/v3.8-discovery
+for program in tiers reuse premises transfer; do
+  python3 -B "$discovery/$program.py" --check || exit 1
+done
 python3 -B paper/tables/render_study.py "$study" --check
 python3 -B paper/tables/render_evaluation.py "$study" --check
 python3 -B paper/figures/plot_study.py "$study" --check

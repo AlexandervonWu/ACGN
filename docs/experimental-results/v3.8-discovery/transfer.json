@@ -1,0 +1,85 @@
+{
+  "analysis": {
+    "Transfer.java": "78f968ae3ed2c2670f0d5a4c6281e0f6c14646a982bd7a86b3b3789a436d0c7d",
+    "transfer.py": "31fcc3e56f0e18a698b91894b645929b9d869888d77852750a55e6b66f0dcd2d",
+    "transfer_replay.py": "5f8a1ec623af12ea9431ca219c4bb8c880100906d8d3356a1a338a8fc9c9d47c"
+  },
+  "directedTemplates": 2812,
+  "engine": "Fast",
+  "exercise": {
+    "folds": 176,
+    "foldsWithGains": 72,
+    "foldsWithLosses": 1,
+    "gains": 586,
+    "keysBySeedFoldCount": {
+      "1": 1264,
+      "2": 85,
+      "3": 3,
+      "4": 2
+    },
+    "losses": 1,
+    "missedByBoth": 2566,
+    "observedIndexedRootKeys": 129,
+    "positives": 18778,
+    "retained": 15625,
+    "scoresTextSha256": "c67caf59da2dbdfb94f54224cb50fe9c81ef866a52752dc83a96192ee8343c91",
+    "structuralKeysBySeedFoldCount": {
+      "1": 1241,
+      "2": 85,
+      "3": 3,
+      "4": 2
+    },
+    "templatesBySeedFoldCount": {
+      "1": 2632,
+      "2": 170,
+      "3": 6,
+      "4": 4
+    },
+    "tier3": 15626,
+    "transfer": 16211
+  },
+  "indexedKeys": 1354,
+  "measuredJarSha256": "c778e589a6a52d4afb44ac472c15ca24a5768542abfab2d557384a010351f0ce",
+  "middleTextSha256": "2cccb32fae92a0f6138eb1f78b41a7239e7bc89b9724d568da48a5ff8fa63d89",
+  "model": {
+    "folds": 17,
+    "foldsWithGains": 13,
+    "foldsWithLosses": 1,
+    "gains": 540,
+    "keysBySeedFoldCount": {
+      "1": 1281,
+      "2": 71,
+      "3": 1,
+      "4": 1
+    },
+    "losses": 7,
+    "missedByBoth": 2612,
+    "observedIndexedRootKeys": 113,
+    "positives": 18778,
+    "retained": 15619,
+    "scoresTextSha256": "ad571af8672d03bf9e20f39dc50509e3171b6ee6e960745c70e6c3ccfb6c02a4",
+    "structuralKeysBySeedFoldCount": {
+      "1": 1258,
+      "2": 71,
+      "3": 1,
+      "4": 1
+    },
+    "templatesBySeedFoldCount": {
+      "1": 2668,
+      "2": 140,
+      "3": 2,
+      "4": 2
+    },
+    "tier3": 15626,
+    "transfer": 16159
+  },
+  "modelVsExercise": {
+    "gains": 1,
+    "losses": 53,
+    "retained": 16158
+  },
+  "seedRows": 3340,
+  "seedsTextSha256": "a1cbe9f4d4faf8a4bd768bb0ab9366613c102011bff79c76ca548b8a1aa47a7b",
+  "structuralKeys": 1331,
+  "structuralSeedRows": 3278
+}

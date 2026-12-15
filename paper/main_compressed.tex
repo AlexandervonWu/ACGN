@@ -13,8 +13,8 @@
 \input{macros_compressed}
 \input{tables/study_values}
 
-\title{Typed Flexible-Arity Slotted E-Graphs:\\
-Soundness and a Rewrite Engine for Alloy}
+\title{Typed Flexible-Arity Slotted E-Graphs for\\
+Certified Equivalence Discovery in Alloy}
 \titlerunning{Typed Flexible-Arity Slotted E-Graphs}
 \author{Anonymous Author(s)}
 \institute{}
@@ -25,36 +25,42 @@ Soundness and a Rewrite Engine for Alloy}
 \begin{document}
 \maketitle
 \begin{abstract}
-An e-graph can share the body of an open expression across different
-bindings. When may an operator treat two uses of that body as duplicates?
-We introduce typed flexible-arity slotted e-graphs. Typed slot maps
-record how an occurrence uses the surrounding variables. Sequence, bag
-and set ports specify which sibling equations apply, with a separate
-license for flattening. In Lean we prove exactness of canonical shapes
-for complete finite quotient presentations, preservation of equations
-by structural realization and compatible collisions, and soundness of
-locally coherent updates for finite unfoldings.
+When can a rewrite engine treat two occurrences of an open expression
+as duplicates? We introduce typed flexible-arity slotted e-graphs.
+Slot maps record which variables each occurrence uses. Sequence,
+bag and set ports determine the equations available to its parent.
+In Lean~4 we prove exactness of canonical shapes for complete finite
+quotient presentations and soundness of locally coherent graph updates
+for finite unfoldings.
 
-Our Alloy rewrite engine, \CanDis{}, combines this representation with
-guarded laws proved in Lean. We compared each non-oracle reference
-to the oracle for its invariant. These \StudyOraclePairs{} comparisons
-connected all \StudyPools{} pools exactly as in the exhaustive audit of
-\StudyPoolPairs{} pairs (\StudySavedRate{}\% fewer comparisons). These
-equalities support grouping, yet substituting one representative per
-pool changes the nearest repair score for \StudyLost{} queries.
-On \StudyPaired{} student--oracle pairs with distinct syntax trees,
-structural keys agreed for all \StudyCorrect{} submissions labelled
-correct and none of the \StudyIncorrect{} labelled incorrect. The
-submissions informed rule design and the labels incorporate counterexamples
-across scopes, integer widths and trace states. This measures agreement
-on the development corpus. The proofs cover the abstract e-graph and
-the stated laws. The implementation is tested separately.
+Our Alloy engine \CanDis{} pairs compositional canonicalization with
+certified equivalence discovery. We investigate pairs that remain
+distinct, seek countermodels and prove guarded laws for reuse.
+Testing across scopes, integer widths and observation times led us
+to reclassify 434 submissions. Compositional laws and reusable patterns
+match \StudyTierThreeRate{}\% of correct pairs. Keeping these laws fixed
+and withholding each exercise's examples from the theorem and template
+indices yields \StudyExerciseRate{}\% coverage. With the full library, structural equality
+identifies all \StudyCorrect{} correct pairs and no incorrect pairs
+on the development corpus.
+
+The distinction between grouping and ranking matters even when
+the predicates are equivalent. In \StudyPools{} exercise pools,
+\StudyOraclePairs{} comparisons establish the same groups as
+\StudyPoolPairs{} exhaustive tests. Preparing each reference on its
+own reduces \StudyRefs{} distinct syntax trees to \StudyDigests{}
+digests ($\StudyCompression\times$). Reusing one score per query
+and digest preserves every measured ranking with \StudyReuseRate{}\%
+fewer scalar evaluations.
+Keeping one representative per proof-connected pool raises the
+nearest repair score for \StudyLost{} of \StudyIncorrect{} queries.
 \keywords{E-graphs \and Binding \and AC rewriting \and Relational algebra \and
 Alloy \and Canonical intermediate representations}
 \end{abstract}
 \input{intro_compressed}
 \input{prelims_compressed}
 \input{foundations_compressed}
+\input{discovery_compressed}
 \input{eval_compressed}
 \input{conclusion_compressed}
 \clearpage
@@ -62,9 +68,10 @@ Alloy \and Canonical intermediate representations}
 \bibliographystyle{splncs04}
 \bibliography{ref}
 \ifdefined\FullDraft
-\appendix
-\raggedbottom
 \clearpage
+\appendix
+\SupplementNumbers
+\raggedbottom
 \input{appendix_formal}
 \clearpage
 \input{appendix_eval}

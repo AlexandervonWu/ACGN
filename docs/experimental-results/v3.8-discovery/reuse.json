@@ -1,0 +1,1880 @@
+{
+  "any": "independent or joint",
+  "catalogSha256": "cd708cf535b52b4b908d1edc604cf8a1e4c62df14dd428fd743e565cf5032634",
+  "cohorts": {
+    "all": {
+      "exercises": 181,
+      "models": 17,
+      "rows": 61598,
+      "views": {
+        "any": {
+          "catalog": {
+            "commandOnly": 34,
+            "exercises": {
+              "atLeastTwo": 414,
+              "maximum": 92,
+              "one": 1348,
+              "zero": 141
+            },
+            "models": {
+              "atLeastTwo": 334,
+              "maximum": 14,
+              "one": 1428,
+              "zero": 141
+            },
+            "structuralEligible": 1869,
+            "total": 1903
+          },
+          "classifier": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 1,
+              "maximum": 6,
+              "one": 0,
+              "zero": 0
+            },
+            "models": {
+              "atLeastTwo": 1,
+              "maximum": 3,
+              "one": 0,
+              "zero": 0
+            },
+            "structuralEligible": 1,
+            "total": 1
+          },
+          "escape": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 2,
+              "maximum": 8,
+              "one": 1,
+              "zero": 2
+            },
+            "models": {
+              "atLeastTwo": 2,
+              "maximum": 6,
+              "one": 1,
+              "zero": 2
+            },
+            "structuralEligible": 5,
+            "total": 5
+          },
+          "family": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 50,
+              "maximum": 33,
+              "one": 8,
+              "zero": 0
+            },
+            "models": {
+              "atLeastTwo": 46,
+              "maximum": 13,
+              "one": 12,
+              "zero": 0
+            },
+            "structuralEligible": 58,
+            "total": 58
+          },
+          "indexed": {
+            "commandOnly": 23,
+            "exercises": {
+              "atLeastTwo": 179,
+              "maximum": 13,
+              "one": 1152,
+              "zero": 23
+            },
+            "models": {
+              "atLeastTwo": 128,
+              "maximum": 5,
+              "one": 1203,
+              "zero": 23
+            },
+            "structuralEligible": 1331,
+            "total": 1354
+          },
+          "rowsWithRules": 50344,
+          "side": {
+            "commandOnly": 11,
+            "exercises": {
+              "atLeastTwo": 20,
+              "maximum": 92,
+              "one": 4,
+              "zero": 18
+            },
+            "models": {
+              "atLeastTwo": 20,
+              "maximum": 14,
+              "one": 4,
+              "zero": 18
+            },
+            "structuralEligible": 31,
+            "total": 42
+          },
+          "variant": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 212,
+              "maximum": 33,
+              "one": 191,
+              "zero": 98
+            },
+            "models": {
+              "atLeastTwo": 183,
+              "maximum": 13,
+              "one": 220,
+              "zero": 98
+            },
+            "structuralEligible": 501,
+            "total": 501
+          }
+        },
+        "independent": {
+          "catalog": {
+            "commandOnly": 34,
+            "exercises": {
+              "atLeastTwo": 391,
+              "maximum": 90,
+              "one": 1203,
+              "zero": 309
+            },
+            "models": {
+              "atLeastTwo": 310,
+              "maximum": 14,
+              "one": 1284,
+              "zero": 309
+            },
+            "structuralEligible": 1869,
+            "total": 1903
+          },
+          "classifier": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 1,
+              "maximum": 6,
+              "one": 0,
+              "zero": 0
+            },
+            "models": {
+              "atLeastTwo": 1,
+              "maximum": 3,
+              "one": 0,
+              "zero": 0
+            },
+            "structuralEligible": 1,
+            "total": 1
+          },
+          "escape": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 2,
+              "maximum": 8,
+              "one": 1,
+              "zero": 2
+            },
+            "models": {
+              "atLeastTwo": 2,
+              "maximum": 6,
+              "one": 1,
+              "zero": 2
+            },
+            "structuralEligible": 5,
+            "total": 5
+          },
+          "family": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 50,
+              "maximum": 33,
+              "one": 8,
+              "zero": 0
+            },
+            "models": {
+              "atLeastTwo": 46,
+              "maximum": 13,
+              "one": 12,
+              "zero": 0
+            },
+            "structuralEligible": 58,
+            "total": 58
+          },
+          "indexed": {
+            "commandOnly": 23,
+            "exercises": {
+              "atLeastTwo": 159,
+              "maximum": 13,
+              "one": 1008,
+              "zero": 187
+            },
+            "models": {
+              "atLeastTwo": 107,
+              "maximum": 5,
+              "one": 1060,
+              "zero": 187
+            },
+            "structuralEligible": 1331,
+            "total": 1354
+          },
+          "rowsWithRules": 50344,
+          "side": {
+            "commandOnly": 11,
+            "exercises": {
+              "atLeastTwo": 20,
+              "maximum": 90,
+              "one": 4,
+              "zero": 18
+            },
+            "models": {
+              "atLeastTwo": 20,
+              "maximum": 14,
+              "one": 4,
+              "zero": 18
+            },
+            "structuralEligible": 31,
+            "total": 42
+          },
+          "variant": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 209,
+              "maximum": 33,
+              "one": 190,
+              "zero": 102
+            },
+            "models": {
+              "atLeastTwo": 180,
+              "maximum": 13,
+              "one": 219,
+              "zero": 102
+            },
+            "structuralEligible": 501,
+            "total": 501
+          }
+        },
+        "joint": {
+          "catalog": {
+            "commandOnly": 34,
+            "exercises": {
+              "atLeastTwo": 249,
+              "maximum": 25,
+              "one": 1484,
+              "zero": 170
+            },
+            "models": {
+              "atLeastTwo": 225,
+              "maximum": 11,
+              "one": 1508,
+              "zero": 170
+            },
+            "structuralEligible": 1869,
+            "total": 1903
+          },
+          "classifier": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 1,
+              "maximum": 3,
+              "one": 0,
+              "zero": 0
+            },
+            "models": {
+              "atLeastTwo": 0,
+              "maximum": 1,
+              "one": 1,
+              "zero": 0
+            },
+            "structuralEligible": 1,
+            "total": 1
+          },
+          "escape": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 0,
+              "maximum": 1,
+              "one": 1,
+              "zero": 4
+            },
+            "models": {
+              "atLeastTwo": 0,
+              "maximum": 1,
+              "one": 1,
+              "zero": 4
+            },
+            "structuralEligible": 5,
+            "total": 5
+          },
+          "family": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 33,
+              "maximum": 6,
+              "one": 25,
+              "zero": 0
+            },
+            "models": {
+              "atLeastTwo": 33,
+              "maximum": 6,
+              "one": 25,
+              "zero": 0
+            },
+            "structuralEligible": 58,
+            "total": 58
+          },
+          "indexed": {
+            "commandOnly": 23,
+            "exercises": {
+              "atLeastTwo": 102,
+              "maximum": 4,
+              "one": 1229,
+              "zero": 23
+            },
+            "models": {
+              "atLeastTwo": 85,
+              "maximum": 4,
+              "one": 1246,
+              "zero": 23
+            },
+            "structuralEligible": 1331,
+            "total": 1354
+          },
+          "rowsWithRules": 14774,
+          "side": {
+            "commandOnly": 11,
+            "exercises": {
+              "atLeastTwo": 13,
+              "maximum": 25,
+              "one": 2,
+              "zero": 27
+            },
+            "models": {
+              "atLeastTwo": 13,
+              "maximum": 11,
+              "one": 2,
+              "zero": 27
+            },
+            "structuralEligible": 31,
+            "total": 42
+          },
+          "variant": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 133,
+              "maximum": 6,
+              "one": 252,
+              "zero": 116
+            },
+            "models": {
+              "atLeastTwo": 127,
+              "maximum": 6,
+              "one": 258,
+              "zero": 116
+            },
+            "structuralEligible": 501,
+            "total": 501
+          }
+        },
+        "oracle": {
+          "catalog": {
+            "commandOnly": 34,
+            "exercises": {
+              "atLeastTwo": 38,
+              "maximum": 4,
+              "one": 31,
+              "zero": 1834
+            },
+            "models": {
+              "atLeastTwo": 38,
+              "maximum": 4,
+              "one": 31,
+              "zero": 1834
+            },
+            "structuralEligible": 1869,
+            "total": 1903
+          },
+          "classifier": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 0,
+              "maximum": 0,
+              "one": 0,
+              "zero": 1
+            },
+            "models": {
+              "atLeastTwo": 0,
+              "maximum": 0,
+              "one": 0,
+              "zero": 1
+            },
+            "structuralEligible": 1,
+            "total": 1
+          },
+          "escape": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 0,
+              "maximum": 0,
+              "one": 0,
+              "zero": 5
+            },
+            "models": {
+              "atLeastTwo": 0,
+              "maximum": 0,
+              "one": 0,
+              "zero": 5
+            },
+            "structuralEligible": 5,
+            "total": 5
+          },
+          "family": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 14,
+              "maximum": 4,
+              "one": 12,
+              "zero": 32
+            },
+            "models": {
+              "atLeastTwo": 14,
+              "maximum": 4,
+              "one": 12,
+              "zero": 32
+            },
+            "structuralEligible": 58,
+            "total": 58
+          },
+          "indexed": {
+            "commandOnly": 23,
+            "exercises": {
+              "atLeastTwo": 22,
+              "maximum": 4,
+              "one": 17,
+              "zero": 1315
+            },
+            "models": {
+              "atLeastTwo": 22,
+              "maximum": 2,
+              "one": 17,
+              "zero": 1315
+            },
+            "structuralEligible": 1331,
+            "total": 1354
+          },
+          "rowsWithRules": 45553,
+          "side": {
+            "commandOnly": 11,
+            "exercises": {
+              "atLeastTwo": 2,
+              "maximum": 4,
+              "one": 0,
+              "zero": 40
+            },
+            "models": {
+              "atLeastTwo": 2,
+              "maximum": 4,
+              "one": 0,
+              "zero": 40
+            },
+            "structuralEligible": 31,
+            "total": 42
+          },
+          "variant": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 14,
+              "maximum": 4,
+              "one": 14,
+              "zero": 473
+            },
+            "models": {
+              "atLeastTwo": 14,
+              "maximum": 4,
+              "one": 14,
+              "zero": 473
+            },
+            "structuralEligible": 501,
+            "total": 501
+          }
+        },
+        "student": {
+          "catalog": {
+            "commandOnly": 34,
+            "exercises": {
+              "atLeastTwo": 389,
+              "maximum": 90,
+              "one": 1201,
+              "zero": 313
+            },
+            "models": {
+              "atLeastTwo": 308,
+              "maximum": 14,
+              "one": 1282,
+              "zero": 313
+            },
+            "structuralEligible": 1869,
+            "total": 1903
+          },
+          "classifier": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 1,
+              "maximum": 6,
+              "one": 0,
+              "zero": 0
+            },
+            "models": {
+              "atLeastTwo": 1,
+              "maximum": 3,
+              "one": 0,
+              "zero": 0
+            },
+            "structuralEligible": 1,
+            "total": 1
+          },
+          "escape": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 2,
+              "maximum": 8,
+              "one": 1,
+              "zero": 2
+            },
+            "models": {
+              "atLeastTwo": 2,
+              "maximum": 6,
+              "one": 1,
+              "zero": 2
+            },
+            "structuralEligible": 5,
+            "total": 5
+          },
+          "family": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 50,
+              "maximum": 33,
+              "one": 8,
+              "zero": 0
+            },
+            "models": {
+              "atLeastTwo": 46,
+              "maximum": 13,
+              "one": 12,
+              "zero": 0
+            },
+            "structuralEligible": 58,
+            "total": 58
+          },
+          "indexed": {
+            "commandOnly": 23,
+            "exercises": {
+              "atLeastTwo": 157,
+              "maximum": 13,
+              "one": 1006,
+              "zero": 191
+            },
+            "models": {
+              "atLeastTwo": 105,
+              "maximum": 5,
+              "one": 1058,
+              "zero": 191
+            },
+            "structuralEligible": 1331,
+            "total": 1354
+          },
+          "rowsWithRules": 20291,
+          "side": {
+            "commandOnly": 11,
+            "exercises": {
+              "atLeastTwo": 20,
+              "maximum": 90,
+              "one": 4,
+              "zero": 18
+            },
+            "models": {
+              "atLeastTwo": 20,
+              "maximum": 14,
+              "one": 4,
+              "zero": 18
+            },
+            "structuralEligible": 31,
+            "total": 42
+          },
+          "variant": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 209,
+              "maximum": 33,
+              "one": 190,
+              "zero": 102
+            },
+            "models": {
+              "atLeastTwo": 180,
+              "maximum": 13,
+              "one": 219,
+              "zero": 102
+            },
+            "structuralEligible": 501,
+            "total": 501
+          }
+        }
+      }
+    },
+    "correct": {
+      "exercises": 176,
+      "models": 17,
+      "rows": 18778,
+      "views": {
+        "any": {
+          "catalog": {
+            "commandOnly": 34,
+            "exercises": {
+              "atLeastTwo": 280,
+              "maximum": 37,
+              "one": 1464,
+              "zero": 159
+            },
+            "models": {
+              "atLeastTwo": 257,
+              "maximum": 11,
+              "one": 1487,
+              "zero": 159
+            },
+            "structuralEligible": 1869,
+            "total": 1903
+          },
+          "classifier": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 1,
+              "maximum": 3,
+              "one": 0,
+              "zero": 0
+            },
+            "models": {
+              "atLeastTwo": 0,
+              "maximum": 1,
+              "one": 1,
+              "zero": 0
+            },
+            "structuralEligible": 1,
+            "total": 1
+          },
+          "escape": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 1,
+              "maximum": 2,
+              "one": 0,
+              "zero": 4
+            },
+            "models": {
+              "atLeastTwo": 1,
+              "maximum": 2,
+              "one": 0,
+              "zero": 4
+            },
+            "structuralEligible": 5,
+            "total": 5
+          },
+          "family": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 34,
+              "maximum": 6,
+              "one": 24,
+              "zero": 0
+            },
+            "models": {
+              "atLeastTwo": 34,
+              "maximum": 6,
+              "one": 24,
+              "zero": 0
+            },
+            "structuralEligible": 58,
+            "total": 58
+          },
+          "indexed": {
+            "commandOnly": 23,
+            "exercises": {
+              "atLeastTwo": 121,
+              "maximum": 4,
+              "one": 1210,
+              "zero": 23
+            },
+            "models": {
+              "atLeastTwo": 105,
+              "maximum": 4,
+              "one": 1226,
+              "zero": 23
+            },
+            "structuralEligible": 1331,
+            "total": 1354
+          },
+          "rowsWithRules": 17858,
+          "side": {
+            "commandOnly": 11,
+            "exercises": {
+              "atLeastTwo": 15,
+              "maximum": 37,
+              "one": 3,
+              "zero": 24
+            },
+            "models": {
+              "atLeastTwo": 15,
+              "maximum": 11,
+              "one": 3,
+              "zero": 24
+            },
+            "structuralEligible": 31,
+            "total": 42
+          },
+          "variant": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 142,
+              "maximum": 6,
+              "one": 251,
+              "zero": 108
+            },
+            "models": {
+              "atLeastTwo": 136,
+              "maximum": 6,
+              "one": 257,
+              "zero": 108
+            },
+            "structuralEligible": 501,
+            "total": 501
+          }
+        },
+        "independent": {
+          "catalog": {
+            "commandOnly": 34,
+            "exercises": {
+              "atLeastTwo": 256,
+              "maximum": 31,
+              "one": 1317,
+              "zero": 330
+            },
+            "models": {
+              "atLeastTwo": 233,
+              "maximum": 10,
+              "one": 1340,
+              "zero": 330
+            },
+            "structuralEligible": 1869,
+            "total": 1903
+          },
+          "classifier": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 1,
+              "maximum": 3,
+              "one": 0,
+              "zero": 0
+            },
+            "models": {
+              "atLeastTwo": 0,
+              "maximum": 1,
+              "one": 1,
+              "zero": 0
+            },
+            "structuralEligible": 1,
+            "total": 1
+          },
+          "escape": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 1,
+              "maximum": 2,
+              "one": 0,
+              "zero": 4
+            },
+            "models": {
+              "atLeastTwo": 1,
+              "maximum": 2,
+              "one": 0,
+              "zero": 4
+            },
+            "structuralEligible": 5,
+            "total": 5
+          },
+          "family": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 34,
+              "maximum": 6,
+              "one": 24,
+              "zero": 0
+            },
+            "models": {
+              "atLeastTwo": 34,
+              "maximum": 6,
+              "one": 24,
+              "zero": 0
+            },
+            "structuralEligible": 58,
+            "total": 58
+          },
+          "indexed": {
+            "commandOnly": 23,
+            "exercises": {
+              "atLeastTwo": 100,
+              "maximum": 4,
+              "one": 1067,
+              "zero": 187
+            },
+            "models": {
+              "atLeastTwo": 84,
+              "maximum": 4,
+              "one": 1083,
+              "zero": 187
+            },
+            "structuralEligible": 1331,
+            "total": 1354
+          },
+          "rowsWithRules": 17858,
+          "side": {
+            "commandOnly": 11,
+            "exercises": {
+              "atLeastTwo": 14,
+              "maximum": 31,
+              "one": 2,
+              "zero": 26
+            },
+            "models": {
+              "atLeastTwo": 14,
+              "maximum": 10,
+              "one": 2,
+              "zero": 26
+            },
+            "structuralEligible": 31,
+            "total": 42
+          },
+          "variant": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 140,
+              "maximum": 6,
+              "one": 248,
+              "zero": 113
+            },
+            "models": {
+              "atLeastTwo": 134,
+              "maximum": 6,
+              "one": 254,
+              "zero": 113
+            },
+            "structuralEligible": 501,
+            "total": 501
+          }
+        },
+        "joint": {
+          "catalog": {
+            "commandOnly": 34,
+            "exercises": {
+              "atLeastTwo": 249,
+              "maximum": 25,
+              "one": 1484,
+              "zero": 170
+            },
+            "models": {
+              "atLeastTwo": 225,
+              "maximum": 11,
+              "one": 1508,
+              "zero": 170
+            },
+            "structuralEligible": 1869,
+            "total": 1903
+          },
+          "classifier": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 1,
+              "maximum": 3,
+              "one": 0,
+              "zero": 0
+            },
+            "models": {
+              "atLeastTwo": 0,
+              "maximum": 1,
+              "one": 1,
+              "zero": 0
+            },
+            "structuralEligible": 1,
+            "total": 1
+          },
+          "escape": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 0,
+              "maximum": 1,
+              "one": 1,
+              "zero": 4
+            },
+            "models": {
+              "atLeastTwo": 0,
+              "maximum": 1,
+              "one": 1,
+              "zero": 4
+            },
+            "structuralEligible": 5,
+            "total": 5
+          },
+          "family": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 33,
+              "maximum": 6,
+              "one": 25,
+              "zero": 0
+            },
+            "models": {
+              "atLeastTwo": 33,
+              "maximum": 6,
+              "one": 25,
+              "zero": 0
+            },
+            "structuralEligible": 58,
+            "total": 58
+          },
+          "indexed": {
+            "commandOnly": 23,
+            "exercises": {
+              "atLeastTwo": 102,
+              "maximum": 4,
+              "one": 1229,
+              "zero": 23
+            },
+            "models": {
+              "atLeastTwo": 85,
+              "maximum": 4,
+              "one": 1246,
+              "zero": 23
+            },
+            "structuralEligible": 1331,
+            "total": 1354
+          },
+          "rowsWithRules": 14774,
+          "side": {
+            "commandOnly": 11,
+            "exercises": {
+              "atLeastTwo": 13,
+              "maximum": 25,
+              "one": 2,
+              "zero": 27
+            },
+            "models": {
+              "atLeastTwo": 13,
+              "maximum": 11,
+              "one": 2,
+              "zero": 27
+            },
+            "structuralEligible": 31,
+            "total": 42
+          },
+          "variant": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 133,
+              "maximum": 6,
+              "one": 252,
+              "zero": 116
+            },
+            "models": {
+              "atLeastTwo": 127,
+              "maximum": 6,
+              "one": 258,
+              "zero": 116
+            },
+            "structuralEligible": 501,
+            "total": 501
+          }
+        },
+        "oracle": {
+          "catalog": {
+            "commandOnly": 34,
+            "exercises": {
+              "atLeastTwo": 37,
+              "maximum": 4,
+              "one": 32,
+              "zero": 1834
+            },
+            "models": {
+              "atLeastTwo": 37,
+              "maximum": 4,
+              "one": 32,
+              "zero": 1834
+            },
+            "structuralEligible": 1869,
+            "total": 1903
+          },
+          "classifier": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 0,
+              "maximum": 0,
+              "one": 0,
+              "zero": 1
+            },
+            "models": {
+              "atLeastTwo": 0,
+              "maximum": 0,
+              "one": 0,
+              "zero": 1
+            },
+            "structuralEligible": 1,
+            "total": 1
+          },
+          "escape": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 0,
+              "maximum": 0,
+              "one": 0,
+              "zero": 5
+            },
+            "models": {
+              "atLeastTwo": 0,
+              "maximum": 0,
+              "one": 0,
+              "zero": 5
+            },
+            "structuralEligible": 5,
+            "total": 5
+          },
+          "family": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 14,
+              "maximum": 4,
+              "one": 12,
+              "zero": 32
+            },
+            "models": {
+              "atLeastTwo": 14,
+              "maximum": 4,
+              "one": 12,
+              "zero": 32
+            },
+            "structuralEligible": 58,
+            "total": 58
+          },
+          "indexed": {
+            "commandOnly": 23,
+            "exercises": {
+              "atLeastTwo": 21,
+              "maximum": 4,
+              "one": 18,
+              "zero": 1315
+            },
+            "models": {
+              "atLeastTwo": 21,
+              "maximum": 2,
+              "one": 18,
+              "zero": 1315
+            },
+            "structuralEligible": 1331,
+            "total": 1354
+          },
+          "rowsWithRules": 13858,
+          "side": {
+            "commandOnly": 11,
+            "exercises": {
+              "atLeastTwo": 2,
+              "maximum": 4,
+              "one": 0,
+              "zero": 40
+            },
+            "models": {
+              "atLeastTwo": 2,
+              "maximum": 4,
+              "one": 0,
+              "zero": 40
+            },
+            "structuralEligible": 31,
+            "total": 42
+          },
+          "variant": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 14,
+              "maximum": 4,
+              "one": 14,
+              "zero": 473
+            },
+            "models": {
+              "atLeastTwo": 14,
+              "maximum": 4,
+              "one": 14,
+              "zero": 473
+            },
+            "structuralEligible": 501,
+            "total": 501
+          }
+        },
+        "student": {
+          "catalog": {
+            "commandOnly": 34,
+            "exercises": {
+              "atLeastTwo": 254,
+              "maximum": 31,
+              "one": 1315,
+              "zero": 334
+            },
+            "models": {
+              "atLeastTwo": 231,
+              "maximum": 10,
+              "one": 1338,
+              "zero": 334
+            },
+            "structuralEligible": 1869,
+            "total": 1903
+          },
+          "classifier": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 1,
+              "maximum": 3,
+              "one": 0,
+              "zero": 0
+            },
+            "models": {
+              "atLeastTwo": 0,
+              "maximum": 1,
+              "one": 1,
+              "zero": 0
+            },
+            "structuralEligible": 1,
+            "total": 1
+          },
+          "escape": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 1,
+              "maximum": 2,
+              "one": 0,
+              "zero": 4
+            },
+            "models": {
+              "atLeastTwo": 1,
+              "maximum": 2,
+              "one": 0,
+              "zero": 4
+            },
+            "structuralEligible": 5,
+            "total": 5
+          },
+          "family": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 34,
+              "maximum": 6,
+              "one": 24,
+              "zero": 0
+            },
+            "models": {
+              "atLeastTwo": 34,
+              "maximum": 6,
+              "one": 24,
+              "zero": 0
+            },
+            "structuralEligible": 58,
+            "total": 58
+          },
+          "indexed": {
+            "commandOnly": 23,
+            "exercises": {
+              "atLeastTwo": 98,
+              "maximum": 4,
+              "one": 1065,
+              "zero": 191
+            },
+            "models": {
+              "atLeastTwo": 82,
+              "maximum": 4,
+              "one": 1081,
+              "zero": 191
+            },
+            "structuralEligible": 1331,
+            "total": 1354
+          },
+          "rowsWithRules": 14882,
+          "side": {
+            "commandOnly": 11,
+            "exercises": {
+              "atLeastTwo": 14,
+              "maximum": 31,
+              "one": 2,
+              "zero": 26
+            },
+            "models": {
+              "atLeastTwo": 14,
+              "maximum": 10,
+              "one": 2,
+              "zero": 26
+            },
+            "structuralEligible": 31,
+            "total": 42
+          },
+          "variant": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 140,
+              "maximum": 6,
+              "one": 248,
+              "zero": 113
+            },
+            "models": {
+              "atLeastTwo": 134,
+              "maximum": 6,
+              "one": 254,
+              "zero": 113
+            },
+            "structuralEligible": 501,
+            "total": 501
+          }
+        }
+      }
+    },
+    "incorrect": {
+      "exercises": 181,
+      "models": 17,
+      "rows": 42820,
+      "views": {
+        "any": {
+          "catalog": {
+            "commandOnly": 34,
+            "exercises": {
+              "atLeastTwo": 171,
+              "maximum": 81,
+              "one": 140,
+              "zero": 1592
+            },
+            "models": {
+              "atLeastTwo": 140,
+              "maximum": 14,
+              "one": 171,
+              "zero": 1592
+            },
+            "structuralEligible": 1869,
+            "total": 1903
+          },
+          "classifier": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 1,
+              "maximum": 6,
+              "one": 0,
+              "zero": 0
+            },
+            "models": {
+              "atLeastTwo": 1,
+              "maximum": 3,
+              "one": 0,
+              "zero": 0
+            },
+            "structuralEligible": 1,
+            "total": 1
+          },
+          "escape": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 1,
+              "maximum": 8,
+              "one": 1,
+              "zero": 3
+            },
+            "models": {
+              "atLeastTwo": 1,
+              "maximum": 6,
+              "one": 1,
+              "zero": 3
+            },
+            "structuralEligible": 5,
+            "total": 5
+          },
+          "family": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 39,
+              "maximum": 33,
+              "one": 12,
+              "zero": 7
+            },
+            "models": {
+              "atLeastTwo": 36,
+              "maximum": 13,
+              "one": 15,
+              "zero": 7
+            },
+            "structuralEligible": 58,
+            "total": 58
+          },
+          "indexed": {
+            "commandOnly": 23,
+            "exercises": {
+              "atLeastTwo": 50,
+              "maximum": 13,
+              "one": 61,
+              "zero": 1243
+            },
+            "models": {
+              "atLeastTwo": 34,
+              "maximum": 5,
+              "one": 77,
+              "zero": 1243
+            },
+            "structuralEligible": 1331,
+            "total": 1354
+          },
+          "rowsWithRules": 32486,
+          "side": {
+            "commandOnly": 11,
+            "exercises": {
+              "atLeastTwo": 18,
+              "maximum": 81,
+              "one": 4,
+              "zero": 20
+            },
+            "models": {
+              "atLeastTwo": 18,
+              "maximum": 14,
+              "one": 4,
+              "zero": 20
+            },
+            "structuralEligible": 31,
+            "total": 42
+          },
+          "variant": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 101,
+              "maximum": 33,
+              "one": 74,
+              "zero": 326
+            },
+            "models": {
+              "atLeastTwo": 86,
+              "maximum": 13,
+              "one": 89,
+              "zero": 326
+            },
+            "structuralEligible": 501,
+            "total": 501
+          }
+        },
+        "independent": {
+          "catalog": {
+            "commandOnly": 34,
+            "exercises": {
+              "atLeastTwo": 171,
+              "maximum": 81,
+              "one": 140,
+              "zero": 1592
+            },
+            "models": {
+              "atLeastTwo": 140,
+              "maximum": 14,
+              "one": 171,
+              "zero": 1592
+            },
+            "structuralEligible": 1869,
+            "total": 1903
+          },
+          "classifier": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 1,
+              "maximum": 6,
+              "one": 0,
+              "zero": 0
+            },
+            "models": {
+              "atLeastTwo": 1,
+              "maximum": 3,
+              "one": 0,
+              "zero": 0
+            },
+            "structuralEligible": 1,
+            "total": 1
+          },
+          "escape": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 1,
+              "maximum": 8,
+              "one": 1,
+              "zero": 3
+            },
+            "models": {
+              "atLeastTwo": 1,
+              "maximum": 6,
+              "one": 1,
+              "zero": 3
+            },
+            "structuralEligible": 5,
+            "total": 5
+          },
+          "family": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 39,
+              "maximum": 33,
+              "one": 12,
+              "zero": 7
+            },
+            "models": {
+              "atLeastTwo": 36,
+              "maximum": 13,
+              "one": 15,
+              "zero": 7
+            },
+            "structuralEligible": 58,
+            "total": 58
+          },
+          "indexed": {
+            "commandOnly": 23,
+            "exercises": {
+              "atLeastTwo": 50,
+              "maximum": 13,
+              "one": 61,
+              "zero": 1243
+            },
+            "models": {
+              "atLeastTwo": 34,
+              "maximum": 5,
+              "one": 77,
+              "zero": 1243
+            },
+            "structuralEligible": 1331,
+            "total": 1354
+          },
+          "rowsWithRules": 32486,
+          "side": {
+            "commandOnly": 11,
+            "exercises": {
+              "atLeastTwo": 18,
+              "maximum": 81,
+              "one": 4,
+              "zero": 20
+            },
+            "models": {
+              "atLeastTwo": 18,
+              "maximum": 14,
+              "one": 4,
+              "zero": 20
+            },
+            "structuralEligible": 31,
+            "total": 42
+          },
+          "variant": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 101,
+              "maximum": 33,
+              "one": 74,
+              "zero": 326
+            },
+            "models": {
+              "atLeastTwo": 86,
+              "maximum": 13,
+              "one": 89,
+              "zero": 326
+            },
+            "structuralEligible": 501,
+            "total": 501
+          }
+        },
+        "joint": {
+          "catalog": {
+            "commandOnly": 34,
+            "exercises": {
+              "atLeastTwo": 0,
+              "maximum": 0,
+              "one": 0,
+              "zero": 1903
+            },
+            "models": {
+              "atLeastTwo": 0,
+              "maximum": 0,
+              "one": 0,
+              "zero": 1903
+            },
+            "structuralEligible": 1869,
+            "total": 1903
+          },
+          "classifier": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 0,
+              "maximum": 0,
+              "one": 0,
+              "zero": 1
+            },
+            "models": {
+              "atLeastTwo": 0,
+              "maximum": 0,
+              "one": 0,
+              "zero": 1
+            },
+            "structuralEligible": 1,
+            "total": 1
+          },
+          "escape": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 0,
+              "maximum": 0,
+              "one": 0,
+              "zero": 5
+            },
+            "models": {
+              "atLeastTwo": 0,
+              "maximum": 0,
+              "one": 0,
+              "zero": 5
+            },
+            "structuralEligible": 5,
+            "total": 5
+          },
+          "family": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 0,
+              "maximum": 0,
+              "one": 0,
+              "zero": 58
+            },
+            "models": {
+              "atLeastTwo": 0,
+              "maximum": 0,
+              "one": 0,
+              "zero": 58
+            },
+            "structuralEligible": 58,
+            "total": 58
+          },
+          "indexed": {
+            "commandOnly": 23,
+            "exercises": {
+              "atLeastTwo": 0,
+              "maximum": 0,
+              "one": 0,
+              "zero": 1354
+            },
+            "models": {
+              "atLeastTwo": 0,
+              "maximum": 0,
+              "one": 0,
+              "zero": 1354
+            },
+            "structuralEligible": 1331,
+            "total": 1354
+          },
+          "rowsWithRules": 0,
+          "side": {
+            "commandOnly": 11,
+            "exercises": {
+              "atLeastTwo": 0,
+              "maximum": 0,
+              "one": 0,
+              "zero": 42
+            },
+            "models": {
+              "atLeastTwo": 0,
+              "maximum": 0,
+              "one": 0,
+              "zero": 42
+            },
+            "structuralEligible": 31,
+            "total": 42
+          },
+          "variant": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 0,
+              "maximum": 0,
+              "one": 0,
+              "zero": 501
+            },
+            "models": {
+              "atLeastTwo": 0,
+              "maximum": 0,
+              "one": 0,
+              "zero": 501
+            },
+            "structuralEligible": 501,
+            "total": 501
+          }
+        },
+        "oracle": {
+          "catalog": {
+            "commandOnly": 34,
+            "exercises": {
+              "atLeastTwo": 38,
+              "maximum": 4,
+              "one": 31,
+              "zero": 1834
+            },
+            "models": {
+              "atLeastTwo": 38,
+              "maximum": 4,
+              "one": 31,
+              "zero": 1834
+            },
+            "structuralEligible": 1869,
+            "total": 1903
+          },
+          "classifier": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 0,
+              "maximum": 0,
+              "one": 0,
+              "zero": 1
+            },
+            "models": {
+              "atLeastTwo": 0,
+              "maximum": 0,
+              "one": 0,
+              "zero": 1
+            },
+            "structuralEligible": 1,
+            "total": 1
+          },
+          "escape": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 0,
+              "maximum": 0,
+              "one": 0,
+              "zero": 5
+            },
+            "models": {
+              "atLeastTwo": 0,
+              "maximum": 0,
+              "one": 0,
+              "zero": 5
+            },
+            "structuralEligible": 5,
+            "total": 5
+          },
+          "family": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 14,
+              "maximum": 4,
+              "one": 12,
+              "zero": 32
+            },
+            "models": {
+              "atLeastTwo": 14,
+              "maximum": 4,
+              "one": 12,
+              "zero": 32
+            },
+            "structuralEligible": 58,
+            "total": 58
+          },
+          "indexed": {
+            "commandOnly": 23,
+            "exercises": {
+              "atLeastTwo": 22,
+              "maximum": 4,
+              "one": 17,
+              "zero": 1315
+            },
+            "models": {
+              "atLeastTwo": 22,
+              "maximum": 2,
+              "one": 17,
+              "zero": 1315
+            },
+            "structuralEligible": 1331,
+            "total": 1354
+          },
+          "rowsWithRules": 31695,
+          "side": {
+            "commandOnly": 11,
+            "exercises": {
+              "atLeastTwo": 2,
+              "maximum": 4,
+              "one": 0,
+              "zero": 40
+            },
+            "models": {
+              "atLeastTwo": 2,
+              "maximum": 4,
+              "one": 0,
+              "zero": 40
+            },
+            "structuralEligible": 31,
+            "total": 42
+          },
+          "variant": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 14,
+              "maximum": 4,
+              "one": 14,
+              "zero": 473
+            },
+            "models": {
+              "atLeastTwo": 14,
+              "maximum": 4,
+              "one": 14,
+              "zero": 473
+            },
+            "structuralEligible": 501,
+            "total": 501
+          }
+        },
+        "student": {
+          "catalog": {
+            "commandOnly": 34,
+            "exercises": {
+              "atLeastTwo": 149,
+              "maximum": 81,
+              "one": 134,
+              "zero": 1620
+            },
+            "models": {
+              "atLeastTwo": 120,
+              "maximum": 14,
+              "one": 163,
+              "zero": 1620
+            },
+            "structuralEligible": 1869,
+            "total": 1903
+          },
+          "classifier": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 1,
+              "maximum": 6,
+              "one": 0,
+              "zero": 0
+            },
+            "models": {
+              "atLeastTwo": 1,
+              "maximum": 3,
+              "one": 0,
+              "zero": 0
+            },
+            "structuralEligible": 1,
+            "total": 1
+          },
+          "escape": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 1,
+              "maximum": 8,
+              "one": 1,
+              "zero": 3
+            },
+            "models": {
+              "atLeastTwo": 1,
+              "maximum": 6,
+              "one": 1,
+              "zero": 3
+            },
+            "structuralEligible": 5,
+            "total": 5
+          },
+          "family": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 38,
+              "maximum": 33,
+              "one": 11,
+              "zero": 9
+            },
+            "models": {
+              "atLeastTwo": 34,
+              "maximum": 13,
+              "one": 15,
+              "zero": 9
+            },
+            "structuralEligible": 58,
+            "total": 58
+          },
+          "indexed": {
+            "commandOnly": 23,
+            "exercises": {
+              "atLeastTwo": 30,
+              "maximum": 11,
+              "one": 56,
+              "zero": 1268
+            },
+            "models": {
+              "atLeastTwo": 17,
+              "maximum": 5,
+              "one": 69,
+              "zero": 1268
+            },
+            "structuralEligible": 1331,
+            "total": 1354
+          },
+          "rowsWithRules": 5409,
+          "side": {
+            "commandOnly": 11,
+            "exercises": {
+              "atLeastTwo": 18,
+              "maximum": 81,
+              "one": 4,
+              "zero": 20
+            },
+            "models": {
+              "atLeastTwo": 18,
+              "maximum": 14,
+              "one": 4,
+              "zero": 20
+            },
+            "structuralEligible": 31,
+            "total": 42
+          },
+          "variant": {
+            "commandOnly": 0,
+            "exercises": {
+              "atLeastTwo": 99,
+              "maximum": 33,
+              "one": 73,
+              "zero": 329
+            },
+            "models": {
+              "atLeastTwo": 83,
+              "maximum": 13,
+              "one": 89,
+              "zero": 329
+            },
+            "structuralEligible": 501,
+            "total": 501
+          }
+        }
+      }
+    }
+  },
+  "commit": "fa0511cb21a2d136e43d2ee8468a21a1fdbe0e38",
+  "counting": "One occurrence per exercise per unit. Each family pair includes both nonzero variant indices.",
+  "exercise": "questionSet/invariantId",
+  "fields": {
+    "joint": "jointRootRules",
+    "oracle": "rightRootRules",
+    "student": "leftRootRules"
+  },
+  "independent": "student or oracle",
+  "pairedSha256": "1ff581d065b9fc9c1d82adc8cdbffbb4ca972ba852ada8151046f807074b8ca4",
+  "recordedLabels": {
+    "joint": 24115,
+    "oracle": 67600,
+    "student": 38806
+  },
+  "runId": "9fbe566a-b249-4936-b803-79beb3e079aa",
+  "scope": "Only recorded root IDs. Command decisions and reference-pool witnesses are excluded.",
+  "statuses": {
+    "BOTH": 21857,
+    "CORRECT": 18778,
+    "OVERCONSTRAINED": 8230,
+    "UNDERCONSTRAINED": 12733
+  }
+}

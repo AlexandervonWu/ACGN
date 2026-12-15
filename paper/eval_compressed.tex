@@ -1,36 +1,10 @@
-\section{Rewriting Alloy Predicates}
+\section{Evaluation}
 \label{sec:evaluation}
 
-Can a rewrite engine establish that a pool of reference solutions
-expresses one constraint without testing every pair? How often does
-equality of the resulting syntax agree with the semantic labels of
-student submissions? We study both questions in \CanDis{} v3.8.
-We then test which kinds of sharing preserve repair scores and
-isolate the effect of typed slots on search.
-
-\subsection{The Engine and Its Inputs}
-\label{sec:eval-setup}
-
-\paragraph{Two implementations.}
-\textsf{Fast Rewrite} applies the temporal, binder and relational
-normalizers and compares the resulting projections directly.
-The \textsf{Certificate-Integrated} engine constructs a typed slotted
-e-graph from the same normalized phases. It checks graph invariants
-after each transition, builds certificates, rebuilds congruence and
-observes a finite unfolding. We call the paths Fast and Certified.
-They share the Alloy parser and predicate normalizer.
-
-\paragraph{Where a proof applies.}
-A simplification may expose a new match while hiding an old one.
-The normalizer keeps the original root alongside the simplified root.
-When predicates are available together it can also merge roots by a
-whole-predicate law proved in Lean. The reader checks the instantiated
-law against the resolved declarations, model facts and integer
-semantics. It selects a representative for each connected class.
-A smaller carrier, specific bitwidth or initial-state restriction
-can justify an additional equality for an exercise command. We record
-structural keys \emph{before} these command-specific steps
-(Appendix~\ref{app:predicate-rules}).
+How much work can we share across correct solutions? We examine
+independent preparation, proof-based grouping and repair ranking.
+We then measure the contribution of the rewrite tiers to agreement
+between structural equality and the semantic labels.
 
 \paragraph{Corpus.}
 We use the Alloy4Fun submissions~\cite{alloy4funDataset2023,alloy4fun}
@@ -44,16 +18,35 @@ student and oracle already have identical ASTs. The remaining
 \StudyPaired{} pairs include \StudyCorrect{} correct and \StudyIncorrect{}
 incorrect submissions.
 
-\subsection{How Many Comparisons Establish a Shared Form?}
+
+\subsection{Independent Preparation and Pairwise Comparisons}
 \label{sec:scoped-pools}
 
-For each invariant we collect the oracle and the correct submissions,
-retaining one reference per distinct AST. Let $n_i$ be the size of
-pool $i$. An exhaustive audit examines $\sum_i\binom{n_i}{2}$
-unordered pairs. To establish that all references in a pool are
-equivalent, it suffices to connect them by justified equalities.
+For each invariant we pool the oracle and correct submissions and
+retain one reference per distinct AST. We prepare each reference
+in isolation. Even when the file contains both predicates, the
+normalizer sees only the selected root and its model context.
+It never tries to match that root to the oracle. We compute a digest
+of the resulting form before choosing any pool representative.
 
-\paragraph{Oracle first.}
+\paragraph{Compression before joint comparison.}
+Summed within pools, \StudyRefs{} distinct ASTs yield just
+\textbf{\StudyDigests{} digests}, a $\StudyCompression\times$
+reduction. In \StudyOneDigest{} pools every reference has the same digest.
+A pair can also match through the original roots retained during
+extraction. In the exhaustive audit, \StudyDirectZeros{} direct
+zero-score edges connect the references into \StudyDirect{} components.
+In \textbf{\StudyIndependentSingle{} of \StudyPools{} pools} those
+edges alone connect every reference. Adding \StudyProofEdges{} edges
+with positive scores and model-valid proofs leaves one component per
+invariant. Command-specific edges add no merges
+(Table~\ref{tab:truth_metrics} and
+Figures~\ref{fig:scoped-by-invariant}--\ref{fig:scoped-by-invariant-last}).
+
+\paragraph{How many comparisons suffice?}
+The audit inspects $\sum_i\binom{n_i}{2}$ pairs for pool sizes $n_i$.
+Equivalence proofs compose along paths, so a spanning tree suffices
+to establish a single group.
 We replayed a simpler procedure directly from the source models and
 the input catalog. Prepare each reference independently. Compare each
 non-oracle reference with the oracle for its invariant. Accept a link
@@ -69,21 +62,11 @@ All \StudyOraclePairs{} links succeeded. The \StudyOracleZeros{}
 direct zeros alone left \StudyOracleProofs{} references without a
 link to the oracle. Model-valid proofs supplied every missing link.
 The replay thus recovered the exhaustive partition with
-\StudySavedRate{}\% fewer distinct pairs. This counts pairs examined
+\StudySavedRate{}\% fewer distinct pairs. The saving counts pairs examined
 for grouping. The full regression still checks every pair. We did
 not measure a runtime speedup (Appendix~\ref{app:evaluation-detail}).
 
-\paragraph{Why paths matter.}
-The \StudyRefs{} reference ASTs yield \StudyDigests{} distinct digests
-of independently prepared forms, summed within pools. In the exhaustive
-audit, the \StudyDirectZeros{} zero-score edges connect these ASTs into
-\StudyDirect{} components. In \StudyIndependentSingle{} pools these
-edges alone connect all references. Adding \StudyProofEdges{} edges
-with positive scores and model-valid proofs leaves \StudyShared{}
-components, one per invariant. Command-specific edges add no merges
-(Table~\ref{tab:truth_metrics} and
-Figures~\ref{fig:scoped-by-invariant}--\ref{fig:scoped-by-invariant-last}).
-
+\paragraph{Why a path cannot replace a direct comparison.}
 Direct zero can arise from a match of the selected roots or of the
 retained original roots. The union of these tests fails transitivity
 in \StudyNontransitive{} pools. For instance, consider three references
@@ -105,25 +88,136 @@ All three predicates express the same constraint. Their shared key
 records membership in a connected component. It cannot stand in for
 the result of each direct test.
 
+\subsection{Which Groups Preserve Repair Rankings?}
+\label{sec:eval-augmenter}
+
+For each of \StudyIncorrect{} incorrect submissions we ranked the
+distinct reference ASTs in its pool by repair score. We prepared both
+sides independently and excluded \StudyExcluded{} cross-file AST
+identities, leaving \StudyRanks{} eligible pairs. To test a proposed
+grouping, we asked whether every member received the same score
+for the same query. If so, we can evaluate one member and assign its
+score to all eligible members, preserving the full ranking and ties.
+
+\input{tables/tab_score_reuse}
+
+\paragraph{Exact reuse by independent digest.}
+All \StudyReuse{} query--digest groups have constant scores.
+One evaluation per group would reproduce all \StudyRanks{} scores
+with \textbf{\StudyReuseRate{}\% fewer scalar evaluations} and zero
+ranking errors on this ledger. This is the only compressed partition
+we tested with that property. The calculation measures reuse after
+the fact. It does not measure elapsed time or show that a repair
+witness for one source can be applied to another.
+
+\paragraph{What a coarser partition loses.}
+We ordered references by tree size, digest and catalog order, which
+reproduces every stored shared representative. Choosing the first
+eligible member of each zero component raises \StudyZeroLost{} query
+minima. After whole-predicate merging, \StudyVary{} queries have
+unequal scores inside their single group. Keeping its representative
+raises the minimum for \textbf{\StudyLost{} queries}.
+
+Even choosing the best fixed reference in hindsight must raise at
+least \StudyLowerBound{} minima. For each pool we counted how often
+each universally eligible reference attained the minimum, giving full
+credit for ties. We subtracted the largest such count from the number
+of queries and summed the deficits over pools. This loss follows from
+using one representative for every query in the pool.
+
+\paragraph{Replay.}
+Fast and Certified agree on scores and ordered repair witnesses for
+all \StudyPaired{} student--oracle pairs and all \StudyRanks{} ranked
+pairs. We compare ordered actions for flat programs and ordered block
+effects for temporal ones. A separate regression compares both scalar
+scores for each of the \StudyPoolPairs{} unordered reference pairs.
+Appendix~\ref{app:repair-diagnostics} reports score distributions
+and nearest-reference coverage.
+
 \subsection{Agreement of Rewritten Syntax with Semantic Labels}
 \label{sec:eval-paired}
 
-For this question we prepare the student and oracle together in their
-own model. We count agreement when equality of structural keys coincides
-with the corrected label. We checked that key equality and a zero
-structural score coincide on every enrolled pair. Both engines
-match all \StudyCorrect{} correct submissions and none of the
-\StudyIncorrect{} incorrect ones. This includes every match of the
-untyped Slotted baseline and \StudyExtra{} additional matches.
+We now prepare each student and oracle together in their own model.
+We check whether equal structural keys predict the corrected positive
+label. Key equality coincides with a zero structural score on every
+enrolled pair in the full engine. Table~\ref{tab:eval-effectiveness}
+compares four tiers on the same \StudyPaired{} pairs.
 
 \input{tables/tab_effectiveness}
 
-The witnesses locate the role of predicate rewriting. Of the
-\StudyZeros{} matches, \StudyJoint{} record a joint root rule.
-Among the remainder, \StudyOriginal{} use the retained original roots,
-\StudyIndividual{} record only individual root rewrites, and
-\StudyOther{} record neither. These counts describe the paths taken
-by the engine. Several paths could justify the same equality.
+\paragraph{From compositional laws to predicate certificates.}
+Tier~1 uses the typed slotted baseline with binders, associativity,
+commutativity and idempotence (ACI) and the shared simplifications.
+Tier~2 uses the production binder and relational normalizer, including
+the guarded RexGen laws from ABZ~2018, before any predicate rewrite.
+The first transition changes both the implementation and the laws,
+so it cannot isolate the effect of RexGen alone.
+
+Tier~3 adds reusable laws for low-arity relations. These comprise five
+\textsf{Escape} laws, the \textsf{ScopedClassifier} tuple rules,
+42 \textsf{SideRules} and 58 \textsf{Ranked}/\textsf{More} families.
+This tier recognizes \StudyTierThree{} positives
+(\StudyTierThreeRate{}\%). Tier~4 adds the 1,354 indexed theorems
+discovered from the corpus. Only 31 side rules and 1,331 indexed laws
+can apply structurally. The other 11 and 23 require a command.
+
+Each tier retains every earlier match on this cohort. The full
+library adds \StudyIndexGain{} matches. Both engines now
+match all \StudyCorrect{} correct submissions and none of the
+\StudyIncorrect{} incorrect ones. This is \emph{certified closure on
+the development corpus}. The certificates cover individual laws.
+The agreement with the corrected labels is an empirical result
+that depends on the Java readers correctly instantiating those laws.
+
+\paragraph{Which rules recur across exercises?}
+We define an exercise by its model directory and invariant name.
+We count each law once per exercise if its identifier appears during
+student, oracle or joint preparation, excluding command-only matches.
+Multiple witnesses can justify the same edge. The counts measure use
+and cannot identify a uniquely necessary law.
+
+\input{tables/tab_library}
+
+Across all \StudyPools{} exercises, \StudyReuseSide{} of 42 side rules,
+\StudyReuseFamily{} of 58 families and \StudyReuseIndexed{} of 1,354
+indexed statements occur in at least two exercises. Restricting the
+records to correct pairs gives \StudyPositiveSide{}, \StudyPositiveFamily{}
+and \StudyPositiveIndexed{}, respectively. A family can recur with
+different variants. A repeated oracle contributes only once to its
+exercise. Most indexed statements occur in just one exercise.
+
+We count explicit Lean hypotheses, excluding parameters and tests
+inside the formulas. A conjunction in one hypothesis counts once.
+The median is one for side rules, two for families and four for
+indexed statements. The last group ranges from zero to 23.
+Appendix~\ref{app:discovery-measurement} gives the counting conventions.
+
+\paragraph{Do indexed laws transfer?}
+The \StudyIndexExamples{} examples used to build the index associate
+only \StudySeedOverlap{} theorem keys with multiple exercises.
+To separate reuse from joint development, we kept Tier~3 fixed and
+removed each test exercise's examples from the index. Every proposed
+template and every indexed proof key needed an example in another
+exercise. We repeated the test withholding whole model directories.
+Both tests cover all \StudyCorrect{} positive pairs. Five pools have
+no positive pair with distinct ASTs.
+
+\input{tables/tab_transfer}
+
+With exercise exclusion the index adds \StudyExerciseGain{} matches
+and loses \StudyExerciseLoss{} relative to Tier~3, giving
+\StudyExerciseTransfer{} positives (\StudyExerciseRate{}\%).
+Withholding whole model directories gains \StudyModelGain{} and loses
+\StudyModelLoss{}, leaving \StudyModelTransfer{} matches. This tests
+transfer of the index. The earlier tiers were developed on the full corpus.
+
+\paragraph{Why can a valid law cost a match?}
+All eight losses concern course enrollment or teaching. An indexed
+rewrite on the oracle displaced the form selected by the
+\textsf{fieldDomain} family. Retaining the original root protects a
+compositional match, but the engine need not retain every intermediate
+form. Disabling that one indexed law restored all eight zeros. The
+complete library also matches all eight pairs.
 
 \paragraph{Changing the semantic question.}
 Rules for the original command match \StudyHits{} pairs.
@@ -136,58 +230,11 @@ entering the structural comparison.
 
 \paragraph{What the baselines isolate.}
 \label{sec:eval-capability}
-Five internal baselines share a bounded frontier of explicit laws.
-\textsf{Raw} uses fixed-arity nodes, and \textsf{Java egglog} uses
-variadic constructors and semi-naive congruence rounds. We run both
-with and without De Bruijn indices. \textsf{Slotted} adds slot-aware
-invocations and permutation groups. These names describe configurations
-of our own implementation (Table~\ref{tab:engine-boundary}).
-The natural study compares complete pipelines, so a difference in
-recognition can reflect either the representation or the available laws.
-
-The controlled suite applies 500 transformations in each of eleven
+In a separate controlled suite we apply 500 transformations in each of eleven
 families. Slotted and both \CanDis{} engines recognize all
 \StudyCapPairs{} positive pairs. All seven arms reject the four
 negative probes. Tables~\ref{tab:ablation-natural}
 and~\ref{tab:capability-benchmark} give results by pipeline and family.
-
-\subsection{Which Comparisons Can Ranking Reuse?}
-\label{sec:eval-augmenter}
-
-A teacher may want to find the nearest correct answer to an incorrect
-submission. Here we prepare queries and references independently.
-Each query is compared with every distinct reference AST for its
-invariant, excluding \StudyExcluded{} cross-file AST identities. We
-record both scores for all \StudyRanks{} eligible pairs.
-
-\input{tables/tab_score_reuse}
-
-For each query we grouped eligible scores by the reference's initial
-digest, zero component or shared form. We ordered references by tree
-size, digest and catalog order, reproducing every stored shared
-representative. The \StudyReuse{} query--digest groups have constant
-scores throughout. On this ledger a single scalar evaluation per
-such group would reproduce every score with \StudyReuseRate{}\% fewer
-evaluations. This retrospective result concerns scalar values.
-A repair witness may still refer to a particular source.
-
-Taking only the shared representative raises the minimum for
-\StudyLost{} queries. Even choosing the best fixed reference in
-hindsight must raise at least \StudyLowerBound{} minima. For each
-pool we counted how often each universally eligible reference
-attained the minimum, giving full credit for ties. We subtracted
-the largest such count from the number of queries and summed the
-deficits over pools. Thus the freedom to group equivalent references
-for proof search does not extend to selecting a nearest repair.
-
-\paragraph{Replay.}
-Fast and Certified agree on scores and ordered repair witnesses for
-all \StudyPaired{} student--oracle pairs and all \StudyRanks{} ranked
-pairs. We compare ordered actions for flat programs and ordered block
-effects for temporal ones. A separate regression compares both scalar
-scores for each of the \StudyPoolPairs{} unordered reference pairs.
-Appendix~\ref{app:repair-diagnostics} reports score distributions
-and nearest-reference coverage.
 
 \subsection{The Effect of Slot Typing}
 \label{sec:eval-synthetic}
@@ -244,17 +291,15 @@ The Certified arm used \StudyTimeRatio{} times the elapsed time and
 differences between the two paths. They do not isolate the cost of
 constructing certificates.
 
-\input{tables/tab_runtime}
-
 \subsection{Scope and Limitations}
 \label{sec:eval-limits}
 
 Every positive pair appeared in the data used to develop the rules.
-Counterexample searches also informed the labels. Agreement on these
-data cannot estimate accuracy on unseen exercises. Neither a positive
-score nor the absence of a rewrite establishes inequivalence. Command results are bounded by
-the exercise scopes. Native replay checks the enrolled direction from
-each submission to its references. The Lean results concern the
-abstract model and specific laws. The Java translation and the
-connection from raw inputs to repair programs remain outside those
-proofs (Appendix~\ref{app:formal-details}).
+The counterexample searches also informed the labels. An exercise
+can share declarations, or even an oracle, with another exercise.
+Observed reuse therefore cannot establish accuracy on unseen models.
+A positive score leaves equivalence open. The command results depend
+on the exercise scopes. Native replay checks the enrolled direction
+from each submission to its references. The proofs cover the abstract
+model and the stated laws. The translation from raw inputs to repair
+programs remains outside those proofs (Appendix~\ref{app:formal-details}).

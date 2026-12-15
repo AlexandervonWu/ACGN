@@ -1,0 +1,125 @@
+\section{Certified Equivalence Discovery}
+\label{sec:discovery}
+
+A pair left distinct by the e-graph is a useful test of both the
+rewrite library and the benchmark. RexGen (ABZ~2018) used the Alloy
+Analyzer to find likely equivalences, generalized and validated them
+by hand, and integrated the laws into a generator to prune redundant
+expressions~\cite{wang2018rexgen}. We follow the same
+\emph{discover, generalize, validate, integrate} cycle. Our starting
+point is a residual pair of submitted predicates. We make the
+hypotheses explicit and require a Lean~4 proof of the law we install.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  stage/.style={draw=slotblue,fill=slotblue!5,rounded corners=2pt,
+                align=center,inner sep=4pt,font=\footnotesize},
+  outcome/.style={stage,draw=flexible,fill=flexible!6},
+  flow/.style={-{Stealth[length=4pt]},semithick},
+  note/.style={font=\scriptsize,fill=white,inner sep=1.5pt}]
+\node[stage] (graph) at (0,0) {\textbf{1. Canonicalize}\\Typed slotted e-graph\\Binders and relations};
+\node[stage] (loop) at (4,0) {\textbf{2. Investigate}\\Generalize the pair\\Test the premises};
+\node[outcome,draw=slotorange,fill=slotorange!6] (no) at (8,0.76)
+  {\textbf{Countermodel}\\Revise a label or guard};
+\node[outcome] (yes) at (8,-0.76)
+  {\textbf{Lean 4 proof}\\Replay with \texttt{leanchecker}};
+\draw[flow] (graph) -- (loop);
+\draw[flow] (loop.east) -- ++(0.55,0) |- (no.west);
+\draw[flow] (loop.east) -- ++(0.55,0) |- (yes.west);
+\draw[flow,flexible] (yes.south) -- ++(0,-0.39) -| (graph.south);
+\node[note,text=flexible] at (4,-1.57) {Integrate at the proved scope};
+\end{tikzpicture}
+\caption{The two stages of \CanDis{} v3.8. During development we pass
+residual pairs from the e-graph to the discovery loop. A pair without
+a proof or a countermodel stays open.}
+\label{fig:discovery}
+\end{figure}
+
+\paragraph{Stage 1. Compositional canonicalization.}
+The typed flexible-arity slotted e-graph canonicalizes invocations
+under the binder and port laws of Section~\ref{sec:formalism}.
+Relational rewrites can then expose new equalities inside larger
+terms. We adapted four families of RexGen laws. For example,
+$A\mathbin{.}(R\cap S)\subseteq A\mathbin{.}R\cap A\mathbin{.}S$
+always holds. The reverse inclusion can fail when the two joins use
+different witnesses in $A$. The engine factors the intersection
+when it can establish that $A$ has at most one element, forcing a
+common witness (Appendix~\ref{app:rexgen}).
+
+\paragraph{Stage 2. A reusable law from a residual pair.}
+We reviewed a set of 476 residual pairs during development.
+In the fifth \texttt{trainStationNew} invariant, a student defines a
+junction by exhibiting two distinct predecessors. The oracle says that
+a non-junction has at most one predecessor. Write $T$ for tracks,
+$J\subseteq T$ for junctions and $R\subseteq T\times T$ for the
+successor relation. For each $t\in T$ put $P_t=\{u\mid (u,t)\in R\}$.
+The two bodies reduce to
+\[
+\begin{aligned}
+ t\in J &\ \Longleftrightarrow\
+       \exists u,v\in P_t,\ u\ne v,\\
+ t\notin J &\ \Longleftrightarrow\ \mathsf{lone}(P_t).
+\end{aligned}
+\]
+The two witnesses amount to the negation of $\mathsf{lone}$.
+Negating both sides of the second biconditional gives the first.
+The reader checks the carrier, field, direction and bindings and
+can use the same argument for rows or columns of a relation. The
+count-free classifier laws resolve 41 of the 476 pairs across three
+station invariants. They need no bound on the number of tracks.
+Replacing the witness test by a signed machine count would introduce
+an overflow obligation.
+
+\paragraph{A countermodel from the same search.}
+In a file-management exercise the student writes
+\texttt{(historically no Trash) and no Protected}. The oracle writes
+\texttt{no (Trash + Protected)}. They agree at time zero. Put one
+file in the trash initially and empty it at the next step, leaving
+the protected set empty throughout. At step one the oracle holds and
+the student's predicate fails. A proof at the initial state cannot
+authorize a rewrite at an arbitrary observation time.
+
+Across the benchmark, directional Alloy countermodels led us to
+reclassify 434 submissions. Two fail at the original bounds. The
+others fail at a larger scope, a different integer width or a later
+observation time. The temporal cases account for
+\StudyTemporalFiles{} of these files. In Lean we refuted the
+\StudyRefutations{} distinct generalizations behind them by constructing
+traces on which the proposed laws fail. Their initial-state versions
+remain available for the corresponding checks. We also proved 12
+other temporal laws at every observation time, covering 46 pairs
+in that review. A bounded search that finds no countermodel leaves the proof
+obligation open.
+
+\subsection{How the Engine Uses a Proof}
+\label{sec:eval-setup}
+
+\paragraph{Admission and extraction.}
+We compile the predicate proofs and replay the declarations with
+\texttt{leanchecker}. A template proposes a replacement for a closed
+predicate. The reader rebuilds its typed body with fresh binders.
+For an indexed law it reconstructs the two formulas and their
+hypotheses from the resolved model and looks up the hash of the
+complete statement. The source path and label play no role.
+A missing declaration premise, model fact or integer guarantee blocks
+the step. A law about an entire predicate licenses a root equality.
+Substitution inside a larger term requires a congruence argument.
+
+After an initial classifier pass the normalizer accepts only
+replacements that decrease a fixed order on formula trees. It keeps
+the original root because a shorter form on one side can hide a
+match. Joint preparation can also connect roots by a checked
+whole-predicate law. Independent preparation never consults the other
+endpoint. A command-specific law stays outside both structural tests
+(Appendix~\ref{app:predicate-rules}).
+
+\paragraph{Two execution paths.}
+Both paths use the same parser and predicate normalizer.
+\textsf{Fast} compares normalized temporal, binder and relational
+projections directly. \textsf{Certified} builds the typed slotted
+e-graph, checks invariants and certificates during graph updates,
+rebuilds congruence and observes a finite unfolding. Lean checks the
+abstract results and individual laws. The Java translation and its
+recovery of premises remain trusted. Agreement between the paths
+tests the downstream computations.

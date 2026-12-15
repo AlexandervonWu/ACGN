@@ -56,22 +56,28 @@ A separate license permits flattening nested uses of the operator.
 When a rewrite removes a variable, we retain the placement of the
 remaining variables in the caller context.
 
-\paragraph{Rewriting Alloy predicates.}
-Our engine \CanDis{} applies guarded laws proved in Lean. Some rewrite
-a relational expression. Others establish an equivalence between
-complete predicates. A proof may rely on a declaration or a model fact.
-For example, \texttt{Person = Student} and \texttt{no (Person - Student)}
-agree given \texttt{Student in Person}. Other proofs need the bounds of
-a particular Alloy check. We keep these results separate so a comparison
-at one scope cannot silently change a reference used at another.
+\paragraph{Learning from residual pairs.}
+A slotted e-graph can exploit a known equality. How do we find a
+missing one? Suppose a student writes \texttt{no (Person - Student)}
+and the reference says \texttt{Person = Student}. The declaration
+\texttt{Student in Person} supplies the missing inclusion. Omitting
+that premise would turn a useful rewrite into a false equation.
 
-How closely does a syntactic comparison after rewriting agree with
-semantic judgments? On Alloy4Fun, we compare the structural test
-against student--oracle labels. We count a match when the structural
-repair score is zero. A positive score records a remaining difference
-in representation. Its magnitude need not reflect the severity of an
-error. The submissions informed both the rules and the review of labels,
-so the comparison measures agreement on the development corpus.
+Our Alloy engine \CanDis{} couples two stages. The first canonicalizes
+expressions compositionally. The second investigates pairs that the
+first leaves distinct. We look for a countermodel or generalize the
+pair to a law with explicit premises, prove it in Lean~4 and integrate
+it at the scope the proof permits. A pair can remain open. This
+discovery process takes place during development. The deployed engine
+uses the resulting library without consulting a submission's label.
+
+\paragraph{Two uses of equality.}
+A teacher may want to group all correct solutions to an exercise and
+then find the closest one to a student's mistake. A path of equalities
+justifies putting solutions in the same group. It need not preserve
+the cost of editing one particular submission. We measure both the
+comparisons saved by grouping and the scores lost by substituting a
+single representative.
 
 \paragraph{Contributions.}
 \begin{enumerate}
@@ -84,22 +90,21 @@ so the comparison measures agreement on the development corpus.
   and~\ref{thm:collision-soundness}). Locally coherent graph updates give
   sound judgments between finite unfoldings
   (Theorem~\ref{thm:semantic-sound}).
-\item \textbf{Guarded relational rewriting.}
-  We generalize four families of RexGen rules~\cite{wang2018rexgen}
-  to typed Alloy terms. Proofs and countermodels identify the premises
-  needed for converse, join witnesses, the temporal universe, callable
-  arguments, and projected columns (Appendix~\ref{app:rexgen}).
-\item \textbf{A rewrite engine for Alloy.}
-  Two implementations share a predicate normalizer and repair objective.
-  One computes scores directly. The other constructs a typed slotted
-  e-graph and checks certificates and invariants during graph updates
-  (Section~\ref{sec:eval-setup}).
-\item \textbf{Evaluation and reuse.}
-  We measure agreement on \StudyPaired{} student--oracle pairs and
-  examine when equivalent references can share work. In a supplementary
-  replay, \StudyOraclePairs{} links to the exercise oracles suffice to connect the
-  \StudyRefs{} references within their \StudyPools{} pools. The full
-  study examines \StudyPoolPairs{} unordered pairs. A separate controlled
-  comparison isolates the effect of typing the slots
-  (Section~\ref{sec:evaluation}).
+\item \textbf{Certified equivalence discovery.}
+  We extend the discovery method of RexGen~\cite{wang2018rexgen}
+  to Alloy predicates. We prove guarded relational laws and
+  whole-predicate equivalences in Lean~4. The same investigation
+  found countermodels for 434 submissions and refuted 21 proposed
+  temporal generalizations (Section~\ref{sec:discovery}).
+\item \textbf{A measured rewrite library.}
+  We separate compositional normalization, reusable patterns and
+  corpus-derived certificates on \StudyPaired{} pairs. We measure
+  which laws apply across exercises and which require the original
+  check (Section~\ref{sec:eval-paired}).
+\item \textbf{Comparison and ranking reuse.}
+  An oracle comparison per non-oracle reference saves
+  \StudySavedRate{}\% of the pairs examined for grouping.
+  Of the three coarser partitions we test, only the \StudyDigests{}
+  independently computed digests preserve all \StudyRanks{} repair
+  scores (Sections~\ref{sec:scoped-pools} and~\ref{sec:eval-augmenter}).
 \end{enumerate}

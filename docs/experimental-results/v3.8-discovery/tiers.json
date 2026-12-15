@@ -1,0 +1,41 @@
+{
+  "analysis": {
+    "RuleTiers.java": "e858c7b77f44a1fe8bf5f04763da80430e7283b12baaad7171f3e72594afeceb",
+    "replay.sh": "7f3383a044d578885a52e1872e21ff48b9021341353be1a9ae25ebc2024346e0",
+    "tiers.py": "ddcea26c625955a385cefd7fbef4e0146fad140137c4cd824977a23e58c69af9"
+  },
+  "correct": 18778,
+  "incorrect": 42820,
+  "middleTextSha256": "2cccb32fae92a0f6138eb1f78b41a7239e7bc89b9724d568da48a5ff8fa63d89",
+  "tiers": [
+    {
+      "correct": 2228,
+      "incorrect": 0,
+      "tier": 1
+    },
+    {
+      "correct": 5249,
+      "gained": 3021,
+      "incorrect": 0,
+      "lost": 0,
+      "retained": 2228,
+      "tier": 2
+    },
+    {
+      "correct": 15626,
+      "gained": 10377,
+      "incorrect": 0,
+      "lost": 0,
+      "retained": 5249,
+      "tier": 3
+    },
+    {
+      "correct": 18778,
+      "gained": 3152,
+      "incorrect": 0,
+      "lost": 0,
+      "retained": 15626,
+      "tier": 4
+    }
+  ]
+}

@@ -6,6 +6,15 @@ All tables, plots, and checksums in this appendix correspond directly to the
 
 \subsection{Pipeline Variants}
 
+Five internal baselines share a bounded frontier of explicit laws.
+\textsf{Raw} uses fixed-arity nodes, and \textsf{Java egglog} uses
+variadic constructors and semi-naive congruence rounds. We run both
+with and without De Bruijn indices. \textsf{Slotted} adds slot-aware
+invocations and permutation groups. These names describe configurations
+of our own implementation (Table~\ref{tab:engine-boundary}).
+The natural study compares complete pipelines, so a difference in
+recognition can reflect either the representation or the available laws.
+
 \begin{table}[H]
 \caption{Representation and equality discovery across the five internal
 ablation baselines and the two co-maintained \CanDis{} implementations.}
@@ -31,6 +40,84 @@ Slotted & ordered invocations and integer slots & frontier plus bounded slot can
 \bottomrule
 \end{tabular}
 \end{table}
+
+\subsection{Measuring Certified Equivalence Discovery}
+\label{app:discovery-measurement}
+
+\paragraph{Matched tiers.}
+For Tier~1 we used the typed slot experiment. Its zero set coincides
+pairwise with that of the untyped Slotted arm in the natural ablation.
+Both use the same 24 baseline simplifications. For the other tiers
+we loaded the measured Java archive and parsed each of the same
+\StudyPaired{} files with the batch reader. Tier~2 prepares the
+original roots, bypassing predicate normalization. For Tier~3 we
+compiled a separate copy of the predicate normalizer that omitted
+indexed proposals, their admission and indexed joint edges.
+We kept all other paths, including retained original roots.
+We ran the unmodified engine in a separate JVM for Tier~4.
+We compared Fast and Certified scalar scores at each of these three
+tiers and checked the full engine against each published paired
+score. Neither labels nor stored scores select a rewrite.
+These supplementary replays have no bearing on the original timings.
+
+\paragraph{Where the proof enters.} Of the
+\StudyZeros{} matches, \StudyJoint{} record a joint root rule.
+Among the remainder, \StudyOriginal{} use the retained original roots,
+\StudyIndividual{} record only individual root rewrites, and
+\StudyOther{} record neither. These counts describe the paths taken
+by the engine. Several paths could justify the same equality.
+
+\paragraph{Counting reuse.}
+We grouped rule identifiers by model directory and student predicate
+name. Each row supplies up to three lists of witnesses, one for each
+independent root and one for their joint preparation. We took the
+union within an exercise. A family match from variant $i$ to $j$
+counts once for the family and once for each distinct nonzero endpoint,
+since each variant is proved against reference form zero.
+We merged the three specialized count identifiers with their
+generalizations. Command-only laws remain in the denominators.
+A zero in the exercise column thus includes both structurally
+inapplicable laws and laws without a recorded structural use.
+
+\paragraph{Counting premises.}
+Each explicit nontrivial hypothesis in the registered Lean statement
+counts once, including finiteness, coverage and ordering assumptions.
+We exclude type, relation, time and width parameters. We specialize
+the common side-rule theorem to each guard. A guard that reduces to
+truth contributes zero, even when the reader must check a singleton
+to instantiate an element parameter. Variants in one family share
+the same hypotheses. We count them once in the family row and once
+per variant in the next row. For the index we use the original
+hashed headers. The three generalized count proofs add one width
+hypothesis each. The counts describe the statements, without claiming
+minimality of their assumptions.
+
+\paragraph{Indexed transfer.}
+For each exercise we withheld its examples when assembling the index.
+The development ledger associates 3,340 example pairs with 1,354 keys.
+We regenerated each directed template from its source pair, including
+the direction for which the input binds every symbol in the output.
+We recovered all 2,812 distinct templates. During a test on exercise
+$E$, the engine may propose a template only if it can be generated
+from a row outside $E$. Independently, any indexed proof lookup
+must have a key witnessed outside $E$. These restrictions apply both
+to preparing one root and to matching two roots. We create a fresh
+forest per file and compare the Fast score with Tier~3 on the same
+positive rows. For the second test $E$ comprises all invariants of a
+model directory. The nonindexed library, the proof language and the
+label corrections stay fixed across exercises.
+
+\paragraph{A control for lost matches.}
+On every pair lost relative to Tier~3, the only indexed step rewrites
+the oracle. It replaces a field-domain constraint
+$R\subseteq B\times C$ by the equivalent restriction
+$B\mathbin{<:}R=R$, given that $R$ ranges over $C$.
+For example, in the enrollment exercise $B$ is the set of students,
+$C$ the set of courses and $R$ the enrollment relation. We repeated
+each filtered comparison with only this theorem key disabled.
+The oracle then used the \textsf{fieldDomain} variant
+$R\mathbin{.}C\subseteq B$ and the score fell from five to zero.
+The input and all remaining templates and keys were unchanged.
 
 \subsection{Reference Pools by Invariant}
 
@@ -87,6 +174,7 @@ eligible reference within radius $r$ in that score's own units. All
 \subsection{Complete Natural Ablation and Controlled Capability Tables}
 
 \input{tables/tab_natural_ablation}
+\input{tables/tab_runtime}
 \input{tables/tab_capability_benchmark}
 
 \subsection{Natural Slot Typing and Synthetic Scaling Summary}
@@ -150,7 +238,8 @@ fingerprint, the per-pair distances
 and keys, the ranking ledger, the reference-pool partitions, and hashes
 of the ordered repair witnesses. The reproduction guide records the
 commands for rebuilding the study and checking the temporal witnesses.
-The paper tables and plots use the same verified run as the main text.
+The additional tier and transfer replays use the same producer and
+corrected cohort. Their scripts and results accompany the revised paper.
 \input{tables/tab_reproduction}
 
 \paragraph{Independent comparison replay.}

@@ -65,20 +65,91 @@ def render(study):
     engine_names = dict(ARMS)
     engine_names["canonical"] = CANDIS + " (Fast)"
     engine_names[CERTIFIED] = CANDIS + " (Certified)"
-    times, scores = [], []
+    times = []
     for key, label in engine_names.items():
         arm = arms[key]
         times.append(row(label, f"{arm['processElapsedSeconds']:.2f}", f"{arm['engineCpuNanos']/1e9:,.2f}",
                          f"{arm['maxFileWallSeconds']:.3f}", f"{arm['peakUsedHeapBytes']/2**20:,.1f}",
                          f"{arm['maximumRssKb']/1024:,.1f}"))
-        scores.append(row(label, arm["correctEquivalentPairs"], arm["incorrectEquivalentPairs"],
-                          sum(f["arms"][key]["zero"] for f in cap["families"])))
     runtime = table("eval-runtime", "Natural ablation in a fresh 16-worker JVM for each arm. "
                     "CPU time sums worker measurements. RSS is the maximum resident set size.", 3,
                     panel(row("Arm", "Wall (s)", "CPU (s)", "Max file (s)", "Heap (MiB)", "RSS (MiB)"), times))
-    effectiveness = table("eval-effectiveness", "Matches by pipeline. The first two counts split "
-                          "natural pairs by corrected label. The controlled pairs are all positive.", 4,
-                          panel(row("Arm", "Correct", "Incorrect", "Controlled"), scores))
+    discovery = study.parent.parent / "v3.8-discovery"
+    tiers = json.loads((discovery / "tiers.json").read_bytes())
+    require((tiers["correct"], tiers["incorrect"]) == (h["correct"], h["incorrect"])
+            and [x["tier"] for x in tiers["tiers"]] == [1, 2, 3, 4]
+            and tiers["tiers"][0]["correct"] == arms["slotted-egraph"]["correctEquivalentPairs"]
+            and tiers["tiers"][-1]["correct"] == h["structuralZeros"]
+            and not any(x["incorrect"] for x in tiers["tiers"]), "Tier cohort mismatch")
+    labels = ("Typed slotted e-graph, binders, ACI", "Relational core incl. RexGen (ABZ 2018)",
+              "+ Reusable predicate laws", "+ 1,354 indexed predicate certificates")
+    tier_rows = []
+    for x, label in zip(tiers["tiers"], labels, strict=True):
+        tier_rows.append(row(str(x["tier"]) + r"\quad " + label, x["correct"],
+                             f"{100*x['correct']/h['correct']:.2f}" + r"\%",
+                             x.get("gained", "--"), x.get("lost", "--"), x["incorrect"]))
+    effectiveness = table("eval-effectiveness",
+                          "Structural matches by rule tier. Gains and losses compare correct pairs "
+                          "with the preceding row. Tier 4 measures certified closure on the development corpus.", 3.5,
+                          panel(row("Tier and available laws", "Correct", "Recall", "Gain", "Loss", "Incorrect"),
+                                tier_rows))
+
+    usage = json.loads((discovery / "reuse.json").read_bytes())
+    premises = json.loads((discovery / "premises.json").read_bytes())
+    cohort = usage["cohorts"]["all"]
+    require(usage["pairedSha256"] == hashes["paired-comparisons.jsonl.gz"]
+            and usage["runId"] == h["runId"] and cohort["exercises"] == h["correctPools"]["groups"]
+            and cohort["rows"] == h["measured"], "Rule-use cohort mismatch")
+    use, positive = cohort["views"]["any"], usage["cohorts"]["correct"]["views"]["any"]
+    rows = []
+    for label, kind, counts in [
+        ("Side rules", "side", premises["original"]["side"]),
+        ("Families", "family", premises["ranked_and_more_families"]),
+        ("Variants", "variant", premises["original"]["ranked_and_more"]),
+        ("Indexed", "indexed", premises["original"]["indexed"]),
+    ]:
+        x = use[kind]
+        spans = x["exercises"]
+        hist = {int(n): v for n, v in counts["histogram"].items()}
+        require(x["total"] == counts["entries"] == sum(hist.values()) ==
+                spans["zero"] + spans["one"] + spans["atLeastTwo"], "Rule-count mismatch " + kind)
+        rows.append(row(label, x["total"], spans["zero"], spans["one"], spans["atLeastTwo"],
+                        x["models"]["atLeastTwo"], hist[0], hist[1],
+                        sum(hist.get(n, 0) for n in range(2, 5)), sum(v for k, v in hist.items() if k >= 5)))
+    library = table("library", "Reuse of structural rules across exercises and model directories, "
+                    "and explicit premises per library entry. Families and their variants are two views "
+                    "of the same laws. The inventory includes rules restricted to commands.", 3.4,
+                    panel(row("Unit", "Total", "0", "1", r"$\geq 2$", r"$\geq 2$", "0", "1", "2--4", r"$\geq 5$"), rows,
+                          extra=r" & & \multicolumn{3}{c}{Exercises} & Models & \multicolumn{4}{c}{Premises}\\"
+                                r"\cmidrule(lr){3-5}\cmidrule(lr){6-6}\cmidrule(l){7-10}"))
+
+    transfer = json.loads((discovery / "transfer.json").read_bytes())
+    require(transfer["middleTextSha256"] == tiers["middleTextSha256"]
+            and transfer["measuredJarSha256"] == h["provenance"]["sha256"]
+            and transfer["indexedKeys"] == use["indexed"]["total"]
+            and transfer["structuralKeys"] == use["indexed"]["structuralEligible"],
+            "Different transfer inputs")
+    folds = []
+    for level, label in (("exercise", "One exercise"), ("model", "One model directory")):
+        test = transfer[level]
+        require(test["positives"] == h["correct"] and test["tier3"] == tiers["tiers"][2]["correct"]
+                and test["transfer"] == test["retained"] + test["gains"]
+                and test["tier3"] == test["retained"] + test["losses"]
+                and test["folds"] == usage["cohorts"]["correct"][level+"s"], "Fold mismatch " + level)
+        folds.append(row(label, test["folds"], test["transfer"],
+                         f"{100*test['transfer']/test['positives']:.2f}" + r"\%",
+                         test["gains"], test["losses"], test["foldsWithGains"]))
+    losses = json.loads((discovery / "losses.json").read_bytes())
+    require(len(losses) == 2 * (transfer["exercise"]["losses"] + transfer["model"]["losses"])
+            and len({x["path"] for x in losses}) == len(losses) // 2 == 8
+            and all(x["left"] == x["joint"] == "[]" and
+                    ((x["score"] == 0 and x["omit"] and "RANKED:fieldDomain:" in x["right"])
+                     or (x["score"] == 5 and not x["omit"] and "RESIDUAL:78ec28d4" in x["right"]))
+                    for x in losses), "Unexpected loss-control outcome")
+    holdout = table("transfer", "Transfer of indexed laws on the same correct pairs. "
+                    "Each fold omits the indicated examples from both the theorem and template indices. "
+                    "Gains and losses are relative to Tier 3.", 3.5,
+                    panel(row("Withheld", "Folds", "Matches", "Recall", "Gain", "Loss", "Folds gaining"), folds))
 
     nearest, grid, pool = h["nearest"], h["synthetic"], h["correctPools"]
     reproduction = table("reproduction", "Identifiers of the measured artifacts. The release receipt "
@@ -114,13 +185,14 @@ def render(study):
                         panel(row("Procedure", "Pairs tested", "Direct zeros", "Proofs", "By path", "Components"),
                               [row(name, a["pairs"], a["structuralZeros"], a["modelProofs"], a["closureOnly"],
                                    shared["classes"]) for name, a in (("Exhaustive", full), ("Oracle first", star))]))
-    reuse = table("score-reuse", "Retrospective grouping of eligible ranking scores. The last two columns "
+    reuse = table("score-reuse", "Eligible comparisons for repair ranking. The last two columns "
                   "count queries with variation inside some group and queries whose minimum rises when "
                   "we retain the first eligible member of each group.", 4,
-                  panel(row("Group by", "Groups in pools", "Query--group pairs", "Variation", "Higher minimum"),
-                        [row("Reference AST", analysis["refs"], analysis["scores"], 0, 0)] +
-                        [row(label, x["classes"], x["fallbackScores"], x["variableQueries"], x["fallbackIncreases"])
-                         for label, x in (("Initial digest", own), ("Zero component", partitions["zeroComponent"]),
+                  panel(row("Group by", "Groups", "Single-group pools", "Evaluations", "Variation", "Higher minimum"),
+                        [row("Reference AST", analysis["refs"], sum(int(p["references"]) == 1 for p in pools),
+                             analysis["scores"], 0, 0)] +
+                        [row(label, x["classes"], x["oneClassPools"], x["fallbackScores"], x["variableQueries"], x["fallbackIncreases"])
+                         for label, x in (("Independent digest", own), ("Zero component", partitions["zeroComponent"]),
                                           ("Shared form", shared))]))
     numbers = dict(StudyFiles=h["dataset"]["fileCount"], StudyPaired=h["measured"], StudyIdentical=h["astIdentical"],
                    StudyCorrect=h["correct"], StudyIncorrect=h["incorrect"], StudyBoth=h["statuses"]["BOTH"],
@@ -165,11 +237,30 @@ def render(study):
                    StudyReuse=own["fallbackScores"], StudyLost=shared["fixedIncreases"],
                    StudyLowerBound=shared["bestPossibleFixedIncreases"],
                    StudyReuseRate=f"{100*(1-own['fallbackScores']/analysis['scores']):.2f}")
-    out = [r"% Generated from the verified v3.8 study by render_evaluation.py."]
+    numbers.update(StudyIndexExamples=transfer["seedRows"],
+                   StudySeedOverlap=transfer["indexedKeys"] - transfer["exercise"]["keysBySeedFoldCount"]["1"],
+                   StudyExerciseGain=transfer["exercise"]["gains"], StudyModelGain=transfer["model"]["gains"],
+                   StudyExerciseTransfer=transfer["exercise"]["transfer"],
+                   StudyExerciseRate=f"{100*transfer['exercise']['transfer']/h['correct']:.2f}",
+                   StudyModelTransfer=transfer["model"]["transfer"],
+                   StudyExerciseLoss=transfer["exercise"]["losses"], StudyModelLoss=transfer["model"]["losses"],
+                   StudyOneDigest=own["oneClassPools"],
+                   StudyCompression=f"{analysis['refs']/own['classes']:.1f}",
+                   StudyVary=shared["variableQueries"],
+                   StudyZeroLost=partitions["zeroComponent"]["fallbackIncreases"],
+                   StudyRefutations=premises["temporal"]["refuted_extensions"],
+                   StudyTemporalFiles=premises["temporal"]["reclassified_files"],
+                   StudyTierThree=tiers["tiers"][2]["correct"], StudyIndexGain=tiers["tiers"][3]["gained"],
+                   StudyTierThreeRate=f"{100*tiers['tiers'][2]['correct']/h['correct']:.2f}")
+    for key in ("side", "family", "indexed"):
+        numbers["StudyReuse" + key.title()] = use[key]["exercises"]["atLeastTwo"]
+        numbers["StudyPositive" + key.title()] = positive[key]["exercises"]["atLeastTwo"]
+    out = [r"% Generated from the v3.8 study and discovery replay by render_evaluation.py."]
     for name, value in numbers.items():
         text = f"{value:,}" if isinstance(value, int) else str(value)
         out.append(r"\newcommand{\%s}{%s}" % (name, text))
-    return {"tab_pool_comparisons.tex": comparisons, "tab_score_reuse.tex": reuse,
+    return {"tab_library.tex": library, "tab_transfer.tex": holdout,
+            "tab_pool_comparisons.tex": comparisons, "tab_score_reuse.tex": reuse,
             "study_values.tex": "\n".join(out)+"\n", "tab_command_means.tex": means,
             "tab_effectiveness.tex": effectiveness, "tab_runtime.tex": runtime, "tab_reproduction.tex": reproduction}
 

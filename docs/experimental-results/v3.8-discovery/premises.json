@@ -1,0 +1,306 @@
+{
+  "measure": "Nontrivial explicit hypotheses per registered proof entry, before the conclusion.",
+  "interpretation": [
+    "Count each proof binder once, including finiteness and model facts. A bundled conjunction counts once.",
+    "Exclude type, relation, time and width parameters and all tests inside the two formulas.",
+    "SideRules.sound has one guard. After specialization, plain and single reduce to True and count zero.",
+    "The matcher still verifies singleton inputs. Zero premises does not imply unrestricted rewriting.",
+    "Ranked and More count each variant against its family reference once. The family summary weights each family once.",
+    "Indexed counts use the original hashed headers. Selected counts add hw for the three width generalizations.",
+    "The 12 time generalizations add k as a parameter. The 21 refutations rule out arbitrary-time extensions only.",
+    "This inventory excludes the four existential countermodels, Escape, tuple classification and separate command readers.",
+    "Counts describe statement syntax. They do not measure minimal assumptions, proof difficulty or checking cost."
+  ],
+  "original": {
+    "side": {
+      "entries": 42,
+      "total": 22,
+      "mean": 0.52381,
+      "median": 1.0,
+      "minimum": 0,
+      "maximum": 1,
+      "histogram": {
+        "0": 20,
+        "1": 22
+      }
+    },
+    "ranked": {
+      "entries": 230,
+      "total": 500,
+      "mean": 2.173913,
+      "median": 2.0,
+      "minimum": 0,
+      "maximum": 4,
+      "histogram": {
+        "0": 3,
+        "1": 13,
+        "2": 163,
+        "3": 43,
+        "4": 8
+      }
+    },
+    "more": {
+      "entries": 271,
+      "total": 624,
+      "mean": 2.302583,
+      "median": 2,
+      "minimum": 1,
+      "maximum": 4,
+      "histogram": {
+        "0": 0,
+        "1": 37,
+        "2": 133,
+        "3": 83,
+        "4": 18
+      }
+    },
+    "ranked_and_more": {
+      "entries": 501,
+      "total": 1124,
+      "mean": 2.243513,
+      "median": 2,
+      "minimum": 0,
+      "maximum": 4,
+      "histogram": {
+        "0": 3,
+        "1": 50,
+        "2": 296,
+        "3": 126,
+        "4": 26
+      }
+    },
+    "indexed": {
+      "entries": 1354,
+      "total": 7746,
+      "mean": 5.720827,
+      "median": 4.0,
+      "minimum": 0,
+      "maximum": 23,
+      "histogram": {
+        "0": 5,
+        "1": 63,
+        "2": 202,
+        "3": 181,
+        "4": 336,
+        "5": 29,
+        "6": 65,
+        "7": 79,
+        "8": 71,
+        "9": 107,
+        "10": 74,
+        "11": 25,
+        "12": 15,
+        "13": 48,
+        "14": 7,
+        "15": 3,
+        "16": 28,
+        "17": 0,
+        "18": 0,
+        "19": 0,
+        "20": 0,
+        "21": 0,
+        "22": 5,
+        "23": 11
+      }
+    },
+    "all": {
+      "entries": 1897,
+      "total": 8892,
+      "mean": 4.687401,
+      "median": 3,
+      "minimum": 0,
+      "maximum": 23,
+      "histogram": {
+        "0": 28,
+        "1": 135,
+        "2": 498,
+        "3": 307,
+        "4": 362,
+        "5": 29,
+        "6": 65,
+        "7": 79,
+        "8": 71,
+        "9": 107,
+        "10": 74,
+        "11": 25,
+        "12": 15,
+        "13": 48,
+        "14": 7,
+        "15": 3,
+        "16": 28,
+        "17": 0,
+        "18": 0,
+        "19": 0,
+        "20": 0,
+        "21": 0,
+        "22": 5,
+        "23": 11
+      }
+    }
+  },
+  "selected": {
+    "side": {
+      "entries": 42,
+      "total": 22,
+      "mean": 0.52381,
+      "median": 1.0,
+      "minimum": 0,
+      "maximum": 1,
+      "histogram": {
+        "0": 20,
+        "1": 22
+      }
+    },
+    "ranked": {
+      "entries": 230,
+      "total": 500,
+      "mean": 2.173913,
+      "median": 2.0,
+      "minimum": 0,
+      "maximum": 4,
+      "histogram": {
+        "0": 3,
+        "1": 13,
+        "2": 163,
+        "3": 43,
+        "4": 8
+      }
+    },
+    "more": {
+      "entries": 271,
+      "total": 624,
+      "mean": 2.302583,
+      "median": 2,
+      "minimum": 1,
+      "maximum": 4,
+      "histogram": {
+        "0": 0,
+        "1": 37,
+        "2": 133,
+        "3": 83,
+        "4": 18
+      }
+    },
+    "ranked_and_more": {
+      "entries": 501,
+      "total": 1124,
+      "mean": 2.243513,
+      "median": 2,
+      "minimum": 0,
+      "maximum": 4,
+      "histogram": {
+        "0": 3,
+        "1": 50,
+        "2": 296,
+        "3": 126,
+        "4": 26
+      }
+    },
+    "indexed": {
+      "entries": 1354,
+      "total": 7749,
+      "mean": 5.723043,
+      "median": 4.0,
+      "minimum": 0,
+      "maximum": 23,
+      "histogram": {
+        "0": 5,
+        "1": 63,
+        "2": 201,
+        "3": 181,
+        "4": 337,
+        "5": 29,
+        "6": 65,
+        "7": 79,
+        "8": 71,
+        "9": 106,
+        "10": 75,
+        "11": 25,
+        "12": 15,
+        "13": 48,
+        "14": 7,
+        "15": 3,
+        "16": 28,
+        "17": 0,
+        "18": 0,
+        "19": 0,
+        "20": 0,
+        "21": 0,
+        "22": 5,
+        "23": 11
+      }
+    },
+    "all": {
+      "entries": 1897,
+      "total": 8895,
+      "mean": 4.688983,
+      "median": 3,
+      "minimum": 0,
+      "maximum": 23,
+      "histogram": {
+        "0": 28,
+        "1": 135,
+        "2": 497,
+        "3": 307,
+        "4": 363,
+        "5": 29,
+        "6": 65,
+        "7": 79,
+        "8": 71,
+        "9": 106,
+        "10": 75,
+        "11": 25,
+        "12": 15,
+        "13": 48,
+        "14": 7,
+        "15": 3,
+        "16": 28,
+        "17": 0,
+        "18": 0,
+        "19": 0,
+        "20": 0,
+        "21": 0,
+        "22": 5,
+        "23": 11
+      }
+    }
+  },
+  "ranked_and_more_families": {
+    "entries": 58,
+    "total": 123,
+    "mean": 2.12069,
+    "median": 2.0,
+    "minimum": 0,
+    "maximum": 4,
+    "histogram": {
+      "0": 1,
+      "1": 8,
+      "2": 35,
+      "3": 11,
+      "4": 3
+    }
+  },
+  "side_guard_frequency": {
+    "cover": 2,
+    "domain": 2,
+    "endpoints": 5,
+    "modulo": 10,
+    "plain": 17,
+    "signed": 1,
+    "single": 3,
+    "subset": 1,
+    "target": 1
+  },
+  "temporal": {
+    "refuted_extensions": 21,
+    "reclassified_files": 60,
+    "directional_checks": 120,
+    "sat_by_step": {
+      "1": 63,
+      "2": 4
+    },
+    "bounded_unsat": 53
+  },
+  "recorded_audit_sha256": "7151ef9c8ce9df239a5b2deeb7de147f74461d7e59883b1328f9943267aee71f",
+  "premises_csv_sha256": "bb90703be717e01382d52b9a4015e2e81f760d4c068810403feb0bee937c2c7b"
+}

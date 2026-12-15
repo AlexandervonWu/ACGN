@@ -1,17 +1,17 @@
 \begin{table}[H]
 \centering
-\caption{Retrospective grouping of eligible ranking scores. The last two columns count queries with variation inside some group and queries whose minimum rises when we retain the first eligible member of each group.}
+\caption{Eligible comparisons for repair ranking. The last two columns count queries with variation inside some group and queries whose minimum rises when we retain the first eligible member of each group.}
 \label{tab:score-reuse}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrrrr@{}}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Group by & Groups in pools & Query--group pairs & Variation & Higher minimum\\
+Group by & Groups & Single-group pools & Evaluations & Variation & Higher minimum\\
 \midrule
-Reference AST & 4,323 & 1,849,678 & 0 & 0\\
-Initial digest & 383 & 107,491 & 0 & 0\\
-Zero component & 285 & 74,781 & 17,496 & 8,076\\
-Shared form & 181 & 42,820 & 22,413 & 12,760\\
+Reference AST & 4,323 & 5 & 1,849,678 & 0 & 0\\
+Independent digest & 383 & 91 & 107,491 & 0 & 0\\
+Zero component & 285 & 134 & 74,781 & 17,496 & 8,076\\
+Shared form & 181 & 181 & 42,820 & 22,413 & 12,760\\
 \bottomrule
 \end{tabular}
 \end{table}

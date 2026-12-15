@@ -1,32 +1,30 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-Typed flexible-arity slotted e-graphs separate the shape of an open
-expression from the way each occurrence uses its caller's variables.
-This lets the graph share a body while preserving distinctions that
-matter when a parent drops duplicates. In the abstract model, the
-Lean proofs establish exact canonical shapes for complete finite
+A typed flexible-arity slotted e-graph can share an open body while
+distinguishing how its occurrences use the surrounding variables.
+The Lean proofs establish exact canonical shapes for complete finite
 quotient presentations and sound equality judgments between finite
 unfoldings under the stated coherence conditions.
 
-In \CanDis{}, structural zeros agree with the corrected labels on all
-\StudyPaired{} student--oracle pairs. The submissions informed rule
-development. This agreement describes the full rewrite pipelines on
-that corpus. It leaves open how well the rules transfer to new exercises.
+Certified equivalence discovery turns the differences left by this
+representation into questions about the laws and the benchmark.
+Testing across scopes, widths and observation times led us to
+reclassify 434 submissions. Guarded laws close every remaining
+positive pair on the development corpus. Reuse varies
+sharply across the library. \StudyReuseFamily{} of 58 pattern families
+occur in multiple exercises, compared with \StudyReuseIndexed{} of
+1,354 indexed statements.
 
-The reference pools illustrate two different uses of equality.
-Of \StudyOraclePairs{} comparisons with an oracle, \StudyOracleZeros{} yield zero after independent
-preparation. Whole-predicate proofs connect the remaining \StudyOracleProofs{}. These
-links suffice to establish one structural component per invariant.
-Yet keeping just its chosen representative raises the minimum repair
-score for \StudyLost{} of \StudyIncorrect{} queries.
-
-A finer grouping preserves every measured score. Grouping the
-\StudyRanks{} eligible comparisons by query and the digest of each
-independently prepared reference gives \StudyReuse{} groups. Scores agree
-within every group. This retrospective check leaves the runtime benefit
-of reuse unmeasured. Establishing when reuse is sound on new inputs and
-verifying the translation from Alloy source to the Lean models
-remain open problems.
+The right unit of reuse depends on the task. For grouping,
+\StudyOraclePairs{} justified links recover the partition obtained
+from \StudyPoolPairs{} exhaustive comparisons. For repair ranking,
+one representative per pool raises \StudyLost{} minima. The finer
+partition into \StudyDigests{} independent digests preserves every
+measured score and would save \StudyReuseRate{}\% of scalar evaluations.
+This suggests keeping separate indices for proof connectivity and
+repair scores. Establishing a sufficient condition for exact score
+reuse on new inputs and verifying the translation from Alloy to
+Lean remain open problems.
 
 \label{end:main-text}
