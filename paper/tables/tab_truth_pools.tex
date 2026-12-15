@@ -1,32 +1,32 @@
 \begin{table}[H]
 \centering
-\caption{Correct-reference pool consolidation by Alloy4Fun problem variant (181 invariant pools total). Each row sums the unique raw-AST references, structural canonical forms, and fixed-command components across that problem's pools.}
+\caption{Counts summed over 181 invariant pools. Digests identify the forms of independently prepared references. Components connect references by paths of zero-distance edges. Shared forms also use whole-predicate proofs. The final column counts direct pairs matched by a command rule. These matches make no further merges.}
 \label{tab:truth_metrics}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}lrrrr@{}}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-Problem & Pools & Reference ASTs & Structural forms & Fixed-command components\\
+Problem & Pools & ASTs & \shortstack{Initial\\digests} & \shortstack{Zero-distance\\components} & \shortstack{Shared\\forms} & \shortstack{Command\\matches}\\
 \midrule
-\texttt{classroom\_fol} & 15 & 279 & 72 & 69\\
-\texttt{classroom\_rl} & 15 & 266 & 127 & 121\\
-\texttt{coursesNew} & 15 & 408 & 150 & 142\\
-\texttt{coursesOld} & 15 & 527 & 202 & 198\\
-\texttt{cv\_v1} & 4 & 42 & 22 & 22\\
-\texttt{cv\_v2} & 4 & 32 & 24 & 24\\
-\texttt{graphs} & 8 & 224 & 109 & 108\\
-\texttt{lts} & 7 & 105 & 51 & 51\\
-\texttt{productionLineNew} & 10 & 249 & 103 & 102\\
-\texttt{productionLine\_v1} & 4 & 58 & 44 & 43\\
-\texttt{productionLine\_v2} & 10 & 354 & 174 & 174\\
-\texttt{socialMedia} & 8 & 919 & 258 & 254\\
-\texttt{trainStationNew} & 10 & 360 & 131 & 106\\
-\texttt{trainStationOld} & 16 & 62 & 45 & 45\\
-\texttt{trash\_fol} & 10 & 253 & 66 & 63\\
-\texttt{trash\_ltl} & 20 & 157 & 69 & 69\\
-\texttt{trash\_rl} & 10 & 201 & 94 & 93\\
+\texttt{classroom\_fol} & 15 & 271 & 23 & 18 & 15 & 964\\
+\texttt{classroom\_rl} & 15 & 257 & 43 & 30 & 15 & 621\\
+\texttt{coursesNew} & 15 & 373 & 30 & 19 & 15 & 3,265\\
+\texttt{coursesOld} & 15 & 520 & 41 & 27 & 15 & 3,566\\
+\texttt{cv\_v1} & 4 & 42 & 10 & 7 & 4 & 52\\
+\texttt{cv\_v2} & 4 & 32 & 10 & 7 & 4 & 32\\
+\texttt{graphs} & 8 & 223 & 8 & 8 & 8 & 1,009\\
+\texttt{lts} & 7 & 102 & 22 & 16 & 7 & 259\\
+\texttt{productionLineNew} & 10 & 229 & 20 & 17 & 10 & 888\\
+\texttt{productionLine\_v1} & 4 & 57 & 13 & 10 & 4 & 74\\
+\texttt{productionLine\_v2} & 10 & 353 & 39 & 32 & 10 & 1,274\\
+\texttt{socialMedia} & 8 & 904 & 28 & 19 & 8 & 14,803\\
+\texttt{trainStationNew} & 10 & 320 & 20 & 14 & 10 & 2,148\\
+\texttt{trainStationOld} & 16 & 56 & 19 & 17 & 16 & 37\\
+\texttt{trash\_fol} & 10 & 247 & 15 & 10 & 10 & 634\\
+\texttt{trash\_ltl} & 20 & 138 & 22 & 20 & 20 & 73\\
+\texttt{trash\_rl} & 10 & 199 & 20 & 14 & 10 & 486\\
 \midrule
-Total & 181 & 4,496 & 1,741 & 1,684\\
+Total & 181 & 4,323 & 383 & 285 & 181 & 30,185\\
 \bottomrule
 \end{tabular}
 \end{table}

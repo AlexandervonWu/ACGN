@@ -1,0 +1,55 @@
+{
+  "nativeRunId": "c61159ec-9241-4836-994d-031fab02239d",
+  "affected": "shard-0152",
+  "planSha256": "b9eca6d2475367d4df5f3475e6114d49660d51a4da2885b92a7cdc537438f3d7",
+  "checkpoint": {
+    "rows": 161,
+    "closed": false,
+    "sha256": "84256f7f24cc3ad3bcb4df004abecc694f7c8cad6addd27e04bd2a12a9970827",
+    "size": 113780
+  },
+  "priorClosedRows": 19594,
+  "priorStagedRows": 27933,
+  "priorFiles": 39,
+  "error": "json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+  "reproducer": {
+    "orderedRows": 169,
+    "heapMiB": 400,
+    "rowsBeforeExit": 161,
+    "exit": 3,
+    "stdout": "Terminating due to java.lang.OutOfMemoryError: GC overhead limit exceeded"
+  },
+  "recovery": "Use a 1500 MiB heap for this worker. Keep the registration, compiled classes, JAR, input order and all prior outputs. Recheck output identity and resume from validated complete records. The next eight rows were also cold-replayed in isolation at 400 and 1500 MiB, with agreement on every field.",
+  "removed": {
+    "probe-prefix-400/inflight/diagnose.jsonl": {
+      "bytes": 113780,
+      "sha256": "84256f7f24cc3ad3bcb4df004abecc694f7c8cad6addd27e04bd2a12a9970827",
+      "verifiedAgainst": "official records or plan"
+    },
+    "probe-prefix-400/plan.tsv": {
+      "bytes": 41343,
+      "sha256": "caea06200420cdcba50533c4e4c33ea83f958fa64871d6091b4d51e88e843db8",
+      "verifiedAgainst": "official records or plan"
+    },
+    "probe-400/inflight/diagnose.jsonl": {
+      "bytes": 5665,
+      "sha256": "44366147ab5fc8a3d895d0728a57885693a9644c35d1edeb327dd97928bb9205",
+      "verifiedAgainst": "official records or plan"
+    },
+    "probe-400/plan.tsv": {
+      "bytes": 1965,
+      "sha256": "c62ece4a5fc1db40b73eb4c27f585ef3fb15035db8969701aad1c20995b721a5",
+      "verifiedAgainst": "official records or plan"
+    },
+    "probe-1500/inflight/diagnose.jsonl": {
+      "bytes": 5665,
+      "sha256": "44366147ab5fc8a3d895d0728a57885693a9644c35d1edeb327dd97928bb9205",
+      "verifiedAgainst": "official records or plan"
+    },
+    "probe-1500/plan.tsv": {
+      "bytes": 1965,
+      "sha256": "c62ece4a5fc1db40b73eb4c27f585ef3fb15035db8969701aad1c20995b721a5",
+      "verifiedAgainst": "official records or plan"
+    }
+  }
+}

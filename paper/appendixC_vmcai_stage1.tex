@@ -83,12 +83,10 @@ permuting slots of matching types.
 Tables~1 and~2 of Wang et al.~\cite{wang2018rexgen} (RexGen) organize over
 40 static relational-algebra pruning rules (covering set absorption,
 difference, products, joins, converse, and closures) together with eight
-syntactic approximations for containment $a\subseteq b$. While RexGen applies
-these rules during bottom-up expression generation and validates them
-empirically over bounded scopes on 12 Alloy models, \CanDis{} lifts them into
-four generalized, Lean~4.35.0-proved production rewrite families
-(\texttt{R0-REL-035}--\texttt{R0-REL-038}) that run during both typed
-normalization and e-class saturation (Table~\ref{tab:rexgen-families}).
+syntactic approximations for containment $a\subseteq b$. RexGen applies
+these rules during bottom-up expression generation. \CanDis{} generalizes
+the equations into four rewrite families (\texttt{R0-REL-035}--\texttt{R0-REL-038})
+for typed normalization and e-class saturation (Table~\ref{tab:rexgen-families}).
 
 \paragraph{Semantic model and generalized equations.}
 Our Lean~4.35.0 proofs interpret relations as predicates over tuples and
@@ -185,17 +183,15 @@ Lean countermodels and bounded Java regressions:
   holds in the observing state.
 \end{enumerate}
 
-\paragraph{Boundary against model-specific equivalences.}
-Five of the six directed-tree equivalences discovered by dynamic pruning in
-Section~2 of~\cite{wang2018rexgen} admit general typed proofs under
-\texttt{R0-REL-036} and \texttt{R0-REL-038}, whereas the sixth
-($\texttt{Node->Node}=\texttt{univ->univ}$) relies on the model-specific
-assumption $\texttt{Node}=\texttt{univ}$. \CanDis{} intentionally leaves
-model- and scope-dependent equivalences out of global structural keys (using
-fixed-command checks instead). Across the 181 invariant pools evaluated in
-Section~\ref{sec:scoped-pools}, both \CanDis{} engines grouped the 4,496
-AST-distinct correct predicates into 1,741 structural forms under the complete
-unconditional rule set and 1,684 fixed-command components.
+\paragraph{Model-specific equivalences.}
+The directed-tree examples in Section~2 of~\cite{wang2018rexgen} illustrate
+the boundary of \texttt{R0-REL-036} and \texttt{R0-REL-038}. Five equations
+admit general typed proofs. The equation
+$\texttt{Node->Node}=\texttt{univ->univ}$ depends on the model-specific
+assumption $\texttt{Node}=\texttt{univ}$. \CanDis{} excludes such
+equations from global structural keys. Appendix~\ref{app:predicate-rules}
+describes how the reader checks a pair of complete predicates under a
+fixed command.
 
 \subsection{Operator Profiles}
 

@@ -1,0 +1,11 @@
+{
+  "canonicalZeros": 96273,
+  "cohort": 124207,
+  "gainsOverLive": 87398,
+  "inventorySha256": "b3582937fad909d73116cb1b85b01e4309abab238b97e86bab777f05708f0a9d",
+  "liveSlottedZeros": 8875,
+  "missingLive": [],
+  "passed": true,
+  "replaySha256": "a4ce87e50f59883738711aa0738d559279cc65df6585fee8f4d6e05c65a7775c",
+  "slottedVersion": "slotted-independent-binding-blocks-v3"
+}

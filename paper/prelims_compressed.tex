@@ -9,26 +9,29 @@ $c_2=\{2\}$, a single class $c=\{\times(c_a,c_2),\;+(c_a,c_a)\}$ shares both
 forms, and a parent $g(c)$ compactly represents both $g(a\times 2)$ and
 $g(a+a)$ (Figure~\ref{fig:typed-slotted-egraphs}(a)).
 \input{figures/typed-slotted-e-graph-figure}
-Propagating child merges to parents is \emph{congruence}. After union--find
-merges classes, \emph{rebuilding} restores hash-cons invariants and propagates
-new parent congruences. Equality saturation alternates rewriting and rebuilding
-until saturation or a resource bound, and extraction picks a term under a cost
-model. Our focus is how e-node keys and equality certificates combine algebraic
-containers with typed open-term interfaces.
+\emph{Congruence} lets us replace a child with an equal child in a
+common context. After a merge, \emph{rebuilding} updates the index of
+e-nodes and merges parents that have become congruent. Equality saturation
+alternates rewriting and rebuilding until no rule adds information or a
+resource bound intervenes. Extraction chooses a representative according
+to a cost model. Our question is how to identify congruent parents when
+an operator can have many children and a shared child can occur under
+different variable bindings.
 
 \paragraph{Algebraic structure.}
 Associativity, commutativity, and idempotence play distinct roles. For
 conjunction, associativity flattens nested binary nodes, commutativity ignores
 operand order, and idempotence drops duplicates. Sequences preserve order and
-multiplicity, bags preserve multiplicity only, and sets preserve neither. Flat
-bags and sets avoid combinatorial blowup in AC rewriting~\cite{conchon2012canonized,kapur2021ModularAC}:
-over $n$ distinct generators, complete binary AC closure creates $2^n-1$
+multiplicity, bags preserve multiplicity only, and sets preserve neither. A flat
+bag or set can represent an associative and commutative (AC) product
+without enumerating its binary decompositions~\cite{conchon2012canonized,kapur2021ModularAC}.
+Over $n$ distinct generators, complete binary AC closure creates $2^n-1$
 nonempty subproduct classes and $3^n+1-2^{n+1}$ ordered binary nodes
 (Appendix~\ref{app:formal-details}). Relational fixpoint engines such as
 egglog~\cite{egglog,egglog_software} and E-graphs Modulo
 Theories~\cite{zucker2025omeletsneedonionsegraphs} connect e-graphs with
-canonical algebraic values; here we study how container quotients interact with
-typed variable bindings.
+canonical algebraic values. We study how the equations of these containers
+interact with typed variable bindings.
 
 \paragraph{Binding and typed slots.}
 Renaming bound variables yields $\alpha$-equivalence, as in
@@ -55,49 +58,47 @@ example (Figure~\ref{fig:alloy-certificate-example}), \texttt{User} and
 such as \texttt{follows: set User} and \texttt{sees: set Photo} declare binary
 relations. Relational join (\texttt{u.follows.posts}) composes relations,
 membership (\texttt{p in u.sees}) tests containment, and quantifiers
-(\texttt{all u: User | ...}) range over typed sets. The Alloy Analyzer checks
-formulas within finite object scopes and trace bounds. In our Alloy4Fun
-corpus~\cite{alloy4funDataset2023,alloy4fun,novice}, student submissions are
-labeled relative to an oracle: \texttt{CORRECT}, overconstrained (excluding
-valid instances), underconstrained (admitting invalid instances), or both.
+(\texttt{all u: User | ...}) range over typed sets. For student predicate $P$ and oracle $Q$, the Analyzer can
+search for a model of $P\land\neg Q$ (underconstraint) or
+$Q\land\neg P$ (overconstraint). The exercise command fixes the object
+scopes, integer width, and temporal frame for this search.
 
-\paragraph{Relational-algebra pruning vs.\ certified rewriting.}
+A counterexample refutes equivalence. An unsuccessful search leaves
+other scopes and observation times open. For instance,
+\texttt{historically no Green} agrees with \texttt{no Green} at time
+zero. At a later instant, a signal could have been green earlier.
+Our evaluation uses Alloy4Fun labels~\cite{alloy4funDataset2023,alloy4fun,novice}
+revised in light of such counterexamples (Appendix~\ref{app:evaluation-detail}).
+A submission can therefore pass its original check and still be
+classified as incorrect in the revised corpus.
+
+\paragraph{Relational-algebra pruning and certified rewriting.}
 In relational synthesis and repair, Wang et al.~\cite{wang2018rexgen}
 introduced RexGen to eliminate semantically equivalent expressions during
-bottom-up generation for Alloy. Even for a single binary relation
-$r\subseteq S\times S$ up to AST size~7, grammar-based enumeration yields
-17,109 syntactic expressions; associative-commutative (AC) pruning leaves
-11,191, whereas RexGen's 40+ static relational-algebra pruning rules (their
-Table~1) and eight conservative syntactic containment tests (Table~2) reduce
-the space to 1,464 (versus 771 under scope-bounded dynamic Alloy checks).
-RexGen also highlighted a key typing subtlety of Alloy's reflexive transitive
-closure ($r^*$): because $r^*$ contains the identity relation over the full
-universe $\texttt{univ}$, its Alloy type is $\texttt{univ}\times\texttt{univ}$
-rather than $A\times A$.
+bottom-up generation for Alloy. Applying its static containment tests to
+typed expressions requires care. Even when $r\subseteq A\times A$, Alloy's
+reflexive transitive closure $r^*$ includes the identity relation on the
+entire universe. Its Alloy type is therefore
+$\texttt{univ}\times\texttt{univ}$.
 
-Whereas RexGen applies static rules syntactically to prune fixed-size
-bottom-up generation (validating them empirically via bounded dynamic checks on
-12 models) and offers scope-bounded dynamic and modulo-instance pruning,
-\CanDis{} lifts these relational-algebra equations into generalized, typed
-rewrite rules over open terms during normalization and slotted e-graph
-saturation. Each admitted family is proved in Lean~4.35.0 over arbitrary
-relation types, accompanied by countermodels that enforce Alloy-specific guards
-(such as state-relative universe support for $r^*$, reverse-order binary-join
-converse, unary-singleton join--intersection witnesses, actual-argument
-callable bounds, and projected join-column support). Model-specific or
-scope-bounded equivalences—such as RexGen's single-signature example
-$\texttt{Node->Node}=\texttt{univ->univ}$—are intentionally excluded from
-unconditional structural keys. Appendix~\ref{app:rexgen} details the covered
-rule families, guard premises, and counterexamples.
+\CanDis{} applies guarded generalizations of RexGen's equations during
+normalization and slotted e-graph saturation. The Lean proofs state the
+required hypotheses on the relations. Countermodels explain why particular rules
+must account for the observing state's universe, reverse the order of a
+transposed join, require a common witness for join--intersection factoring,
+or check actual arguments and projected column bounds. Structural keys
+can depend on verified model facts. Equivalences specific to a bounded
+check stay outside these keys.
+Appendix~\ref{app:rexgen} details the rule families and their guards.
+Appendix~\ref{app:predicate-rules} explains how a separate command check
+can establish equality for a particular pair of predicates.
 
-\paragraph{Formal vs.\ empirical scope.}
-Throughout the paper, we separate three kinds of claims:
-(1)~\emph{formal-model theorems} proved in Lean~4.33.0 about abstract typed
-slotted presentations, realizers, and certificate-preserving graph traces;
-(2)~\emph{implementation checks} executed on the Java system (in-process strict
-transition invariants, standalone certificate-verifier tests, bounded Alloy
-counterexample searches, and native-operation replay audits); and
-(3)~\emph{empirical observations} measured on natural, controlled, and synthetic
-workloads. Observed agreement between two Java implementations is an empirical
-check on those runs, not a universal equivalence proof, and end-to-end formal
-refinement from Alloy source through the Java parser to Lean remains open.
+\paragraph{Scope of the evidence.}
+Lean checks the abstract graph theorems and the individual rewrite laws
+under their premises (Appendix~\ref{app:formal-details}). The Java
+frontend resolves the source and determines whether those premises hold.
+We test that connection with bounded Alloy checks, graph invariant checks
+and replay of the repair operations. Both implementations share the
+frontend and the predicate rules. Their agreement tests the downstream
+computations on the measured inputs. It cannot detect every shared
+translation error.

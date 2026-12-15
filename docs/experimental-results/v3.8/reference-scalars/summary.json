@@ -1,0 +1,1656 @@
+{
+  "byPool": [
+    {
+      "disagreements": 0,
+      "exercise": "classroom_fol",
+      "invariant": "inv1",
+      "pairs": 36,
+      "positive": 12,
+      "structuralZeros": 24,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "classroom_fol",
+      "invariant": "inv10",
+      "pairs": 45,
+      "positive": 9,
+      "structuralZeros": 36,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "classroom_fol",
+      "invariant": "inv11",
+      "pairs": 171,
+      "positive": 43,
+      "structuralZeros": 128,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "classroom_fol",
+      "invariant": "inv12",
+      "pairs": 153,
+      "positive": 0,
+      "structuralZeros": 153,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "classroom_fol",
+      "invariant": "inv13",
+      "pairs": 78,
+      "positive": 0,
+      "structuralZeros": 78,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "classroom_fol",
+      "invariant": "inv14",
+      "pairs": 300,
+      "positive": 24,
+      "structuralZeros": 276,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "classroom_fol",
+      "invariant": "inv15",
+      "pairs": 3,
+      "positive": 1,
+      "structuralZeros": 2,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "classroom_fol",
+      "invariant": "inv2",
+      "pairs": 78,
+      "positive": 4,
+      "structuralZeros": 74,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "classroom_fol",
+      "invariant": "inv3",
+      "pairs": 465,
+      "positive": 0,
+      "structuralZeros": 465,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "classroom_fol",
+      "invariant": "inv4",
+      "pairs": 276,
+      "positive": 0,
+      "structuralZeros": 276,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "classroom_fol",
+      "invariant": "inv5",
+      "pairs": 231,
+      "positive": 0,
+      "structuralZeros": 231,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "classroom_fol",
+      "invariant": "inv6",
+      "pairs": 78,
+      "positive": 0,
+      "structuralZeros": 78,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "classroom_fol",
+      "invariant": "inv7",
+      "pairs": 136,
+      "positive": 0,
+      "structuralZeros": 136,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "classroom_fol",
+      "invariant": "inv8",
+      "pairs": 276,
+      "positive": 0,
+      "structuralZeros": 276,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "classroom_fol",
+      "invariant": "inv9",
+      "pairs": 435,
+      "positive": 81,
+      "structuralZeros": 354,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "classroom_rl",
+      "invariant": "inv1",
+      "pairs": 45,
+      "positive": 15,
+      "structuralZeros": 30,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "classroom_rl",
+      "invariant": "inv10",
+      "pairs": 153,
+      "positive": 98,
+      "structuralZeros": 55,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "classroom_rl",
+      "invariant": "inv11",
+      "pairs": 300,
+      "positive": 150,
+      "structuralZeros": 150,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "classroom_rl",
+      "invariant": "inv12",
+      "pairs": 105,
+      "positive": 38,
+      "structuralZeros": 67,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "classroom_rl",
+      "invariant": "inv13",
+      "pairs": 276,
+      "positive": 0,
+      "structuralZeros": 276,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "classroom_rl",
+      "invariant": "inv14",
+      "pairs": 171,
+      "positive": 90,
+      "structuralZeros": 81,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "classroom_rl",
+      "invariant": "inv15",
+      "pairs": 36,
+      "positive": 12,
+      "structuralZeros": 24,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "classroom_rl",
+      "invariant": "inv2",
+      "pairs": 21,
+      "positive": 1,
+      "structuralZeros": 20,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "classroom_rl",
+      "invariant": "inv3",
+      "pairs": 231,
+      "positive": 0,
+      "structuralZeros": 231,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "classroom_rl",
+      "invariant": "inv4",
+      "pairs": 231,
+      "positive": 15,
+      "structuralZeros": 216,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "classroom_rl",
+      "invariant": "inv5",
+      "pairs": 120,
+      "positive": 24,
+      "structuralZeros": 96,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "classroom_rl",
+      "invariant": "inv6",
+      "pairs": 78,
+      "positive": 37,
+      "structuralZeros": 41,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "classroom_rl",
+      "invariant": "inv7",
+      "pairs": 171,
+      "positive": 53,
+      "structuralZeros": 118,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "classroom_rl",
+      "invariant": "inv8",
+      "pairs": 78,
+      "positive": 0,
+      "structuralZeros": 78,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "classroom_rl",
+      "invariant": "inv9",
+      "pairs": 300,
+      "positive": 164,
+      "structuralZeros": 136,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "coursesNew",
+      "invariant": "inv1",
+      "pairs": 1596,
+      "positive": 701,
+      "structuralZeros": 895,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "coursesNew",
+      "invariant": "inv10",
+      "pairs": 1485,
+      "positive": 0,
+      "structuralZeros": 1485,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "coursesNew",
+      "invariant": "inv11",
+      "pairs": 190,
+      "positive": 18,
+      "structuralZeros": 172,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "coursesNew",
+      "invariant": "inv12",
+      "pairs": 78,
+      "positive": 20,
+      "structuralZeros": 58,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "coursesNew",
+      "invariant": "inv13",
+      "pairs": 3,
+      "positive": 0,
+      "structuralZeros": 3,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "coursesNew",
+      "invariant": "inv14",
+      "pairs": 15,
+      "positive": 0,
+      "structuralZeros": 15,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "coursesNew",
+      "invariant": "inv15",
+      "pairs": 0,
+      "positive": 0,
+      "structuralZeros": 0,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "coursesNew",
+      "invariant": "inv2",
+      "pairs": 1128,
+      "positive": 471,
+      "structuralZeros": 657,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "coursesNew",
+      "invariant": "inv3",
+      "pairs": 153,
+      "positive": 0,
+      "structuralZeros": 153,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "coursesNew",
+      "invariant": "inv4",
+      "pairs": 351,
+      "positive": 90,
+      "structuralZeros": 261,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "coursesNew",
+      "invariant": "inv5",
+      "pairs": 4278,
+      "positive": 2607,
+      "structuralZeros": 1671,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "coursesNew",
+      "invariant": "inv6",
+      "pairs": 36,
+      "positive": 14,
+      "structuralZeros": 22,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "coursesNew",
+      "invariant": "inv7",
+      "pairs": 21,
+      "positive": 5,
+      "structuralZeros": 16,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "coursesNew",
+      "invariant": "inv8",
+      "pairs": 78,
+      "positive": 0,
+      "structuralZeros": 78,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "coursesNew",
+      "invariant": "inv9",
+      "pairs": 3,
+      "positive": 0,
+      "structuralZeros": 3,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "coursesOld",
+      "invariant": "inv1",
+      "pairs": 2850,
+      "positive": 1343,
+      "structuralZeros": 1507,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "coursesOld",
+      "invariant": "inv10",
+      "pairs": 1326,
+      "positive": 0,
+      "structuralZeros": 1326,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "coursesOld",
+      "invariant": "inv11",
+      "pairs": 300,
+      "positive": 21,
+      "structuralZeros": 279,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "coursesOld",
+      "invariant": "inv12",
+      "pairs": 45,
+      "positive": 17,
+      "structuralZeros": 28,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "coursesOld",
+      "invariant": "inv13",
+      "pairs": 105,
+      "positive": 78,
+      "structuralZeros": 27,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "coursesOld",
+      "invariant": "inv14",
+      "pairs": 28,
+      "positive": 7,
+      "structuralZeros": 21,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "coursesOld",
+      "invariant": "inv15",
+      "pairs": 10,
+      "positive": 0,
+      "structuralZeros": 10,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "coursesOld",
+      "invariant": "inv2",
+      "pairs": 1770,
+      "positive": 833,
+      "structuralZeros": 937,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "coursesOld",
+      "invariant": "inv3",
+      "pairs": 325,
+      "positive": 0,
+      "structuralZeros": 325,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "coursesOld",
+      "invariant": "inv4",
+      "pairs": 861,
+      "positive": 248,
+      "structuralZeros": 613,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "coursesOld",
+      "invariant": "inv5",
+      "pairs": 11628,
+      "positive": 7106,
+      "structuralZeros": 4522,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "coursesOld",
+      "invariant": "inv6",
+      "pairs": 120,
+      "positive": 0,
+      "structuralZeros": 120,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "coursesOld",
+      "invariant": "inv7",
+      "pairs": 15,
+      "positive": 4,
+      "structuralZeros": 11,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "coursesOld",
+      "invariant": "inv8",
+      "pairs": 171,
+      "positive": 31,
+      "structuralZeros": 140,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "coursesOld",
+      "invariant": "inv9",
+      "pairs": 21,
+      "positive": 0,
+      "structuralZeros": 21,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "cv_v1",
+      "invariant": "inv1",
+      "pairs": 45,
+      "positive": 24,
+      "structuralZeros": 21,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "cv_v1",
+      "invariant": "inv2",
+      "pairs": 171,
+      "positive": 16,
+      "structuralZeros": 155,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "cv_v1",
+      "invariant": "inv3",
+      "pairs": 55,
+      "positive": 36,
+      "structuralZeros": 19,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "cv_v1",
+      "invariant": "inv4",
+      "pairs": 1,
+      "positive": 0,
+      "structuralZeros": 1,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "cv_v2",
+      "invariant": "inv1",
+      "pairs": 15,
+      "positive": 9,
+      "structuralZeros": 6,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "cv_v2",
+      "invariant": "inv2",
+      "pairs": 45,
+      "positive": 21,
+      "structuralZeros": 24,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "cv_v2",
+      "invariant": "inv3",
+      "pairs": 28,
+      "positive": 15,
+      "structuralZeros": 13,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "cv_v2",
+      "invariant": "inv4",
+      "pairs": 28,
+      "positive": 0,
+      "structuralZeros": 28,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "graphs",
+      "invariant": "inv1",
+      "pairs": 1081,
+      "positive": 0,
+      "structuralZeros": 1081,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "graphs",
+      "invariant": "inv2",
+      "pairs": 595,
+      "positive": 0,
+      "structuralZeros": 595,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "graphs",
+      "invariant": "inv3",
+      "pairs": 231,
+      "positive": 0,
+      "structuralZeros": 231,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "graphs",
+      "invariant": "inv4",
+      "pairs": 378,
+      "positive": 0,
+      "structuralZeros": 378,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "graphs",
+      "invariant": "inv5",
+      "pairs": 276,
+      "positive": 0,
+      "structuralZeros": 276,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "graphs",
+      "invariant": "inv6",
+      "pairs": 210,
+      "positive": 0,
+      "structuralZeros": 210,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "graphs",
+      "invariant": "inv7",
+      "pairs": 210,
+      "positive": 0,
+      "structuralZeros": 210,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "graphs",
+      "invariant": "inv8",
+      "pairs": 300,
+      "positive": 0,
+      "structuralZeros": 300,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "lts",
+      "invariant": "inv1",
+      "pairs": 78,
+      "positive": 36,
+      "structuralZeros": 42,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "lts",
+      "invariant": "inv2",
+      "pairs": 15,
+      "positive": 0,
+      "structuralZeros": 15,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "lts",
+      "invariant": "inv3",
+      "pairs": 91,
+      "positive": 28,
+      "structuralZeros": 63,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "lts",
+      "invariant": "inv4",
+      "pairs": 276,
+      "positive": 224,
+      "structuralZeros": 52,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "lts",
+      "invariant": "inv5",
+      "pairs": 210,
+      "positive": 52,
+      "structuralZeros": 158,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "lts",
+      "invariant": "inv6",
+      "pairs": 171,
+      "positive": 0,
+      "structuralZeros": 171,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "lts",
+      "invariant": "inv7",
+      "pairs": 10,
+      "positive": 2,
+      "structuralZeros": 8,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "productionLineNew",
+      "invariant": "inv1",
+      "pairs": 465,
+      "positive": 0,
+      "structuralZeros": 465,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "productionLineNew",
+      "invariant": "inv10",
+      "pairs": 1,
+      "positive": 1,
+      "structuralZeros": 0,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "productionLineNew",
+      "invariant": "inv2",
+      "pairs": 1128,
+      "positive": 0,
+      "structuralZeros": 1128,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "productionLineNew",
+      "invariant": "inv3",
+      "pairs": 120,
+      "positive": 0,
+      "structuralZeros": 120,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "productionLineNew",
+      "invariant": "inv4",
+      "pairs": 378,
+      "positive": 53,
+      "structuralZeros": 325,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "productionLineNew",
+      "invariant": "inv5",
+      "pairs": 561,
+      "positive": 181,
+      "structuralZeros": 380,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "productionLineNew",
+      "invariant": "inv6",
+      "pairs": 78,
+      "positive": 40,
+      "structuralZeros": 38,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "productionLineNew",
+      "invariant": "inv7",
+      "pairs": 78,
+      "positive": 18,
+      "structuralZeros": 60,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "productionLineNew",
+      "invariant": "inv8",
+      "pairs": 528,
+      "positive": 92,
+      "structuralZeros": 436,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "productionLineNew",
+      "invariant": "inv9",
+      "pairs": 55,
+      "positive": 0,
+      "structuralZeros": 55,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "productionLine_v1",
+      "invariant": "inv1",
+      "pairs": 15,
+      "positive": 0,
+      "structuralZeros": 15,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "productionLine_v1",
+      "invariant": "inv2",
+      "pairs": 45,
+      "positive": 0,
+      "structuralZeros": 45,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "productionLine_v1",
+      "invariant": "inv3",
+      "pairs": 153,
+      "positive": 71,
+      "structuralZeros": 82,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "productionLine_v1",
+      "invariant": "inv4",
+      "pairs": 253,
+      "positive": 99,
+      "structuralZeros": 154,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "productionLine_v2",
+      "invariant": "inv1",
+      "pairs": 406,
+      "positive": 0,
+      "structuralZeros": 406,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "productionLine_v2",
+      "invariant": "inv10",
+      "pairs": 3,
+      "positive": 2,
+      "structuralZeros": 1,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "productionLine_v2",
+      "invariant": "inv2",
+      "pairs": 1953,
+      "positive": 0,
+      "structuralZeros": 1953,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "productionLine_v2",
+      "invariant": "inv3",
+      "pairs": 253,
+      "positive": 19,
+      "structuralZeros": 234,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "productionLine_v2",
+      "invariant": "inv4",
+      "pairs": 1081,
+      "positive": 450,
+      "structuralZeros": 631,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "productionLine_v2",
+      "invariant": "inv5",
+      "pairs": 990,
+      "positive": 394,
+      "structuralZeros": 596,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "productionLine_v2",
+      "invariant": "inv6",
+      "pairs": 55,
+      "positive": 24,
+      "structuralZeros": 31,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "productionLine_v2",
+      "invariant": "inv7",
+      "pairs": 210,
+      "positive": 100,
+      "structuralZeros": 110,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "productionLine_v2",
+      "invariant": "inv8",
+      "pairs": 820,
+      "positive": 222,
+      "structuralZeros": 598,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "productionLine_v2",
+      "invariant": "inv9",
+      "pairs": 2415,
+      "positive": 576,
+      "structuralZeros": 1839,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "socialMedia",
+      "invariant": "inv1",
+      "pairs": 4851,
+      "positive": 98,
+      "structuralZeros": 4753,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "socialMedia",
+      "invariant": "inv2",
+      "pairs": 3741,
+      "positive": 419,
+      "structuralZeros": 3322,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "socialMedia",
+      "invariant": "inv3",
+      "pairs": 15051,
+      "positive": 1429,
+      "structuralZeros": 13622,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "socialMedia",
+      "invariant": "inv4",
+      "pairs": 19306,
+      "positive": 0,
+      "structuralZeros": 19306,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "socialMedia",
+      "invariant": "inv5",
+      "pairs": 36,
+      "positive": 0,
+      "structuralZeros": 36,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "socialMedia",
+      "invariant": "inv6",
+      "pairs": 6105,
+      "positive": 3834,
+      "structuralZeros": 2271,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "socialMedia",
+      "invariant": "inv7",
+      "pairs": 5778,
+      "positive": 455,
+      "structuralZeros": 5323,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "socialMedia",
+      "invariant": "inv8",
+      "pairs": 7021,
+      "positive": 3237,
+      "structuralZeros": 3784,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trainStationNew",
+      "invariant": "inv1",
+      "pairs": 630,
+      "positive": 56,
+      "structuralZeros": 574,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trainStationNew",
+      "invariant": "inv10",
+      "pairs": 378,
+      "positive": 27,
+      "structuralZeros": 351,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trainStationNew",
+      "invariant": "inv2",
+      "pairs": 406,
+      "positive": 0,
+      "structuralZeros": 406,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trainStationNew",
+      "invariant": "inv3",
+      "pairs": 496,
+      "positive": 38,
+      "structuralZeros": 458,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trainStationNew",
+      "invariant": "inv4",
+      "pairs": 1035,
+      "positive": 0,
+      "structuralZeros": 1035,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trainStationNew",
+      "invariant": "inv5",
+      "pairs": 300,
+      "positive": 0,
+      "structuralZeros": 300,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trainStationNew",
+      "invariant": "inv6",
+      "pairs": 351,
+      "positive": 54,
+      "structuralZeros": 297,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trainStationNew",
+      "invariant": "inv7",
+      "pairs": 120,
+      "positive": 0,
+      "structuralZeros": 120,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trainStationNew",
+      "invariant": "inv8",
+      "pairs": 1275,
+      "positive": 127,
+      "structuralZeros": 1148,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trainStationNew",
+      "invariant": "inv9",
+      "pairs": 435,
+      "positive": 247,
+      "structuralZeros": 188,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trainStationOld",
+      "invariant": "inv1",
+      "pairs": 10,
+      "positive": 0,
+      "structuralZeros": 10,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trainStationOld",
+      "invariant": "inv10",
+      "pairs": 3,
+      "positive": 0,
+      "structuralZeros": 3,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trainStationOld",
+      "invariant": "inv11",
+      "pairs": 3,
+      "positive": 0,
+      "structuralZeros": 3,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trainStationOld",
+      "invariant": "inv13",
+      "pairs": 1,
+      "positive": 0,
+      "structuralZeros": 1,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trainStationOld",
+      "invariant": "inv14",
+      "pairs": 0,
+      "positive": 0,
+      "structuralZeros": 0,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trainStationOld",
+      "invariant": "inv15",
+      "pairs": 6,
+      "positive": 0,
+      "structuralZeros": 6,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trainStationOld",
+      "invariant": "inv16",
+      "pairs": 1,
+      "positive": 0,
+      "structuralZeros": 1,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trainStationOld",
+      "invariant": "inv17",
+      "pairs": 0,
+      "positive": 0,
+      "structuralZeros": 0,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trainStationOld",
+      "invariant": "inv2",
+      "pairs": 6,
+      "positive": 0,
+      "structuralZeros": 6,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trainStationOld",
+      "invariant": "inv3",
+      "pairs": 45,
+      "positive": 0,
+      "structuralZeros": 45,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trainStationOld",
+      "invariant": "inv4",
+      "pairs": 36,
+      "positive": 10,
+      "structuralZeros": 26,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trainStationOld",
+      "invariant": "inv5",
+      "pairs": 0,
+      "positive": 0,
+      "structuralZeros": 0,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trainStationOld",
+      "invariant": "inv6",
+      "pairs": 3,
+      "positive": 0,
+      "structuralZeros": 3,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trainStationOld",
+      "invariant": "inv7",
+      "pairs": 6,
+      "positive": 2,
+      "structuralZeros": 4,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trainStationOld",
+      "invariant": "inv8",
+      "pairs": 3,
+      "positive": 2,
+      "structuralZeros": 1,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trainStationOld",
+      "invariant": "inv9",
+      "pairs": 0,
+      "positive": 0,
+      "structuralZeros": 0,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_fol",
+      "invariant": "inv1",
+      "pairs": 171,
+      "positive": 10,
+      "structuralZeros": 161,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_fol",
+      "invariant": "inv10",
+      "pairs": 351,
+      "positive": 44,
+      "structuralZeros": 307,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_fol",
+      "invariant": "inv2",
+      "pairs": 91,
+      "positive": 35,
+      "structuralZeros": 56,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_fol",
+      "invariant": "inv3",
+      "pairs": 36,
+      "positive": 0,
+      "structuralZeros": 36,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_fol",
+      "invariant": "inv4",
+      "pairs": 210,
+      "positive": 0,
+      "structuralZeros": 210,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_fol",
+      "invariant": "inv5",
+      "pairs": 153,
+      "positive": 0,
+      "structuralZeros": 153,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_fol",
+      "invariant": "inv6",
+      "pairs": 435,
+      "positive": 0,
+      "structuralZeros": 435,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_fol",
+      "invariant": "inv7",
+      "pairs": 528,
+      "positive": 112,
+      "structuralZeros": 416,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_fol",
+      "invariant": "inv8",
+      "pairs": 496,
+      "positive": 0,
+      "structuralZeros": 496,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_fol",
+      "invariant": "inv9",
+      "pairs": 946,
+      "positive": 0,
+      "structuralZeros": 946,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_ltl",
+      "invariant": "inv1",
+      "pairs": 15,
+      "positive": 0,
+      "structuralZeros": 15,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_ltl",
+      "invariant": "inv10",
+      "pairs": 1,
+      "positive": 0,
+      "structuralZeros": 1,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_ltl",
+      "invariant": "inv11",
+      "pairs": 28,
+      "positive": 0,
+      "structuralZeros": 28,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_ltl",
+      "invariant": "inv12",
+      "pairs": 15,
+      "positive": 0,
+      "structuralZeros": 15,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_ltl",
+      "invariant": "inv13",
+      "pairs": 55,
+      "positive": 8,
+      "structuralZeros": 47,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_ltl",
+      "invariant": "inv14",
+      "pairs": 190,
+      "positive": 0,
+      "structuralZeros": 190,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_ltl",
+      "invariant": "inv15",
+      "pairs": 1,
+      "positive": 0,
+      "structuralZeros": 1,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_ltl",
+      "invariant": "inv16",
+      "pairs": 15,
+      "positive": 0,
+      "structuralZeros": 15,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_ltl",
+      "invariant": "inv17",
+      "pairs": 55,
+      "positive": 0,
+      "structuralZeros": 55,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_ltl",
+      "invariant": "inv18",
+      "pairs": 15,
+      "positive": 0,
+      "structuralZeros": 15,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_ltl",
+      "invariant": "inv19",
+      "pairs": 3,
+      "positive": 0,
+      "structuralZeros": 3,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_ltl",
+      "invariant": "inv2",
+      "pairs": 1,
+      "positive": 0,
+      "structuralZeros": 1,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_ltl",
+      "invariant": "inv20",
+      "pairs": 15,
+      "positive": 0,
+      "structuralZeros": 15,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_ltl",
+      "invariant": "inv3",
+      "pairs": 1,
+      "positive": 0,
+      "structuralZeros": 1,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_ltl",
+      "invariant": "inv4",
+      "pairs": 6,
+      "positive": 0,
+      "structuralZeros": 6,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_ltl",
+      "invariant": "inv5",
+      "pairs": 28,
+      "positive": 12,
+      "structuralZeros": 16,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_ltl",
+      "invariant": "inv6",
+      "pairs": 105,
+      "positive": 0,
+      "structuralZeros": 105,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_ltl",
+      "invariant": "inv7",
+      "pairs": 10,
+      "positive": 0,
+      "structuralZeros": 10,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_ltl",
+      "invariant": "inv8",
+      "pairs": 21,
+      "positive": 0,
+      "structuralZeros": 21,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_ltl",
+      "invariant": "inv9",
+      "pairs": 28,
+      "positive": 0,
+      "structuralZeros": 28,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_rl",
+      "invariant": "inv1",
+      "pairs": 171,
+      "positive": 9,
+      "structuralZeros": 162,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_rl",
+      "invariant": "inv10",
+      "pairs": 351,
+      "positive": 125,
+      "structuralZeros": 226,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_rl",
+      "invariant": "inv2",
+      "pairs": 66,
+      "positive": 24,
+      "structuralZeros": 42,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_rl",
+      "invariant": "inv3",
+      "pairs": 55,
+      "positive": 0,
+      "structuralZeros": 55,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_rl",
+      "invariant": "inv4",
+      "pairs": 231,
+      "positive": 4,
+      "structuralZeros": 227,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_rl",
+      "invariant": "inv5",
+      "pairs": 153,
+      "positive": 0,
+      "structuralZeros": 153,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_rl",
+      "invariant": "inv6",
+      "pairs": 120,
+      "positive": 0,
+      "structuralZeros": 120,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_rl",
+      "invariant": "inv7",
+      "pairs": 561,
+      "positive": 226,
+      "structuralZeros": 335,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_rl",
+      "invariant": "inv8",
+      "pairs": 105,
+      "positive": 0,
+      "structuralZeros": 105,
+      "zeroDecisionErrors": 0
+    },
+    {
+      "disagreements": 0,
+      "exercise": "trash_rl",
+      "invariant": "inv9",
+      "pairs": 300,
+      "positive": 0,
+      "structuralZeros": 300,
+      "zeroDecisionErrors": 0
+    }
+  ],
+  "coverage": "Both structural distances on every unordered within-pool reference pair in measured source order.",
+  "disagreements": 0,
+  "examples": [],
+  "identitySha256": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+  "pairs": 124207,
+  "pools": 181,
+  "positive": 27934,
+  "producer": {
+    "commit": "fa0511cb21a2d136e43d2ee8468a21a1fdbe0e38",
+    "decisions": "e6ad292b8fa23ac982316890b199f40f36047def3cf64f37eea50297bae8c928",
+    "jar": "c778e589a6a52d4afb44ac472c15ca24a5768542abfab2d557384a010351f0ce",
+    "parity": "beb770454650c5a021c525533feacce5d7cbb256f2f233be6bb64ef92090f5ac",
+    "receipt": "687a0f3279d6199827ae9fe3015dc30a5fbfb685b18c7f4015004b984645330a",
+    "runId": "9fbe566a-b249-4936-b803-79beb3e079aa"
+  },
+  "receiptSha256": "f058b96416a611c54b8052fc9512368c083a3af62b5b36b059109501576577a9",
+  "references": 4323,
+  "schema": "acgn-v38-reference-parity-v2",
+  "scoresSha256": "392817d8a18554e75b66502205b50c6e0aff580b5bbf9aa808408e459d4594e4",
+  "shards": 324,
+  "status": "VERIFIED",
+  "structuralZeros": 96273,
+  "zeroDecisionErrors": 0
+}

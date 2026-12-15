@@ -42,8 +42,10 @@ jobs:
         run: ./scripts/run_rewrite_rule_lean_checks.sh
       - name: Exercise proven rewrite rule scopes and audit compiled Lean dependencies
         run: bash scripts/proven-rules/test.sh
-      - name: Recount the published v3.2 pooled comparisons
-        run: python3 docs/experimental-results/2026-11-25/verify.py --live
+      - name: Rebuild and kernel-check the whole-predicate Lean modules and test both matcher orientations
+        run: |
+          elan toolchain install leanprover/lean4:v4.36.0
+          bash scripts/predicate_rules/check.sh --development
       - name: Replay finite Java container traces in Lean from two clean builds
         run: python3 scripts/run_submission_container_closure.py /tmp/acgn-submission-container-closure
       - name: Refine the compiler-extracted Java selector and replay certified constructions
@@ -60,6 +62,26 @@ jobs:
         run: ./scripts/run_bounded_ci_java_tests.sh
       - name: Run clean producer and standalone verifier harness
         run: ./scripts/run_certificate_bundle_writer_tests.sh /tmp/acgn-certificate-ci
+      # Keep the original source paths and exact rule IDs for the archived live replay.
+      - name: Check out the published v3.2 readers and their original corpus
+        uses: actions/checkout@v4
+        with:
+          ref: 97bb154f544a7dc68cee993590ffc72c67d1923e
+          path: historical-v32
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /classified-data/
+            /docs/experimental-results/2026-11-25/
+            /lib/
+            /scripts/proven-rules/
+            /src/is/fivefivefive/CanDis/ProvenRewriteRule.java
+      - name: Recount the published v3.2 pooled comparisons and replay solver controls
+        run: |
+          set -euo pipefail
+          evidence=docs/experimental-results/2026-11-25
+          test "$(git rev-parse HEAD:"$evidence")" = "$(git -C historical-v32 rev-parse HEAD:"$evidence")"
+          python3 -B "historical-v32/$evidence/verify.py" --live
 
   fourth-obligation-closure:
     runs-on: ubuntu-22.04
@@ -258,4 +280,23 @@ jobs:
         with:
           python-version: "3.12"
       - name: Recount the v3.7 five-stage study, arm reviews and ordered native replay
-        run: python -B docs/experimental-results/v3.7/verify.py --repo .
+        run: |
+          set -euo pipefail
+          release=02184e95d7617013dcdc5fd1823f91715d44f8c6
+          git diff --exit-code --stat "$release" HEAD -- docs/experimental-results/v3.7
+          # The verifier reconstructs several producer revisions and reads their shared corpus.
+          git checkout --quiet --detach "$release"
+          python -B docs/experimental-results/v3.7/verify.py --repo .
+
+  v38-release-evidence:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify v3.8 pins, commands, distances and ordered native replay on the corrected cohort
+        run: python -B docs/experimental-results/v3.8/verify.py --repo .

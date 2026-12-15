@@ -1,0 +1,11 @@
+{
+  "controlsSha256": "dbcba7ce6c13fca1ad37ec94e150bdba15145fc52e7405fc1b77bbbd7ed194f9",
+  "historicalPairsSha256": "c1869d9dcacc65439862742405e1fbf75de7de13aab0678fe82e271940d4603f",
+  "jarSha256": "c778e589a6a52d4afb44ac472c15ca24a5768542abfab2d557384a010351f0ce",
+  "matched": {
+    "SAT": 105,
+    "UNSAT": 1234
+  },
+  "total": 1339,
+  "verifierSha256": "72721711c6c6e93a52926505af5b6268709a3835b470de41eac3be8e6c9f1353"
+}

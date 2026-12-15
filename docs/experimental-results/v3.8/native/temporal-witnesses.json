@@ -1,0 +1,10 @@
+{
+  "asset": "acgn-v3.8-temporal-witnesses.zip",
+  "bytes": 364170218,
+  "captures": 25269,
+  "compressedCaptureBytes": 361130966,
+  "digestsSha256": "02fe456e99842ddb62b4217c7e3ddde15806cf766b7f9d5bc76f16f76adb460b",
+  "nativeRunId": "c61159ec-9241-4836-994d-031fab02239d",
+  "schema": "acgn-native-temporal-witnesses-v1",
+  "sha256": "aef98318edbf795cc206ba8bdcb98dd453e4622bba360881da4edb947cf7b901"
+}

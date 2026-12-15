@@ -6,10 +6,10 @@ set -euo pipefail
 #
 # Environment overrides:
 #   ACGN_RUN_ROOT, DATASET, DISTANCE_OUTPUT, AUGMENTED_OUTPUT, ABLATION_OUTPUT,
-#   CAPABILITY_OUTPUT, SERIAL_SUMMARY, THREADS, MAX_HEAP,
+#   CAPABILITY_OUTPUT, SERIAL_SUMMARY, THREADS, MAX_HEAP, AUGMENTER_HEAP,
 #   CAPABILITY_TARGET, SEED, LIMIT, REWARD_POOL.
-#   The default uses measured CanDis v3.7. Set ACGN_PIPELINE to v3.4, v3.5,
-#   v3.6-preview, v3.6 or workspace to select another release or build local sources.
+#   The default uses measured CanDis v3.8. Set ACGN_PIPELINE to v3.4, v3.5,
+#   v3.6-preview, v3.6, v3.7 or workspace to select another release or build local sources.
 #   ACGN_EXPERIMENT_JAR selects a caller-provided JAR.
 # Rewarder uses 100 instances by default for the first two stages. Set
 # REWARD_POOL=0 only for an explicitly reward-free structural smoke run.
@@ -17,6 +17,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BUILD_DIR=""
 
+# Keep an explicit global cap unless the caller selects a separate ranking heap.
+AUGMENTER_HEAP="${AUGMENTER_HEAP:-${MAX_HEAP:-}}"
 MAX_HEAP="${MAX_HEAP:-8g}"
 CAPABILITY_TARGET="${CAPABILITY_TARGET:-500}"
 SEED="${SEED:-55520260811}"
@@ -57,28 +59,43 @@ fail() {
 
 pipeline_root="$ROOT"
 measured=false
+canonical_pipeline_version=""
+fast_metric_version=""
+certified_metric_version=""
 rule_set_version=""
+comparison_version=""
 if [[ -n "${ACGN_EXPERIMENT_JAR:-}" ]]; then
   [[ -z "${ACGN_PIPELINE:-}" ]] || fail "select either ACGN_PIPELINE or ACGN_EXPERIMENT_JAR"
   [[ -f "$ACGN_EXPERIMENT_JAR" ]] || fail "ACGN_EXPERIMENT_JAR is missing: $ACGN_EXPERIMENT_JAR"
   ACGN_EXPERIMENT_JAR="$(realpath -e -- "$ACGN_EXPERIMENT_JAR")"
   pipeline="custom JAR"
 else
-  pipeline="${ACGN_PIPELINE:-v3.7}"
+  pipeline="${ACGN_PIPELINE:-v3.8}"
   case "$pipeline" in
-    v3.4|v3.5|v3.6-preview|v3.6|v3.7)
+    v3.4|v3.5|v3.6-preview|v3.6|v3.7|v3.8)
       measured=true
       source "$ROOT/scripts/pipelines/$pipeline.env"
-      if [[ "$pipeline" == v3.7 && -z "$rule_set_version" ]]; then
-        fail "missing shared ablation rule set pin for $pipeline"
+      for key in canonical_pipeline_version fast_metric_version certified_metric_version; do
+        [[ -n "${!key}" ]] || fail "missing $key pin for $pipeline"
+      done
+      if [[ "$pipeline" == v3.7 || "$pipeline" == v3.8 ]]; then
+        [[ -n "$rule_set_version" ]] || fail "missing shared ablation rule set pin for $pipeline"
+      fi
+      if [[ "$pipeline" == v3.8 ]]; then
+        [[ -n "$comparison_version" ]] || fail "missing command comparison pin for $pipeline"
       fi
       runtime="$("$ROOT/scripts/prepare_measured_runtime.sh" "$pipeline")"
       pipeline_root="$runtime/source"
       ACGN_EXPERIMENT_JAR="$runtime/acgn-experiments.jar"
       ;;
     workspace) ;;
-    *) fail "unknown ACGN_PIPELINE '$pipeline' (expected v3.4, v3.5, v3.6-preview, v3.6, v3.7 or workspace)" ;;
+    *) fail "unknown ACGN_PIPELINE '$pipeline' (expected v3.4, v3.5, v3.6-preview, v3.6, v3.7, v3.8 or workspace)" ;;
   esac
+fi
+if [[ "$pipeline" == v3.8 ]]; then
+  AUGMENTER_HEAP="${AUGMENTER_HEAP:-12g}"
+else
+  AUGMENTER_HEAP="${AUGMENTER_HEAP:-$MAX_HEAP}"
 fi
 # Resolve caller paths before changing to the pipeline revision.
 DATASET="$(realpath -e -- "${DATASET:-$pipeline_root/classified-data}")"
@@ -221,10 +238,14 @@ write_serial_summary() {
     if [[ -n "$rule_set_version" ]]; then
       printf -- '- Shared ablation rule set: `%s`\n' "$rule_set_version"
     fi
+    if [[ -n "$comparison_version" ]]; then
+      printf -- '- Command comparison version: `%s`\n' "$comparison_version"
+    fi
     printf -- '- Experiment JAR SHA-256: `%s`\n' "$jar_sha256"
     printf -- '- Dataset: `%s`\n' "$DATASET"
     printf -- '- Workers: %s\n' "$THREADS"
     printf -- '- JVM heap cap: `%s`\n' "$MAX_HEAP"
+    printf -- '- Ranking heap cap: `%s`\n' "$AUGMENTER_HEAP"
     printf -- '- Reward pool size: %s\n' "$REWARD_POOL"
     printf -- '- Paired comparison uses diagnostic native-operation replay. Public certification remains blocked.\n'
     if [[ ${#limit_args[@]} -gt 0 ]]; then
@@ -268,6 +289,13 @@ if [[ "$pipeline" == workspace ]]; then
 fi
 export ACGN_EXPERIMENT_JAR
 classpath="$ACGN_EXPERIMENT_JAR:$pipeline_root/lib/*"
+if [[ "$pipeline" == v3.8 ]]; then
+  # Preserve the producer's exact classpath. Several JARs expose overlapping classes.
+  libs=(AlloyASG-Release.jar slf4j-simple-2.0.20.jar commons-cli-1.11.0.jar
+        json-java.jar slf4j-api-2.0.20.jar AlloyParser.jar AlloyASG.jar alloy.jar)
+  paths=("${libs[@]/#/$pipeline_root/lib/}")
+  classpath="$ACGN_EXPERIMENT_JAR:$(IFS=:; echo "${paths[*]}")"
+fi
 loaded_constant() {
   javap -classpath "$classpath" -constants "$1" |
     sed -nE "s/^[[:space:]]*(public )?static final java\.lang\.String $2 = \"([^\"]*)\";$/\2/p"
@@ -284,6 +312,10 @@ if [[ -n "$rule_set_version" ]]; then
   actual_rules=$(loaded_constant is.fivefivefive.CanDis.core.egraph.AlloyRewriteSystem RULE_SET_VERSION)
   [[ "$actual_rules" == "$rule_set_version" ]] || fail "unexpected shared ablation rule set in the $pipeline runtime: $actual_rules"
 fi
+if [[ -n "$comparison_version" ]]; then
+  actual_comparison=$(loaded_constant is.fivefivefive.CanDis.augmentation.CommandComparison VERSION)
+  [[ "$actual_comparison" == "$comparison_version" ]] || fail "unexpected command comparison in the $pipeline runtime: $actual_comparison"
+fi
 jar_sha256="$(sha256sum < "$ACGN_EXPERIMENT_JAR")"
 jar_sha256="${jar_sha256%% *}"
 cd -- "$pipeline_root"
@@ -297,11 +329,36 @@ java -Xmx"$MAX_HEAP" -XX:+ExitOnOutOfMemoryError -cp "$classpath" \
 validate_canonical_batch
 
 stage "2/4 Alloy4FunAugmenter"
-java -Xmx"$MAX_HEAP" -XX:+ExitOnOutOfMemoryError -cp "$classpath" \
+java -Xmx"$AUGMENTER_HEAP" -XX:+ExitOnOutOfMemoryError -cp "$classpath" \
   is.fivefivefive.CanDis.Alloy4FunAugmenter \
   "$DATASET" "$AUGMENTED_OUTPUT" \
   --threads "$THREADS" "${reward_args[@]}" "${limit_args[@]}"
 validate_augmenter
+
+if [[ "$pipeline" == v3.8 ]]; then
+  # The two immutable producer scripts below both pass a wildcard classpath.
+  # Replace just that argument. The arm JVMs inherit java.class.path.
+  BUILD_DIR=$(mktemp -d "${TMPDIR:-/tmp}/acgn-serial-java.XXXXXXXX")
+  trap 'rm -rf -- "$BUILD_DIR"' EXIT
+  ACGN_SERIAL_JAVA=$(type -P java)
+  export ACGN_SERIAL_JAVA ACGN_SERIAL_CLASSPATH="$classpath"
+  export ACGN_SERIAL_WILDCARD="$ACGN_EXPERIMENT_JAR:$pipeline_root/lib/*"
+  cat > "$BUILD_DIR/java" <<'SH'
+#!/usr/bin/env bash
+set -euo pipefail
+args=("$@")
+for ((i=1; i<${#args[@]}; i++)); do
+  if [[ ${args[i-1]} == -cp && ${args[i]} == "$ACGN_SERIAL_WILDCARD" ]]; then
+    args[i]=$ACGN_SERIAL_CLASSPATH
+    exec "$ACGN_SERIAL_JAVA" "${args[@]}"
+  fi
+done
+printf 'Unexpected v3.8 producer classpath\n' >&2
+exit 1
+SH
+  chmod +x "$BUILD_DIR/java"
+  export PATH="$BUILD_DIR:$PATH"
+fi
 
 stage "3/4 Seven-arm ablation"
 "$pipeline_root/scripts/run_egraph_ablation.sh" \

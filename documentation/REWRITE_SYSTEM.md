@@ -1,6 +1,6 @@
 # CanDis Rewrite System
 
-This specification documents the structural equivalence theory used by canonical pipeline `v45` (`canonical-alloy-pipeline-v45-projected-support`) in **CanDis v3.7**. It defines how an Alloy predicate normalizes into a temporal tree of prenex normal forms whose matrices are saturated slotted e-graphs, how **Fast Rewrite IR** and **Certificate-Integrated IR** relate, and where the unconditional rewrite theory stops.
+This specification documents the structural equivalence theory used by canonical pipeline `v46` (`canonical-alloy-pipeline-v46-predicate-rules`) in **CanDis v3.8**. It defines how an Alloy predicate normalizes into a temporal tree of prenex normal forms whose matrices are saturated slotted e-graphs, how **Fast Rewrite IR** and **Certificate-Integrated IR** relate, and where the unconditional rewrite theory stops.
 
 > **Contents:**
 > [Bootstrap Theory](#bootstrap-theory-and-optional-augmentation) ·
@@ -17,13 +17,19 @@ This specification documents the structural equivalence theory used by canonical
 - **Fast Rewrite IR** executes the staged normalization pipeline below and computes the reference repair distance (`D = D_temporal + D_bindings + D_matrix`).
 - **Certificate-Integrated IR** adapts the normalized phases through `TheoryAlloyAdapter` into typed flexible-arity slotted e-graphs (`Seq`, `Bag`, `Set`, `One` ports), admitting A, AC, ACI, binder-orbit, and congruence transitions only with checked evidence. Both paths share the same structural equality relation and repair objective.
 
-The rewrite theory is intentionally incomplete. A structural distance of zero certifies equality under the rules below; semantically equivalent predicates outside these rules retain positive structural distance. Equivalences that depend on a particular Alloy command's bounds or integer bitwidth are handled separately by fixed-command checks rather than unconditional canonical keys ([proven rewrite rules](../docs/proven-rewrite-rules.md)).
+Structural equality is incomplete. Equivalent predicates can retain a positive distance if a proof is missing or a premise cannot be established in this context. The [whole-predicate rules](../docs/predicate-rules/README.md) extend the [relational and binder catalog](../docs/experimental-results/v3.7/canonicalization-rewrites.md) and its [RexGen mapping](../docs/rexgen-relational-rewrites.md).
 
-The complete v3.7 inventory lists every supported equation, guard, and dispatch path: [Canonicalization beyond alpha-renaming and ACI](../docs/experimental-results/v3.7/canonicalization-rewrites.md) · [RexGen ABZ '18 mapping](../docs/rexgen-relational-rewrites.md)
+## Whole-predicate extraction
+
+Before temporal decomposition, `PredicateNormalizer` proposes typed replacements for closed, resolved local predicates. It checks declaration premises on the resolved expressions and rebuilds binders in a fresh environment. A smaller accepted root supplements the original. The latter remains available when a rewrite of only one side would lose a relational equality.
+
+`Canonical.prepare` computes a representative in the finite forest submitted to the visitor. `Canonical.prepareTogether` exposes both selected endpoints, the applicable joint proof IDs, each independent reduction, and any original-root witness. This selection makes the keys comparable in their common context. It does not assert confluence across different sets of declarations. Reference retrieval uses `Canonical.prepareIndependent` before ranking. A correct-reference pool stores both a structural partition and a partition that also uses edges checked in a common command.
+
+`CanonicalAlloyPipeline.normalizeForCommand` takes the two predicate graphs and a check ordinal. The structural reader can check model facts and a positive-width profile directly. It requires temporal laws to hold at arbitrary evaluation times. A proof that needs the initial state, effective bounds or integer width of a specific check requires that command and a successful native replay. For a hit, the command result contains the same canonical value at both endpoints. Its command-local key does not escape into independent retrieval. The [catalog and reader tests](../docs/proven-rewrite-rules.md) record the guards and how to replay them.
 
 ## Bootstrap Theory and Optional Augmentation
 
-For each build, `BootstrapTheoryR0.current()` fixes the starting rewrite theory by hashing the producer, Alloy and parser runtime images, theory identifier, and toolchain metadata. The default canonical pipeline is strictly R0-only. Semantically equivalent pairs with positive structural distance can optionally be inspected by the adaptive augmenter ([design notes](../docs/adaptive-equivalence-augmentation.md)), which requires exact local evidence, guarded anti-unified schemas from multiple witnesses, and independent Alloy/Lean validation while keeping equality admission separate from rewrite orientation.
+For each build, `BootstrapTheoryR0.current()` fixes the starting rewrite theory by hashing the producer, Alloy and parser runtime images, theory identifier, and toolchain metadata. The default pipeline includes declaration-valid predicate normalization and does not require an adaptive overlay. Semantically equivalent pairs with positive structural distance can optionally be inspected by the adaptive augmenter ([design notes](../docs/adaptive-equivalence-augmentation.md)), which requires exact local evidence, guarded anti-unified schemas from multiple witnesses, and independent Alloy/Lean validation while keeping equality admission separate from rewrite orientation.
 
 ## Canonical Representation
 
@@ -309,7 +315,7 @@ The unsound converses (`R in S + T` or `R & S in T` splitting into disjunctions)
 
 <a id="relational-algebra-from-rexgen"></a>
 
-CanDis v3.7 adds four production rule families—running in both source normalization and e-class saturation—that generalize the static relational-algebra pruning rules (Table 1), syntactic containment tests (Table 2), and running-example equations of **Wang, Sullivan, Koukoutos, Marinov, and Khurshid** (*Systematic Generation of Non-Equivalent Expressions for Relational Algebra*, ABZ 2018, LNCS 10817, pp. 105–120, [DOI: 10.1007/978-3-319-91271-4_8](https://doi.org/10.1007/978-3-319-91271-4_8)).
+CanDis uses four production rule families—running in both source normalization and e-class saturation—that generalize the static relational-algebra pruning rules (Table 1), syntactic containment tests (Table 2), and running-example equations of **Wang, Sullivan, Koukoutos, Marinov, and Khurshid** (*Systematic Generation of Non-Equivalent Expressions for Relational Algebra*, ABZ 2018, LNCS 10817, pp. 105–120, [DOI: 10.1007/978-3-319-91271-4_8](https://doi.org/10.1007/978-3-319-91271-4_8)).
 
 | Family | Java Matcher | Lean 4.35.0 Module(s) | Key Generalized Laws & Soundness Guards |
 | --- | --- | --- | --- |
@@ -345,7 +351,7 @@ After normalizing a well-formed predicate:
 - Binding descriptors: [`QuantiVar.java`](../src/is/fivefivefive/CanDis/core/QuantiVar.java)
 - Renamed-ID union-find: [`RenamedIdUnionFind.java`](../src/is/fivefivefive/CanDis/core/RenamedIdUnionFind.java)
 - Slot symmetry groups: [`SlotPermutationGroup.java`](../src/is/fivefivefive/CanDis/core/SlotPermutationGroup.java)
-- Shared ablation rule set (`canonical-equivalences-v4-current-universe`): [`AlloyRewriteSystem.java`](../src/is/fivefivefive/CanDis/core/egraph/AlloyRewriteSystem.java)
+- Shared ablation rule set (`canonical-equivalences-v5-predicate-rules`): [`AlloyRewriteSystem.java`](../src/is/fivefivefive/CanDis/core/egraph/AlloyRewriteSystem.java)
 - Repair distance: [`CanonicalDistance.java`](../src/is/fivefivefive/CanDis/core/CanonicalDistance.java)
 - Certificate-Integrated pipeline: [`CanonicalAlloyPipeline.java`](../src/is/fivefivefive/CanDis/CanonicalAlloyPipeline.java)
 

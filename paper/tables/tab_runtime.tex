@@ -1,0 +1,20 @@
+\begin{table}[H]
+\centering
+\caption{Natural ablation in a fresh 16-worker JVM for each arm. CPU time sums worker measurements. RSS is the maximum resident set size.}
+\label{tab:eval-runtime}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Arm & Wall (s) & CPU (s) & Max file (s) & Heap (MiB) & RSS (MiB)\\
+\midrule
+Raw & 19.03 & 3.63 & 0.125 & 670.8 & 1,304.7\\
+Raw + De Bruijn & 18.69 & 4.54 & 0.115 & 599.7 & 1,207.1\\
+Java egglog & 19.48 & 3.54 & 0.140 & 679.5 & 1,307.4\\
+Java egglog + De Bruijn & 18.83 & 4.47 & 0.144 & 614.8 & 1,197.5\\
+Slotted & 19.74 & 19.72 & 1.458 & 926.4 & 1,706.6\\
+\CanDis{} (Fast) & 44.30 & 368.76 & 0.538 & 979.4 & 2,003.3\\
+\CanDis{} (Certified) & 469.03 & 6,528.02 & 4.021 & 5,246.2 & 6,832.5\\
+\bottomrule
+\end{tabular}
+\end{table}

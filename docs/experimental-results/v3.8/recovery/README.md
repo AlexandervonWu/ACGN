@@ -1,0 +1,9 @@
+# Replay recovery
+
+The [original manifest](../headline/reproduction/stage1-manifest.json) and [command plan](../stage1-planned-commands.txt) preserve Stage 1. The [new study receipt](../headline/run-receipt.json) includes the two retained stages with their original commands and output hashes. Their new recording times identify the import. Only Stage 2 used the larger 12 GiB JVM heap. The continuation service had a 16 GiB limit.
+
+The separate native ranking regression used 1,042 shards and a fixed enrollment. The supervisor expected JSON from each worker. A worker exited during shard 0152, which includes a distance of 161. The supervisor reported a [JSON decoding error](supervisor.txt). Replaying the first 169 rows in their measured order at 400 MiB reproduced a JVM garbage-collection limit failure with exactly 161 rows flushed. Its error message appeared on standard output. No discrepancy record was produced.
+
+Before resuming, we validated all 47,527 complete rows against the enrolled inputs and native checks. The [checkpoint](prefixes.json) records ten finished shards and 29 partial ones. The [restart controller](continue-registered-native.py) used the same registration, JAR and execution plans. We assigned 1,500 MiB to the affected worker and recorded the [resource changes](resources.jsonl). The JVM completed all 1,305 comparisons in that shard. Three later worker retirements for host memory pressure reused 2,507 complete rows. These rows are part of the enrolled population, counted once.
+
+We verified the saved checkpoint digests against the final files, restoring execution order for each partial shard. The [receipts](../native/shard-receipts.jsonl.gz) record the actual heap of each finishing JVM and the number of rows carried forward. The [independent audit](../native/independent/summary.json) checked the full output in original comparison order. See the [incident record](incident.json) and [replay instructions](../native/README.md).

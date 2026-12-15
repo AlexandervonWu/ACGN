@@ -1,0 +1,738 @@
+% Family catalogue for the shared normalization appendix. The groups below
+% follow rewrite-rule-traceability.tsv and scripts/predicate_rules/catalog.py.
+\begingroup
+\newcommand{\rwI}{I_U}
+\newcommand{\rwno}{\mathsf{no}\,}
+\newcommand{\rwsome}{\mathsf{some}\,}
+\newcommand{\rwone}{\mathsf{one}\,}
+\newcommand{\rwlone}{\mathsf{lone}\,}
+\newcommand{\rwiff}{\;\Longleftrightarrow\;}
+\newcommand{\rwdom}{\operatorname{dom}}
+\newcommand{\rwran}{\operatorname{ran}}
+\setlength{\tabcolsep}{6pt}
+\newcommand{\rwhead}[1]{\par\medskip\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\rwline}[2]{\textsf{#1}& #2\\[3pt]}
+\subsection{Catalogue of supported rewrites}
+\label{app:rewrite-catalogue}
+
+Read each equation with its premises. We use $=$ for equality of values
+and $\Leftrightarrow$ for equivalence of formulas. An equivalence permits either
+orientation. Extraction chooses a representative.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Whole-predicate family & Structural only & Both & Check only\\
+\midrule
+Escape laws &5&0&0\\
+Guarded side rules &0&31&11\\
+Ranked patterns &0&230&0\\
+Additional patterns &0&271&0\\
+Tuple classifier &1&0&0\\
+Indexed statements &0&1,331&23\\
+\midrule
+Total &6&1,863&34\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\small\noindent
+Each of the 1,903 entries
+counts once, even when both readers can use it. The catalogue has 1,906
+identifiers because three count laws retain their original four-bit IDs
+alongside their generalizations. We count the 69 operator and binding rules and the five command
+readers separately.
+
+\rwhead{Reading the formulas.}
+$A,B,C,D$ denote sets of atoms, $R,S,T,V$ binary relations, and $F$ a
+ternary relation unless a law explicitly allows other arities. Write
+$R_x=x.R$, $R^y=R.y$ and $R(x,y)$ for $(x,y)\in R$. A dot joins the
+last column on the left to the first on the right. Thus
+$A.R=\bigcup_{x\in A}R_x$ and $R.B=\bigcup_{y\in B}R^y$.
+The predicates $\rwno X,\rwsome X,\rwone X,\rwlone X$ mean respectively
+$|X|=0$, $|X|>0$, $|X|=1$, $|X|\leq1$ in the natural numbers.
+We reserve $\#_w$ for a machine count at width $w$.
+
+\rwhead{Finding a proof.}
+The file \texttt{rewrite-rule-traceability.tsv} maps the following
+\texttt{R0} numbers to proofs. Run \texttt{bash scripts/proven-rules.sh list}
+for predicate IDs, scopes and Lean declarations. Each family row gives
+one equation and the number of proved variants of its reference form.
+
+\rwhead{Reusing a comparison.}
+For invariant $i$, grouping $n_i$ references into $k_i$ forms leaves
+$\binom{k_i}{2}$ distinct pairs for subsequent comparisons instead of
+$\binom{n_i}{2}$. This excludes the cost of building the groups.
+For a query $q$, reusing the score of $r$ for $s$ requires
+$d(q,r)=d(q,s)$. Identical distance inputs suffice. A proof path in
+the reference pool alone does not guarantee this equality.
+
+\clearpage
+\subsection{Operators, binders and time}
+\label{app:operator-families}
+
+\small
+\rwhead{Names and substitution (STRUCT 001--003, CORE 001--003).}
+Resolve aliases and erase identity wrappers only at the same typed head.
+For a fresh $y$, $Qx{:}D.\,P(x)\equiv Qy{:}D.\,P(y)$, and
+$\mathsf{let}\ x=t\ \mathsf{in}\ P\equiv P[t/x]$ with capture-avoiding
+substitution. A renaming preserves declaration positions, dependencies
+and disjointness groups, even for repeated names. If $x$ is unused, the admissible binding set
+$E$ still matters. For example,
+$(\exists x\in E.\,P)\equiv(\rwsome E\land P)$ and
+$(\forall x\in E.\,P)\equiv(\rwno E\lor P)$.
+
+\rwhead{Connectives and polarity (CORE 004--012, 020--021).}
+Appendix~\ref{app:rule-order} gives the implication, biconditional,
+Boolean conditional, unit, annihilator and complement equations.
+$\neg(P\land Q)\equiv\neg P\lor\neg Q$ and its dual, $\neg\neg P\equiv P$
+and $\neg\top\equiv\bot$ push negations to atoms. Flip only a recognized
+comparison, e.g.\ $\neg(A\subseteq B)\equiv A\nsubseteq B$.
+For the temporal pairs $(G,F)$, $(H,O)$, $(\mathsf U,\mathsf R)$ and
+$(\mathsf S,\mathsf T)$ (always/eventually, historically/once,
+until/releases, since/triggered), negation exchanges the operators and
+negates each operand. For instance,
+\[
+ \neg GP\equiv F\neg P,\qquad \neg HP\equiv O\neg P,\qquad
+ \neg(P\mathbin{\mathsf U}Q)\equiv\neg P\mathbin{\mathsf R}\neg Q,\qquad
+ \neg(P\mathbin{\mathsf S}Q)\equiv\neg P\mathbin{\mathsf T}\neg Q.
+\]
+\noindent
+Quantifiers obey
+$\neg\forall x.P\equiv\exists x.\neg P$ and its dual,
+$\mathsf{no}\ x.P\equiv\forall x.\neg P$ and the exact complementary
+multiplicity tests, e.g.\ $\neg\mathsf{one}$ accepts zero or at least two.
+
+\rwhead{Domains (CORE 013--016, BIND 001--002).}
+Apply the empty-domain and independent-operand laws in
+Appendix~\ref{app:rule-order} to the admissible bindings.
+In particular $\exists x.\bot\equiv\bot$ and $\forall x.\top\equiv\top$.
+For $D\subseteq C$, moving from $D$ to $C$ adds the guard $x\in D$
+by implication for $\forall$ and conjunction for $\exists$.
+For $X{:}m\,D$ and $M$ independent of $X$, write $p$ for $X\subseteq M$.
+The following reductions require matching arities, a resolved declaration
+and no \texttt{exactly} modifier.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$m$ & $\exists X.p$ & $\forall X.\neg p$ & $\forall X.p$ & $\exists X.\neg p$\\
+\midrule
+$\mathsf{one},\mathsf{some}$ & $\rwsome(D\cap M)$ & $\rwno(D\cap M)$ & $D\subseteq M$ & $\rwsome(D\setminus M)$\\
+$\mathsf{lone},\mathsf{set}$ & $\top$ & $\bot$ & $D\subseteq M$ & $\rwsome(D\setminus M)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The empty binding witnesses the second row's first entry.
+
+\rwhead{Phase changes (BIND 003, TEMP 001).}
+$(\forall x\in A.\,GP(x))\equiv G(\forall x\in A.\,P(x))$ requires
+a static signature, singleton bindings and an unshared $G$ phase.
+For a resolved mutable signature $S$, next-state observations include
+$\mathsf X(\rwsome S)\equiv\rwsome S'$ and
+$\mathsf X(x\in S)\equiv x\in S'$ for a fixed captured atom $x$.
+
+\rwhead{Operator profiles (CORE 017--019).}
+Flatten $f(f(a,b),c)=f(a,b,c)$ only with associativity, permute
+$f(a,b)=f(b,a)$ only with commutativity, and contract $f(a,a)=a$ only
+with idempotence. The three permissions are separate. In particular
+modular integer sums retain repeated operands and ordered joins retain
+argument order.
+
+\clearpage
+\subsection{Relational rewrite families}
+\label{app:relation-families}
+
+\noindent
+Write $R^\smile$ for converse, $R^+$ for positive reachability,
+$R^*=\rwI\cup R^+$, and $\rwI$ for identity on the current universe $U$.
+$L_A R$ and $R\,K_B$ filter the first and last columns by $A$ and $B$.
+In this table $X,Y,Z$ have equal arity, $\circ$ ranges over
+$\cup,\cap,\setminus$, and every join must be well typed. All rows after the first use the REL prefix. Column bounds must hold
+in the state where the column is observed.
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.19\linewidth}@{\hspace{.025\linewidth}}>{\raggedright\arraybackslash}p{.785\linewidth}@{}}
+\toprule
+Register & Equations and side conditions\\
+\midrule
+\rwline{CORE 022--024}{$X\subseteq\varnothing\Leftrightarrow\rwno X$.
+$X\cup\varnothing=X$, $X\cap\varnothing=\varnothing$.
+For unary $X\subseteq U$, $X\cup U=U$ and $X\cap U=X$.}
+\rwline{REL 001, 015--017}{$(R^\smile)^\smile=R$, $(R\circ S)^\smile=R^\smile\circ S^\smile$,
+$(R.S)^\smile=S^\smile.R^\smile$, $(L_A R)^\smile=R^\smile K_A$.
+Converse commutes with $+$ and $*$ closure.}
+\rwline{002--003, 011}{$(A\times B)\circ(A\times C)=A\times(B\circ C)$ and its mirror.
+Intersection factors both coordinates. Union needs every cell of the product grid.}
+\rwline{004--005, 008--010}{$X\cup(X\cap Y)=X$, $(X\cap Y)\cup(X\cap Z)=X\cap(Y\cup Z)$
+and duals, also for Boolean connectives.
+$(X\circ Y)\setminus Z=(X\setminus Z)\circ(Y\setminus Z)$ for $\circ\in\{\cup,\cap\}$.
+$(X\setminus Y)\setminus Z=X\setminus(Y\cup Z)$,
+$X\setminus(Y\setminus Z)=(X\setminus Y)\cup(X\cap Z)$,
+$(X\setminus Y)\cap Z=(X\cap Z)\setminus Y$.}
+\rwline{006--007}{$X.(Y\cup Z)=X.Y\cup X.Z$ and the right mirror.
+$\rwsome(X\cup Y)\Leftrightarrow\rwsome X\lor\rwsome Y$.
+Emptiness uses conjunction.}
+\rwline{012--014, 018--019, 029}{$L_A(R\circ S)=L_A R\circ L_A S$,
+$L_{A\circ B}R=L_A R\circ L_B R$, $L_A L_B R=L_{A\cap B}R$.
+Right filters obey the mirrors and commute with left filters.
+A full endpoint does nothing, an empty one gives $\varnothing$.
+$L_A B=A\cap B$ for unary $B$.
+$(R K_A).S=R.(L_A S)$, and $(L_A R).S=L_A(R.S)$ if the filtered column survives.}
+\rwline{020--025, 028}{$X=X$, $X\subseteq X$, $X\cap Y,X\setminus Y\subseteq X\subseteq X\cup Y$.
+$X\cup Y\subseteq Z\Leftrightarrow(X\subseteq Z\land Y\subseteq Z)$ and the right-intersection dual.
+$\rwno(X\setminus Y)\Leftrightarrow X\subseteq Y$.
+For $X\subseteq Y$, $X\cup Y=Y$, $X\cap Y=X$, $X\cap(Z\setminus Y)=\varnothing$.
+Negated tests use the exact complements.}
+\rwline{026--027, 037}{$(X\setminus Y)\cup(X\cap Y)=X$, $X\setminus(X\setminus Y)=X\cap Y$.
+If $Y\subseteq Z$, $(X\setminus Y)\cup Z=X\cup Z$ and $(X\cup Y)\setminus Z=X\setminus Z$.}
+\rwline{030--034}{$\varnothing^+=\varnothing$, $\varnothing^*=\rwI$, $\rwI^\smile=\rwI^+=\rwI$.
+$\rwI.R=R$ when $\rwdom R\subseteq U$, and dually on the right.
+Empty products and joins retain their arity. If $A$ is abstract, $\bigcup_i A_i=A$ requires a complete cover by its direct extensions.
+$X\subseteq A$ implies $X\cap A=X$ by absorption, once the reader verifies the containment.}
+\rwline{035--038}{$(A\times B)^+=A\times B$ for unary factors.
+$A.(R\cap S)=A.R\cap A.S$ if $|A|\le1$.
+$R.R^*=R^+$ if $\rwran R\subseteq U$.
+Appendix~\ref{app:rexgen} gives the path, diagonal and projection guards.}
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{Static predicate laws}
+\label{app:static-families}
+
+These laws match closed formulas over resolved, immutable signatures and
+fields. Each side uses the same typed substitution and lexical bindings.
+The structural reader rejects temporal facts in this fragment. A
+fixed-check match also needs a static command. The escape laws apply
+only during structural normalization.
+
+\rwhead{Five escape laws.}
+For sets of equal arity,
+\[
+ A\setminus C\subseteq B\ \rwiff\ A\setminus B\subseteq C,\qquad
+ A=B\ \rwiff\ A\subseteq B\land B\subseteq A.
+\]
+For the same unary domain $A$, the two quantified reductions are
+\[
+\begin{aligned}
+ (\exists x\in A.\,P(x))\lor\rwsome A &\rwiff \rwsome A,\\
+ (\rwsome A\Rightarrow\forall x\in A.\,P(x)) &\rwiff \forall x\in A.\,P(x).
+\end{aligned}
+\]
+Finally, $B\subseteq A\Leftrightarrow A=B$ if the signature declarations
+give $|A|\le1$ and $|B|\ge1$. A field with at most one value per owner supplies no such bound on
+the whole signature.
+
+\rwhead{The 31 non-arithmetic side patterns.}
+The following groups exhaust the structural part of \texttt{SIDE}.
+The other eleven patterns concern bounded counts.
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.23\linewidth}@{\hspace{.02\linewidth}}>{\raggedright\arraybackslash}p{.75\linewidth}@{}}
+\toprule
+Group (patterns) & Equivalent tests and extra premises\\
+\midrule
+\rwline{Cover and subtraction (6)}{Put $P=(A\setminus C\subseteq B)$.
+If $B,C\subseteq A$, then $P\Leftrightarrow B\cup C=A$, also with $C$ replaced by $A\cap C$ on the left.
+In $P$ one may replace $B$ by $B\setminus C$ or $B\cup C$, or the left side by
+$A\setminus(B\cup C)$ or $(A\setminus B)\setminus C$.}
+\rwline{Rows and field (3)}{For $B\subseteq A$, under $\forall x\in A$,
+$x\in B\Rightarrow R_x\subseteq B$ can use $B.R$ in place of $R_x$.
+If $\rwdom R\subseteq A$, emptiness and nonemptiness agree for $A.R$ and $R$.}
+\rwline{Forbidden pairs (4)}{$\rwno(A.R\cap B)$ means every $x\in A$ has
+$\rwno(R_x\cap B)$, equivalently every $y\in A.R$ avoids $B$, or no
+$x\in A,y\in B$ form an edge. For $x,y\in A$ with $R(x,y)$, the universal
+ban $y\notin B$ can require $\rwno(R_x\cap B)$ when $B\subseteq A$ or $\rwran R\subseteq A$.}
+\rwline{Singletons (4)}{For $|X|=1$, $X\nsubseteq A\Leftrightarrow\rwone(X\setminus A)\Leftrightarrow X\setminus A=X$.
+Thus $X\subseteq A\Leftrightarrow X\setminus A\ne X$. This includes
+$X=\{(x,y)\}$ for bound atoms.}
+\rwline{Inclusion (3)}{$A\subseteq B\Leftrightarrow A\cup B=B\Leftrightarrow\rwno(A\setminus B)$.
+$(\forall x\in A.\,x\notin B)\Leftrightarrow A\setminus B=A$.}
+\rwline{Witnesses (6)}{For $q\in\{\mathsf{some},\mathsf{one},\mathsf{no}\}$,
+$(q\,x\in A.\,x\in B)\Leftrightarrow q(A\cap B)$.
+$\exists x\in A.\,\rwsome(R_x\cap B)$ means $\rwsome(A.R\cap B)$.
+The unrestricted and reverse forms use $\rwsome(A.R)$ and $\rwsome(B.R\cap A)$.}
+\rwline{Arrow tests (5)}{Given $R\subseteq A\times B$, test every row or every column
+for $\mathsf{some}$ or $\mathsf{one}$. The fifth case combines nonempty rows with singleton columns. The next table gives the formulas.}
+\bottomrule
+\end{tabular}
+\end{center}
+
+% The left column gives the exact family name and all declaration guards.
+% The right column is the reference pattern and one equivalent variant.
+\newcommand{\rwfamily}[5]{%
+ \textsf{#1}\,(#2)& $#4$\\[-1pt]
+ {\footnotesize $#3$}& $\quad\Leftrightarrow\;#5$\\[1.7pt]}
+\newenvironment{rwfamilies}{\par\medskip\noindent
+\renewcommand{\arraystretch}{.96}\begin{tabular}{@{}p{.325\linewidth}@{\hspace{.018\linewidth}}l@{}}
+\toprule
+Family and premises & Reference form and an equivalent test\\
+\midrule}{\bottomrule\end{tabular}\par}
+\newcommand{\rwall}[1]{\forall #1.\,}
+\newcommand{\rwex}[1]{\exists #1.\,}
+\newcommand{\rwxy}{\rwall{x\in A,y\in B}}
+\newcommand{\rwx}{\rwall{x\in A}}
+\newcommand{\rwy}{\rwall{y\in C}}
+\clearpage
+\subsection{The 58 families of interchangeable patterns}
+\label{app:ranked-families}
+
+\noindent
+The first 33 families form \texttt{RANKED} and the next 25 form \texttt{MORE}.
+Two variants must match under one substitution, including binder
+positions. Write $R{:}AC$ for declared column bounds $R\subseteq A\times C$,
+$d_R,r_R$ for its domain and range, and $F{:}ABC$ for the three column
+bounds. All type alternatives must satisfy a bound. A dash marks a family with no
+additional premise. Write $M_{p,q}(A,R,C)$ for $R\subseteq A\times C$
+with multiplicities $p$ on each column and $q$ on each row,
+where $*,+,1,?$ mean unrestricted, nonempty, exactly one and at most one.
+
+\begin{rwfamilies}
+\rwfamily{fieldDomain}{14}{R{:}AC}
+  {R\subseteq B\times C}
+  {R.C\subseteq B}
+\rwfamily{carrierUnion}{9}{B\subseteq A,\,C\subseteq A}
+  {A=B\cup C}
+  {A\subseteq B\cup C}
+\rwfamily{noSelfEdge}{15}{R{:}AA}
+  {\rwno(R\cap\rwI)}
+  {\rwx\neg R(x,x)}
+\rwfamily{uniformRow}{13}{R{:}AC,\,B\subseteq C}
+  {\rwall{x\in R.B}R_x\subseteq B}
+  {\rwx(\rwsome(R_x\cap B)\Rightarrow R_x\subseteq B)}
+\rwfamily{joinCoverage}{10}{r_S\subseteq B}
+  {\rwxy\rwsome(R_x\cap S^y)}
+  {\rwxy y\in x.R.S}
+\rwfamily{rowException}{15}{R{:}AC,\,r_S\subseteq D}
+  {\rwx R_x\setminus B\subseteq x.S.T}
+  {\rwx R_x\subseteq x.S.T\cup B}
+\rwfamily{loneRow}{4}{R{:}AC}
+  {M_{*,?}(A,R,C)}
+  {\rwx\rwlone R_x}
+\rwfamily{rowUniqueness}{3}{r_R\subseteq C}
+  {\rwx\rwlone R_x}
+  {\rwx\rwall{y,z\in C\cap R_x}y=z}
+\rwfamily{columnUniqueness}{3}{-}
+  {\rwy\rwlone(B\cap R^y)}
+  {\rwy\rwall{x,z\in B\cap R^y}x=z}
+\rwfamily{totalColumns}{5}{R{:}AC}
+  {M_{+,*}(A,R,C)}
+  {\rwy\rwsome R^y}
+\rwfamily{uniqueColumns}{10}{R{:}AC}
+  {M_{1,*}(A,R,C)}
+  {\rwy\rwone R^y}
+\rwfamily{uniqueRows}{2}{R{:}AC}
+  {M_{*,1}(A,R,C)}
+  {\rwx\rwone R_x}
+\rwfamily{totalRows}{4}{R{:}AC}
+  {M_{*,+}(A,R,C)}
+  {\rwx\rwsome R_x}
+\rwfamily{totalUnique}{4}{R{:}AC}
+  {M_{1,+}(A,R,C)}
+  {(\rwx\rwsome R_x)\land(\rwy\rwone R^y)}
+\rwfamily{restrictedTotal}{12}{R{:}AC}
+  {M_{+,*}(B,R,C)}
+  {\rwy(\rwsome R^y\land R^y\subseteq B)}
+\rwfamily{bothColumns}{4}{R{:}AC}
+  {R\subseteq B\times D}
+  {R.C\subseteq B\land A.R\subseteq D}
+\rwfamily{emptyField}{7}{R{:}AC}
+  {\rwno R}
+  {\rwall{x\in A,y\in C}\neg R(x,y)}
+\rwfamily{forbiddenTarget}{9}{R{:}AC}
+  {\rwno(A.R\cap B)}
+  {\rwno(R.B)}
+\rwfamily{closedSubset}{6}{B\subseteq A,\,r_R\subseteq C}
+  {\rwx(x\in B\Rightarrow R_x\subseteq B)}
+  {B.R\subseteq B}
+\end{rwfamilies}
+\clearpage
+\subsubsection{Graphs, joins and ternary relations.}
+The star uses the observing state's identity, so reflexive reachability
+includes the starting vertex. The closure $R^+$ requires a nonempty
+path. The last six rows start the additional patterns. Write
+$F_{xy}=\{z\mid F(x,y,z)\}$ and $F_3$ for the declared last-column bound.
+\begin{rwfamilies}
+\rwfamily{symmetric}{8}{R{:}AA}
+  {R=R^\smile}
+  {R\subseteq R^\smile}
+\rwfamily{asymmetric}{4}{R{:}AA}
+  {\rwno(R\cap R^\smile)}
+  {\rwall{x,y\in A}(R(x,y)\Rightarrow\neg R(y,x))}
+\rwfamily{complete}{6}{R{:}AA}
+  {R=A\times A}
+  {A\times A\subseteq R}
+\rwfamily{noTwoStep}{6}{R{:}AA}
+  {\rwno(R.R)}
+  {\rwall{x,y,z\in A}(R(x,y)\Rightarrow\neg R(y,z))}
+\rwfamily{twoStepOnly}{8}{R{:}AA,\,S{:}AA}
+  {\rwx S_x=x.R.R\setminus(R_x\cup\{x\})}
+  {S=R.R\setminus(R\cup\rwI)}
+\rwfamily{unionJoin}{8}{r_R\subseteq C,\,r_S\subseteq D,\,r_T\subseteq D}
+  {\rwx\rwall{y\in R_x\cap B}y\in x.(S\cup T).V}
+  {\rwxy(R(x,y)\Rightarrow y\in x.S.V\cup x.T.V)}
+\rwfamily{forbiddenJoin}{5}{R{:}AC}
+  {\rwall{x\in A\cap B}\rwno(x.R.S\cap D)}
+  {\rwno(B.R.S\cap D)}
+\rwfamily{emptyRows}{5}{B\subseteq A,\,r_R\subseteq C}
+  {\rwx(x\in B\Leftrightarrow\rwno R_x)}
+  {B=A\setminus R.C}
+\rwfamily{emptyColumns}{5}{B\subseteq A,\,d_R\subseteq C}
+  {\rwx(x\in B\Leftrightarrow\rwno R^x)}
+  {B=A\setminus C.R}
+\rwfamily{sources}{3}{R{:}AA,\,B\subseteq A}
+  {\rwx(x\in B\Leftrightarrow\rwno R^x)}
+  {\rwx(x\in B\Leftrightarrow x\notin A.R^+)}
+\rwfamily{sinks}{4}{R{:}AA,\,B\subseteq A}
+  {\rwx(x\in B\Leftrightarrow\rwno R_x)}
+  {\rwx(x\in B\Leftrightarrow\rwno(x.R^+))}
+\rwfamily{stronglyConnected}{7}{R{:}AA}
+  {\rwx A=x.R^*}
+  {\rwx A\subseteq x.R^*}
+\rwfamily{weaklyConnected}{7}{R{:}AA}
+  {\rwx A=x.(R\cup R^\smile)^*}
+  {\rwx A\subseteq x.(R\cup R^\smile)^*}
+\rwfamily{transitive}{5}{R{:}AA}
+  {R=R^+}
+  {R.R\subseteq R}
+\rwfamily{middleSet}{23}{F{:}ABC}
+  {A.F.C\subseteq D}
+  {F\subseteq A\times D\times C}
+\rwfamily{middleCoverage}{9}{F{:}ABC}
+  {A.F.C=B}
+  {B\subseteq A.F.C}
+\rwfamily{pairProjection}{11}{F{:}ABC}
+  {\rwx x.F.C\subseteq R^x}
+  {\rwxy\rwall{z\in C}(F(x,y,z)\Rightarrow R(y,x))}
+\rwfamily{uniqueThird}{7}{F_3\subseteq C}
+  {\rwxy\rwlone F_{xy}}
+  {\rwxy\rwlone(F_{xy}\cap C)}
+\rwfamily{ternaryWitness}{8}{F{:}ABC}
+  {\rwall{t\in D}\rwsome(t.R.F)}
+  {\rwall{t\in D}\rwex{x\in A\cap R_t,y\in B}\rwsome(F_{xy}\cap C)}
+\rwfamily{inducedEdges}{11}{d_R\subseteq B,\,F_3\subseteq C}
+  {\rwxy(y\in x.F.C\Rightarrow R^x\times\{y\}\subseteq S)}
+  {\rwxy(\rwsome(F_{xy}\cap C)\Rightarrow B\cap R^x\subseteq S^y)}
+\end{rwfamilies}
+\clearpage
+\subsubsection{Selected carriers, partitions and reachability.}
+The guard $A=B\mathbin{\dot\cup} C$ requires an abstract signature
+$A$ with exactly two distinct direct extensions $B,C$. Two subset
+declarations alone cannot justify the partition. An upper carrier
+occurring only in a guard may stand for the universe if it is fresh.
+\begin{rwfamilies}
+\rwfamily{restrictedSources}{22}{R{:}AC}
+  {\rwy(\rwsome R^y\land R^y\subseteq B)}
+  {\rwno((A\setminus B).R)\land(\rwy\rwsome(B\cap R^y))}
+\rwfamily{homogeneousImages}{21}{R{:}AC,\,B\subseteq C}
+  {\rwall{x\in R.B}R_x\subseteq B}
+  {\rwx(R_x\subseteq B\lor R_x\subseteq C\setminus B)}
+\rwfamily{composedExceptions}{18}{r_R\subseteq C,\,r_S\subseteq D}
+  {\rwx R_x\setminus B\subseteq x.S.T}
+  {\rwall{x\in A,y\in C}(R(x,y)\Rightarrow y\in B\cup x.S.T)}
+\rwfamily{composedAlternatives}{9}{r_S\subseteq D,\,r_T\subseteq D}
+  {\rwx\rwall{y\in R_x\cap B}y\in x.(S\cup T).V}
+  {\rwxy(R(x,y)\Rightarrow y\in x.S.V\lor y\in x.T.V)}
+\rwfamily{selectedCoverage}{4}{r_R\subseteq C}
+  {\rwy\rwsome(B\cap R^y)}
+  {C\subseteq B.R}
+\rwfamily{selectedRows}{6}{r_R\subseteq C}
+  {\rwall{x\in B}\rwsome R_x}
+  {B\subseteq R.C}
+\rwfamily{carrierEquality}{6}{B\subseteq A}
+  {A\subseteq B}
+  {A=B}
+\rwfamily{domainComplement}{14}{R{:}AC}
+  {R\subseteq B\times C}
+  {\rwall{x\in A,y\in C}(x\notin B\Rightarrow\neg R(x,y))}
+\rwfamily{incomingRequirement}{10}{d_R\subseteq A,\,B\subseteq A}
+  {\rwall{y\in B,x\in R^y}\rwsome(S_x\cap C)}
+  {\rwx(\rwsome(R_x\cap B)\Rightarrow\rwsome(S_x\cap C))}
+\rwfamily{partitionedRows}{11}{R{:}AA,\,A=B\mathbin{\dot\cup} C}
+  {(\rwall{x\in B}\rwsome R_x)\land(\rwall{x\in C}\rwno R_x)}
+  {M_{*,+}(B,R,A)}
+\rwfamily{rowExclusion}{6}{d_R\subseteq A}
+  {\rwx(\rwno(R_x\cap B)\lor\rwno(R_x\cap C))}
+  {\rwno(R.B\cap R.C)}
+\rwfamily{disjointFields}{8}{R{:}AC,\,S{:}AC}
+  {\rwx\rwno(R_x\cap S_x)}
+  {\rwno(R\cap S)}
+\rwfamily{subsetReachability}{13}{B\subseteq A,\,C\subseteq A}
+  {\rwall{x\in B,y\in C}y\in x.R^*}
+  {B\times C\subseteq R^*}
+\rwfamily{acyclic}{8}{d_R\subseteq A}
+  {\rwx x\notin x.R^+}
+  {\neg\exists x\in A.\,x\in x.R^+}
+\rwfamily{joinImage}{8}{A\subseteq C,\,r_S\subseteq B}
+  {\rwxy\rwsome(R_x\cap S^y)}
+  {\rwxy\rwex{z\in x.R.S}z=y}
+\rwfamily{twoHopExclusion}{10}{R{:}AA,\,S{:}AA}
+  {\rwx S_x=x.R.R\setminus(R_x\cup\{x\})}
+  {\rwall{x,y\in A}(S(x,y)\Leftrightarrow y\in x.R.R\land y\notin R_x\cup\{x\})}
+\rwfamily{separateSteps}{12}{R{:}AA}
+  {\rwno(R.R)}
+  {\rwall{x\in A.R}\rwno R_x}
+\rwfamily{singlePreimage}{9}{R{:}AC}
+  {\rwy\rwone R^y}
+  {\rwy(\rwsome(A\cap R^y)\land\rwlone(A\cap R^y))}
+\rwfamily{groupedEmptiness}{7}{R{:}AA}
+  {\rwno R}
+  {\neg\exists x,y\in A.\,R(x,y)}
+\end{rwfamilies}
+
+\clearpage
+\subsection{Indexed equivalences and their hypotheses}
+\label{app:indexed-families}
+
+A pattern suggests a new predicate. To use an indexed proof, the reader
+must recover the entire statement
+\[
+   \forall \vec R.\ H_1(\vec R)\to\cdots\to H_m(\vec R)
+        \to\bigl(P(\vec R)\leftrightarrow Q(\vec R)\bigr).
+\]
+Here $\vec R$ includes the resolved signatures and fields. Both
+orientations are tried with symbols numbered by first use. The lookup key is the SHA-256 digest of the translated proposition
+with all its hypotheses.
+A matching subterm alone cannot justify replacing it under a binder.
+The following proof groups partition the 1,354 statements by origin.
+
+\begin{center}
+\begin{tabular}{@{}p{.30\linewidth}@{\hspace{.02\linewidth}}>{\raggedright\arraybackslash}p{.68\linewidth}@{}}
+\toprule
+Group (entries) & Representative law with its premises\\
+\midrule
+\rwline{Residual (1,158)}{$A=\varnothing\Leftrightarrow\rwno A$ at the same state.
+Time-independent $A$ also admits $G(\rwno A)\Leftrightarrow\rwno A$.}
+\rwline{Continuation (87)}{$G(R.R^\smile\subseteq\rwI)\Leftrightarrow G(\rwy\rwlone R^y)$
+when $R$ is a current-state field with range in $C$ and current owners.}
+\rwline{Ordered (28)}{$a\le b\Leftrightarrow a\in b.\mathrm{prev}^*$ for positions in the
+same resolved total order. This identifies the two tests of the relative positions of a component and its part.}
+\rwline{Product (2)}{Given $F{:}ABC$, the last-column multiplicity
+$\mathsf{lone}$ means $\rwxy\rwlone F_{xy}$. With $F{:}ABA$,
+a nonempty slice for every $x\in A$ means $\rwx\exists y,z.\,F(x,y,z)$.}
+\rwline{Open certificates (76)}{$R^+\subseteq R\Leftrightarrow R=R^+$ for binary $R$, since each edge is a positive path. Other certificates use the extra hypotheses below.}
+\rwline{Count (3)}{The two positive-width laws and the signed comparison in the next subsection have both generalized and four-bit proofs.}
+\bottomrule
+\end{tabular}
+\end{center}
+
+\rwhead{Declarations and time.}
+Of these statements, 1,298 use declarations and Alloy semantics alone,
+including finiteness. Twelve of them explicitly preserve past history at
+every instant $k$. For example, write $P_t(x)$ for membership at $t$.
+\[
+ \bigl(\forall t\ge k.\,\forall x.\,P_t(x)\Rightarrow
+           \exists u\le t.\,\neg P_u(x)\bigr)
+ \ \Leftrightarrow\
+ \bigl(\forall x.\,P_k(x)\Rightarrow\exists u\le k.\,\neg P_u(x)\bigr).
+\]
+An atom outside at $k$ can use $k$ as its witness at later times.
+An atom inside already has a witness. In contrast, 21 other laws
+require the initial instant. At $k=0$, $O P\equiv P\equiv H P$, since
+the only past or present instant is zero. These laws stay with the check.
+
+\clearpage
+\subsection{Facts at the model root and integer profiles}
+
+Of the indexed statements, 33 more apply at the root under checked
+facts or the model's integer profile. Together with the 1,298 declaration
+laws this gives 1,331 structural entries. The remaining 23 consist of
+the 21 initial-time statements, one universe law and one width-sensitive
+comparison.
+
+\rwhead{Order (29).}
+The 28 ordered statements and one open certificate require the
+resolved total order on the same carrier, with the designated first
+element and successor supplied by its singleton ordering instance.
+For example, for a nonempty ordered grade set $C$,
+$\max C=\mathrm{last}$, so the two expressions select the same grade.
+A binary field merely called \texttt{next} supplies no such premise.
+
+\rwhead{Coverage (1).}
+Let $f{:}AS$ be a static partial function into the static signal set
+$S$. The reader finds the fact $\forall s\in S.\,\rwone f^s$.
+For the changing set $G_t$ of green signals, this gives
+\[
+ (\rwall{x\in A}\exists t\ge k.\,f_x\subseteq G_t)
+ \ \Leftrightarrow\
+ (\rwall{s\in S}\exists t\ge k.\,s\in G_t).
+\]
+Every signal has an owner. Each owner has at most one signal, so a
+single time suffices for its row, including an empty row.
+
+\rwhead{Outside atom (1) and inhabited universe (1).}
+If $\rwdom R\subseteq A$ and $a\in U\setminus A$, then
+$(a,a)\in\rwI\setminus R$ and $(\rwI\nsubseteq R)\land P\equiv P$.
+The structural proof uses a declared inhabited carrier disjoint from
+the static top-level $A$. A command with positive width can supply an
+integer atom instead. The separate command law
+$(\forall x\in U.\,P)\equiv P$ for $x$ absent from $P$ requires
+$U\ne\varnothing$, also witnessed by an integer.
+
+\rwhead{Two laws for every positive width.}
+For disjoint $B,C\subseteq A$ and $w>0$,
+$(\forall x\in A\setminus(B\cup C).\,\#_w\{x\}=0)\Leftrightarrow A=B\cup C$,
+since a singleton never counts as zero.
+The second law describes a finite line $R{:}AA$ with designated
+singleton endpoints $b,e\in A$. Put $c(x)=(|R_x|\equiv 1\bmod 2^w)$ and
+$u(x)=(\exists!y\in A\setminus\{x\}.\,R_y=\{x\})$. Then
+\[
+\begin{aligned}
+ &R^+\cap\rwI=\varnothing\ \land\
+ \rwx\bigl[(x=b\land c(x)\land A\setminus\{x\}\subseteq x.R^+)\\
+ &\qquad{}\lor(x=e\land\rwno R_x)
+ \lor(x\notin\{b,e\}\land c(x)\land u(x))\bigr]\\
+ &\rwiff A\subseteq b.R^*\ \land\ \rwno R_e\
+       \land\ (\rwall{x\in A\setminus\{e\}}\rwone R_x).
+\end{aligned}
+\]
+A count of one supplies existence. Acyclicity and the predecessor conditions
+force uniqueness, even if the count wraps.
+
+\rwhead{Signed comparison (1).}
+Let $L$ say that every row of $R{:}AA$ has at most one tuple.
+$(L\land\forall x\in A.\,\#_w R_x<2)\equiv L$ needs a command with
+$w\ge3$. At two bits the literal $2$ denotes $-2$.
+
+\clearpage
+\subsection{Arithmetic guards and classification}
+\label{app:count-families}
+
+For width $w$, put $M=2^w$ and $H=M/2$. Write $[n]_w$ for the
+representative of $n\bmod M$ in $[-H,H-1]$, so that
+$\#_w X=[|X|]_w$. Write $b(X)$ for a proved upper bound on $|X|$.
+The bound comes from the actual check and the declared carriers.
+A failed bound check leaves the original expression available.
+
+\rwhead{Eleven bounded side patterns.}
+For a unary $X$, $2\le w\le32$ and $b(X)<M$, let
+$n=\#_w X$, $N=\{n\}$ and $Z=\{0\}$. Each test on a row below is
+equivalent to the row label. Singleton sets make Alloy's relational
+interpretation of integer membership and difference explicit.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Multiplicity & Equivalent count tests\\
+\midrule
+$\rwno X$ & $n=0$, $0=n$, $N\subseteq Z$, $Z\subseteq N$, $\rwno(N\setminus Z)$, $\rwno(Z\setminus N)$\\
+$\rwsome X$ & $n\ne0$, $N\nsubseteq Z$, $\rwsome(N\setminus Z)$, $\rwone(N\setminus Z)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The eleventh test $n>0\Leftrightarrow\rwsome X$ needs the stronger
+$b(X)<H$. The reader can also check Boolean combinations by a truth
+table over at most six atoms after validating the component tests.
+
+\rwhead{Tuple classification without counting.}
+For a declared $B\subseteq A$, a static binary field $R$ and a
+multiplicity test $P(x)$ on the same row or column throughout,
+\[
+\begin{aligned}
+ B=\{x\in A\mid P(x)\}
+ &\rwiff \rwx(x\in B\Leftrightarrow P(x))\\
+ &\rwiff (\rwall{x\in B}P(x))\land
+          (\rwx(P(x)\Rightarrow x\in B)).
+\end{aligned}
+\]
+The reader also accepts repeated identical arms and the corresponding
+complement within $A$. For example, take $P(x)=\neg\rwlone R^x$.
+This is equivalent to $\exists y,z\in R^x.\,y\ne z$ and to
+$\rwsome R^x\land\neg\rwone R^x$. The projection
+$\{x\in A\mid\exists y\in R^x.\,P(x)\}$ selects the same atoms here
+because this $P$ guarantees a witness. That projection would lose
+every empty column for $P(x)=\rwno R^x$.
+
+\rwhead{Applicability.}
+The tuple reader checks the field, its direction, the selected subset,
+the bound variable and the polarity in every arm. It requires immutable
+declarations and a unique binary field type with a user-defined
+varying carrier. The test is a tuple multiplicity or a recognized
+distinct-witness formula. A numerical classifier uses the command
+reader. For instance, changing $\neg\rwlone R^x$ to
+$\#_w R^x>1$ is safe under $b(R^x)<H$ for $w\ge2$.
+
+\clearpage
+\subsection{The five fixed-command readers}
+\label{app:fixed-readers}
+
+The readers require a top-level equivalence check with fixed scopes on
+two distinct local predicates without parameters. Their resolved
+bodies must have the same future-time interpretation, including any
+next-state shift. They reduce prefixes of
+$\mathsf X,G,F$ to a shift with one of $1,G,F,GF,FG$. Here $1$ is the
+empty prefix and a finite shift disappears under $GF$ or $FG$.
+A nonempty temporal prefix requires explicit trace bounds that agree
+with the solver, with a minimum of at least one step and a maximum
+of at least two.
+The native replay described above checks the same assertion, carriers,
+width, time bounds and proof identifiers. Each equation below applies
+within that check. Unless stated otherwise, $2\le w\le32$.
+
+\rwhead{Fiber.}
+Both sides quantify universally over the same unary domain.
+Let $X$ be the same field row or column with matching masks, if present. The varying endpoint gives
+$b=b(X)$. The reader matches the exact interval of counted values.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Count test, $n=\#_w X$ & Tuple test & Sufficient guard\\
+\midrule
+$n=0$ & $\rwno X$ & $b<M$\\
+$n=1$ & $\rwone X$ & $b\le M$\\
+$n>0$ & $\rwsome X$ & $b<H$\\
+$0\le n\le1$ & $\rwlone X$ & $b<M$\\
+$n\le1$ & $\rwlone X$ & $b<H$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+Equality to one first repeats at $M+1$, whereas zero repeats at $M$.
+
+\rwhead{Difference.}
+For binary fields or their converses, $1\le w\le32$,
+$\#_w(R\setminus S)=\#_w R\Leftrightarrow\rwno(R\cap S)$
+if $b(R\cap S)<M$. The smaller available product of endpoint bounds
+for $R$ or $S$ bounds the overlap.
+
+\rwhead{Role.}
+Each role reader requires a count test with a checked bound.
+The role reader uses the original predicate bodies, and the mixed-role
+reader uses the bodies after removing the matched temporal prefixes.
+Both require a field declared with target
+\texttt{set} $C$ on owner $A$, with distinct static top-level carriers
+$A,C$. For an owner role $B$ declared as a subset of $A$ alone,
+$R\subseteq B\times C\Leftrightarrow
+(\rwx(\rwsome R_x\Rightarrow x\in B))$.
+Equivalently, every row outside $B$ is empty. The reader checks lower and upper witness queries for a violation
+on the forbidden-edge and allowed-edge models.
+Counted emptiness requires $b(R_x)<M$, signed positivity $b(R_x)<H$.
+
+\rwhead{Mixed role.}
+Let $B$ extend $C$ directly or have $C$ as its sole subset parent.
+Put $Y=R_x\cap B$,
+$N=R_x\setminus B$. Under $\forall x\in A$,
+$(\rwsome Y\Rightarrow R_x\subseteq B)\Leftrightarrow
+(\rwno Y\lor\rwno N)$. The counted versions use the same strict
+bounds as above, with a tighter declared child bound when available.
+Three guarded implications permit the endpoint itself. For
+$b(R_x)\le M$, either $(\rwsome Y\Rightarrow\#_w N=0)$ or
+$(\#_w Y\ne0\Rightarrow R_x\subseteq B)$ suffices.
+For $b(R_x)\le H$ the test is
+$\#_w Y>0\Rightarrow\#_w Y=\#_w R_x$.
+A mixed row has both parts nonempty, so each part is strictly smaller
+than the whole.
+
+\rwhead{Classifier.}
+In the classification equation above, compare signed thresholds,
+excluded residues or tuple tests only after matching the field, direction
+and inclusive threshold in every arm. For $n=\#_w X$,
+$\bigwedge_{i=0}^{k}n\ne i$ means $|X|>k$ for
+$1\le k<H$ and $b(X)<M$. Comparing residues with signed order
+requires $b(X)<H$. A signed test against a tuple test uses the fiber
+bounds for $\mathsf{no},\mathsf{one},\mathsf{some}$ and the signed
+$\mathsf{lone}$ row.
+
+\endgroup

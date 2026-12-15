@@ -1,0 +1,4538 @@
+{
+  "pool-0000": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:31.847673+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "d344b70210b3fad0312b7946f67b41c5b11f65b7107f8f7d009e583811546c12",
+    "output": "19230be8c3f978c8065ed3e635d5401b6d08c26a27c3aea958e83b4a49c347ec",
+    "rows": 384,
+    "shard": "pool-0000",
+    "started": "2026-12-15T11:33:23.473862+00:00",
+    "version": "v3.8"
+  },
+  "pool-0001": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:34.851766+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "72f77b16e12f22aef6fde1ba092436e4213b8361708a4544be8733cded2a3b35",
+    "output": "da696d6f4d7f1fc5c7fb5c9b179027eea1979c835da6c7dd5dee869c958b4a39",
+    "rows": 384,
+    "shard": "pool-0001",
+    "started": "2026-12-15T11:33:24.479419+00:00",
+    "version": "v3.8"
+  },
+  "pool-0002": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:28.718538+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "b017b09d70a59ab8c1a30068b7197caa45c55fcbc7d85298f44aba48d0968844",
+    "output": "0de6b697f56fdf4645166e0b3d8318cf0d75f78a7d01e7468db8c759b4af0159",
+    "rows": 384,
+    "shard": "pool-0002",
+    "started": "2026-12-15T11:33:25.485098+00:00",
+    "version": "v3.8"
+  },
+  "pool-0003": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:29.298576+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "5b1e92ccf699d726bd8bc2429b374b5ca63fbee3341d54d3da64c2e0521f7802",
+    "output": "0d44044c15209cb827160862c20bb9a22645dc8e9877875f93aaecc107d2b81c",
+    "rows": 384,
+    "shard": "pool-0003",
+    "started": "2026-12-15T11:33:26.490456+00:00",
+    "version": "v3.8"
+  },
+  "pool-0004": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:30.722493+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "c2151b4338b1077731321b32ad04bee7e21056af46381f8e35695d363d5097a2",
+    "output": "eabf7714b35e337cbc4738d6e38ddf68174414527a21c1934fe9f196dc34c28d",
+    "rows": 384,
+    "shard": "pool-0004",
+    "started": "2026-12-15T11:33:27.496286+00:00",
+    "version": "v3.8"
+  },
+  "pool-0005": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:35.174719+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "de91d25259bd9c1565790afd638f326b7c47b17a5f4ae557f77e537307075010",
+    "output": "d3cbd2534cbf66353e2ae469db6b81e9cee26a12be36dd6ddb74f03cb8a47b3a",
+    "rows": 384,
+    "shard": "pool-0005",
+    "started": "2026-12-15T11:33:28.501761+00:00",
+    "version": "v3.8"
+  },
+  "pool-0006": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:38.088921+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "0066fdd89b103bbf85ae0d96f0f5f46ef65a84ca9aeadf8ade1834800d7b8d03",
+    "output": "f60cc072323a751908f5b659c3e98ce32562f2d1e56c891366130b57572a2ede",
+    "rows": 384,
+    "shard": "pool-0006",
+    "started": "2026-12-15T11:33:28.718790+00:00",
+    "version": "v3.8"
+  },
+  "pool-0007": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:34.888023+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "a52ab32357637dd823bc16c139abd711baccc9a34452c1aa89a4788f2cfe6dfe",
+    "output": "9b503158b9c5756dae2cd7a40b9bf5ee2f251acd854222903b86975b050deefd",
+    "rows": 384,
+    "shard": "pool-0007",
+    "started": "2026-12-15T11:33:29.298832+00:00",
+    "version": "v3.8"
+  },
+  "pool-0008": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:37.779213+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "da3b8ea7f99fbb303ab4d82ed1652395b642fdca286cf514db097df964026e0f",
+    "output": "09a1d455cc6fb5ec7da32ae48e6427275afdd82924cf6182ddfca75c214d36c6",
+    "rows": 384,
+    "shard": "pool-0008",
+    "started": "2026-12-15T11:33:30.304699+00:00",
+    "version": "v3.8"
+  },
+  "pool-0009": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:36.349285+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "0107f07e1d7775894bd2a4826e7cf4476d66d864d3e74b4ba9724e496efb8d2d",
+    "output": "69f1a84e4d2cb4ea1bebe7926c35e17e92670b38f47e5413e69d8bd2ecdaa560",
+    "rows": 384,
+    "shard": "pool-0009",
+    "started": "2026-12-15T11:33:30.722848+00:00",
+    "version": "v3.8"
+  },
+  "pool-0010": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:34.761836+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "f224ee3d11faed0d3297b6a41bf4fb3d797502aa65bb946ad93f64113e05068c",
+    "output": "eed707ae245b240188e69375ae40726a7e7eabb5f506003f835a7282492be53a",
+    "rows": 384,
+    "shard": "pool-0010",
+    "started": "2026-12-15T11:33:31.728747+00:00",
+    "version": "v3.8"
+  },
+  "pool-0011": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:33.482133+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "1cf90143356b72e18f5ba0364dff623054b5b39dfc1addfc249ce8545c67a96c",
+    "output": "a0d81afd068d14808ec4be199d04adebf26070d446413ad889f8bacd519d4da8",
+    "rows": 384,
+    "shard": "pool-0011",
+    "started": "2026-12-15T11:33:31.847976+00:00",
+    "version": "v3.8"
+  },
+  "pool-0012": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:40.007513+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "7dca59aa501b566df015884804e42448da48a9c659f67203aabf5ce2e5138397",
+    "output": "72371b72bd10e0bb1756cd8c14baa0cf749e527a5b6735c313f0e8b90da39aed",
+    "rows": 384,
+    "shard": "pool-0012",
+    "started": "2026-12-15T11:33:32.853648+00:00",
+    "version": "v3.8"
+  },
+  "pool-0013": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:38.826692+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "73b5c883331a8d9b0a6716a35d2502816093114e5b3952090a90e14b408267a9",
+    "output": "b9a980ce4d7f2e3a701442b18c68136d538ea4d766eebc385d405fe44f90e334",
+    "rows": 384,
+    "shard": "pool-0013",
+    "started": "2026-12-15T11:33:33.482503+00:00",
+    "version": "v3.8"
+  },
+  "pool-0014": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:40.300217+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "4d172f1d5d4e594822f9bcb1280913f3bf0b43f42b400037e72f4ea74265bf5c",
+    "output": "3d2a52c54d988fb8942157ac3e68f1de1e6954be397632c5774a88ad0eccfc79",
+    "rows": 384,
+    "shard": "pool-0014",
+    "started": "2026-12-15T11:33:34.488592+00:00",
+    "version": "v3.8"
+  },
+  "pool-0015": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:39.296080+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "349c627f2bb1207ba3111fe525069128ce57ccb552f23c296737321d6e276b39",
+    "output": "8443690d0573d87ac98b79159eefd6aa3b2124ad601294acaa5e1c825e43c13f",
+    "rows": 384,
+    "shard": "pool-0015",
+    "started": "2026-12-15T11:33:34.762217+00:00",
+    "version": "v3.8"
+  },
+  "pool-0016": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:37.789826+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "fd43bd20fd595f7ec99f645ba8348e81bc2f965167b9c9f178c8dc5f3aeb6308",
+    "output": "801d3e15ef196aaff978617b1b1e0b2f57db8737ffd88a2ca17bd2217d7bda50",
+    "rows": 384,
+    "shard": "pool-0016",
+    "started": "2026-12-15T11:33:34.852154+00:00",
+    "version": "v3.8"
+  },
+  "pool-0017": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:39.469721+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "80371f174e16f90070964e89475b5558c2f8ccf689b2de1445ee0bf7be4e04aa",
+    "output": "ef9a00b3d85c497ac88b2ec062520efd10dcdb40f2cb3894f31e168c2271dfff",
+    "rows": 384,
+    "shard": "pool-0017",
+    "started": "2026-12-15T11:33:34.888436+00:00",
+    "version": "v3.8"
+  },
+  "pool-0018": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:40.087088+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "20eae070d67025d1906f7e57473221087b41f30d28db6fc4fc277316fd9a9620",
+    "output": "860931ad25cbe86072a633321f6d0b55ed3aba324c11c38e826fe2f15aa36de2",
+    "rows": 384,
+    "shard": "pool-0018",
+    "started": "2026-12-15T11:33:35.174988+00:00",
+    "version": "v3.8"
+  },
+  "pool-0019": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:41.056276+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "bc02ebc4fb58aba67add22d219a77209b5563159323b39265a8e430c27582da4",
+    "output": "3321880f7c07bcf6986b2320326e94f9550e9ab6daf36195954039592b4acfac",
+    "rows": 384,
+    "shard": "pool-0019",
+    "started": "2026-12-15T11:33:36.349893+00:00",
+    "version": "v3.8"
+  },
+  "pool-0020": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:42.569748+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "a1b4f955366bbbfc96bbfd8028a83930803730e4410e0d53a3765d7cdc72ef7f",
+    "output": "b2fe100f8d06531e4b2f97f9b48a0812ee9c5046108059e513ad9433cbee8bcb",
+    "rows": 384,
+    "shard": "pool-0020",
+    "started": "2026-12-15T11:33:37.779574+00:00",
+    "version": "v3.8"
+  },
+  "pool-0021": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:42.978093+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "7f3be637c7026efa3ff42acedc47480d47882070370c7792f404afaaa7a480e6",
+    "output": "82fc605bb6fcd417c9a8ed8805a3c3b89681da228ccea3fcb4cd188ae175a301",
+    "rows": 384,
+    "shard": "pool-0021",
+    "started": "2026-12-15T11:33:37.790105+00:00",
+    "version": "v3.8"
+  },
+  "pool-0022": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:41.873624+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "91526654f149c472f19a9e2b75ca68e11250d035f5e6b9b25b9ded8617ea7315",
+    "output": "f75a3c3d955fcf02a3f8f4e8e9546bef0d7cfc50d6889735c49b1b1905e4700a",
+    "rows": 384,
+    "shard": "pool-0022",
+    "started": "2026-12-15T11:33:38.089314+00:00",
+    "version": "v3.8"
+  },
+  "pool-0023": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:42.608605+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "46a05965e6b40f97ec650f02c98b70dda892cb24fb58e2e3f3781ccadddec486",
+    "output": "072a4fb0746adc519ad1b0e72b1d51695ec5f532cf8e09d1ba36f190a46e142a",
+    "rows": 384,
+    "shard": "pool-0023",
+    "started": "2026-12-15T11:33:38.827047+00:00",
+    "version": "v3.8"
+  },
+  "pool-0024": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:43.264493+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "a2aafdddd6579ee4061f7cceee75f3735dfc1330bf12bc2bce9d74bfca97beb0",
+    "output": "4db035baf8d60e3b0f6e290280614ced52cc464582547a1f8c99f600ca833185",
+    "rows": 384,
+    "shard": "pool-0024",
+    "started": "2026-12-15T11:33:39.296548+00:00",
+    "version": "v3.8"
+  },
+  "pool-0025": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:41.686158+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "c4c42df3ddd9a7c2f3dfa11125b2d8bf04704dc948af8a7d762bc63eb66369a2",
+    "output": "d9b4e39f304cf4585f93c8af59df688297f59a65d4ab100a965e2646ec757de3",
+    "rows": 384,
+    "shard": "pool-0025",
+    "started": "2026-12-15T11:33:39.470027+00:00",
+    "version": "v3.8"
+  },
+  "pool-0026": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:48.722529+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "92d7ec083e4e30554d4ae87b69ba029a90e624aea61a88cf1c484f56d641ba61",
+    "output": "7c22d01c87fbb455bf6748054f5e8502599fe8fa344d7495bb1c23e947cdbf7f",
+    "rows": 384,
+    "shard": "pool-0026",
+    "started": "2026-12-15T11:33:40.007893+00:00",
+    "version": "v3.8"
+  },
+  "pool-0027": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:50.104678+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "6f474c6f523ef6c6906b61cb80615eb8dde441ec564c1d5f31c97346bd433527",
+    "output": "07ebc284f571792d8323d2dd96797dfabc6e0dda2c318e6eb36dd282e981239b",
+    "rows": 384,
+    "shard": "pool-0027",
+    "started": "2026-12-15T11:33:40.087409+00:00",
+    "version": "v3.8"
+  },
+  "pool-0028": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:51.341580+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "5fa4f01289f9b95870b714e12fbb9b2f590971479137c7eb4068438a3463e04a",
+    "output": "69d2650a53a92daac2353a5d7edaa6439da5c0838f7d722f85226b07372f7e7f",
+    "rows": 384,
+    "shard": "pool-0028",
+    "started": "2026-12-15T11:33:40.300506+00:00",
+    "version": "v3.8"
+  },
+  "pool-0029": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:50.856383+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "6bdad75ea35bf7b63de4642a61a66ecd9d46377a1ba5b66a10008cfea7f6b90f",
+    "output": "62ce9e20d7ea11f58cd1274fd3b0606293dd28627b644413cb6e7a25548ab4e7",
+    "rows": 384,
+    "shard": "pool-0029",
+    "started": "2026-12-15T11:33:41.056596+00:00",
+    "version": "v3.8"
+  },
+  "pool-0030": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:52.193896+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "15e3d531ba050b9fdd1b14bbd631701a161eaaee4ce55b5a858f48d2f6a9cb23",
+    "output": "ea31159922e1d5877ab70647c85df54133d9165623c5864f106d763996bc3f6a",
+    "rows": 384,
+    "shard": "pool-0030",
+    "started": "2026-12-15T11:33:41.686452+00:00",
+    "version": "v3.8"
+  },
+  "pool-0031": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:51.494007+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "ada369568dc0be87cd8a55de139bef72a160baa1d539aa7648cd6a94ebcfb3df",
+    "output": "f3bab7e0d9f13cfed5a1210a4ff4b09a33cdebe2761d3aa760f1c231176bee9d",
+    "rows": 384,
+    "shard": "pool-0031",
+    "started": "2026-12-15T11:33:41.873983+00:00",
+    "version": "v3.8"
+  },
+  "pool-0032": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:52.363863+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "6150d39602c5102f2916f4be202798266a4c1bbe5ebeb72a383e48f41d14fd45",
+    "output": "8de80499617c43b96c0e54b9c7c5706ca89e52faa45dc4951d78ec88911eb82b",
+    "rows": 384,
+    "shard": "pool-0032",
+    "started": "2026-12-15T11:33:42.570148+00:00",
+    "version": "v3.8"
+  },
+  "pool-0033": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:52.974584+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "eadd55eabfeb69c97cdbaf59da2089445d9dd92052c266dc6d536b436f4f82ec",
+    "output": "fdc86451ea64570fc6c41be2e6e9f9a26889cdcd18452ba32e4a0f826ed7a0d1",
+    "rows": 384,
+    "shard": "pool-0033",
+    "started": "2026-12-15T11:33:42.609041+00:00",
+    "version": "v3.8"
+  },
+  "pool-0034": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:52.837412+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "ca5c90e185628db65d875bb9722be28cea2c925f1127e52148d10d77851249c5",
+    "output": "78f3bdd88eef531a97327f6de129baf3658d69abf610daba1b4aad984da9e20b",
+    "rows": 384,
+    "shard": "pool-0034",
+    "started": "2026-12-15T11:33:42.978412+00:00",
+    "version": "v3.8"
+  },
+  "pool-0035": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:54.400664+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "0ae0c9c78b23f75485fdb5e3dbca44bf0d0ec19ed5a7b7d890a4ea5bb3d949f8",
+    "output": "565de41302875b494271b771d21e4723e8ace96a396a1939aad7f436e971c688",
+    "rows": 384,
+    "shard": "pool-0035",
+    "started": "2026-12-15T11:33:43.264975+00:00",
+    "version": "v3.8"
+  },
+  "pool-0036": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:58.466715+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "672ce20d29b3b9311d444e742d31654a0083a3cf4dd29a362278d9a59ecd692d",
+    "output": "d9cb4d45ca61820728dba7117f5918415af409fe78e93f49863d2746f19f694a",
+    "rows": 384,
+    "shard": "pool-0036",
+    "started": "2026-12-15T11:33:48.723025+00:00",
+    "version": "v3.8"
+  },
+  "pool-0037": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:56.477189+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "14f90ecd52e61ddbb8d4d31c79e567b6415d43af31ea11976a01aae4fbeba8fc",
+    "output": "824895fc945593591ae7160ea6603c7b08b9ca10ea73fd815174cf6c78cb0e58",
+    "rows": 384,
+    "shard": "pool-0037",
+    "started": "2026-12-15T11:33:50.105138+00:00",
+    "version": "v3.8"
+  },
+  "pool-0038": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:54.828238+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "f7b651f890dc971c0c5c8baad87a60326d92758642ec816a1a8a020708f24f9f",
+    "output": "3bb019077dc58882dac0fc62d54e80c7bc04f27118e8d84a6ac4e9e626b37dfb",
+    "rows": 384,
+    "shard": "pool-0038",
+    "started": "2026-12-15T11:33:50.856823+00:00",
+    "version": "v3.8"
+  },
+  "pool-0039": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:55.779186+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "e8940bd8431cfbc6577b74783c2049e615beb2b9795102b63b5ab03c400041f4",
+    "output": "94fbfff1804ee72783276a84876060c56a12220529bf0e4e2c282d844e0efba3",
+    "rows": 384,
+    "shard": "pool-0039",
+    "started": "2026-12-15T11:33:51.342154+00:00",
+    "version": "v3.8"
+  },
+  "pool-0040": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:55.413932+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "ca4f3beb55b7a4ebfe941f3085b0b707e028f5900918ce6f791d5294954294b2",
+    "output": "8a722aa021755aa02eee0d3238deeb2d19264b38282231ef211b2e88417ab3ad",
+    "rows": 384,
+    "shard": "pool-0040",
+    "started": "2026-12-15T11:33:51.494489+00:00",
+    "version": "v3.8"
+  },
+  "pool-0041": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:56.530376+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "27e5228e9a5187930a3a72226fdfa5e795ececa4d51c6c81102ace97208b7360",
+    "output": "8cd28805df73bf3386afb486ba3c0bc8ab8ddd5e69caa7df0557f043e461b4b3",
+    "rows": 384,
+    "shard": "pool-0041",
+    "started": "2026-12-15T11:33:52.194328+00:00",
+    "version": "v3.8"
+  },
+  "pool-0042": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:57.018317+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "4cf98843bfc8f416fd50f10ce10775f466b12cf55a8cc685d8d1a4493b22a10c",
+    "output": "5cf36e03e2e87ac2183380f138b91add637f858022c19bef93b8602d32a8a3aa",
+    "rows": 384,
+    "shard": "pool-0042",
+    "started": "2026-12-15T11:33:52.364320+00:00",
+    "version": "v3.8"
+  },
+  "pool-0043": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:57.367756+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "e2f226a7887e36fbf0998a72c018b6d79a2442055826c77af7ef80b6d57337dd",
+    "output": "2e25df3951af6d25860d9370b29d81254cf5d3e1f6e1adf97c7e0b7e8cdd3441",
+    "rows": 384,
+    "shard": "pool-0043",
+    "started": "2026-12-15T11:33:52.837902+00:00",
+    "version": "v3.8"
+  },
+  "pool-0044": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:57.531677+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "afd1153fac87d8b43b86502e2d027bfeb03ec919100cc76b7667b48f54c816b0",
+    "output": "ffd14e37aab3ce894b11828b995b7eceef9156f61d63d03f1ccb81c80b325fe9",
+    "rows": 384,
+    "shard": "pool-0044",
+    "started": "2026-12-15T11:33:52.974948+00:00",
+    "version": "v3.8"
+  },
+  "pool-0045": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:58.298955+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "2a2b92de7755e78dfead1f376a927d68123709c77193fe9d3ecf4eee745212e5",
+    "output": "03bfb406ff0d5187f1da9f0bf4d074c524b49dbc0d1bedf07ede2d83ad633e4f",
+    "rows": 384,
+    "shard": "pool-0045",
+    "started": "2026-12-15T11:33:54.400989+00:00",
+    "version": "v3.8"
+  },
+  "pool-0046": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:59.805494+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "0a58328342c1d6a8c6c4a89d6dac82bfe648ecbe13aab977e3469a2bccb62a6d",
+    "output": "dec2e8834a74f0c538b7b8a910cef0be8bab461046eacf2d721804a8a7d11781",
+    "rows": 384,
+    "shard": "pool-0046",
+    "started": "2026-12-15T11:33:54.828645+00:00",
+    "version": "v3.8"
+  },
+  "pool-0047": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:59.279432+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "c74418538d7b1fefd7ad4782068261c06227fba8c008e1fcfc73730190cd870b",
+    "output": "ca3e8bddc5c34f250fb4990197b54298ac39619e0aadab7236730e0f3d7ecea2",
+    "rows": 384,
+    "shard": "pool-0047",
+    "started": "2026-12-15T11:33:55.414458+00:00",
+    "version": "v3.8"
+  },
+  "pool-0048": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:33:59.960942+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "bba430802b341cac8c7275a6f62baa8918697830832ba2de26d0877f71bba8e0",
+    "output": "7d015453450a2dcb796fc777d316bbbb46f3ccabd47f34c9bb5bd08f6b42a0cd",
+    "rows": 384,
+    "shard": "pool-0048",
+    "started": "2026-12-15T11:33:55.779464+00:00",
+    "version": "v3.8"
+  },
+  "pool-0049": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:06.037475+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "37fb19110d1ffdd868c2ddf6a0f4b430ec27c8fcfb7a099c2d42d1ac2750f250",
+    "output": "3a2217e7798d18f3d5ea49c7a62021dc8703e8f442ef0b97f329230da19b1c17",
+    "rows": 384,
+    "shard": "pool-0049",
+    "started": "2026-12-15T11:33:56.477528+00:00",
+    "version": "v3.8"
+  },
+  "pool-0050": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:00.624659+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "5ad714b580d1940bd2fe45dd47fe4da2b15cce9fe453c932e14d9abd9b5daf52",
+    "output": "f8aaf32399fe2199175b75c73835e312d090ea924d772e82a0265b45cae70d9f",
+    "rows": 384,
+    "shard": "pool-0050",
+    "started": "2026-12-15T11:33:56.530939+00:00",
+    "version": "v3.8"
+  },
+  "pool-0051": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:00.910519+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "dc3955a04fb890b03375f8f9a342cff6dbd27b04b5952aeceba48b580428b341",
+    "output": "549f743e3fca014ee6b80a4c3f381e45a46f23f243ec79ae4bc5ceea579a164e",
+    "rows": 384,
+    "shard": "pool-0051",
+    "started": "2026-12-15T11:33:57.018836+00:00",
+    "version": "v3.8"
+  },
+  "pool-0052": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:01.273917+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "ce077f83da216545f9a869ca9b4f6ddf2dc76f2de1f9e1d7f468da4a27a0303f",
+    "output": "fa968dcb21a617ab121bb84c0ebffdd5b65444695b292e043119e64e4239be8f",
+    "rows": 384,
+    "shard": "pool-0052",
+    "started": "2026-12-15T11:33:57.368069+00:00",
+    "version": "v3.8"
+  },
+  "pool-0053": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:01.970931+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "da3a990f523160547c7d2450c3bdd4903d1c972ae238e15514603314a2e1779d",
+    "output": "e407938b516d20bc3d99da0a4b98dae20e442ef477d7a2073be45a8670a31b4c",
+    "rows": 384,
+    "shard": "pool-0053",
+    "started": "2026-12-15T11:33:57.532196+00:00",
+    "version": "v3.8"
+  },
+  "pool-0054": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:01.441566+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "11ce4acf1e482a07b503525eacababf071905b68d0ee1f4fabc3cd5c5c1ec0e2",
+    "output": "d226c06c95c631d0e6a9efc66c7295aba9eafab359a9b7404a2251bac69a7335",
+    "rows": 384,
+    "shard": "pool-0054",
+    "started": "2026-12-15T11:33:58.299258+00:00",
+    "version": "v3.8"
+  },
+  "pool-0055": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:03.406251+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "57114e49f08a7e28cc7c8538ab8738a13d86920a77d2cfc63758813807f52eb5",
+    "output": "ec9796d1076fc3ddfae3468f7568a7f762ddef8f5edd9b27e17ae139f4f186a2",
+    "rows": 384,
+    "shard": "pool-0055",
+    "started": "2026-12-15T11:33:58.467072+00:00",
+    "version": "v3.8"
+  },
+  "pool-0056": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:05.100496+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "34e2e40c786751ae681f134ffd006dbfc923578abebd3ee891d5751c82339c98",
+    "output": "edfb72effdb7207792ed9bc3c19b59ae4577761b0232b6584b3a5afac94c7846",
+    "rows": 384,
+    "shard": "pool-0056",
+    "started": "2026-12-15T11:33:59.279751+00:00",
+    "version": "v3.8"
+  },
+  "pool-0057": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:06.435576+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "bf8a3b55f5e17fea8d9711ca1cd88243f72f12874a02efc6f816084e20ca6c20",
+    "output": "37d520060ba5f8e6a9db35893aeba70f6318a13125bdea4ec88f6fb140c5a6aa",
+    "rows": 384,
+    "shard": "pool-0057",
+    "started": "2026-12-15T11:33:59.805870+00:00",
+    "version": "v3.8"
+  },
+  "pool-0058": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:06.603333+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "74d6ad7b981bae39b4836baaad038fb1749e3544152ddc76179c08cb6df4b392",
+    "output": "602f4934b2750011dafcad99a2b6827372267664c6c355b50b69f460ea0e5ad6",
+    "rows": 384,
+    "shard": "pool-0058",
+    "started": "2026-12-15T11:33:59.961451+00:00",
+    "version": "v3.8"
+  },
+  "pool-0059": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:07.688955+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "0c6492670a3366080278a8d964c295fc04c59a0daef4601ded224d671836740b",
+    "output": "09e7106871302b0188a06b2cfed6de2e0b079f1b0f983e14b2477dbbc506f70c",
+    "rows": 384,
+    "shard": "pool-0059",
+    "started": "2026-12-15T11:34:00.624930+00:00",
+    "version": "v3.8"
+  },
+  "pool-0060": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:07.599232+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "35562ec9fa30127d7421c15d409acc1317b741a702681356b9d41d2456485c6f",
+    "output": "f448f27ae324fd189fc876e5af02f2af95ce3f3b83c470f92dd073ecf183789e",
+    "rows": 384,
+    "shard": "pool-0060",
+    "started": "2026-12-15T11:34:00.910955+00:00",
+    "version": "v3.8"
+  },
+  "pool-0061": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:09.725322+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "6112c54217739963713a2fc0409eac124c00296f2868be096c8feb097632858c",
+    "output": "b271e12c017763379bd088e67e1ef5d855d4d12f38f565c07d66645669a730c7",
+    "rows": 384,
+    "shard": "pool-0061",
+    "started": "2026-12-15T11:34:01.274345+00:00",
+    "version": "v3.8"
+  },
+  "pool-0062": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:11.290474+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "b68c0deba8d4dcaa22fd5361760b5b0cf3497161eb26c4a39768a317da99f749",
+    "output": "42c1cb7439a978f8a9214086cfd1ca246c63bef533885b2cdfb41bac3f64d694",
+    "rows": 384,
+    "shard": "pool-0062",
+    "started": "2026-12-15T11:34:01.441882+00:00",
+    "version": "v3.8"
+  },
+  "pool-0063": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:09.489185+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "81953cec16bb60d4c315ecbff513c7f7401ecd54c94e548f7d02d51799f74c41",
+    "output": "664f7a87ec2ff00f9aebebb0057fa84b2b0a76f4a33d9635929cd00ea9d96928",
+    "rows": 384,
+    "shard": "pool-0063",
+    "started": "2026-12-15T11:34:01.971198+00:00",
+    "version": "v3.8"
+  },
+  "pool-0064": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:11.652310+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "541ac13d020da83f7de561c3674ac74e15bdd2f68443538cc7f0ae0f72968d28",
+    "output": "16c7931f2fe24a6cea0791461432556aaf70768b70b0488c9cc0e14aa4dcca0a",
+    "rows": 384,
+    "shard": "pool-0064",
+    "started": "2026-12-15T11:34:03.406590+00:00",
+    "version": "v3.8"
+  },
+  "pool-0065": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:13.690536+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "f1fa2f30e9253d596f030299954733e989ac365ee7ed2ab1b609ecf210349b9b",
+    "output": "4f9267ec25712a9f8b2e7093382a8d897a02f48c9bd00ae7a94f7a3d7b89af72",
+    "rows": 384,
+    "shard": "pool-0065",
+    "started": "2026-12-15T11:34:05.100908+00:00",
+    "version": "v3.8"
+  },
+  "pool-0066": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:13.313090+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "70147297537df6449ff7b36b8d22cb722785f056dcedb57cc2f6844b6a691c0c",
+    "output": "a8abbd83962ed312c9b084a440b8a838e3b9b4fdff018073eb190e088a68b86e",
+    "rows": 384,
+    "shard": "pool-0066",
+    "started": "2026-12-15T11:34:06.037837+00:00",
+    "version": "v3.8"
+  },
+  "pool-0067": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:14.238174+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "1f28d2ff6f99d8096bdde6a434d2f4f2563800318bb44c2a50240684487be4da",
+    "output": "bbc3450560610fb0d3c158cdbdc7a9c7d3bf17abfdf5118a7bf0e456973f8059",
+    "rows": 384,
+    "shard": "pool-0067",
+    "started": "2026-12-15T11:34:06.435931+00:00",
+    "version": "v3.8"
+  },
+  "pool-0068": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:14.426476+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "09506c1024d639815e0a5beffba16110b41f5250ffa841957d6172964f028e33",
+    "output": "db53d9dfd1e1817d56a1a559a85d73e34943e9674ac32ec655f5925ede63a1f3",
+    "rows": 384,
+    "shard": "pool-0068",
+    "started": "2026-12-15T11:34:06.603687+00:00",
+    "version": "v3.8"
+  },
+  "pool-0069": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:14.549796+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "c82dfa2aefd371b4b1eff1c873a1affdf5a144d55c00264ab9b3d7c31c86dbfd",
+    "output": "d6e59a6edcc065c1cc68b2e18d8317c6eb1b9fab4a2d4b43cef8dc237e7d3552",
+    "rows": 384,
+    "shard": "pool-0069",
+    "started": "2026-12-15T11:34:07.599579+00:00",
+    "version": "v3.8"
+  },
+  "pool-0070": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:16.536471+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "9154ca77766fdcca6abaa34d367d857b2587daf3e1b1dbeb2d1a625294da9bb0",
+    "output": "f31af540e9a3869608b2e0f4a80c82fada5da0be7ad99ba784b3bb4c67716628",
+    "rows": 384,
+    "shard": "pool-0070",
+    "started": "2026-12-15T11:34:07.689310+00:00",
+    "version": "v3.8"
+  },
+  "pool-0071": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:17.139236+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "d226a0b98a9c543fd13e75cc22064a457bfb200b926ccf4e3e077ef3f80a9553",
+    "output": "0581a7a2f3e6328caf7ad6bd101ea9672e9b0f66889443fcca2b9958687e29f5",
+    "rows": 384,
+    "shard": "pool-0071",
+    "started": "2026-12-15T11:34:09.489526+00:00",
+    "version": "v3.8"
+  },
+  "pool-0072": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:16.468416+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "e7c7ba979492b1a5b6e3ed0ad9da3e977b56846a82a892925f9e8aee51f42973",
+    "output": "644780eaf4d4812713a977ecfd84f9943eb89743dbab647c912ce877c6f2ff8c",
+    "rows": 384,
+    "shard": "pool-0072",
+    "started": "2026-12-15T11:34:09.725728+00:00",
+    "version": "v3.8"
+  },
+  "pool-0073": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:17.797390+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "09adbe00c3236a0936f9890068ba603f8fc10af98c69dd0e5063ffd935581c98",
+    "output": "9e4ea50470b058453fc2d02cbd529b2fad577cbc14cf2c99fd6d22081af4a99f",
+    "rows": 384,
+    "shard": "pool-0073",
+    "started": "2026-12-15T11:34:11.290807+00:00",
+    "version": "v3.8"
+  },
+  "pool-0074": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:21.801190+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "52dc5e278069a89aff6f40cad6f6b2279dc69f3b862bf5f4f5f0a1e6b236a83f",
+    "output": "ff1c581e0dd8daf686b218e56fff14f55e0f748c1b2e42504a85013a76562d20",
+    "rows": 384,
+    "shard": "pool-0074",
+    "started": "2026-12-15T11:34:11.652837+00:00",
+    "version": "v3.8"
+  },
+  "pool-0075": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:22.833852+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "99cdc521034f7c1c50ed3145d5ca60d835503841745b8025b942c3712fe7e201",
+    "output": "ce765855358837755fa0b4cd80d132a48ef8bf306bddbc4e94da9b423a159a7a",
+    "rows": 384,
+    "shard": "pool-0075",
+    "started": "2026-12-15T11:34:13.313428+00:00",
+    "version": "v3.8"
+  },
+  "pool-0076": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:21.505282+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "b3d3c99752f5c62cab626ba960a82b242756d23f6af06844d16a164cbf7d8049",
+    "output": "43dd6efe9d1dff0cd36cbdaa5b049ecb34768d83afcfb47ead310b4b5a881221",
+    "rows": 384,
+    "shard": "pool-0076",
+    "started": "2026-12-15T11:34:13.691197+00:00",
+    "version": "v3.8"
+  },
+  "pool-0077": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:21.787162+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "66c31f8a5cc3ca4bde97e1e6de55da169e9d5dcd7b164e3ada0dff6b2504189a",
+    "output": "51b72b9f0054ffb3fc13e01ac6a2c2365922d5f204ff5b9da75b4ad28eb3d4fe",
+    "rows": 384,
+    "shard": "pool-0077",
+    "started": "2026-12-15T11:34:14.238472+00:00",
+    "version": "v3.8"
+  },
+  "pool-0078": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:23.285009+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "99ae89ce9046cde185e41f2b51a8cefac0658aa91a1a2ccefad5a44746b94713",
+    "output": "d5cb03266f7f3e3b034c600ae1de720a370708cd6207b9c70cf4d770a5f59646",
+    "rows": 384,
+    "shard": "pool-0078",
+    "started": "2026-12-15T11:34:14.426879+00:00",
+    "version": "v3.8"
+  },
+  "pool-0079": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:23.083799+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "6fb2fef0c96a8ec556b8b9fdce39b7419ea3e83f9461d8359b7fdb6ae1d82a5f",
+    "output": "7ee9cca1f7d6d9f37d49a37f88138728691cfcd44c9f566c8dfe33118b4cca40",
+    "rows": 384,
+    "shard": "pool-0079",
+    "started": "2026-12-15T11:34:14.550340+00:00",
+    "version": "v3.8"
+  },
+  "pool-0080": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:23.864058+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "e4c569bb948ba371af3d99b0ffb3ee368a0b59ea64502b184b4ef36f61c8b6ba",
+    "output": "46968788a007d32a8cf7154cd60ff7e1131229d6db57f0531d12ab4da68b651d",
+    "rows": 384,
+    "shard": "pool-0080",
+    "started": "2026-12-15T11:34:16.468763+00:00",
+    "version": "v3.8"
+  },
+  "pool-0081": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:25.228365+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "e94170eeeddd4545dbc9f1f89ff0113a0ae9b07ba7d99179ce8df4199930121a",
+    "output": "8bcadb314437d79185125e6fb261de79707dd7bddf2041d27048f114f40b554a",
+    "rows": 384,
+    "shard": "pool-0081",
+    "started": "2026-12-15T11:34:16.536785+00:00",
+    "version": "v3.8"
+  },
+  "pool-0082": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:24.768404+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "4fcd5729613f951835d70786bae4dddcc85b5574e7240323fec53de72e1df66f",
+    "output": "0f24d18fb0e80d4eaf1f2a5d9a7b65598ad28568ace394625103a6ab499becbd",
+    "rows": 384,
+    "shard": "pool-0082",
+    "started": "2026-12-15T11:34:17.139607+00:00",
+    "version": "v3.8"
+  },
+  "pool-0083": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:26.505883+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "553cf459ca1367b9b14235f4cb0912d11a11a52e5c259560c1c04e8e74365058",
+    "output": "474c6a72cb02c2f32aaad6fed477bfbb05ac0c2eb1e8c0b103715d91ce0a9a10",
+    "rows": 384,
+    "shard": "pool-0083",
+    "started": "2026-12-15T11:34:17.797844+00:00",
+    "version": "v3.8"
+  },
+  "pool-0084": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:29.809671+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "e8593b9dabc1b9811f23f58f90569d10fd02940d6fc4d1abe0cc10f300610d44",
+    "output": "4accd33d8056a585e08c6b8b4d51c11aeef50d02edb8f9fd6c5bc213580262b3",
+    "rows": 384,
+    "shard": "pool-0084",
+    "started": "2026-12-15T11:34:21.505785+00:00",
+    "version": "v3.8"
+  },
+  "pool-0085": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:31.126320+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "83e8e54ded1a8dcbb884f963990cd84a9c02340a5fffe5144aee87b0242e8eda",
+    "output": "1f9bd8d15efb8058e9bd553509c65144e69280e53d07e043297b198d1a5b1518",
+    "rows": 384,
+    "shard": "pool-0085",
+    "started": "2026-12-15T11:34:21.787470+00:00",
+    "version": "v3.8"
+  },
+  "pool-0086": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:29.165647+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "42df0b7a5f21e03e9bd9ee5d9bc5dc187792ea8ef7ab8305727419c19404c965",
+    "output": "f1621184db83254da8f41fc469a044ae6de6ba9c8d80256af906eb5f4271a5e1",
+    "rows": 384,
+    "shard": "pool-0086",
+    "started": "2026-12-15T11:34:21.801472+00:00",
+    "version": "v3.8"
+  },
+  "pool-0087": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:29.985186+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "5193e55641d893f84e74318e4a3e73fa4747d6beaea606343fe466fa5594fed0",
+    "output": "54920f2484634e115bd25a263335cda42bd2b2fa0b1d1bb5ac07fb96cb6f64ab",
+    "rows": 384,
+    "shard": "pool-0087",
+    "started": "2026-12-15T11:34:22.834160+00:00",
+    "version": "v3.8"
+  },
+  "pool-0088": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:28.760646+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "0d3ce503d435652115e0fb2b40c111c40b9e141de28e112cc6c8a5a2a0bf8149",
+    "output": "b6e54a840ba64c79f1589a622d53efa4e2a96449dd10147e453fe53e3db52551",
+    "rows": 384,
+    "shard": "pool-0088",
+    "started": "2026-12-15T11:34:23.084255+00:00",
+    "version": "v3.8"
+  },
+  "pool-0089": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:33.736408+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "73b6628fdb0701f46c974334e1d2853f4eb8f76b1f844196097c84602bf87e76",
+    "output": "69c89c79e4cafd141cfb6ad40db4d2f7e0f530b442e230fc7049987e48602250",
+    "rows": 384,
+    "shard": "pool-0089",
+    "started": "2026-12-15T11:34:23.285379+00:00",
+    "version": "v3.8"
+  },
+  "pool-0090": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:29.287306+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "c10377a64ff58ea8015f0d07f771e5f23b582287334f0d933e2aec3f0d2e1593",
+    "output": "d4b12a679dbf542ba5f3c4d46372dbed58447fdfb062d45ef70868c1aaa052f3",
+    "rows": 384,
+    "shard": "pool-0090",
+    "started": "2026-12-15T11:34:23.864423+00:00",
+    "version": "v3.8"
+  },
+  "pool-0091": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:31.685644+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "2fa7e3ebbac09481a9c30ada938ee57c28bc2cbcbfc49416535869f81ef2aeb6",
+    "output": "668cbd31cc65e6c31fe4e355e7f8533e52b0900745f971db5c2059577fca2b12",
+    "rows": 384,
+    "shard": "pool-0091",
+    "started": "2026-12-15T11:34:24.768727+00:00",
+    "version": "v3.8"
+  },
+  "pool-0092": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:29.655617+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "6556b1c11b50bf4f04811abf7772a95808cfb80f25d2766d82f1ee8b2f29abd9",
+    "output": "e0302a1d3970b9107b89a28f9eb48a741fbc8238b2f4f7bd7277bb05aeabfc1b",
+    "rows": 384,
+    "shard": "pool-0092",
+    "started": "2026-12-15T11:34:25.228689+00:00",
+    "version": "v3.8"
+  },
+  "pool-0093": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:32.782333+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "f58f8dfc15c37774c30f22e3ab8ad816b359c295b1e8ab380b12cfb332d7f0b2",
+    "output": "76087a415726acbcbb432315b0f182ca82989e59b44be1a7df9dbc41afeeee75",
+    "rows": 384,
+    "shard": "pool-0093",
+    "started": "2026-12-15T11:34:26.506357+00:00",
+    "version": "v3.8"
+  },
+  "pool-0094": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:31.705168+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "1a8d97f64eda36e416b9e886fb645ef2b66cb2d0c95bb1d8fc6badf03c54960f",
+    "output": "851a6a0565764d57f07a31e19ce142f77b537ddeb100f59621b2a508230552b6",
+    "rows": 384,
+    "shard": "pool-0094",
+    "started": "2026-12-15T11:34:28.761140+00:00",
+    "version": "v3.8"
+  },
+  "pool-0095": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:32.149564+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "88915d367d0ef5f036ebd199815c9cbeed2ed060229f009048534f02b5985b1b",
+    "output": "810f0894b1ba5a8419264b2ec82401e7e25478e6ac663de4757f4bc165a0a8b4",
+    "rows": 384,
+    "shard": "pool-0095",
+    "started": "2026-12-15T11:34:29.166045+00:00",
+    "version": "v3.8"
+  },
+  "pool-0096": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:32.159888+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "578e3b005b058b9a96cad378e3956bfe788238a0bb1504f58daea79c920ec015",
+    "output": "c22833cbbfbcdacbfc25a2e5063dbbe8c54bd66297e886b0973d7de4a9cbaf22",
+    "rows": 384,
+    "shard": "pool-0096",
+    "started": "2026-12-15T11:34:29.287681+00:00",
+    "version": "v3.8"
+  },
+  "pool-0097": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:34.453584+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "dac8406d49be581acdce40d2175e74da51f308730c9c03c81b3e399da256004a",
+    "output": "c8a40ce87c81efbbcfbc90d3ab79e4d4fe38d433256c0c4c4b7c4727599ed7ad",
+    "rows": 384,
+    "shard": "pool-0097",
+    "started": "2026-12-15T11:34:29.655980+00:00",
+    "version": "v3.8"
+  },
+  "pool-0098": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:34.111590+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "ca9b179c189d7bc1b5fa4fa359d9027657877d1a847df571b0c2769aa949fa5c",
+    "output": "f459f4a413243e7359453713cf0c24a5b621c7acc6484e85fe1ec2616703826c",
+    "rows": 384,
+    "shard": "pool-0098",
+    "started": "2026-12-15T11:34:29.810008+00:00",
+    "version": "v3.8"
+  },
+  "pool-0099": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:34.012665+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "40f6c4e9056e243d7781f83957edf86aac6127bc69bc16fe5efe50cce3f84b3f",
+    "output": "aef3638005e4fb7a788faeb1e3ea09375a199c1e592d35c931eec6f592b74073",
+    "rows": 384,
+    "shard": "pool-0099",
+    "started": "2026-12-15T11:34:29.985448+00:00",
+    "version": "v3.8"
+  },
+  "pool-0100": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:36.169126+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "b5a05e08db4369e07171e98ca24f3572052b11bc3dd0630f8d92684eeb2e26c5",
+    "output": "a55a8351a581baac8af2303771190e962152d8100bbfa7af63fc5b070bf98192",
+    "rows": 384,
+    "shard": "pool-0100",
+    "started": "2026-12-15T11:34:31.126747+00:00",
+    "version": "v3.8"
+  },
+  "pool-0101": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:36.256350+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "b19f3374bf7b92db950481bd8e0c70f8a1a08a572a74760644f573178fa599bc",
+    "output": "ce84cdcadcdc9b6efbda28f9abb439415bed83324ae13c2f41bbfbd22b1a8f12",
+    "rows": 384,
+    "shard": "pool-0101",
+    "started": "2026-12-15T11:34:31.685944+00:00",
+    "version": "v3.8"
+  },
+  "pool-0102": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:37.674501+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "eb8bedbfd2f9c076f309d15487983fdc587762cb4faf0c0358bb65c880f2b44a",
+    "output": "28d678c5bb8a02ab8e3356befbc25de696bc3a6c920dba3132d79765bf1c7791",
+    "rows": 384,
+    "shard": "pool-0102",
+    "started": "2026-12-15T11:34:31.705539+00:00",
+    "version": "v3.8"
+  },
+  "pool-0103": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:38.107522+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "242a77d5a0e55f1180e3612f505fc5fa07faefb91a0d77c354a5d40bc2d08173",
+    "output": "d4f344eacd70c99774042bd5693495e8284472d5590833819185a1b1742f46ec",
+    "rows": 384,
+    "shard": "pool-0103",
+    "started": "2026-12-15T11:34:32.149898+00:00",
+    "version": "v3.8"
+  },
+  "pool-0104": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:36.200302+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "d6347de1657355da8983e95a7063b62e22f3a68ebf14a0492035d6c76734cec8",
+    "output": "34ee4e68d5104b6e1987c200a46827f408c2e68e98d270507eccb245193943fd",
+    "rows": 384,
+    "shard": "pool-0104",
+    "started": "2026-12-15T11:34:32.160143+00:00",
+    "version": "v3.8"
+  },
+  "pool-0105": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:39.220539+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "f0f71d0d87db8b76cc42f6a501ac5f00e1e7ad9669e937fbdc884c205e4d4c3c",
+    "output": "8ba3ad2964a0eba7280e3d29b6b2683684682c25697c225d71bd7bce5b26c2d0",
+    "rows": 384,
+    "shard": "pool-0105",
+    "started": "2026-12-15T11:34:32.782791+00:00",
+    "version": "v3.8"
+  },
+  "pool-0106": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:42.823725+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "29156e5f50d1f12db0f0fb337da81e3f04a1c045044252725a74b2343dc5eb30",
+    "output": "28d8950f839116a3b241c9b14e5091c15334fd629a11a619c95999c865c4f23e",
+    "rows": 384,
+    "shard": "pool-0106",
+    "started": "2026-12-15T11:34:33.736831+00:00",
+    "version": "v3.8"
+  },
+  "pool-0107": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:39.059486+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "75e14902077fc10ff399dc0f16c558b5f1c0d07eac3c9cf1cd8656266ee6513c",
+    "output": "89a4d3bcf9faf3a7b33b3379bd0b8d41824bdc5f7296fcaa3109a06687114df3",
+    "rows": 384,
+    "shard": "pool-0107",
+    "started": "2026-12-15T11:34:34.013023+00:00",
+    "version": "v3.8"
+  },
+  "pool-0108": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:42.380892+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "cef22e707e174f5c451f62413df54d93d2295dc69f868ff435a4105e0ec8f6b5",
+    "output": "898fc9478fe028b42f5fdc363fef97d3416ac27ec0d51786b4d4c9e684491a6c",
+    "rows": 384,
+    "shard": "pool-0108",
+    "started": "2026-12-15T11:34:34.112139+00:00",
+    "version": "v3.8"
+  },
+  "pool-0109": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:43.292748+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "8c2f0cd86fcb78a734238497c1128d6aa688666fa671d476f247bb9d9cc402b9",
+    "output": "047a02d5a601abac50e2762ee8bf4ea8ea3936fc8186f61c79aadeb2fcaa42f4",
+    "rows": 384,
+    "shard": "pool-0109",
+    "started": "2026-12-15T11:34:34.454032+00:00",
+    "version": "v3.8"
+  },
+  "pool-0110": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:41.913076+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "7d3d3641846c846a051db1272a95255376c1308513c93e2502fbf1b8078c0c5c",
+    "output": "ebfdf67edc7da081a579683a7236c0fb1c37a7ee4d22cfaa978b44a98184663c",
+    "rows": 384,
+    "shard": "pool-0110",
+    "started": "2026-12-15T11:34:36.169497+00:00",
+    "version": "v3.8"
+  },
+  "pool-0111": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:41.038308+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "62757e571221c3fba68385b576f7efc5a691c1a91d1210229c550f1376bb2f38",
+    "output": "ca7697cf366955afca6016ac223b9ab98cf1b8815ff9f9d650ed4bf65f5b3c44",
+    "rows": 384,
+    "shard": "pool-0111",
+    "started": "2026-12-15T11:34:36.200648+00:00",
+    "version": "v3.8"
+  },
+  "pool-0112": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:44.240177+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "4f91fde1f7c13e19b72f471ebdac22a6f22ee4e5db0f8163efe752b7e3fdd99e",
+    "output": "5247686fa8f9639f3204711c78740a30692cbb48edb8bafc21d4ec66e83ae6eb",
+    "rows": 384,
+    "shard": "pool-0112",
+    "started": "2026-12-15T11:34:36.256634+00:00",
+    "version": "v3.8"
+  },
+  "pool-0113": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:46.006478+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "075b763b38963a28adf882f0dd295025b5ef5b31a0fef0a9cef720184ce99de6",
+    "output": "0ac5fde77575dc212bb6ff939c55fa73ac24f950c107bb4c9f54ca5b8383b0f5",
+    "rows": 384,
+    "shard": "pool-0113",
+    "started": "2026-12-15T11:34:37.674792+00:00",
+    "version": "v3.8"
+  },
+  "pool-0114": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:46.414340+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "6b4c36052da50bb6adb2955f3b44f4dc028660bd756ae103c508f581c4d9090e",
+    "output": "05e47dfb100172ace9be842218b5b2125e08c30ab3e530aab6aae46cd5a28dcd",
+    "rows": 384,
+    "shard": "pool-0114",
+    "started": "2026-12-15T11:34:38.107923+00:00",
+    "version": "v3.8"
+  },
+  "pool-0115": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:47.114106+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "cd6afbb166ccb5ba86d42d89dd51581048fe78488fbb1bc6fe9bda4097223ec0",
+    "output": "bb66fe5d4df6cf20283f42c57d84e85b4fa5f7a1d30b7ddcd18d6f9dfc8fa33c",
+    "rows": 384,
+    "shard": "pool-0115",
+    "started": "2026-12-15T11:34:39.059833+00:00",
+    "version": "v3.8"
+  },
+  "pool-0116": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:44.904022+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "a7093965a467f58e5463be20e37c7faea66ea905b022051070c0e37ba8afbcfb",
+    "output": "c392942b68090da31ebe84ba7019c2c93a2eb0ce9406e47e7f99de3e792879e9",
+    "rows": 384,
+    "shard": "pool-0116",
+    "started": "2026-12-15T11:34:39.220999+00:00",
+    "version": "v3.8"
+  },
+  "pool-0117": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:45.412640+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "583308b10602b2853634d5c2f063ee131640ba9a98378af57f98b8262c9eae89",
+    "output": "cfcdadce8ee6fd0fcf8c99ae1f8255f8fa13b1c0594762af2f01fdfe54ec5208",
+    "rows": 384,
+    "shard": "pool-0117",
+    "started": "2026-12-15T11:34:41.038610+00:00",
+    "version": "v3.8"
+  },
+  "pool-0118": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:48.366701+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "3ab8316ffeb1c00de24ca7b799c4e6c1a7a85f91ab8b28a4e02934ecd2bdfd45",
+    "output": "d2cd0b9106788700832f24a1a0be6b48ae6dfe0222cc9c74f8e6f92a25f2e206",
+    "rows": 384,
+    "shard": "pool-0118",
+    "started": "2026-12-15T11:34:41.913472+00:00",
+    "version": "v3.8"
+  },
+  "pool-0119": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:48.457838+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "c76362395372e8ace14c7873d631848fe1553052f5f8340db381bc01b1028e1d",
+    "output": "bd3f2a3eee6049694e0a1484466c01d0590f38c802151bfdc9b4b500bce64a8a",
+    "rows": 384,
+    "shard": "pool-0119",
+    "started": "2026-12-15T11:34:42.381363+00:00",
+    "version": "v3.8"
+  },
+  "pool-0120": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:50.259625+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "d630f046b4ff73d773518ef713c3fbe9f4e84bb3efedbe7299807c0350065776",
+    "output": "2c9f82fc8361d33417d690b4d1b47923febe528d74651313c85f7dc53aa582dd",
+    "rows": 384,
+    "shard": "pool-0120",
+    "started": "2026-12-15T11:34:42.824106+00:00",
+    "version": "v3.8"
+  },
+  "pool-0121": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:51.061774+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "84b20c25fabd56a15fa1f8f081fc4bfa7aa1a25ca7835bedb26dd2f4d8b454d0",
+    "output": "a823f666e67ab1172efe64cb83d5bb67889c13c1698f377488648fa8454ce0b4",
+    "rows": 384,
+    "shard": "pool-0121",
+    "started": "2026-12-15T11:34:43.293209+00:00",
+    "version": "v3.8"
+  },
+  "pool-0122": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:50.779415+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "1c2ab90402f08326938fb3d6b35433425a79606734e77519ea3ed298f9482668",
+    "output": "acbc68b5a789f97cf38a63285e939635e8ebc43db16f3b74956b263ef2415fef",
+    "rows": 384,
+    "shard": "pool-0122",
+    "started": "2026-12-15T11:34:44.240636+00:00",
+    "version": "v3.8"
+  },
+  "pool-0123": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:50.587150+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "6f2ce52d8ddbc37dda1576a125cd71cb2da5ca256c1fa4a471414ffd34940e38",
+    "output": "124fc1702d65da89044d62936a2da2fe806ba34f345126ecabbf89b59eb3c7fd",
+    "rows": 384,
+    "shard": "pool-0123",
+    "started": "2026-12-15T11:34:44.904472+00:00",
+    "version": "v3.8"
+  },
+  "pool-0124": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:53.420374+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "9f719ba50a923963fe5fb541a2c1eeaa3d16186f101d7dc621bd29b9d93d0523",
+    "output": "9af7a6f82d220daf3b614ccca8f93cb9c23a5feded191b5696b896112f81817a",
+    "rows": 384,
+    "shard": "pool-0124",
+    "started": "2026-12-15T11:34:45.413096+00:00",
+    "version": "v3.8"
+  },
+  "pool-0125": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:59.531264+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "03d0f34b6be276a40f51253ff0ff43cc7603bdff802d39e4e802e123cfc628cc",
+    "output": "a2c81f81da2db03cfb7566c1bb05ae0c8e7dc4165b252a67be666888258333b0",
+    "rows": 384,
+    "shard": "pool-0125",
+    "started": "2026-12-15T11:34:46.006785+00:00",
+    "version": "v3.8"
+  },
+  "pool-0126": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:05.644484+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "e02867e70a667857b4c11ae85e7dbbc70097fa6d89099029dd14df4a8bcb8e6b",
+    "output": "06776ce4fda0193dcecfe890a80657bc2aba5ec012797c4c0aa0fa87bfde6fb2",
+    "rows": 384,
+    "shard": "pool-0126",
+    "started": "2026-12-15T11:34:46.414700+00:00",
+    "version": "v3.8"
+  },
+  "pool-0127": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:07.261958+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "cb5aca73c400df88d537408ddafc728e747fa7b500ce2634b52c6162e5379db0",
+    "output": "96cc7d53ec5300bc97020a3e85e530ca2ee54e2a7fbc1f5d1492ade6d89b3123",
+    "rows": 384,
+    "shard": "pool-0127",
+    "started": "2026-12-15T11:34:47.114566+00:00",
+    "version": "v3.8"
+  },
+  "pool-0128": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:09.157948+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "68b70a4405cd09273c4c3cb6e4564ff3d7a7446cdfd427de9baa94984b2df76a",
+    "output": "6a025811f09013bc0d7f76b5f1e57569e1c9c39095fe9235503cc385dc629d90",
+    "rows": 384,
+    "shard": "pool-0128",
+    "started": "2026-12-15T11:34:48.367099+00:00",
+    "version": "v3.8"
+  },
+  "pool-0129": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:07.875911+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "c46fb64ab6423e12f28d93979fb73db684f2fa9776925b98a34ec1d92067d4ce",
+    "output": "33680c34fc74b1a64e9dfd11963d257536d8b79d1f8fc721454da1d69ef9f62c",
+    "rows": 384,
+    "shard": "pool-0129",
+    "started": "2026-12-15T11:34:48.458147+00:00",
+    "version": "v3.8"
+  },
+  "pool-0130": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:12.009798+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "b00c7f942bffb41f995b87252c61311d4833f537f17a83c0a0a774b189afb411",
+    "output": "3e92cd42daff41c6c69f75e68e3c904c9ccd8ae395402c84a28aa8b01c301201",
+    "rows": 384,
+    "shard": "pool-0130",
+    "started": "2026-12-15T11:34:50.259940+00:00",
+    "version": "v3.8"
+  },
+  "pool-0131": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:08.144558+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "8054817767dc1d89c69ee8bfb9a609a7059f22ed72c8ad52a61bb4941a199d49",
+    "output": "bc8c2053a81d3512d8ff0b202e884aeb2b72d7d9adeaea4e5e81d4093cb74757",
+    "rows": 384,
+    "shard": "pool-0131",
+    "started": "2026-12-15T11:34:50.587465+00:00",
+    "version": "v3.8"
+  },
+  "pool-0132": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:56.451735+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "fc3b4973e9f8dfa949935540d29fcf3df28a760c64f524a1f936ba5e08e8ddd3",
+    "output": "ac93183d066d6fe19a21673957c56d02b1b6d87e07e5cbc5719be48f87d5d201",
+    "rows": 384,
+    "shard": "pool-0132",
+    "started": "2026-12-15T11:34:50.779830+00:00",
+    "version": "v3.8"
+  },
+  "pool-0133": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:57.655553+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "117ec8bc8bfdfce7ed73e80ce5af2234b0e9462ece4f2a50b3c7b56841c08c61",
+    "output": "1925234c7949b155ccd7edb409ef3a23696ee2bb8191f1edb58ee55143e19e45",
+    "rows": 384,
+    "shard": "pool-0133",
+    "started": "2026-12-15T11:34:51.062104+00:00",
+    "version": "v3.8"
+  },
+  "pool-0134": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:34:59.115260+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "a0f81dccc1ac0e0c3da136dfe3754c52945a06534a636ca3d09774f5eaa8a4f9",
+    "output": "98965b5d1b7b4989679d86b8e7e898213bbd3609675b63b5a64325608d248ef9",
+    "rows": 384,
+    "shard": "pool-0134",
+    "started": "2026-12-15T11:34:53.420761+00:00",
+    "version": "v3.8"
+  },
+  "pool-0135": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:03.273188+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "ccff9693ffcca1deee756a0921117bdbc6042348309d9e7a063223879972450b",
+    "output": "0b93cd8b175342d132a6384df1c4ee9c103731bc308084c2438931f5894efc80",
+    "rows": 384,
+    "shard": "pool-0135",
+    "started": "2026-12-15T11:34:56.452107+00:00",
+    "version": "v3.8"
+  },
+  "pool-0136": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:02.853782+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "8bef3681aa04880657caa37e6d679da7a260d6c2881b7a7966d2e062e7178f53",
+    "output": "1a0d45888a98565b9977ce2e1d5f5670750a5f4da54fd2f5631ee5dd72a97863",
+    "rows": 384,
+    "shard": "pool-0136",
+    "started": "2026-12-15T11:34:57.655922+00:00",
+    "version": "v3.8"
+  },
+  "pool-0137": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:04.956763+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "54274e66149541236624b45eaae1d71b76da9120dce61670f104f85d442e9236",
+    "output": "f7432587eeed1ef4993a89bcfb6c563a112f1dd47f5e397c3ae2e3d682e612de",
+    "rows": 384,
+    "shard": "pool-0137",
+    "started": "2026-12-15T11:34:59.115556+00:00",
+    "version": "v3.8"
+  },
+  "pool-0138": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:06.612415+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "cfffb3918e2c91119864fa7aee54e93bca56ff5cdc185a6e2d9e8dd4272a3899",
+    "output": "bd888c60dcc6759dae66aa2805c8c6e1561db8a0ff48e066f54a701715b7eb64",
+    "rows": 384,
+    "shard": "pool-0138",
+    "started": "2026-12-15T11:34:59.531822+00:00",
+    "version": "v3.8"
+  },
+  "pool-0139": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:10.176531+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "10efcac2ffa963eb0e939ec795327dfa449eb26f6b58fc46b87b3cb67bf145e5",
+    "output": "417b63d6314d77ef510ec8460ea57e4b0ee15ac9eaec1e4bd45643a0185e4a37",
+    "rows": 384,
+    "shard": "pool-0139",
+    "started": "2026-12-15T11:35:02.854127+00:00",
+    "version": "v3.8"
+  },
+  "pool-0140": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:09.068748+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "2fd87afe2fec9a32823be809dd2551228fe313131e20b34804fdb73962641bf1",
+    "output": "9e64dc8e209a3804e029ed088067ba62552785943d646f8fb47f571b6b88ea7a",
+    "rows": 384,
+    "shard": "pool-0140",
+    "started": "2026-12-15T11:35:03.273446+00:00",
+    "version": "v3.8"
+  },
+  "pool-0141": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:11.487422+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "9f0e1db11dd8abcf5977c54949d44a51872ee7eeee03b2dca0c42d76b67575d9",
+    "output": "512452d4ad8e665ff9d22b281a4dee34ccb9908719cbea83b2796f9adf1635c3",
+    "rows": 384,
+    "shard": "pool-0141",
+    "started": "2026-12-15T11:35:04.957061+00:00",
+    "version": "v3.8"
+  },
+  "pool-0142": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:13.152248+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "5b28d83bc85b5e08b9b69379e429ddde0df1019391328ae21b969b8c58cd6c86",
+    "output": "14510c6bd0c77b57fd9b74230df495f290913d120089b7c13b9bb992025c2693",
+    "rows": 384,
+    "shard": "pool-0142",
+    "started": "2026-12-15T11:35:05.645005+00:00",
+    "version": "v3.8"
+  },
+  "pool-0143": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:13.754055+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "0611a426ef35efaa277fc7551ca031e5883981119984854921197c3e99e2f12f",
+    "output": "002dd58fcf13eba3348c5df45e5adc9108c2d36842c9eb7b6b8e3aef0d681d47",
+    "rows": 384,
+    "shard": "pool-0143",
+    "started": "2026-12-15T11:35:06.612701+00:00",
+    "version": "v3.8"
+  },
+  "pool-0144": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:12.428550+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "bbf292173cf9b57949a6fe908b8398edaf4f4ea70f7f29cc645bc990544d1de4",
+    "output": "7715c8e84876909204ac639dba7c8a5e30e8c9d1462998611e039c5bcad7420e",
+    "rows": 384,
+    "shard": "pool-0144",
+    "started": "2026-12-15T11:35:07.262307+00:00",
+    "version": "v3.8"
+  },
+  "pool-0145": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:11.975858+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "21452ff989df0af258f5567ef53e464dbe43795caf2c91e41f6afe1a7e4999cb",
+    "output": "44adc2d7b76b5f42d8510053482c29acb0873fc2a32ac021338bfb3d8b293525",
+    "rows": 384,
+    "shard": "pool-0145",
+    "started": "2026-12-15T11:35:07.876204+00:00",
+    "version": "v3.8"
+  },
+  "pool-0146": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:11.597239+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "2cbae0d33a724441c4b5f25250ad4ee3e0b1f27c61ba4f6368c424b0c41085a9",
+    "output": "09cacb6811a912aba2e0bec3a4c98d72b8c42858c634b62fbc2894c4066e673d",
+    "rows": 384,
+    "shard": "pool-0146",
+    "started": "2026-12-15T11:35:08.145033+00:00",
+    "version": "v3.8"
+  },
+  "pool-0147": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:12.790452+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "f157d32b378dfa6bdb4e16f2028766f5a4c1aabdc8bd2bdd56da5f2504930735",
+    "output": "49eb87ef40ba5d5294bc99181804a12542adc90c9e7a3da84e0118df72c0ac1d",
+    "rows": 384,
+    "shard": "pool-0147",
+    "started": "2026-12-15T11:35:09.069286+00:00",
+    "version": "v3.8"
+  },
+  "pool-0148": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:13.173312+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "64dd4d38d4d6dba341c53c45a8d9d41672c548fac97a0ca29f5c4e99d9cd150e",
+    "output": "211fb037f8cf668f09afd3151299906150e7f93465f385bcd36415c015eb5880",
+    "rows": 384,
+    "shard": "pool-0148",
+    "started": "2026-12-15T11:35:09.158237+00:00",
+    "version": "v3.8"
+  },
+  "pool-0149": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:13.671710+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "2849599300c7974a4bef689a29496b83b9275c90123767f0e84991e0de4db4ec",
+    "output": "e4d4e073bb90b5e74b14667c8a594bd3a697b1c2a8041b9f39909291ffaf66a6",
+    "rows": 384,
+    "shard": "pool-0149",
+    "started": "2026-12-15T11:35:10.176923+00:00",
+    "version": "v3.8"
+  },
+  "pool-0150": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:15.185009+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "179f425113fffddb45e95784a82c71d397bdf07aa828729e801df49d6331be60",
+    "output": "9c4c49fd281577505bee8c1cb97d1bbc1849fb2ae1b4a1c65d44841145e22127",
+    "rows": 384,
+    "shard": "pool-0150",
+    "started": "2026-12-15T11:35:11.487753+00:00",
+    "version": "v3.8"
+  },
+  "pool-0151": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:15.451041+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "58cdd88367fcce198d8d2526970035583431cd1270015b5c592958cb160cbf07",
+    "output": "a7b88e5ad24a9710b16527c2e8f35de7737839df755e9395851727888ac672ad",
+    "rows": 384,
+    "shard": "pool-0151",
+    "started": "2026-12-15T11:35:11.597617+00:00",
+    "version": "v3.8"
+  },
+  "pool-0152": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:15.275502+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "f289ab9c8ac4f4f6036510a5febf5e22e3f3834d5a3169c0dc7513b33fa05596",
+    "output": "84bdaf0990666eff25cd6542dd8e9d3227a0397548151738268b97e3ed4c8704",
+    "rows": 384,
+    "shard": "pool-0152",
+    "started": "2026-12-15T11:35:11.976285+00:00",
+    "version": "v3.8"
+  },
+  "pool-0153": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:16.224962+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "04105a28a5e475f36b24c37ee20df3ca64cda244161e77b3e180dac1cbc9a301",
+    "output": "cef9c3646b198664f80919c238b42c494c5eac9703d1874e8a66a1d91748f866",
+    "rows": 384,
+    "shard": "pool-0153",
+    "started": "2026-12-15T11:35:12.010077+00:00",
+    "version": "v3.8"
+  },
+  "pool-0154": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:20.005678+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "63e168093c8d3495281cabe062a6df881b15d6d32e6529316e5a3dd0b26b2b3a",
+    "output": "2ecef854f063a3c27391b4d38728b990d3993a8699ebc88064fc1c3a10b412a5",
+    "rows": 384,
+    "shard": "pool-0154",
+    "started": "2026-12-15T11:35:12.428893+00:00",
+    "version": "v3.8"
+  },
+  "pool-0155": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:21.848577+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "cc7e5a872053500ad2d85ca5e9078fc934adde131af1968acd846c0b0d9874d4",
+    "output": "831d26354452747f5c494d3c26edecc2a1c54c3a9b3a3785eaac521fbce6b68b",
+    "rows": 384,
+    "shard": "pool-0155",
+    "started": "2026-12-15T11:35:12.790774+00:00",
+    "version": "v3.8"
+  },
+  "pool-0156": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:23.286492+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "70ae0c8aba95d0fec650bb5337afff80ae5104da2e8a0ab6db6b8ad3aa8610bb",
+    "output": "35141e8907dd43a25e016386fc2735ad17722dc6ef4c11d2caddc3b6b0c4d33b",
+    "rows": 384,
+    "shard": "pool-0156",
+    "started": "2026-12-15T11:35:13.152604+00:00",
+    "version": "v3.8"
+  },
+  "pool-0157": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:21.892136+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "09d2d805b1fbfb4a47a7b53f80b2aa36d5c77906aa722f38c54d18f7d6dc233f",
+    "output": "b72cc895eb67a8afdac18a8105e677e376dc5c092363099087c7bd2fba77be56",
+    "rows": 384,
+    "shard": "pool-0157",
+    "started": "2026-12-15T11:35:13.173677+00:00",
+    "version": "v3.8"
+  },
+  "pool-0158": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:22.051845+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "bcd40a5cd374f441037e931a3f4f6066016511bfec2a86de5564b62375889456",
+    "output": "25ed8eebde45c1cc22bdb6be06cc632453a7416503a8c607c82f62396587de22",
+    "rows": 384,
+    "shard": "pool-0158",
+    "started": "2026-12-15T11:35:13.672028+00:00",
+    "version": "v3.8"
+  },
+  "pool-0159": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:22.499931+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "40de11d6f53357d533d2f206b007e50431e5a03d83354ba5a235e4d989138787",
+    "output": "9ca5d81d164ed3d82746624902d256b0ecb4b2d75ce6666865293cc1349c5401",
+    "rows": 384,
+    "shard": "pool-0159",
+    "started": "2026-12-15T11:35:13.754438+00:00",
+    "version": "v3.8"
+  },
+  "pool-0160": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:23.189193+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "fac76285b8035942708cd083d79113fd2c64c92174cba103753f6e960c552904",
+    "output": "4ad5593db3981bc4041c488706fee6f9e46a55be327e1596aa609bacec82a01c",
+    "rows": 384,
+    "shard": "pool-0160",
+    "started": "2026-12-15T11:35:15.185450+00:00",
+    "version": "v3.8"
+  },
+  "pool-0161": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:24.707206+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "0106b5b1969339581f5cacf22c018de5df434374df1ed221b2fd3f2f5104529c",
+    "output": "f12794079b89f8442ba09ccbc1dd6c1d1e24adac4267733a715949f5cd0be1aa",
+    "rows": 384,
+    "shard": "pool-0161",
+    "started": "2026-12-15T11:35:15.275778+00:00",
+    "version": "v3.8"
+  },
+  "pool-0162": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:25.822638+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "bd09fe7f81af0b802063b6ec2c5f4bde0e2d0c43e6161ecd2949af08aede442f",
+    "output": "1f791c7963ed973ddee74acfc22f0c58a8722f1a0714e46bb42536ec93993c09",
+    "rows": 384,
+    "shard": "pool-0162",
+    "started": "2026-12-15T11:35:15.451645+00:00",
+    "version": "v3.8"
+  },
+  "pool-0163": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:27.115373+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "b6ef2068e5930b7e97492a81520d34569cf799c672b4efcab656060c9daa7494",
+    "output": "b1d71d43ab8422398258aa0bf77e5f89a13ee08c35d6f5c55b0d371c7228f640",
+    "rows": 384,
+    "shard": "pool-0163",
+    "started": "2026-12-15T11:35:16.225395+00:00",
+    "version": "v3.8"
+  },
+  "pool-0164": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:29.722578+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "b5a7a92d8d4a07adc7abafe6cf6fceb72dd73cac2b8e7fe532b82e8ee9e971c7",
+    "output": "fd0aab82f923780ac688074555170a78859bc55e2a0d3978620f93b25c984088",
+    "rows": 384,
+    "shard": "pool-0164",
+    "started": "2026-12-15T11:35:20.006122+00:00",
+    "version": "v3.8"
+  },
+  "pool-0165": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:31.659275+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "944c537c0c20edd16ce676be4ae804631970ba9a8132151c22afe71ac7164720",
+    "output": "ffccd7ee3adabb57100d3af0ae1d55ab22a1b50501fe80ebb489e07ee972b395",
+    "rows": 384,
+    "shard": "pool-0165",
+    "started": "2026-12-15T11:35:21.848966+00:00",
+    "version": "v3.8"
+  },
+  "pool-0166": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:32.313601+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "6c68e822b9fbede49a9e3d2d04d987b1fbe2621016ad0bbd75b98a5ec05aba18",
+    "output": "0eed634d3b897566fb55ad23c33c14ce42e2a3995205cbf88749d03ff746bb1d",
+    "rows": 384,
+    "shard": "pool-0166",
+    "started": "2026-12-15T11:35:21.892539+00:00",
+    "version": "v3.8"
+  },
+  "pool-0167": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:31.445968+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "4f71444d0edf30a802756dde7a5908745d5b2bda30e0ea81f09a721547914c38",
+    "output": "9cea93ca0d54522512d9794e7768b2049a5a912dd296e5816387e4d8f248055d",
+    "rows": 384,
+    "shard": "pool-0167",
+    "started": "2026-12-15T11:35:22.052210+00:00",
+    "version": "v3.8"
+  },
+  "pool-0168": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:32.078640+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "4ff80c228461821e80f43cb2d459fcccbc2b9d50b8dbdfccf9da68b395443165",
+    "output": "29affa34f85e3fc06403a39f92829451d09c15da39235ec49c8c10f90b32a1b3",
+    "rows": 384,
+    "shard": "pool-0168",
+    "started": "2026-12-15T11:35:22.500292+00:00",
+    "version": "v3.8"
+  },
+  "pool-0169": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:32.949061+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "baea0b647f25a5b8b04ad6c8c328938a3607f216cf11392a5d5a3126dff5e528",
+    "output": "4621916eb0d1b006d711f90fded7ecb4c1181651ef66e3636b518f3a1bae2555",
+    "rows": 384,
+    "shard": "pool-0169",
+    "started": "2026-12-15T11:35:23.189567+00:00",
+    "version": "v3.8"
+  },
+  "pool-0170": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:32.343825+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "de1cea38a9420c03219eb92dca34172d4aebd8426d0ef6d060612aa4385df44d",
+    "output": "e76489b81f55f4c9201deaa7484b09da25615d111807e02e4c24df3d73996d46",
+    "rows": 384,
+    "shard": "pool-0170",
+    "started": "2026-12-15T11:35:23.286895+00:00",
+    "version": "v3.8"
+  },
+  "pool-0171": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:35.071504+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "8b051a73f02ff99afb9ba6501d6566bf51ceb969f3d34d9192aa6ede6d97d04d",
+    "output": "3fe11aedbd1f4fafb1e88bee537b471857bf6edf45121bc48ad3bc62669cf103",
+    "rows": 384,
+    "shard": "pool-0171",
+    "started": "2026-12-15T11:35:24.707674+00:00",
+    "version": "v3.8"
+  },
+  "pool-0172": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:35.670152+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "105cb516c7145184e092feb7ee935188dd8184ee3b73e06a3ceecdc551aacb19",
+    "output": "bcb2d22c2573169d7d1295790f30a008d78984f48016535f947d9035978981f0",
+    "rows": 384,
+    "shard": "pool-0172",
+    "started": "2026-12-15T11:35:25.823139+00:00",
+    "version": "v3.8"
+  },
+  "pool-0173": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:35.494194+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "e7200c093a9795f2cd54040c8d1b61d3931e230750d61ee0b9b9ee06cb949312",
+    "output": "2ec91242c8d622e532d6ad78d104d967868402f3ce937d6880104d938bb16f23",
+    "rows": 384,
+    "shard": "pool-0173",
+    "started": "2026-12-15T11:35:27.115725+00:00",
+    "version": "v3.8"
+  },
+  "pool-0174": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:37.750837+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "07dc81ae4938234edfa0fa750d84b0fa34c01c7e81b98b8538b06359628ccefd",
+    "output": "16d21523b9d841642c5ac4b162cff0018265faa36aedc471af7eeb132b86e020",
+    "rows": 384,
+    "shard": "pool-0174",
+    "started": "2026-12-15T11:35:29.723023+00:00",
+    "version": "v3.8"
+  },
+  "pool-0175": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:39.887014+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "c71f9f8c42f9255405aa73a2ab85dcc3e42ace6d9b802c0a4c117eaeb4d52f7d",
+    "output": "8badee84eb5160fa02c41f4504f4c05e4aad041209794b7c7757185e788fbf75",
+    "rows": 384,
+    "shard": "pool-0175",
+    "started": "2026-12-15T11:35:31.446426+00:00",
+    "version": "v3.8"
+  },
+  "pool-0176": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:41.073623+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "89c498b80ae8b904492a01f011e25db6d5dd2f890d7adb33514bb230e0b8318a",
+    "output": "e1358bf0786575d8fdd6bdc8ed014eb6ea6dedf33c0a87b8c07d99f3fca139d9",
+    "rows": 384,
+    "shard": "pool-0176",
+    "started": "2026-12-15T11:35:31.659576+00:00",
+    "version": "v3.8"
+  },
+  "pool-0177": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:41.186288+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "cfccf280de1416ddb9ff344251f0b9feaf4879735ef5f5cc42a5b7e9372711bf",
+    "output": "98aeaac406e60655ab2b9d556a05dc2ae79618ee6c8ec0c0b0a4dd20ae2d0804",
+    "rows": 384,
+    "shard": "pool-0177",
+    "started": "2026-12-15T11:35:32.079064+00:00",
+    "version": "v3.8"
+  },
+  "pool-0178": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:42.030875+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "3a13a4d70d2b777b7b4b147cfe92426a4e716aded5ba7d37bbcb1636a18e7959",
+    "output": "5999527c5582fbf892ca87a71db865c35b89691e74248ea73681c1ab4355e58e",
+    "rows": 384,
+    "shard": "pool-0178",
+    "started": "2026-12-15T11:35:32.314031+00:00",
+    "version": "v3.8"
+  },
+  "pool-0179": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:41.706049+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "b06964dc04336c944fb5255bc7ae0564c0905db80ab72c43f0ff923911af6c55",
+    "output": "a91399e956beaf69d1aaef72474a01cba0225d7911cf764db769e0ee7dcd531d",
+    "rows": 384,
+    "shard": "pool-0179",
+    "started": "2026-12-15T11:35:32.344188+00:00",
+    "version": "v3.8"
+  },
+  "pool-0180": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:41.775281+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "c4cc579f2be8f5b551edc390e29bc1911aa794244a7fbdbe98869dab6bf41604",
+    "output": "a29a896e127a9e858b49013e6c71bef8daec38cac66f2be26e493045714338e5",
+    "rows": 384,
+    "shard": "pool-0180",
+    "started": "2026-12-15T11:35:32.949424+00:00",
+    "version": "v3.8"
+  },
+  "pool-0181": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:44.451341+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "4f45374e147cdba2631be87041e5ed7660611d1d2fe06330e132fbddf20250fa",
+    "output": "673b3648888dc53d1793d52c52c54b70b480eadf7e159b8ed8b24257159828d1",
+    "rows": 384,
+    "shard": "pool-0181",
+    "started": "2026-12-15T11:35:35.072007+00:00",
+    "version": "v3.8"
+  },
+  "pool-0182": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:44.713465+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "2b332e5f215528998148b3543620e679c2b3f818429028bd72bb4dcae36d3591",
+    "output": "7039948f6779f3953427cfc88ed988edd8e92b9a813598722d48918b54f34ca2",
+    "rows": 384,
+    "shard": "pool-0182",
+    "started": "2026-12-15T11:35:35.494541+00:00",
+    "version": "v3.8"
+  },
+  "pool-0183": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:45.745918+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "65d95cb0640cf1045d76ff2070f8b7067b93058dd4eabf8f901974ff851fc796",
+    "output": "5c91d79723472f9ba47b62829587d274732d46c3692a09485a4912e0f4dc4d43",
+    "rows": 384,
+    "shard": "pool-0183",
+    "started": "2026-12-15T11:35:35.670605+00:00",
+    "version": "v3.8"
+  },
+  "pool-0184": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:48.266377+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "3b106a772b813ac0bec20b5b0eae19b0d0d7a2e8bb3fcfe8039d05cd7c4b832d",
+    "output": "b34b4826fbd0dbe54b24ca71744385a889b8ff609a0bf3b0e95df3f6131bb270",
+    "rows": 384,
+    "shard": "pool-0184",
+    "started": "2026-12-15T11:35:37.751262+00:00",
+    "version": "v3.8"
+  },
+  "pool-0185": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:48.956081+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "1d9c0df541df99ec33fb1b2f6af8b4612866e860bdfe3f51cced2004ade1a69d",
+    "output": "268d19018e4c6fceebf62d4261dccbf3e4c4b6049d477ee21188ac0befe447a0",
+    "rows": 384,
+    "shard": "pool-0185",
+    "started": "2026-12-15T11:35:39.887332+00:00",
+    "version": "v3.8"
+  },
+  "pool-0186": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:51.471557+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "e0b7eee8435480d6221b0b2bd9ff52da03a74f9f37afa562fb6f6842c5e496e6",
+    "output": "4705856ecd666626d9209225fd2517775ad08b8c15df68250ad3d07aee65aa2d",
+    "rows": 384,
+    "shard": "pool-0186",
+    "started": "2026-12-15T11:35:41.073937+00:00",
+    "version": "v3.8"
+  },
+  "pool-0187": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:50.203522+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "ca1eeae37de8259050e75276f497e974de77ba8f7198d199a7b08fdef294f127",
+    "output": "880dd1158fa72f3581dd5bf11da6d5fec60eb86ab77fdbea9686df36c12cb089",
+    "rows": 384,
+    "shard": "pool-0187",
+    "started": "2026-12-15T11:35:41.186748+00:00",
+    "version": "v3.8"
+  },
+  "pool-0188": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:50.889366+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "5060d83469f016653c4f0b1cedd896a5bd9abea923ece429644c660f5595aa03",
+    "output": "92a16b9fcedb0ab63f50367273320641bf8bd815a71b6f1db3134d876e8e7e42",
+    "rows": 384,
+    "shard": "pool-0188",
+    "started": "2026-12-15T11:35:41.706414+00:00",
+    "version": "v3.8"
+  },
+  "pool-0189": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:51.007663+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "24814f1c60481feeccc5bbd4449db244e5ba5271db6b5ba154d5aece2ff5d98d",
+    "output": "74da20c9129792061216cb281e0eeb2466d37a2acd4b80e4e3f035f284156730",
+    "rows": 384,
+    "shard": "pool-0189",
+    "started": "2026-12-15T11:35:41.775615+00:00",
+    "version": "v3.8"
+  },
+  "pool-0190": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:51.761826+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "b8f3245de689e88824baefa6d01b603eef5850e1bad77416eaacc4a0e10263da",
+    "output": "422dee39376d6bb2e008d23072ea41d299c16d33fd1f1fa42158190f9fe7afd0",
+    "rows": 384,
+    "shard": "pool-0190",
+    "started": "2026-12-15T11:35:42.031291+00:00",
+    "version": "v3.8"
+  },
+  "pool-0191": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:53.514351+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "3fe2c2c76337a2a7eea2405815d8cf03147a04d9552a93ed9f448cd6907168cc",
+    "output": "bd563aebd588686e47a86c21ea4163c5e97b3d33f44b0ff96fc1015dc360b30a",
+    "rows": 384,
+    "shard": "pool-0191",
+    "started": "2026-12-15T11:35:44.451744+00:00",
+    "version": "v3.8"
+  },
+  "pool-0192": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:52.759945+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "d38dc2f087a519780325737624a7b0394b16ff4a3f4d9f98b726083486ad5ca8",
+    "output": "e6e7dfb7c2788f833f8bb664af5559b5e1d65bedd0cad82111787d423332443a",
+    "rows": 384,
+    "shard": "pool-0192",
+    "started": "2026-12-15T11:35:44.713774+00:00",
+    "version": "v3.8"
+  },
+  "pool-0193": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:52.131993+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "cab2f5639278665572738c29b0769f56fa9ba96dcfe53f33254c27b218452de5",
+    "output": "9b5642498e0e11997ebbcd15e60f85e831bd0754ef35c9187509b09246d4e74d",
+    "rows": 384,
+    "shard": "pool-0193",
+    "started": "2026-12-15T11:35:45.746254+00:00",
+    "version": "v3.8"
+  },
+  "pool-0194": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:54.610073+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "6d8a1b68e052a83b8f53a2c16c4751a59900adb869ac28392ee2c8a6bd6a43cc",
+    "output": "19186a9e42e20bb7676b2b568c8a90ca89089162185a26c18bc6baddcd45d218",
+    "rows": 384,
+    "shard": "pool-0194",
+    "started": "2026-12-15T11:35:48.266881+00:00",
+    "version": "v3.8"
+  },
+  "pool-0195": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:55.853089+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "b2e40949b9800c35c45db0f6a967830d2d60cf478a0789288659a08f3122245d",
+    "output": "29f1fd1fd1833699b2406c71a391750c3aaf43338e7efa740d8b2908d46c944e",
+    "rows": 384,
+    "shard": "pool-0195",
+    "started": "2026-12-15T11:35:48.956369+00:00",
+    "version": "v3.8"
+  },
+  "pool-0196": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:57.157749+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "0830c8d6957ca7315bc5a8f99c2725667514775d24fefcc2bf2d1f5100f6c701",
+    "output": "e1286832a47b04806fb8136200fe06fb29b58bacb5536520960755c9495796b1",
+    "rows": 384,
+    "shard": "pool-0196",
+    "started": "2026-12-15T11:35:50.203991+00:00",
+    "version": "v3.8"
+  },
+  "pool-0197": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:57.098141+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "2cb1967c9c28d293785614b9a6a97022c41f2a4ab237eaa2449b9c2837c51332",
+    "output": "cee33f3edecd5bc6f65d259e6f190162513bdeffcb5452a77a393ca95cf184dd",
+    "rows": 384,
+    "shard": "pool-0197",
+    "started": "2026-12-15T11:35:50.889778+00:00",
+    "version": "v3.8"
+  },
+  "pool-0198": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:57.326990+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "d9dbb100803498ad98c5315b2cd8aedfaf4daf449966cb69f554c4059030f403",
+    "output": "b4d9699100656c601372f94ea716e40bd9d2f4e387d45d932878e951efd9c0a0",
+    "rows": 384,
+    "shard": "pool-0198",
+    "started": "2026-12-15T11:35:51.008185+00:00",
+    "version": "v3.8"
+  },
+  "pool-0199": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:57.557113+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "e1c1443733af40547495e54014cb4159d8a519aaa910a3df8dd1b65af17443f6",
+    "output": "724b099594c56425cbfba191f6b3e783f047a350b73392ff5ea8c3c035954b93",
+    "rows": 384,
+    "shard": "pool-0199",
+    "started": "2026-12-15T11:35:51.471973+00:00",
+    "version": "v3.8"
+  },
+  "pool-0200": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:58.412010+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "3691e6fb66041a795b771384fe8566230c59f3f82d6a474a436f24ab15a08354",
+    "output": "1aa2070bdeeba089f7b5c54dd581495a0a25b94837f62fcbbdc99dc6770a4f3c",
+    "rows": 384,
+    "shard": "pool-0200",
+    "started": "2026-12-15T11:35:51.762450+00:00",
+    "version": "v3.8"
+  },
+  "pool-0201": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:58.225214+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "8fa460446f4731784be5c969b79c6321b5329af5ba67aa7fbe7952cc5dc9df8b",
+    "output": "cde7f587533c1b304082e1cd159a85c428dbb814574a9b23e77b14ae8ffa9658",
+    "rows": 384,
+    "shard": "pool-0201",
+    "started": "2026-12-15T11:35:52.132469+00:00",
+    "version": "v3.8"
+  },
+  "pool-0202": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:35:59.134831+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "cdd3cd44b7bbfbb87fc29c121e7a62fa3f8d2a24b7c6263d3e6055198fd06ce5",
+    "output": "45e54deedb66475fc2735199781245cb65cb2f1cbf351bc92c0779e9187255d3",
+    "rows": 384,
+    "shard": "pool-0202",
+    "started": "2026-12-15T11:35:52.760412+00:00",
+    "version": "v3.8"
+  },
+  "pool-0203": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:00.108790+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "41221b31fc56e83e93252ccb9be55ca6062ce0599821d90891083603d9007a17",
+    "output": "c5665b2f39ff7a9d80303101358bcec41a74bad2e52b5eeb73e5e82cb89576d7",
+    "rows": 384,
+    "shard": "pool-0203",
+    "started": "2026-12-15T11:35:53.514793+00:00",
+    "version": "v3.8"
+  },
+  "pool-0204": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:01.731675+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "6d5b447c4ea900dac250dffb3e376fd070f4ac4603b2189d0149d2a212e51287",
+    "output": "cca80df91daeb070c17aa5d63c15f6cbc760c1bb5cf0b6fa03123873785384c9",
+    "rows": 384,
+    "shard": "pool-0204",
+    "started": "2026-12-15T11:35:54.610444+00:00",
+    "version": "v3.8"
+  },
+  "pool-0205": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:02.500724+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "1c840b34d78836024449489eaeacd7383a9fe3ab81527884c6341bbb6f518309",
+    "output": "26e4f2381fc9be1808728d2d61959da09c1f003e79f400daa946dce7405b29d2",
+    "rows": 384,
+    "shard": "pool-0205",
+    "started": "2026-12-15T11:35:55.853498+00:00",
+    "version": "v3.8"
+  },
+  "pool-0206": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:04.558969+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "988c5bf585fe84b00d8172c0d15ba8d8dd3e1fc5d9c0366325a2673584322b47",
+    "output": "858acc54b035168932c841a693fd59bb5fc3dc08762ef2b1a44d3c923f789495",
+    "rows": 384,
+    "shard": "pool-0206",
+    "started": "2026-12-15T11:35:57.098520+00:00",
+    "version": "v3.8"
+  },
+  "pool-0207": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:04.381845+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "f37bc663432714cda9a408afbc1c0ce82117be2c5c929af406ba579561f5bd32",
+    "output": "f90508946f0a94e7ce1b0886212e143dc06ea79d6a5d2ab75807b9f95079576d",
+    "rows": 384,
+    "shard": "pool-0207",
+    "started": "2026-12-15T11:35:57.158206+00:00",
+    "version": "v3.8"
+  },
+  "pool-0208": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:04.047466+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "9d228a70807b3a5f59d25497b4718d9e7a51fe4c110cb539d4f130d408662056",
+    "output": "20b043cbc6a31669e6d46438c42f249b8f31446e33cbf47eff152dead46dfcd9",
+    "rows": 384,
+    "shard": "pool-0208",
+    "started": "2026-12-15T11:35:57.327429+00:00",
+    "version": "v3.8"
+  },
+  "pool-0209": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:04.695174+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "63697019366774f1f525d894593971c1956c123c561f172a8daaf9e839e050aa",
+    "output": "2fad290df86995ce9c8b19e8ef77f7af96f96f7bfee2f7c963852f4b5a3d2007",
+    "rows": 384,
+    "shard": "pool-0209",
+    "started": "2026-12-15T11:35:57.557723+00:00",
+    "version": "v3.8"
+  },
+  "pool-0210": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:05.677702+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "5949f8799b2627665d9b3ebbf119971b08322f32dcfa37e39edb2e85dbe3e33f",
+    "output": "f0ac6e4f1dfc4a245165a85882e8b0219005374e28feb3fd6555179a28d87de9",
+    "rows": 384,
+    "shard": "pool-0210",
+    "started": "2026-12-15T11:35:58.225790+00:00",
+    "version": "v3.8"
+  },
+  "pool-0211": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:05.274548+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "1c2d4bf103d2c555a937cd86b854b8b8bde283c1c30762d7a4e5223eb1d5eb57",
+    "output": "92e5139933ed6061c7a5cb2b120d7ef72d69ca5cb392325292d147c069062b13",
+    "rows": 384,
+    "shard": "pool-0211",
+    "started": "2026-12-15T11:35:58.412375+00:00",
+    "version": "v3.8"
+  },
+  "pool-0212": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:05.753523+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "c5e60c32fba9f925349ec92231c25e918cd11863118bd70d58b37834afa978c3",
+    "output": "f74bede2a2f627dfc07b99805cf1d0cd942eff30e2ec0157f42bee567b2d2ed7",
+    "rows": 384,
+    "shard": "pool-0212",
+    "started": "2026-12-15T11:35:59.135131+00:00",
+    "version": "v3.8"
+  },
+  "pool-0213": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:07.026557+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "0533fdbe7a6bc84f514f40e77f4910dbb0a055d6de73b0924a12dd9dc9a3449a",
+    "output": "9f14a8903bc5418ea4a70b55df197ef94c7b5b93acaa935e72b4b635540ef4be",
+    "rows": 384,
+    "shard": "pool-0213",
+    "started": "2026-12-15T11:36:00.109279+00:00",
+    "version": "v3.8"
+  },
+  "pool-0214": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:08.494084+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "666e66af4a83615e95c47bd47f98b8d8426c1910880ff6649e35df7a9ae658c0",
+    "output": "aee0709b714f638005e755006c08d934abb67c42be073cea5bdd65e3f1d7fb53",
+    "rows": 384,
+    "shard": "pool-0214",
+    "started": "2026-12-15T11:36:01.731939+00:00",
+    "version": "v3.8"
+  },
+  "pool-0215": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:07.514689+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "5fa75c33f60b53ee4cf04b3bc41117bfc6e248a222d4d5c911fd2b53fba2be68",
+    "output": "563cc027b1919090f40bc76f668b2fde5b2c60018e9445da4b6db432f6f03c04",
+    "rows": 384,
+    "shard": "pool-0215",
+    "started": "2026-12-15T11:36:02.501115+00:00",
+    "version": "v3.8"
+  },
+  "pool-0216": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:10.552926+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "870eda0f2a527ac33565abd59a3d4d433fdb5ae8dba82538eb9ad86663c2d012",
+    "output": "2184b4e5b773aabd4ebe81d4323fef40ac6a34fb54063b343e8e060074179f45",
+    "rows": 384,
+    "shard": "pool-0216",
+    "started": "2026-12-15T11:36:04.047782+00:00",
+    "version": "v3.8"
+  },
+  "pool-0217": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:11.211198+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "32e1d0dd3476af233d90b67815f67f40d5af6a6547aced419bbc6350352e4d75",
+    "output": "be37640296c3d7854c60761244815587911edd123b3be54d133ffc75437a597d",
+    "rows": 384,
+    "shard": "pool-0217",
+    "started": "2026-12-15T11:36:04.382208+00:00",
+    "version": "v3.8"
+  },
+  "pool-0218": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:10.069474+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "9ca19a8ffe059b01cfe6384519afa4775e0086dfe55f3329413feaf7aa560163",
+    "output": "4205c0e6a445e0954e7815f5744c0ad01bc4d3765074d3b46c0fb699b838b215",
+    "rows": 384,
+    "shard": "pool-0218",
+    "started": "2026-12-15T11:36:04.559441+00:00",
+    "version": "v3.8"
+  },
+  "pool-0219": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:10.495818+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "40a370b0ac4b089389b7cfa6968ca113f037dcdf2a4a87a5251e39da63431bf4",
+    "output": "df1566cf5db7244226faa20cfed45c39d3157bc521960d61ee378ccf9c9af6e5",
+    "rows": 384,
+    "shard": "pool-0219",
+    "started": "2026-12-15T11:36:04.695522+00:00",
+    "version": "v3.8"
+  },
+  "pool-0220": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:11.788991+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "5ff92311775b15d34e05b4d32fa97c0492c11cc68562066c05d0152697ae985d",
+    "output": "4842a98423541ad391361b00dfcbd13e6d97c334a0210a03fdcd7eef14a2cd6e",
+    "rows": 384,
+    "shard": "pool-0220",
+    "started": "2026-12-15T11:36:05.274821+00:00",
+    "version": "v3.8"
+  },
+  "pool-0221": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:12.545177+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "9fdea4db8d5b6e502b425ebd60130cfa2e892fcb2ac29b231b832d91658b2dea",
+    "output": "f78d39257b58076bb63b9780a83e3c0c2c23b0fecaf42afb731d2d433455d435",
+    "rows": 384,
+    "shard": "pool-0221",
+    "started": "2026-12-15T11:36:05.678078+00:00",
+    "version": "v3.8"
+  },
+  "pool-0222": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:12.529893+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "a69536642195b06634257ea43c08a43ab34b9837138d17a5b89df84c7fe67bc6",
+    "output": "2d95d2a4d58d3af4ab9ca321765fec073c8e4f726228dee7903f66a09df59a66",
+    "rows": 384,
+    "shard": "pool-0222",
+    "started": "2026-12-15T11:36:05.753787+00:00",
+    "version": "v3.8"
+  },
+  "pool-0223": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:13.170764+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "d00d80ac6960f0d99673b73761cd0a935c767d70766fcf9fceb4ad5bf606d998",
+    "output": "da2953dc590127c10514894a2a2ab641f120c9968895a877532f8a290828fc8f",
+    "rows": 384,
+    "shard": "pool-0223",
+    "started": "2026-12-15T11:36:07.026867+00:00",
+    "version": "v3.8"
+  },
+  "pool-0224": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:13.692183+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "fd0d53434f2e2b5057e666b4884cbeec4aeaf8f975bed6d609a000de7c71d674",
+    "output": "c9ee1a2e81c807ee73a550cc2a6970f43362ba16066ddd7f092f1d015af3b783",
+    "rows": 384,
+    "shard": "pool-0224",
+    "started": "2026-12-15T11:36:07.514956+00:00",
+    "version": "v3.8"
+  },
+  "pool-0225": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:15.373777+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "514e35ad759500249118d9624696a2ff1a1cd10968011a277b62404595b3aa08",
+    "output": "c05c0e61815c7f406d41738d3a3fcbab7161446e93f30d20f60186f330203548",
+    "rows": 384,
+    "shard": "pool-0225",
+    "started": "2026-12-15T11:36:08.494431+00:00",
+    "version": "v3.8"
+  },
+  "pool-0226": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:17.217702+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "45457e1c268f7ca74e671dce6ed4a87bb36713bcc13d9b2063e9e76a959cc532",
+    "output": "9e79dc4621f6c74289610156b79eefe846fa334a66a8bee8c531fd0babd3db6f",
+    "rows": 384,
+    "shard": "pool-0226",
+    "started": "2026-12-15T11:36:10.069778+00:00",
+    "version": "v3.8"
+  },
+  "pool-0227": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:18.212593+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "b3aac6a81e1bc644684164a5044290c01550cc468fd167903c5f6b86b4c12482",
+    "output": "a6f575818b4a35dd0d216135908a73309a3cb910cd9b95e8ab0accdea3db1985",
+    "rows": 384,
+    "shard": "pool-0227",
+    "started": "2026-12-15T11:36:10.496170+00:00",
+    "version": "v3.8"
+  },
+  "pool-0228": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:17.426581+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "b57f99ec832ca446dcac1ac5f8c3573ff6d0eb784ccfa9d5f3ec3aabcf018a71",
+    "output": "56669ac96ce40664c1dc0abbcf9d4374b6068ca787e0a22c6853890dafbfb3c0",
+    "rows": 384,
+    "shard": "pool-0228",
+    "started": "2026-12-15T11:36:10.553168+00:00",
+    "version": "v3.8"
+  },
+  "pool-0229": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:18.154376+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "510eb26461e4c23fd17dae139d9da5c619d7b70a96bdc78cc15a01e97d1d7dff",
+    "output": "ffc681d81623bec0e6ed6671202228b163d07152c3818a6ec46b934f9f789c82",
+    "rows": 384,
+    "shard": "pool-0229",
+    "started": "2026-12-15T11:36:11.211499+00:00",
+    "version": "v3.8"
+  },
+  "pool-0230": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:18.896001+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "20a0043e27bd724b83d6ba24a9131c030150885babc3cebcbd3feee465cc7d18",
+    "output": "1abf08b9bfa573c2ad7f71887f748efe3953413f1d32ac6259b9c9e7bb801b00",
+    "rows": 384,
+    "shard": "pool-0230",
+    "started": "2026-12-15T11:36:11.789333+00:00",
+    "version": "v3.8"
+  },
+  "pool-0231": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:19.475869+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "883e7235a52d161be2c819ee1c4fc793307cf8e11b3a346d7c3313861a6f117e",
+    "output": "d83750a6b0270d2e121d5352a450b84268712cd55936a8bfec44fbd18ad443f3",
+    "rows": 384,
+    "shard": "pool-0231",
+    "started": "2026-12-15T11:36:12.530269+00:00",
+    "version": "v3.8"
+  },
+  "pool-0232": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:19.630653+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "e4d1a20508b10f0bb824694ce8c322c9690addb60f59b69c4e069d597ce8c0f6",
+    "output": "6459e48caabfcd8b247422c2e379b4afd75ab451a4fe5a235a8eeb47a326ea08",
+    "rows": 384,
+    "shard": "pool-0232",
+    "started": "2026-12-15T11:36:12.545388+00:00",
+    "version": "v3.8"
+  },
+  "pool-0233": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:20.840635+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "22973e3ece84f9b351e16e1fe6c66cd1501425b1cde749812c0d0e2b2545e907",
+    "output": "ec5df8e71094e59ea82078e786e2760ef4671471d3b71f89113f6bfd6a0311ab",
+    "rows": 384,
+    "shard": "pool-0233",
+    "started": "2026-12-15T11:36:13.171041+00:00",
+    "version": "v3.8"
+  },
+  "pool-0234": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:20.921874+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "821a5d5b1be38d962021b5114fbb189beef4451375973e5e63f2d80d396e077f",
+    "output": "6d8164bfa854a7be1eaa2b69d6a0b8610c2f402c054c74ffdcd6f9a7e0b50683",
+    "rows": 384,
+    "shard": "pool-0234",
+    "started": "2026-12-15T11:36:13.692631+00:00",
+    "version": "v3.8"
+  },
+  "pool-0235": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:22.620330+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "2f3c3501cff6b2e58b851c22097743d61cac33041063fcd99e752a82862c2e83",
+    "output": "554f1ee2ef16a308a9ee20adb498970e1d7d95e44467e2e9af3da9634b0b4726",
+    "rows": 384,
+    "shard": "pool-0235",
+    "started": "2026-12-15T11:36:15.374183+00:00",
+    "version": "v3.8"
+  },
+  "pool-0236": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:25.188712+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "59fe880a92963e9222712e3c7fae7fd8e328d081696fbb8a224d3d48acb90f1f",
+    "output": "94e2946f61a1c84e5f1417b4f73b5fe02bf3c3f33405d616c4fe018ba55bdd27",
+    "rows": 384,
+    "shard": "pool-0236",
+    "started": "2026-12-15T11:36:17.218277+00:00",
+    "version": "v3.8"
+  },
+  "pool-0237": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:24.147839+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "afcb0968f165bd7178a36f90ddc0f0eacb1cfc0f40cd42099b91870762bf80be",
+    "output": "e98a5c1e29a48c1b5eeb3a199943b9004a3e098c740399fec730bba62545ff09",
+    "rows": 384,
+    "shard": "pool-0237",
+    "started": "2026-12-15T11:36:17.427071+00:00",
+    "version": "v3.8"
+  },
+  "pool-0238": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:25.340076+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "114ddcd21c975935003cdc6a02314288b647ab3fe3e29144f9fa98a6f809e2f8",
+    "output": "bebe8db9d90dfc90b674991197c8f62e78fe0f461241f0988cf2f90f5e3d7021",
+    "rows": 384,
+    "shard": "pool-0238",
+    "started": "2026-12-15T11:36:18.154960+00:00",
+    "version": "v3.8"
+  },
+  "pool-0239": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:26.112350+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "b9a546f1335dbf12089d0c9f583a8b5e6f2b5c86b7a74dce1e21347f1faa3bf9",
+    "output": "8e320c8c6c565ad0d4ab6b3e3fa5d6ea2eaab9e22ea40f35d12ea2c00149d677",
+    "rows": 384,
+    "shard": "pool-0239",
+    "started": "2026-12-15T11:36:18.212969+00:00",
+    "version": "v3.8"
+  },
+  "pool-0240": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:26.449008+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "1cb8ee06716de4c76d5de280172abc2bb27d163f9c7b2afe88dbd78f7c311c4a",
+    "output": "dc611e9f13eaa7d7313c6ef8972d66388f01788909bf1d1180ef44abc80a1ef0",
+    "rows": 384,
+    "shard": "pool-0240",
+    "started": "2026-12-15T11:36:18.896355+00:00",
+    "version": "v3.8"
+  },
+  "pool-0241": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:28.771959+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "a1da053131bc4966b6c2053a9ee60ce4ea5a5d8bbc3a2dd6cd4e7dcd02a47045",
+    "output": "73740031e5524407b25a0532761ea819828dafd3c401870a9ba9e580d589308c",
+    "rows": 384,
+    "shard": "pool-0241",
+    "started": "2026-12-15T11:36:19.476184+00:00",
+    "version": "v3.8"
+  },
+  "pool-0242": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:26.205482+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "cf7c15a2185c7eb3dc74d00b598e6fc7f683d9215eb3050890b84b7d00be9e94",
+    "output": "2f2507117d4f15d7f52199d23063b8df08ee136de3c2906e928b747c9635281e",
+    "rows": 384,
+    "shard": "pool-0242",
+    "started": "2026-12-15T11:36:19.631050+00:00",
+    "version": "v3.8"
+  },
+  "pool-0243": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:26.826368+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "72edf677de1757a74b1305526a1d8986000f3688d5f82fd23b295278dee8ba8a",
+    "output": "163d4834a9957c525994c0dff68e12f43c69912fa80fb2201f41f7d628b0e626",
+    "rows": 384,
+    "shard": "pool-0243",
+    "started": "2026-12-15T11:36:20.841088+00:00",
+    "version": "v3.8"
+  },
+  "pool-0244": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:26.153386+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "f65687f3938755f908e7f92dc2cd4c5976a64eace0c4fc98f7448edf64c49b93",
+    "output": "ca3d620ddd6020e6b122ad4e2c0de1b8e60f35086adf9871e4623fc085239f23",
+    "rows": 384,
+    "shard": "pool-0244",
+    "started": "2026-12-15T11:36:20.922154+00:00",
+    "version": "v3.8"
+  },
+  "pool-0245": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:27.760408+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "edafe885e5d0eeb1490280036abf2a46e36a590681b79b1a66da685099021f14",
+    "output": "55a59dc81e31f18ff95d566cd302e656cc3374945f2dce269983ca5e544edd51",
+    "rows": 384,
+    "shard": "pool-0245",
+    "started": "2026-12-15T11:36:22.620722+00:00",
+    "version": "v3.8"
+  },
+  "pool-0246": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:29.571181+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "3cffc5aeada11dd5ef7747d015e48b6be61885a32da294c23f6b767244ad2c86",
+    "output": "6b41cc8cc5adbec41663764e05c1e876729b66897fe44ea74803f6050f461f94",
+    "rows": 384,
+    "shard": "pool-0246",
+    "started": "2026-12-15T11:36:24.148275+00:00",
+    "version": "v3.8"
+  },
+  "pool-0247": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:31.716572+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "45831228a9e12daa9c4664768d7b8e66a7138079aaa55b7a260e4cc4fb9bd69c",
+    "output": "82881644c4034f24fd7ebdea6891e94ef36b27bc063315d4074fd9f9a0519948",
+    "rows": 384,
+    "shard": "pool-0247",
+    "started": "2026-12-15T11:36:25.189247+00:00",
+    "version": "v3.8"
+  },
+  "pool-0248": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:31.607148+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "af38b85c579dc6b26c7e6a3b206ba8af135d7f2ec5d40043a497e5fd31bb7207",
+    "output": "3736b1e25d5fba65cafe57066231cdb1ba959c0854c372a749d800c999d06c40",
+    "rows": 384,
+    "shard": "pool-0248",
+    "started": "2026-12-15T11:36:25.340554+00:00",
+    "version": "v3.8"
+  },
+  "pool-0249": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:32.582272+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "ff8710d148e545d28168781ebf09740ea92d555ac929ac122d6c08409f73baa4",
+    "output": "0d9bf1f21c2c947a26da8d929cb1cfa27d6f06aa99727c73a05b5274acd6cdcd",
+    "rows": 384,
+    "shard": "pool-0249",
+    "started": "2026-12-15T11:36:26.112775+00:00",
+    "version": "v3.8"
+  },
+  "pool-0250": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:31.721962+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "df09875c368645f658463920d0e756bb898584cded1cebe54bda98001f4c3f7d",
+    "output": "314e6b95fb687214826fd3238331cce0b6ddceb2b105db988134118b475f8cf1",
+    "rows": 384,
+    "shard": "pool-0250",
+    "started": "2026-12-15T11:36:26.153685+00:00",
+    "version": "v3.8"
+  },
+  "pool-0251": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:32.002465+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "c9b55d4c450e9272cfe8642f1489a68337179ba8746c4bce05ceca25dab8e319",
+    "output": "d6848ccd952a028d074468a520658bd9c2b8d20a1dc1026fab24ae0fcd0e7a07",
+    "rows": 384,
+    "shard": "pool-0251",
+    "started": "2026-12-15T11:36:26.206013+00:00",
+    "version": "v3.8"
+  },
+  "pool-0252": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:32.276332+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "e3ded7b73272c3f892481606dbfe649df8287e7f8a765902625d4cad9d373509",
+    "output": "6ca70ac04673780990369ae11b06ea389532a542a92b2fb7892e2df31ecbe905",
+    "rows": 384,
+    "shard": "pool-0252",
+    "started": "2026-12-15T11:36:26.449666+00:00",
+    "version": "v3.8"
+  },
+  "pool-0253": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:32.549475+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "67d04b3e860448cbf0ea203f45a6ffb882227379e0fc2ce7f60c428893f17f0e",
+    "output": "5dfdb33ce3b55ffb4961657999d2235b2232391248ce4df026a389c60e17f56a",
+    "rows": 384,
+    "shard": "pool-0253",
+    "started": "2026-12-15T11:36:26.826753+00:00",
+    "version": "v3.8"
+  },
+  "pool-0254": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:33.156140+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "3314ce1b9ac9b7588e4ff21a224f07072f74d75907b1f1334d740f0bd4151be0",
+    "output": "b3a8e3b880ebc03c3cc27ec017d0f2003072516c5ac722990a2aa5ad326801c3",
+    "rows": 384,
+    "shard": "pool-0254",
+    "started": "2026-12-15T11:36:27.760818+00:00",
+    "version": "v3.8"
+  },
+  "pool-0255": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:34.950048+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "d266e5613aa9af3178bd39a7e44fadb310f1d2c515af0474eb2666da8ddf4c8f",
+    "output": "1307552fdd1685f4813f777ea5f543965f792ea2a972e429afb3abf22aa10fd6",
+    "rows": 384,
+    "shard": "pool-0255",
+    "started": "2026-12-15T11:36:28.772360+00:00",
+    "version": "v3.8"
+  },
+  "pool-0256": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:35.464634+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "a723781d07a14d585cc94e52e340d19b752f36ecf2060cb5a1aab0728956bbc7",
+    "output": "215a53b099693d48ea880014bd6992c403f57bca6d03ceef7b369b568665b070",
+    "rows": 384,
+    "shard": "pool-0256",
+    "started": "2026-12-15T11:36:29.571543+00:00",
+    "version": "v3.8"
+  },
+  "pool-0257": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:36.748606+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "7617b109e021a34a9ae40193ed26bd55f65dd2bab3d75599d6cf833975188473",
+    "output": "3ccac743281e6e1ace3b5d355b4d1a1a35167c8729223649f936d98ff19f778b",
+    "rows": 384,
+    "shard": "pool-0257",
+    "started": "2026-12-15T11:36:31.607648+00:00",
+    "version": "v3.8"
+  },
+  "pool-0258": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:36.801150+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "75bcbf38c4c14376cc3fb27b2d40d55184d0ebb8d17cfe3fb4d608c1162a0f89",
+    "output": "d32d04ef216708cee11dfcb05490000695d7d093e674f60f9e40c40d3184254c",
+    "rows": 384,
+    "shard": "pool-0258",
+    "started": "2026-12-15T11:36:31.716977+00:00",
+    "version": "v3.8"
+  },
+  "pool-0259": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:36:43.825951+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "a308297d9fc53f33bfb00191a69553621489ee3fd5e19f12544bde4523422ad1",
+    "output": "5845733fdc6d2c3d977481f90bb2d067415ae0a3e5f68f8a28ab686fbd332a1e",
+    "rows": 384,
+    "shard": "pool-0259",
+    "started": "2026-12-15T11:36:31.722175+00:00",
+    "version": "v3.8"
+  },
+  "pool-0260": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:37:16.179472+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "4b473189e565a98f71cfd35e8b13b1fc26fe008c5d5e01aed7c05ee12ef81e79",
+    "output": "9a1223d10420eac29a9d49d974cd6ce9e676d92bdf4f97a48830337aa6c8e4b8",
+    "rows": 384,
+    "shard": "pool-0260",
+    "started": "2026-12-15T11:36:32.002938+00:00",
+    "version": "v3.8"
+  },
+  "pool-0261": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:37:14.574985+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "8eda9a1db361bbcab7acd72594d453d478ef6e83ba3cbc1c738cd9af6adbb959",
+    "output": "69e87cb8744adc9becab77b2bfafe708d0ecce52c817f5e1e39de22365dcfe75",
+    "rows": 384,
+    "shard": "pool-0261",
+    "started": "2026-12-15T11:36:32.276637+00:00",
+    "version": "v3.8"
+  },
+  "pool-0262": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:37:08.668265+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "2d814d01ae4207eff0ae10c67a899693c8c3522a54c0ee08357b01b45a615330",
+    "output": "18d640867c070d3a7df7785c397e66da10655c8e0ad5f503261b9fd9669bb9a9",
+    "rows": 384,
+    "shard": "pool-0262",
+    "started": "2026-12-15T11:36:32.549903+00:00",
+    "version": "v3.8"
+  },
+  "pool-0263": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:37:12.421513+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "aa0dab89611b48502aad15d6b62df9e923ed2cef1a43a123c47788806b87511a",
+    "output": "5c766132b0442d23253a1b93d96ee89fde17316e9c4987fa0eac42ca9b59a5bb",
+    "rows": 384,
+    "shard": "pool-0263",
+    "started": "2026-12-15T11:36:32.582792+00:00",
+    "version": "v3.8"
+  },
+  "pool-0264": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:37:15.484676+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "e9b112b6805520270653714ee44b07b6d144c5fbb17fe37226ce79ec69232d52",
+    "output": "f61af826f45c5f3961aab57dc6969a090328801f81357af6437711c8eb6e3b4e",
+    "rows": 384,
+    "shard": "pool-0264",
+    "started": "2026-12-15T11:36:33.156592+00:00",
+    "version": "v3.8"
+  },
+  "pool-0265": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:37:22.540548+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "16756104ccfc1a702bc1cc7d35a1ae2f333f806830b789f48f466f22fc45d1e4",
+    "output": "d1b077cd11641ac349990afa2eda1a31347f0d729c1a0e1e0f29e590d54e315e",
+    "rows": 384,
+    "shard": "pool-0265",
+    "started": "2026-12-15T11:36:34.950498+00:00",
+    "version": "v3.8"
+  },
+  "pool-0266": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:37:24.851729+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "325f7a715a6ff63c6d31441750142a896d71e31c494495f32f74113f3976203a",
+    "output": "60d74217c20b068b30189fad89217582229a170884ac204cb39a26bc396af805",
+    "rows": 384,
+    "shard": "pool-0266",
+    "started": "2026-12-15T11:36:35.465041+00:00",
+    "version": "v3.8"
+  },
+  "pool-0267": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:37:22.619589+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "28e40e22eafe8e9042b79fa62008a2412cca03afe5ad07b44b93bc2c80316763",
+    "output": "a65a7e78ca6f8dac6e0ee37223b13a96a7da6788303112d0271515f2b14c8a73",
+    "rows": 384,
+    "shard": "pool-0267",
+    "started": "2026-12-15T11:36:36.748925+00:00",
+    "version": "v3.8"
+  },
+  "pool-0268": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:37:22.403962+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "21c890650e93aa65e0542b2528ccb09b12cec57f5aeb0c866abf3e6de5c9dc30",
+    "output": "be4488ea886eaccb9d910484bdfde863e755ead874efb91d0d0dc0b06aeeb2c8",
+    "rows": 384,
+    "shard": "pool-0268",
+    "started": "2026-12-15T11:36:36.801609+00:00",
+    "version": "v3.8"
+  },
+  "pool-0269": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:37:41.715158+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "c28a71c89d1bb4e115ada2096bc3373ee01c8bb2113c92be7816d73c9682ee49",
+    "output": "5628ddb8290453cc3d01dea6fd10c0272f72aa6332c857381a7b591169138f80",
+    "rows": 384,
+    "shard": "pool-0269",
+    "started": "2026-12-15T11:36:43.826258+00:00",
+    "version": "v3.8"
+  },
+  "pool-0270": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:37:48.551247+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "345215d21e5003bf718a2679d30e53cae7de2841409895bac8add93ce5cb2a95",
+    "output": "c278a0858bff9fbcf1c6a7975677806cce736d30ac126cc471b7cd0b38f9f0d3",
+    "rows": 384,
+    "shard": "pool-0270",
+    "started": "2026-12-15T11:37:08.668599+00:00",
+    "version": "v3.8"
+  },
+  "pool-0271": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:37:52.460469+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "e217c3c3deb625086d3a7d4b878513a8f4ec21f8f27e1cee72adc405da924424",
+    "output": "89627408fb2ed3469d9b6d572298a6f9cac5e1603d36cac2658faccbbf998043",
+    "rows": 384,
+    "shard": "pool-0271",
+    "started": "2026-12-15T11:37:12.421878+00:00",
+    "version": "v3.8"
+  },
+  "pool-0272": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:37:57.244874+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "695959f4940ffbbefc7874c2d19a46ec7e0102f678a214555a80c992e17ee5bf",
+    "output": "65d71d83ca1f23947e9fc82b295ccb3ecd21a4f849cc852d9b9014448bca50f2",
+    "rows": 384,
+    "shard": "pool-0272",
+    "started": "2026-12-15T11:37:14.575377+00:00",
+    "version": "v3.8"
+  },
+  "pool-0273": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:37:59.482267+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "6f5c402ed827b1739c1baca8b9e51894dff4ff294a5c523519ef2a5b8f7d9c0c",
+    "output": "f65a568e838a902e96c9b3ee45f1340f62ab6dfb832a009b15f4eaf771ed3064",
+    "rows": 384,
+    "shard": "pool-0273",
+    "started": "2026-12-15T11:37:15.484998+00:00",
+    "version": "v3.8"
+  },
+  "pool-0274": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:37:47.763501+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "ad61e484d4c13ad99465e0ea7d604fcfe439b6c6ac9a9656bc5eb3898d91a362",
+    "output": "99f7d0bdee2efeb72bc061853deaeeace003de05c4b0f3871996f15cd4381930",
+    "rows": 384,
+    "shard": "pool-0274",
+    "started": "2026-12-15T11:37:16.179965+00:00",
+    "version": "v3.8"
+  },
+  "pool-0275": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:37:33.915773+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "d14900002f22d222d35308e98feea6a19d7f1fdb96255ff38a52049fbc70960e",
+    "output": "4405a8305be4e5730d1a98c20560bdccfae1d949f8f1f90a52ce0586ad51b35f",
+    "rows": 384,
+    "shard": "pool-0275",
+    "started": "2026-12-15T11:37:22.404315+00:00",
+    "version": "v3.8"
+  },
+  "pool-0276": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:37:35.477008+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "6c9a7c3dda6e3a1e7737ef8430913b38e5ff6b8f6e69863fc03dc48666847474",
+    "output": "fa11e238196e0e65d5b28e18f85bc6a993a148b9331e9a038a7f7801cf3a170a",
+    "rows": 384,
+    "shard": "pool-0276",
+    "started": "2026-12-15T11:37:22.540836+00:00",
+    "version": "v3.8"
+  },
+  "pool-0277": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:37:34.350855+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "2d570232b6313b909c4c939e9a3e4b7a4327a2be5b67dcc5aa3e86cc97606c10",
+    "output": "b63fee7095bb029486791725696f1efdacc3760b689e9961f29fefd50d91b380",
+    "rows": 384,
+    "shard": "pool-0277",
+    "started": "2026-12-15T11:37:22.619902+00:00",
+    "version": "v3.8"
+  },
+  "pool-0278": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:37:39.454010+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "a947355e855f791ecaf616787d70e57276e19a416d8c505b380018b718a28dd0",
+    "output": "496d42b01ef9bbb7c6d1e7aec66ac98517696b34c36a69311587d8234ba7b436",
+    "rows": 384,
+    "shard": "pool-0278",
+    "started": "2026-12-15T11:37:24.852258+00:00",
+    "version": "v3.8"
+  },
+  "pool-0279": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:37:45.892552+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "47e335e4d25c1ff98e44454d986fba9ecb88c0792f92105de476e19b1b95c33a",
+    "output": "a53d4f9ec851260b155ad7f212ccb695af5f9194a028eb32efdcaee5e2ca0420",
+    "rows": 384,
+    "shard": "pool-0279",
+    "started": "2026-12-15T11:37:33.916029+00:00",
+    "version": "v3.8"
+  },
+  "pool-0280": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:37:45.146560+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "0cb8322fa087f4a3040acc9f037acb81ca9c01c5183c95fe9c8d2fba6a387d75",
+    "output": "bb9f5400e3e74ec689b8fa061793013e382bc057e332f11f15eefe47e6d4e1b8",
+    "rows": 384,
+    "shard": "pool-0280",
+    "started": "2026-12-15T11:37:34.351245+00:00",
+    "version": "v3.8"
+  },
+  "pool-0281": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:37:47.429524+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "84c7ecc531e19d3c0fd1baf49f5f9146b5d8e7962f84dbe2e5f08deeddb43446",
+    "output": "0d30d28fdd9cd4778ee5bd8f8f632c1d5c6a71ffcc257102eadeaeb991b51b5f",
+    "rows": 384,
+    "shard": "pool-0281",
+    "started": "2026-12-15T11:37:35.477406+00:00",
+    "version": "v3.8"
+  },
+  "pool-0282": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:37:50.777381+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "d47f60f4be24948ba46544aec3842c6041146c69fba618b13b23b45affaf39bf",
+    "output": "ff1b48063e8fce83e41ed256d7d3018e6a022afce7a19b1d571e48cefc409694",
+    "rows": 384,
+    "shard": "pool-0282",
+    "started": "2026-12-15T11:37:39.454406+00:00",
+    "version": "v3.8"
+  },
+  "pool-0283": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:37:51.869755+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "4852343ab893984badcb5cff5f7725d2b7f9e16a6f11dd68e81d3f84e3038dec",
+    "output": "546d377f77be78066e83bd1441a86cf73c25d5d23d14477dac6cab7f04e13f3c",
+    "rows": 384,
+    "shard": "pool-0283",
+    "started": "2026-12-15T11:37:41.715475+00:00",
+    "version": "v3.8"
+  },
+  "pool-0284": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:37:55.702643+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "51a7fbe4f38cac18bacf068aaa46adbf62be3d130d6d181103883507d62dee94",
+    "output": "89fc99644d33b60d868cf87c256ede48485475a5900f3662c09912c6988e495e",
+    "rows": 384,
+    "shard": "pool-0284",
+    "started": "2026-12-15T11:37:45.146918+00:00",
+    "version": "v3.8"
+  },
+  "pool-0285": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:37:57.438773+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "9e153c148556ade73d1a3f6a85470248fd384ca357738b275b9003da33254b57",
+    "output": "9f1fb0fa0d2074217436eaff7c565ed2245c7077969941572c8b458dd6ed5a19",
+    "rows": 384,
+    "shard": "pool-0285",
+    "started": "2026-12-15T11:37:45.892933+00:00",
+    "version": "v3.8"
+  },
+  "pool-0286": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:37:58.830957+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "a86ae4cd6bfa0bbca22d10dfa06bb4dee961738aa9d223395a705117faf2e1ab",
+    "output": "1169e48cbdffc1715b15e259b85da7b373879a1674d8194f8ec8de7c7e496253",
+    "rows": 384,
+    "shard": "pool-0286",
+    "started": "2026-12-15T11:37:47.429904+00:00",
+    "version": "v3.8"
+  },
+  "pool-0287": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:37:59.934785+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "4d002da3dea1bd58b9fd9aa838e30b19287fa7cfb1816cdb7135883ca0018c0e",
+    "output": "839e289ae55b807d0f9c93f082f9abc90108d28ddb93fdb6386dd4be6c8b1dd1",
+    "rows": 384,
+    "shard": "pool-0287",
+    "started": "2026-12-15T11:37:47.763881+00:00",
+    "version": "v3.8"
+  },
+  "pool-0288": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:37:59.968585+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "1cb00618c393365cefb1fcafa50802f4ce49f5642bd61ca74ea2bca1c9230205",
+    "output": "5cf4774d5bdba007103ea5bfa3ed9a1c794918ac61d61ed655d6bb8a72f331e8",
+    "rows": 384,
+    "shard": "pool-0288",
+    "started": "2026-12-15T11:37:48.551683+00:00",
+    "version": "v3.8"
+  },
+  "pool-0289": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:00.885903+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "6e69da012236bac02519bde298c1a0ad4e1a08f8fc04d0ef5f1af0f9b41b1135",
+    "output": "1516ce6d6478603f574c2c5be801eea0758313d6014251d55d2a1e69dd7ace3f",
+    "rows": 384,
+    "shard": "pool-0289",
+    "started": "2026-12-15T11:37:50.777822+00:00",
+    "version": "v3.8"
+  },
+  "pool-0290": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:02.610889+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "b62a3ed9ddb647618db0939380d2e44155d615caa7e363e2ca25eccdad935c3c",
+    "output": "5fa0a192b5e0cefa42f51f0e0d5e7882995824887fbac6b0bf755483ee4686cd",
+    "rows": 384,
+    "shard": "pool-0290",
+    "started": "2026-12-15T11:37:51.870124+00:00",
+    "version": "v3.8"
+  },
+  "pool-0291": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:04.160756+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "f9a2249aec704e9a04996326df088734507e77a185bf6df6a3f609b49c7cefaa",
+    "output": "63fe67680b0821500abd8f3a78f10bba6a9073fe56ab97ae03b73b5c88d9d6aa",
+    "rows": 384,
+    "shard": "pool-0291",
+    "started": "2026-12-15T11:37:52.460872+00:00",
+    "version": "v3.8"
+  },
+  "pool-0292": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:05.059031+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "cc6a83f9b573fafa3f35af25502004e1632f7ff82eb617a7fa54b6d06d3f6cc4",
+    "output": "b240869c07f8f369ec847fe0ab6195492e8a5a431964a23ffb406668b61dd1cd",
+    "rows": 384,
+    "shard": "pool-0292",
+    "started": "2026-12-15T11:37:55.703058+00:00",
+    "version": "v3.8"
+  },
+  "pool-0293": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:37:58.738034+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "adc784d41b6bca1e02f4b090f2b4c099ab5e6aeae1a2d51ed3e60379d052b28d",
+    "output": "27de1f1b269672a61400d823190495764bf8435eb7ed2a7aceadbe4fc856c831",
+    "rows": 384,
+    "shard": "pool-0293",
+    "started": "2026-12-15T11:37:57.245224+00:00",
+    "version": "v3.8"
+  },
+  "pool-0294": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:00.368525+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "c53558a1594641cba735b8fae91ff6b17fb312c4f2839507378cf87d0a8f7863",
+    "output": "91581b4e1aa2ce390241650062951048a08054d4560523be24b15e33ae102cbe",
+    "rows": 384,
+    "shard": "pool-0294",
+    "started": "2026-12-15T11:37:57.439151+00:00",
+    "version": "v3.8"
+  },
+  "pool-0295": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:03.774608+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "36f2cf584179290cb4e953ccf23907f758a75bcd4d2820247746c4349839126d",
+    "output": "89ef87e84bedd8d4b25c69af7385a4ac945eda479715b9e49ace05602776c345",
+    "rows": 384,
+    "shard": "pool-0295",
+    "started": "2026-12-15T11:37:58.738355+00:00",
+    "version": "v3.8"
+  },
+  "pool-0296": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:03.728731+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "5db66d202efcc89d8de17b957414bf0a3b6fb2c46e174e8fa08becfa73cafed1",
+    "output": "3911b29a4dcbe5ab6f0c185c6f7dd41ed56b2b0f0f87e6fe554a35905a364490",
+    "rows": 384,
+    "shard": "pool-0296",
+    "started": "2026-12-15T11:37:58.831261+00:00",
+    "version": "v3.8"
+  },
+  "pool-0297": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:06.658607+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "dd3c02837510207d528e0f4f1859d8fbb1bfa56373880e1bb1602618327901f2",
+    "output": "292e48a5902505979cfe568c737e7739b593d5ee69aa40b6f733d232eaa382b7",
+    "rows": 384,
+    "shard": "pool-0297",
+    "started": "2026-12-15T11:37:59.482545+00:00",
+    "version": "v3.8"
+  },
+  "pool-0298": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:06.395257+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "e187c630b221faaa9a4dabf8c517c3344da1e01fdb6b3673986b66cdc8427634",
+    "output": "6c29229b1bddbe6449d2cd33c9d5ff36cdad72d675bf2a0e45dd8712758677b4",
+    "rows": 384,
+    "shard": "pool-0298",
+    "started": "2026-12-15T11:37:59.935115+00:00",
+    "version": "v3.8"
+  },
+  "pool-0299": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:08.059949+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "d36172de9ab6bd9dfa4394734189b218deab81dbd0c9340998e0b46d61f5cf4e",
+    "output": "d5403edf081c7855d35c6554cc7f358971d5b623f3e902799583e66315d7bf48",
+    "rows": 384,
+    "shard": "pool-0299",
+    "started": "2026-12-15T11:37:59.968950+00:00",
+    "version": "v3.8"
+  },
+  "pool-0300": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:13.284975+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "95087c65c90b8480d7e7e926ac74d587c7c879144dffe0bf8b8396ee11ac7b52",
+    "output": "a3fb18f97c4c09e75318f2616ce2d468e159d740ffb4a174a7d3912d3a9ddef9",
+    "rows": 384,
+    "shard": "pool-0300",
+    "started": "2026-12-15T11:38:00.368891+00:00",
+    "version": "v3.8"
+  },
+  "pool-0301": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:20.013561+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "528ac72b5d0235981ce28a5fe6ead1e8ed5bba9e3d7d971b42e6b2f4dd519e0a",
+    "output": "8a0ff710df8294963e2da98c77a861f3ffedd446f0bb8284efac7f7e939e7517",
+    "rows": 384,
+    "shard": "pool-0301",
+    "started": "2026-12-15T11:38:00.886302+00:00",
+    "version": "v3.8"
+  },
+  "pool-0302": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:05.945143+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "935d009107862e566cd37380cd9806467d62bebd8fa942f45e931d57bd3497ce",
+    "output": "2d44a7d06abd34c0a88434b2e4a4091af06a1409efd3edfb6dcc58fe9d3631c0",
+    "rows": 384,
+    "shard": "pool-0302",
+    "started": "2026-12-15T11:38:02.611198+00:00",
+    "version": "v3.8"
+  },
+  "pool-0303": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:08.716929+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "631a643e4bdfeb6493fe44496e6c6a982478fa66a4b1a095e72ae6cfc450e0e5",
+    "output": "25bd5040f7de6c37a4cbe8a11aec62bc8fa432e32cd9abed71640d41bece863b",
+    "rows": 384,
+    "shard": "pool-0303",
+    "started": "2026-12-15T11:38:03.729162+00:00",
+    "version": "v3.8"
+  },
+  "pool-0304": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:08.649918+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "b27fc977965d2958c0805fe6ecb9f9dfbf3cf836f50d667d656be161049464fb",
+    "output": "18b9bef48908bbed26a68b843e1f385d2d8a4fa89a9e1a7f45b0b6a2c771ece1",
+    "rows": 384,
+    "shard": "pool-0304",
+    "started": "2026-12-15T11:38:03.774886+00:00",
+    "version": "v3.8"
+  },
+  "pool-0305": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:09.107411+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "efb837f76b6367b075cda934c565f2263ad5630621060e6cc9579f6e69ae7037",
+    "output": "8946641792a498aa515d277360685a29eac1db2a67995943b149f9c245f901ef",
+    "rows": 384,
+    "shard": "pool-0305",
+    "started": "2026-12-15T11:38:04.161148+00:00",
+    "version": "v3.8"
+  },
+  "pool-0306": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:10.220705+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "3646cf0cdedae8ec9c4af8336b396e7dc3111e5c02e393541aaa6030cfc7d6ca",
+    "output": "381f0f957eff71e5c55240d9788f4c01573180a7970f314e091a817781368e1e",
+    "rows": 384,
+    "shard": "pool-0306",
+    "started": "2026-12-15T11:38:05.059433+00:00",
+    "version": "v3.8"
+  },
+  "pool-0307": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:11.199626+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "5aea7b80bc43d05fbbed4113bf01a74bfbaead2c6d2f68807e51f37a28f5c27b",
+    "output": "797566e7c782e369875f1602d9bb02551df8ceebfeea6dcf27a9e2c167dfa39e",
+    "rows": 384,
+    "shard": "pool-0307",
+    "started": "2026-12-15T11:38:05.945594+00:00",
+    "version": "v3.8"
+  },
+  "pool-0308": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:10.133674+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "06b07a3442f566e033141fa11afaab7381ebbdd1b82a2b5ae89359a22b8cee1f",
+    "output": "2c98c7a8c9982fc0c31313ac4d388c303aad890f17a0a32098ddf62dca3849be",
+    "rows": 384,
+    "shard": "pool-0308",
+    "started": "2026-12-15T11:38:06.395637+00:00",
+    "version": "v3.8"
+  },
+  "pool-0309": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:08.155783+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "895445cd771ad8b233c88ec521aeae607597103c9d80af3ad379df0cb90f6898",
+    "output": "eef1221c53fca8292b87ad1f4e7c80b63285dabf8b4e81b855144fc3e7495212",
+    "rows": 384,
+    "shard": "pool-0309",
+    "started": "2026-12-15T11:38:06.658949+00:00",
+    "version": "v3.8"
+  },
+  "pool-0310": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:14.095208+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "677ad489f114dfffadadc39c75a44936e1fdba42bf4dcad382df27448a12b82c",
+    "output": "c928e5f2f891ee4806553b02707893768b7c7810e04f1be2ca64a19f5baffede",
+    "rows": 384,
+    "shard": "pool-0310",
+    "started": "2026-12-15T11:38:08.060449+00:00",
+    "version": "v3.8"
+  },
+  "pool-0311": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:11.920461+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "3a1c7503264d09b2bf3c9de1c09f4d05a183e9228502ce5355590daa6c4dc579",
+    "output": "b71141dafa2ac214e2daec10fe3120a6b539840c25b645a28f24a31b0d0300ba",
+    "rows": 384,
+    "shard": "pool-0311",
+    "started": "2026-12-15T11:38:08.156189+00:00",
+    "version": "v3.8"
+  },
+  "pool-0312": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:11.537744+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "88fe5a067ceddd5dad2d4ef8543693f8d8aa40486741320e0bcb5bcaf9c8e1ad",
+    "output": "55f186acd5f6d993865741049befd8cf2a63ac44ac296efa03e1ba3ea1eb2c1e",
+    "rows": 384,
+    "shard": "pool-0312",
+    "started": "2026-12-15T11:38:08.650227+00:00",
+    "version": "v3.8"
+  },
+  "pool-0313": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:11.139348+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "868af2663ddb59f7c5f7d7f495a35f2ac2581852ab8ef991dc7f7034e2789af3",
+    "output": "fa8665f455c160f3b2e3778c8e914870292264d9af87894995f9c03405fda3dc",
+    "rows": 384,
+    "shard": "pool-0313",
+    "started": "2026-12-15T11:38:08.717373+00:00",
+    "version": "v3.8"
+  },
+  "pool-0314": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:15.097366+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "02877b5e4cbcd19d2fb2d016a03e9e93b3716c4322f6ee24672c6c3407d72efd",
+    "output": "b3229ffbee806fb257e5a66ee1e04d442730b061291156c635c332f24acc326b",
+    "rows": 384,
+    "shard": "pool-0314",
+    "started": "2026-12-15T11:38:09.107737+00:00",
+    "version": "v3.8"
+  },
+  "pool-0315": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:15.770087+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "fa12f9bbdf496fd9f983103dda3750aee552c36b66c5e13358c6e22ee4d480c7",
+    "output": "054e42d8b0a85fb71315b3609072e61b67c2e30441cddd10d4ba0c037b364402",
+    "rows": 384,
+    "shard": "pool-0315",
+    "started": "2026-12-15T11:38:10.133965+00:00",
+    "version": "v3.8"
+  },
+  "pool-0316": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:14.443632+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "90a624a8dc26cd434c5898bc79152e1bdb10d66edaf36372afb98ff707a6b543",
+    "output": "303db90f9b2930fa376220bbf560506723a3af514c5f885b581285d3289dcc52",
+    "rows": 384,
+    "shard": "pool-0316",
+    "started": "2026-12-15T11:38:10.221049+00:00",
+    "version": "v3.8"
+  },
+  "pool-0317": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:14.347875+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "4c28d20d5ff1bd2cc6080e986e7f3b0c30d6e5182f73a25f1702c0d6865572d6",
+    "output": "a358abf2ec6ea1eff0458b26cf686e7778f0a8ce795eca0876550283bb073a38",
+    "rows": 384,
+    "shard": "pool-0317",
+    "started": "2026-12-15T11:38:11.139782+00:00",
+    "version": "v3.8"
+  },
+  "pool-0318": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:13.397218+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "b6fde7abd46c5c77c0b615bce4007862fff979fb8cbfa9c9f9e893eca5d0d763",
+    "output": "c043a50e224a7b1ddf69201a070f4e657970a523347276b13a38005be0615269",
+    "rows": 384,
+    "shard": "pool-0318",
+    "started": "2026-12-15T11:38:11.199948+00:00",
+    "version": "v3.8"
+  },
+  "pool-0319": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:13.721548+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "b3deb38b07c91ed875a56ffc6f5c79acb28c85aa18c843dc7bc00bfd6a4496d3",
+    "output": "29fe9e82b7e000c4ef2b38ac7890314256666928949554eeb58545b23fdaa1c3",
+    "rows": 384,
+    "shard": "pool-0319",
+    "started": "2026-12-15T11:38:11.538067+00:00",
+    "version": "v3.8"
+  },
+  "pool-0320": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:14.280335+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "8c3c4559969b8fd97868c22323ec5875ec5a115ccfc48a150b2b64443296eb2b",
+    "output": "89dfbcaf5c592622b6a5ef699a0a3e86df1e8dc08bede38910aa8b17ef9a7add",
+    "rows": 384,
+    "shard": "pool-0320",
+    "started": "2026-12-15T11:38:11.920846+00:00",
+    "version": "v3.8"
+  },
+  "pool-0321": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:15.529528+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "68ab2bb5f079b4b277a8c27b827d9d33c5fafe97afe0d3f4981dba52f47fbaad",
+    "output": "067ed92cb215429652cb013331fe97fad3e70a61a4fb8a97ff5978d1353ce439",
+    "rows": 384,
+    "shard": "pool-0321",
+    "started": "2026-12-15T11:38:13.285508+00:00",
+    "version": "v3.8"
+  },
+  "pool-0322": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:15.464675+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "37baaae96c751f9a4ede753ecc61df8e5cfd8b995540dec4e91a390498742df0",
+    "output": "65037ab8fb57af1d15dda78cecaa6d7e685cbf107bc3485f3db91f6ee3793e65",
+    "rows": 384,
+    "shard": "pool-0322",
+    "started": "2026-12-15T11:38:13.397553+00:00",
+    "version": "v3.8"
+  },
+  "pool-0323": {
+    "budgetMiBAndCache": [
+      650,
+      16
+    ],
+    "ended": "2026-12-15T11:38:15.834167+00:00",
+    "identity": "3998ca982d36a5463d55b6a560b18772d3eadaf89ff91e0f1ef055312d4904ef",
+    "input": "3e0d66ea482c17e78cc1351f36419c503e40a4871db2d73cfe2a44dfba1d6c09",
+    "output": "63ccc67646b7e994e209fd4a532c66250fbcb545293e4c146d70609ef74c9278",
+    "rows": 175,
+    "shard": "pool-0323",
+    "started": "2026-12-15T11:38:13.722128+00:00",
+    "version": "v3.8"
+  }
+}

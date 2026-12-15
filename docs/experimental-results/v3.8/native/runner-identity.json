@@ -1,0 +1,124 @@
+{
+  "candidateRunId": "c61159ec-9241-4836-994d-031fab02239d",
+  "dataset": {
+    "bytes": 30141317,
+    "fileCount": 66080,
+    "gitTree": "d6190687c0fae8153d86f8cc398a35adbf7e94c9",
+    "sha256": "12443944f3545e4dc1fa49d5ad27017541a40a13a713d7a21b32088a72446af3"
+  },
+  "engine": {
+    "buildReceipt": "engine/build-receipt.json",
+    "buildReceiptSha256": "8362e0c051061672e9e2b19393568b321d5966b54b934667eaedff167369407d",
+    "commit": "fa0511cb21a2d136e43d2ee8468a21a1fdbe0e38",
+    "commitReceiptField": "git.commit",
+    "jarPath": "engine/candidate.jar",
+    "jarReceiptField": "experimentJar.sha256",
+    "jarSha256": "c778e589a6a52d4afb44ac472c15ca24a5768542abfab2d557384a010351f0ce",
+    "role": "REPAIR_CANDIDATE"
+  },
+  "executionOrder": "Four original submissions at a time, grouped by exact reference path/predicate/SHA; published by original ordinals",
+  "files": {
+    "engine/build-receipt.json": "8362e0c051061672e9e2b19393568b321d5966b54b934667eaedff167369407d",
+    "engine/candidate.jar": "c778e589a6a52d4afb44ac472c15ca24a5768542abfab2d557384a010351f0ce",
+    "fresh/q2-completion.json": "fbbd5760ce048b57fb30dc86fba6375a1e1a7a1b0d7d8af066193339130365fb",
+    "fresh/score-binding.json": "d46e332deb24f92fd1e78810d5188900eecf74ed86e9054121d06b47de2bc58a",
+    "original-inputs/lib/AlloyASG-Release.jar": "fe672d7e54b75ce2e68fd512a3e0aa11f58cd8694b6b02b8da9606958a4847c4",
+    "original-inputs/lib/AlloyASG.jar": "5adc247bae551739bb61db848eb8ba6ee3292300f126e2b286c3a298a22c9dc6",
+    "original-inputs/lib/AlloyParser.jar": "be040bcd26ddcf042bb629f9c2a8c56e2f8bca0c829281c5cc0d07a047474fe3",
+    "original-inputs/lib/alloy.jar": "8a8746b89d95f28762903c9acbd2bee8aca5014fe49a522b7184ba32ffcc5b58",
+    "original-inputs/lib/commons-cli-1.11.0.jar": "8f7f8605d68e15bf32db61ec94eac6fdafc51b1bdbe1e0e0802b57d23f387792",
+    "original-inputs/lib/json-java.jar": "7dd2de1533e766e2b6c07d8194da85145ad313a167a4760050f5c9b6839604fe",
+    "original-inputs/lib/slf4j-api-2.0.20.jar": "7e1446499b359675d8aabe6af2de86b85e72ae8a2a932c0b40d0e5ba57097439",
+    "original-inputs/lib/slf4j-simple-2.0.20.jar": "8e701404786a4f87219d39d4853c86dfe4e86ae99376a39749df6c08e75022e0",
+    "plans/manifest.json": "4407aa2bafb0c5ab9154a71eb1d59873228246acd5d8480a6c108c3dbab08224",
+    "runner-classes/is/fivefivefive/CanDis/ExhaustiveNativeReplay$Endpoints$1.class": "76c7c121a5b4f4405620225e9d69bd09ab2d749795845933e2cb46504d591781",
+    "runner-classes/is/fivefivefive/CanDis/ExhaustiveNativeReplay$Endpoints.class": "0b53351401adf7a992b13d935af0202ad9a48fb59ce94eed3ac18a3cde660ef6",
+    "runner-classes/is/fivefivefive/CanDis/ExhaustiveNativeReplay$Key.class": "a04254d5bc42c8f534ee98ff43546804f27826d1cf9503239888a03c47b31573",
+    "runner-classes/is/fivefivefive/CanDis/ExhaustiveNativeReplay$Prepared.class": "c10f52fd4d1c4b871815966e0a20e5061b75d914f2d2dfff697287d953215c15",
+    "runner-classes/is/fivefivefive/CanDis/ExhaustiveNativeReplay.class": "f8ad3d950bd8ce8bdb9e6e441565bde559ca228cd76211dd797e75c02244e936",
+    "runner/ExhaustiveNativeReplay.java": "263167830ab113b496b93022d04203d3543099b5641a01682092927b2e73954e",
+    "runner/launch.sh": "0f8e6263ceeeeae8eda0161f584c70f5a54ac9d217ead921a64b86dfdcdba851",
+    "runner/plans.py": "ef1fe12e9193e754960bfe96bf452dcab454c277b8e6fbb51f84de04bfb08922",
+    "runner/prepare.py": "50b201c9916d1ff2eace7d91766c5a94ccf8f676132ac9fcfdcdef96ee175f51",
+    "runner/supervise.py": "31fb16ae98a68bd6e5cb5b8e465ac1862dd90a9b6021cf8648f7613f282e8a35"
+  },
+  "freshScoreAuthority": {
+    "combinedInputsSha256": "ec07828d6ffe1f78bb1a2b273351f800927fbd982771dcfd27f276e660ba155b",
+    "commit": "fa0511cb21a2d136e43d2ee8468a21a1fdbe0e38",
+    "completionSha256": "fbbd5760ce048b57fb30dc86fba6375a1e1a7a1b0d7d8af066193339130365fb",
+    "jarSha256": "c778e589a6a52d4afb44ac472c15ca24a5768542abfab2d557384a010351f0ce",
+    "rawAugmenterSha256": "e6b09a9689f73ee0b5486a02a7e1dc531c885e3ec925ff1b48a9ff37ca7bd61c",
+    "runId": "9fbe566a-b249-4936-b803-79beb3e079aa",
+    "scoreBindingSha256": "d46e332deb24f92fd1e78810d5188900eecf74ed86e9054121d06b47de2bc58a"
+  },
+  "initialControl": {
+    "heapMiB": 400,
+    "referenceCache": 2,
+    "retireAvailableGiB": 6,
+    "startAvailableGiB": 7,
+    "workers": 29
+  },
+  "inputManifestSha256": "ab3d823e24b514cf28438d956ad9a68220bb8433290a94d62fdd41ba7643ad67",
+  "javaVersion": "openjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment (build 17.0.21.1+2-1-24.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.21.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)\n",
+  "orderedDependencies": [
+    {
+      "path": "lib/AlloyASG-Release.jar",
+      "sha256": "fe672d7e54b75ce2e68fd512a3e0aa11f58cd8694b6b02b8da9606958a4847c4",
+      "sizeBytes": 85380
+    },
+    {
+      "path": "lib/slf4j-simple-2.0.20.jar",
+      "sha256": "8e701404786a4f87219d39d4853c86dfe4e86ae99376a39749df6c08e75022e0",
+      "sizeBytes": 15705
+    },
+    {
+      "path": "lib/commons-cli-1.11.0.jar",
+      "sha256": "8f7f8605d68e15bf32db61ec94eac6fdafc51b1bdbe1e0e0802b57d23f387792",
+      "sizeBytes": 110167
+    },
+    {
+      "path": "lib/json-java.jar",
+      "sha256": "7dd2de1533e766e2b6c07d8194da85145ad313a167a4760050f5c9b6839604fe",
+      "sizeBytes": 89800
+    },
+    {
+      "path": "lib/slf4j-api-2.0.20.jar",
+      "sha256": "7e1446499b359675d8aabe6af2de86b85e72ae8a2a932c0b40d0e5ba57097439",
+      "sizeBytes": 70255
+    },
+    {
+      "path": "lib/AlloyParser.jar",
+      "sha256": "be040bcd26ddcf042bb629f9c2a8c56e2f8bca0c829281c5cc0d07a047474fe3",
+      "sizeBytes": 121873
+    },
+    {
+      "path": "lib/AlloyASG.jar",
+      "sha256": "5adc247bae551739bb61db848eb8ba6ee3292300f126e2b286c3a298a22c9dc6",
+      "sizeBytes": 42535
+    },
+    {
+      "path": "lib/alloy.jar",
+      "sha256": "8a8746b89d95f28762903c9acbd2bee8aca5014fe49a522b7184ba32ffcc5b58",
+      "sizeBytes": 20971507
+    }
+  ],
+  "originalProducer": {
+    "combinedInputsSha256": "ec07828d6ffe1f78bb1a2b273351f800927fbd982771dcfd27f276e660ba155b",
+    "commit": "fa0511cb21a2d136e43d2ee8468a21a1fdbe0e38",
+    "jarSha256": "c778e589a6a52d4afb44ac472c15ca24a5768542abfab2d557384a010351f0ce",
+    "rankingManifestSha256": "ab3d823e24b514cf28438d956ad9a68220bb8433290a94d62fdd41ba7643ad67",
+    "runId": "9fbe566a-b249-4936-b803-79beb3e079aa"
+  },
+  "registeredHeapPolicy": {
+    "collector": "parallel-one",
+    "initialMiB": 160,
+    "maxFreeRatio": 70,
+    "maximumMiB": 400,
+    "minFreeRatio": 40
+  },
+  "rows": 1849678,
+  "schema": "acgn-paid-native-candidate-replay-v1",
+  "scoreAuthority": "freshScoreAuthority",
+  "shards": 1042,
+  "submissions": 42820
+}

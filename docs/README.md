@@ -1,20 +1,24 @@
 # CanDis Documentation Index
 
-Navigation hub for **CanDis v3.7** (measured producer `91d2e4dc`, JAR SHA-256 `44a7884de9c91af4f4fa8398f3c15e9b22be49c7ca8c8b772f945efcad9c776a`, canonical pipeline v45, Fast metric v53, Certified metric v36, shared ablation rules v4).
+CanDis v3.8 uses [producer `fa0511cb`](../scripts/pipelines/v3.8.env). The [whole-predicate normalizer](predicate-rules/README.md) checks declarations and the required model facts. The [targeted review](predicate-rules/residual-review.md) records the structural equalities and counterexamples found after stopping the study.
 
 ## Quick Navigation by Goal
 
 | If you want to… | Start here |
 | --- | --- |
-| **Run the pinned v3.7 experiments or use the Java APIs** | [CanDis Implementation & Runner Guide](../documentation/README.md) |
+| **Run the pinned v3.8 experiments or use the Java APIs** | [CanDis Implementation & Runner Guide](../documentation/README.md) |
 | **Understand what changed from v3.6 → v3.7 (ABZ '18 RexGen rules)** | [RexGen Relational Algebra Equivalences](rexgen-relational-rewrites.md) |
-| **Inspect or verify the v3.7 corpus & native-replay results** | [v3.7 Release Report & Verifier](experimental-results/v3.7/README.md) · [Reproduction Guide](experimental-results/v3.7/reproduction.md) |
+| **Inspect or verify the v3.8 corpus & native-replay results** | [v3.8 Release Report & Verifier](experimental-results/v3.8/README.md) · [Reproduction Guide](experimental-results/v3.8/reproduction.md) |
 | **Read the full canonicalization specification** | [Rewrite-System Specification](../documentation/REWRITE_SYSTEM.md) · [Catalog Beyond Alpha & ACI](experimental-results/v3.7/canonicalization-rewrites.md) |
-| **Read or build the manuscript & appendices** | [Paper PDF (v3.7)](https://github.com/AlexandervonWu/ACGN/releases/download/v3.7/paper-v3.7.pdf) · [Paper Build Guide](../paper/README.md) · [Provenance Note](../paper/PROVENANCE_NOTE.md) |
+| **Read or build the manuscript & appendices** | [Paper PDF (v3.8)](https://github.com/AlexandervonWu/ACGN/releases/download/v3.8/paper-v3.8.pdf) · [Paper Build Guide](../paper/README.md) · [Provenance Note](../paper/PROVENANCE_NOTE.md) |
 
 ---
 
-## 1. v3.7 Results & Reproduction
+## 1. v3.8 Results and Reproduction
+
+The [release report](experimental-results/v3.8/README.md) separates structural zeros, additional command matches and reference components. The [reproduction guide](experimental-results/v3.8/reproduction.md) covers the five stages and two additional regressions. The [verifier](experimental-results/v3.8/verify.py) recomputes the measurements on the corrected corpus and checks the scalar and ordered replay evidence.
+
+### v3.7 baseline
 
 Five-stage Alloy4Fun study (`924ec356-e39a-478d-8393-5ab1934518eb`) + exhaustive native replay of all 1,894,168 ranked pairs (`02bd99f9-da49-4a68-9f2f-2f1c13bfd304`): **5,249 / 19,212** correct student–oracle structural zeros (0 / 42,386 incorrect) and **1,741** structural forms / **1,684** fixed-command components across 181 pools.
 
@@ -44,7 +48,7 @@ CanDis v3.7 generalizes the static relational-algebra pruning rules and syntacti
 
 ## 3. Paper & Formal Verification
 
-- **Manuscript:** [v3.7 paper and appendices (PDF)](https://github.com/AlexandervonWu/ACGN/releases/download/v3.7/paper-v3.7.pdf) · [Editable LaTeX sources](../paper/README.md) · [Table/figure provenance note](../paper/PROVENANCE_NOTE.md)
+- **Manuscript:** [v3.8 paper and appendices (PDF)](https://github.com/AlexandervonWu/ACGN/releases/download/v3.8/paper-v3.8.pdf) · [Editable LaTeX sources](../paper/README.md) · [Table/figure provenance note](../paper/PROVENANCE_NOTE.md)
 - **Core e-graph Lean 4.33.0 audit:** [`paper-claims/formal/`](../paper-claims/formal/) covers 146 active mapped units over the abstract typed flexible-arity slotted e-graph model using Lean's standard foundational axioms only ([archived audit](../paper-claims/formal/foundation-impact-report.md)).
 - **Rewrite-register Lean 4.35.0 gate:** [`lean-toolchain`](../lean-toolchain) pins Lean 4.35.0 and compiles 11 rewrite modules referencing 66 distinct Lean declarations for `R0-REL-035`–`R0-REL-038`, state-relative universe membership, callable actuals, and projected join-column support ([`verification/lean.log`](experimental-results/v3.7/verification/lean.log)).
 - **Standalone certificate checker:** [Independent certificate verifier](../certificate-verifier/README.md)

@@ -1,33 +1,32 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-Typed flexible-arity slotted e-graphs decouple an open expression's
-effective-support kernel from its placement in a caller context while governing
-$\Seq$, $\Bag$, and $\Set$ container equations and flattening through explicit
-licenses. Over the abstract formal model, our Lean~4.33.0 development proves
-that complete finite quotient presentations yield exact canonical shapes, that
-structural realization and compatible shape collisions preserve source
-equations, and that locally coherent graph transitions give sound equality
-judgments between finite unfoldings.
+Typed flexible-arity slotted e-graphs separate the shape of an open
+expression from the way each occurrence uses its caller's variables.
+This lets the graph share a body while preserving distinctions that
+matter when a parent drops duplicates. In the abstract model, the
+Lean proofs establish exact canonical shapes for complete finite
+quotient presentations and sound equality judgments between finite
+unfoldings under the stated coherence conditions.
 
-In our Alloy case study (\CanDis{}), lifting the static relational-algebra
-pruning rules and containment tests of RexGen~\cite{wang2018rexgen} into
-Lean~4.35.0-proved, guarded rewrite families—enforcing binary-join converse
-order, unary-singleton intersection witnesses, state-relative universe support,
-actual-argument callable bounds, and projected join-column bounds—demonstrates
-how domain-specific algebraic theories compose cleanly with typed slotted
-e-graphs. Both co-maintained implementations recognized 5,249 distinct-AST
-correct student--oracle pairs at structural distance zero (3,021 beyond untyped
-Slotted, including 112 from the relational-algebra extension) with zero false
-merges across 42,386 incorrect submissions, consolidated 4,496 unique correct
-references into 1,741 structural forms and 1,684 fixed-command components, and
-recovered all 5,500 controlled transformations. Exhaustive native replay
-confirmed operation-level witness agreement on all 61,598 paired comparisons and
-all 1,894,168 ranked reference comparisons, while the synthetic grid
-demonstrated that typed slot partitioning improves 300-second completion from
-442/540 to 530/540 predicates with a 23.38$\times$ untyped-to-typed median
-engine-time ratio on jointly completed cases. End-to-end Java-to-Lean frontend
-refinement and public repair-sequence linkage remain open directions for future
-work.
+In \CanDis{}, structural zeros agree with the corrected labels on all
+\StudyPaired{} student--oracle pairs. The submissions informed rule
+development. This agreement describes the full rewrite pipelines on
+that corpus. It leaves open how well the rules transfer to new exercises.
+
+The reference pools illustrate two different uses of equality.
+Of \StudyOraclePairs{} comparisons with an oracle, \StudyOracleZeros{} yield zero after independent
+preparation. Whole-predicate proofs connect the remaining \StudyOracleProofs{}. These
+links suffice to establish one structural component per invariant.
+Yet keeping just its chosen representative raises the minimum repair
+score for \StudyLost{} of \StudyIncorrect{} queries.
+
+A finer grouping preserves every measured score. Grouping the
+\StudyRanks{} eligible comparisons by query and the digest of each
+independently prepared reference gives \StudyReuse{} groups. Scores agree
+within every group. This retrospective check leaves the runtime benefit
+of reuse unmeasured. Establishing when reuse is sound on new inputs and
+verifying the translation from Alloy source to the Lean models
+remain open problems.
 
 \label{end:main-text}

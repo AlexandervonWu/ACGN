@@ -2,54 +2,78 @@
 
 <a id="current-experimental-snapshot"></a>
 
-Practical handbook for running **CanDis v3.7**, reading experiment outputs, calling the Java APIs, and developing or testing workspace changes.
+This guide covers the **CanDis v3.8** runner, its output files and the Java
+interfaces for structural and command-scoped normalization.
 
-> **Contents:**
-> [1. Run Pinned v3.7](#run-the-pinned-v37-experiment) ·
-> [2. Reading a Run Directory](#reading-a-run-directory) ·
-> [3. Representation & Distance Architecture](#representation-and-distance-architecture) ·
-> [4. Java APIs](#java-apis) ·
-> [5. Building & Testing Local Edits](#building-and-testing-workspace-changes)
+[Run the experiment](#run-the-pinned-v38-experiment) ·
+[Read the output](#reading-a-run-directory) ·
+[Understand the representation](#representation-and-distance-architecture) ·
+[Use the Java APIs](#java-apis) ·
+[Build and test](#building-and-testing-workspace-changes)
 
-For the full v3.7 empirical findings, verifier, and reproduction script commands, see the [v3.7 release report](../docs/experimental-results/v3.7/README.md) and [step-by-step reproduction guide](../docs/experimental-results/v3.7/reproduction.md).
+Use the [reproduction guide](../docs/experimental-results/v3.8/reproduction.md)
+for the complete five-stage study and its regression cohorts. The
+[headline verifier](../docs/experimental-results/v3.8/headline/verify_headline.py)
+recounts the published measurements from the sealed evidence.
 
 ---
 
-<a id="run-the-pinned-v37-experiment"></a>
+<a id="run-the-pinned-v38-experiment"></a>
 
-## 1. Run the Pinned v3.7 Experiment
+## 1. Run the Pinned v3.8 Experiment
 
-**Prerequisites (Linux):** Bash, JDK 17, Git, `curl`, Python 3, `flock`, and GNU `time`. Works out of the box on a fresh `git clone --filter=blob:none`.
+Run from the repository root on Linux with Bash, JDK 17, Git, `curl`,
+Python 3, `flock` and GNU `time`. The serial launcher runs four stages.
+A bounded smoke run uses the same producer with smaller inputs.
 
 ```bash
-# Full four-stage experiment suite against the published v3.7 JAR
+# Full serial run
 ./scripts/run_experiments_serial.sh
 
-# Quick bounded smoke run (100 natural files, 2 pairs per capability family)
+# Bounded smoke run
 run_dir=$(mktemp -d)
 ACGN_RUN_ROOT="$run_dir" LIMIT=100 CAPABILITY_TARGET=2 ./scripts/run_experiments_serial.sh
 ```
 
-The launcher verifies the measured **v3.7** JAR (SHA-256 `44a7884de9c91af4f4fa8398f3c15e9b22be49c7ca8c8b772f945efcad9c776a`), caches the matching sparse checkout, dependency JARs, and stage scripts from commit `91d2e4dc` under `${XDG_CACHE_HOME:-$HOME/.cache}/acgn`, and verifies all four pinned versions—canonical pipeline (`canonical-alloy-pipeline-v45-projected-support`), Fast metric (`typed-fast-distance-v53-local-target-block-order`), Certified metric (`certified-fast-rewrite-repair-distance-v36-projected-support`), and shared ablation rules (`canonical-equivalences-v4-current-universe`)—recording them alongside the producer commit and JAR SHA-256 in `experiment_results_summary.md`. Outputs default to a fresh directory under `${XDG_STATE_HOME:-$HOME/.local/state}/acgn-experiments`.
+The [v3.8 manifest](../scripts/pipelines/v3.8.env) pins producer commit
+`fa0511cb21a2d136e43d2ee8468a21a1fdbe0e38` and JAR SHA-256
+`c778e589a6a52d4afb44ac472c15ca24a5768542abfab2d557384a010351f0ce`.
+The [runtime preparation script](../scripts/prepare_measured_runtime.sh)
+checks the archive, detached checkout and dependency hashes under
+`${XDG_CACHE_HOME:-$HOME/.cache}/acgn`. The
+[launcher](../scripts/run_experiments_serial.sh) uses the measured classpath
+order and verifies five runtime versions before starting.
+
+| Component | Required version |
+| --- | --- |
+| Canonical pipeline | `canonical-alloy-pipeline-v46-predicate-rules` |
+| Fast distance | `typed-fast-distance-v54-predicate-rules` |
+| Certified distance | `certified-fast-rewrite-repair-distance-v37-predicate-rules` |
+| Shared ablation rules | `canonical-equivalences-v5-predicate-rules` |
+| Source command comparison | `fixed-command-source-v2-predicate-rules` |
 
 ### Configuration Overrides
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `ACGN_RUN_ROOT` | fresh dir under `$XDG_STATE_HOME/acgn-experiments` | Output directory for all four stages and the run index |
-| `ACGN_PIPELINE` | `v3.7` | Measured release (`v3.4`, `v3.5`, `v3.6-preview`, `v3.6`, `v3.7`) or `workspace` to compile local edits |
-| `ACGN_EXPERIMENT_JAR` | cached v3.7 JAR | Run an explicit JAR with this checkout's `lib/*` |
-| `LIMIT` | unset (full corpus) | Positive maximum number of natural files to process |
-| `CAPABILITY_TARGET` | `500` | Pairs generated per capability family (11 families total) |
-| `REWARD_POOL` | `100` | Instance-pool size for stages 1–2 (`0` disables solver rewards) |
-| `THREADS` | min(logical CPUs, 16) | Worker thread count |
-| `MAX_HEAP` | `8g` | JVM `-Xmx` heap cap (the published v3.7 natural study ran with `MAX_HEAP=6g`) |
-| `DATASET` | `classified-data` | Path to a classified Alloy corpus |
-| `SEED` | `55520260811` | PRNG seed for deterministic benchmark generation |
+| `ACGN_RUN_ROOT` | fresh directory under `${XDG_STATE_HOME:-$HOME/.local/state}/acgn-experiments` | Output files and run index |
+| `ACGN_PIPELINE` | `v3.8` | Select a supported measured release or `workspace` to compile local edits |
+| `ACGN_EXPERIMENT_JAR` | unset | Use a custom JAR and this checkout's libraries. Leave `ACGN_PIPELINE` unset for this mode |
+| `LIMIT` | unset | Maximum number of natural files to process |
+| `CAPABILITY_TARGET` | `500` | Generated pairs per capability family |
+| `REWARD_POOL` | `100` | Instance-pool size for the first two stages. Set to `0` for a reward-free smoke run |
+| `THREADS` | logical CPUs, capped at 16 | Worker count |
+| `MAX_HEAP` | `8g` | Default JVM heap cap. The study used `6g` outside ranking. An explicit value also caps ranking unless overridden |
+| `AUGMENTER_HEAP` | `12g` for v3.8 when `MAX_HEAP` is unset | Separate Stage 2 heap. Other pipelines inherit `MAX_HEAP` |
+| `DATASET` | producer's `classified-data` | Classified Alloy corpus |
+| `SEED` | `55520260811` | Seed for benchmark generation |
 
-> **Full five-stage study + exhaustive native census:** Beyond the four-stage launcher above, the published v3.7 evidence bundle adds the matched natural slot-typing ablation (`1ac89768-633f-4162-8525-b7e50d81de69`), the 1,080-trial synthetic slot-typing grid (`759bc7e1-8127-4dd7-b628-e18824269029`), and the exhaustive native replay of all 1,894,168 ranked pairs (`02bd99f9-da49-4a68-9f2f-2f1c13bfd304`). Record host memory, workers, and heap (`6g` in the published study) when comparing wall times. [Full reproduction commands](../docs/experimental-results/v3.7/reproduction.md) · [Heap receipt](../docs/experimental-results/v3.7/verification/heap-incident.json)
-
-References: [v3.7 runtime pin](../scripts/pipelines/v3.7.env) · [Serial launcher](../scripts/run_experiments_serial.sh) · [Runtime preparation](../scripts/prepare_measured_runtime.sh)
+The [label corrections](../docs/predicate-rules/reclassification.md) affect
+reference selection and ranking membership. Use the producer's own
+`classified-data` and the corresponding reference catalog when reproducing
+a run. The full study adds natural and synthetic slot-typing trials.
+Its regression checks cover ordered native ranking replay and independent
+scalar comparisons within reference pools.
 
 ---
 
@@ -57,22 +81,45 @@ References: [v3.7 runtime pin](../scripts/pipelines/v3.7.env) · [Serial launche
 
 ## 2. Reading a Run Directory
 
-Paths below are relative to `ACGN_RUN_ROOT`. Start with `experiment_results_summary.md` at the root of the run directory, which links all four stages:
+Read `experiment_results_summary.md` under `ACGN_RUN_ROOT` for the
+runtime versions, dataset, worker count, heap limit and stage reports.
 
-| Stage & Directory | Driver Class | Key Output Files | What It Measures |
-| --- | --- | --- | --- |
-| **1. Paired comparisons** (`distance_results/`) | `CanonicalBatchTest` | `diagnostic-operations-summary.md`, `diagnostic-operations-distances.json`, `parity-incident.json` (on mismatch) | Student vs. paired oracle across all eligible pairs with diagnostic native-operation replay (`--diagnostic-operations`) |
-| **2. Full-reference ranking** (`alloy4fun-augmented/`) | `Alloy4FunAugmenter` | `summary.md`, `index.json`, `ast_identical_*.csv` | Deduplicates correct references across 181 invariant pools (4,315 student + 181 oracles = 4,496) and ranks every incorrect submission under both `legacyCanonicalRanking` (Fast) and `canonicalRanking` (Certified) |
-| **3. Seven-arm natural ablation** (`egraph_ablation/`) | `EGraphAblationSuite` | `summary.md`, `comparison.json`, `minimum_distances.csv`, per-arm subdirs | Runs 5 internal baselines (`raw`, `raw+DB`, `java-egglog`, `java-egglog+DB`, `slotted`, sharing `canonical-equivalences-v4-current-universe`) + both CanDis paths in fresh JVMs |
-| **4. Controlled capability suite** (`capability_benchmark/`) | `CapabilityBenchmark` | `REPORT.md`, `results.json`, `SOUNDNESS.md`, `arms/` | Evaluates all 7 arms across 11 generated transformation families with bounded Alloy soundness checks |
+| Directory | Driver | Main outputs |
+| --- | --- | --- |
+| `distance_results/` | `CanonicalBatchTest` | `diagnostic-operations-summary.md` and `diagnostic-operations-distances.json` compare each eligible student predicate with its paired oracle |
+| `alloy4fun-augmented/` | `Alloy4FunAugmenter` | `summary.md`, `index.json` and `ast_identical_*.csv` describe reference selection and the Fast (`legacyCanonicalRanking`) and Certified (`canonicalRanking`) rankings |
+| `egraph_ablation/` | `EGraphAblationSuite` | `summary.md`, `comparison.json` and `minimum_distances.csv` cover the five internal baselines and both CanDis paths |
+| `capability_benchmark/` | `CapabilityBenchmark` | `REPORT.md`, `results.json`, `SOUNDNESS.md` and `arms/` cover generated transformations and bounded Alloy checks |
 
-Published v3.7 stage reports:
-[Paired](../docs/experimental-results/v3.7/headline/canonical-run.md) ·
-[Ranking](../docs/experimental-results/v3.7/headline/augmenter-run.md) ·
-[Seven-arm ablation](../docs/experimental-results/v3.7/headline/seven-arm-run.md) ·
-[Capability](../docs/experimental-results/v3.7/headline/capability-run.md) ·
-[Natural slot typing](../docs/experimental-results/v3.7/headline/slot-typing-run.md) ·
-[Synthetic grid](../docs/experimental-results/v3.7/headline/synthetic/summary.md)
+### Paired decisions and reference classes
+
+For a paired source, `distance` measures structural repair after extraction.
+`leftRootRules`, `rightRootRules`, `jointRootRules` and `originalRootWitness`
+describe the choice of roots. The batch checks that equality of the two
+structural keys agrees with zero distance. A `commandComparisons` entry
+uses `comparisonDistance` for its own fixed check. A proof hit makes this
+value zero. A miss keeps the structural distance. The command result never
+changes a ranking score.
+
+In `alloy4fun-augmented/` the following files describe each pool identified
+by `questionSet` and `invariantId`.
+
+* `default_correct_pool_equivalences.jsonl` records direct `structuralZero`,
+  `structuralRules` and `rules` alongside the two structural and two
+  command keys. `equivalent` means a direct zero or a direct command hit.
+  Two references can share a representative through other members even
+  when their direct decision is false.
+* `default_correct_pool_counts.json` reports three partitions.
+  `structuralClasses` closes direct zeros. `normalizedStructuralClasses`
+  also joins checked structural proofs. `commandScopedComponents` further
+  joins command hits. A `NO_COMMON_COMMAND` pair makes the scoped keys
+  and component count unavailable for the entire pool. A `NO_RULE_MATCH`
+  pair has a common command and adds no command edge.
+* `default_correct_pool_forms.jsonl` stores the chosen `stableForm`,
+  its SHA-256 digest and the source aliases assigned to it under each
+  partition. Selection minimizes representative tree size, then digest,
+  then the form itself. Compare these keys only within the same pool and
+  context. Adding a reference can change the representative.
 
 ---
 
@@ -82,7 +129,7 @@ Published v3.7 stage reports:
 
 CanDis parses an Alloy predicate via the Alloy 6 / AlloyASG parser into a multigraph, partitions temporal operators into a tree of `NormalForm` phases, and normalizes each phase parent-first. Each `NormalForm` stores its temporal label, parameter and prenex `QuantiVar` bindings, saturated matrix e-graph, and child phases. `CanonicalBacktranslator` recovers readable Alloy text from normalized forms.
 
-References: [`IRAgent.java`](../src/is/fivefivefive/CanDis/ir/IRAgent.java) · [`NormalForm.java`](../src/is/fivefivefive/CanDis/core/NormalForm.java) · [`CanonicalBacktranslator.java`](../src/is/fivefivefive/CanDis/CanonicalBacktranslator.java)
+[`IRAgent.java`](../src/is/fivefivefive/CanDis/ir/IRAgent.java) · [`NormalForm.java`](../src/is/fivefivefive/CanDis/core/NormalForm.java) · [`CanonicalBacktranslator.java`](../src/is/fivefivefive/CanDis/CanonicalBacktranslator.java)
 
 ### Co-Maintained Implementations
 
@@ -91,35 +138,57 @@ References: [`IRAgent.java`](../src/is/fivefivefive/CanDis/ir/IRAgent.java) · [
 | **Fast Rewrite IR** | `Canonical`, `CanonicalDistance` | High-throughput staged temporal, prenex, relational-algebra, and slotted normalization plus reference repair distance (`D = D_temporal + D_bindings + D_matrix`) |
 | **Certificate-Integrated IR** | `CanonicalAlloyPipeline`, `QuotientRepairDistance` | Adapts normalized phases into typed flexible-arity slotted e-graphs (`Seq`, `Bag`, `Set`, `One` ports) with strict per-transition invariant checks, congruence rebuilding, and bounded finite-unfolding observation |
 
-Representative tree-edit distance is exposed separately as a diagnostic baseline and is not the repair metric.
+Representative tree-edit distance is a separate diagnostic baseline. Both repair scores count edits under the selected theory.
 
-### Structural Equality, RexGen (ABZ '18) Rewrites, and Command-Scoped Rules
+### Structural and command-scoped equality
 
-- **Unconditional structural equality ($d = 0$):** Certifies equality under the documented rewrite theory. In **v3.7**, the production theory adds four Lean 4.35.0-proved relational-algebra families (`R0-REL-035`–`R0-REL-038`) generalizing the static pruning equations and syntactic containment tests of **Wang et al. (ABZ 2018, RexGen)**—[DOI: 10.1007/978-3-319-91271-4_8](https://doi.org/10.1007/978-3-319-91271-4_8)—paired with state-relative universe guards, callable actual-argument guards, and projected join-column support. Within the unconditional pipeline, `R0-BIND-003` commutes `all` through `always` only when the domain is parser-authenticated as a static signature and all binding/phase guards hold.
-- **Command-scoped rules:** Equivalences that depend on an exercise's specific Alloy command (integer bitwidth, carrier scope bounds, relation multiplicities) are checked separately through five fixed-command rule families (`classifier`, `fiber`, `role`, `mixedRole`, `difference`) verified against the recorded command without merging global e-graph keys.
+[Whole-predicate normalization](../docs/predicate-rules/README.md)
+precedes temporal decomposition for resolved local nullary predicates.
+A structural step uses the complete proposition and its declaration
+premises. The static Escape, Side and ranked rules require immutable
+declarations. Indexed proofs also cover a supported future-only temporal
+fragment. A candidate must type-check, satisfy the guards and decrease
+under the extraction order. Relational saturation still applies the
+[guarded RexGen laws](../docs/rexgen-relational-rewrites.md).
+`R0-BIND-003` moves a universal through `always` only when its domain is
+static and all binding and phase checks hold.
 
-References: [Rewrite-system specification](REWRITE_SYSTEM.md) · [RexGen ABZ '18 catalog & counterexamples](../docs/rexgen-relational-rewrites.md) · [Command-scoped rules & CLI](../docs/proven-rewrite-rules.md)
+Rules that need a numeric bound, past-time interpretation at the initial
+state, an order or another model fact use a separate command check.
+The [rule catalog and guards](../docs/proven-rewrite-rules.md) describe
+these conditions and the five specialized command readers. A proposed
+command hit must survive native UNSAT replay with the same proof and
+effective scope. A structural zero has a witness under the selected
+normalization theory. A nonzero score alone cannot prove inequivalence.
+
+[Rewrite-system specification](REWRITE_SYSTEM.md) ·
+[Proof catalog and CLI](../docs/proven-rewrite-rules.md)
 
 ### Bindings and Container Laws
 
-A `QuantiVar` records `(slot, source name, quantifier, cardinality, primitive carrier, disjointness class, binding path)`. Separate `disj` groups preserve distinct disjointness-class identifiers, while compatible adjacent binders within an exchangeable block permute at zero cost:
+A `QuantiVar` records `(slot, source name, quantifier, cardinality, primitive carrier, disjointness class, binding path)`. Separate `disj` groups preserve distinct disjointness-class identifiers, and compatible adjacent binders within an exchangeable block permute at zero cost.
 
 ```alloy
 all x, y: S | f[x, y]
 all x, y: S | f[y, x]
 ```
 
-Matrix operators attach explicit container carriers to their ports:
+The container type of a matrix port determines which reorderings preserve its value.
 
 | Container Port | Algebraic Law | Zero-Cost Equivalence | Alloy Examples |
 | --- | --- | --- | --- |
 | **`Set`** | ACI | Flattens, reorders, deduplicates | Formula `and`/`or`, relational `+`/`&` |
-| **`Bag`** | AC | Reorders while preserving multiplicity; flattening profile-gated | Integer `+`, `*` |
-| **`Seq`** | A / positional | Preserves order; join `.` flattens only when interior operands have arity $\ge 2$ | Relational `.`, `->` ([JOIN tests](../src/is/fivefivefive/CanDis/CanonicalAlloyPipelineTest.java)) |
+| **`Bag`** | AC | Reordering preserves multiplicity. The profile controls flattening | Integer `+`, `*` |
+| **`Seq`** | A / positional | Order is preserved. Join `.` flattens only when interior operands have arity $\ge 2$ | Relational `.`, `->` ([JOIN tests](../src/is/fivefivefive/CanDis/CanonicalAlloyPipelineTest.java)) |
 
 ### Diagnostic Native Replay
 
-In v3.7, Fast Rewrite and Certificate-Integrated produced matching scalar scores and ordered native edits on all **61,598 / 61,598** eligible student–oracle pairs and all **1,894,168 / 1,894,168** ranked student-to-reference pairs across 1,059 shards (1,867,495 flat action programs and 26,673 temporal block programs; 0 disagreements, 0 uncheckable). Reconstructing both original declaration orders and preferring the earliest eligible target block on local-binder ties resolved every witness ambiguity across the corpus. [Paired replay](../docs/experimental-results/v3.7/headline/canonical-run.md) · [Native recount](../docs/experimental-results/v3.7/native/independent/summary.json)
+A scalar distance checks the number of paid repairs. Native replay also
+compares the ordered actions or temporal blocks. The serial runner enables
+`--diagnostic-operations` for paired sources. Check `nativeOperationStatus`
+and `nativeOperationReason` before interpreting the results. The full
+[regression procedure](../docs/experimental-results/v3.8/reproduction.md#replay-the-complete-regression-cohorts)
+separately checks the directed ranking programs and within-pool scores.
 
 ---
 
@@ -127,28 +196,57 @@ In v3.7, Fast Rewrite and Certificate-Integrated produced matching scalar scores
 
 ## 4. Java APIs
 
-Prepare each input `Multigraph` once and reuse it across comparisons:
+Use the resolved predicate graphs from `MASGVisitor` with their original
+`CompModule`. For paired sources, prepare the roots together so Fast and
+Certified receive the same structural representatives.
 
 ```java
 import is.fivefivefive.CanDis.Canonical;
 import is.fivefivefive.CanDis.CanonicalAlloyPipeline;
 
-var left = Canonical.prepare(leftGraph);
-var right = Canonical.prepare(rightGraph);
-
-// Fast Rewrite IR
+var roots = Canonical.prepareTogether(leftGraph, rightGraph);
+var left = roots.left();
+var right = roots.right();
+var proofIds = roots.jointRules();
 int fastDistance = Canonical.distance(left, right);
 var readableEdits = Canonical.edits(left, right);
 int size = Canonical.canonicalFormSize(left);
 var temporalView = Canonical.irTemporalFol(left);
 
-// Certificate-Integrated IR
 var leftTyped = CanonicalAlloyPipeline.prepare(left);
 var rightTyped = CanonicalAlloyPipeline.prepare(right);
 int certifiedDistance = CanonicalAlloyPipeline.distance(leftTyped, rightTyped);
+String form = leftTyped.stableForm();
+String structuralKey = leftTyped.digest();
 ```
 
-For normalized `List<NormalForm>` inputs directly, use `CanonicalDistance.prepare` and `CanonicalDistance.distance`. For internal ablation engines, convert predicates via `AlloyAstTermAdapter.fromPredicate` and call `AblationEngine`:
+Choose the preparation method according to which other declarations may
+participate in extraction.
+
+| API | Use |
+| --- | --- |
+| `Canonical.prepare(graph)` | Prepare a root with access to proof-related predicates selected in its resolved visitor forest. `CanonicalAlloyPipeline.prepare(graph)` adapts this result to the typed representation |
+| `Canonical.prepareTogether(left, right)` | Select structural roots for a pair. Shared proof edges require a common resolved module. The result exposes the endpoint proofs, joint proof IDs and any retained original witness |
+| `Canonical.prepareIndependent(graph)` | Normalize only this endpoint. Use this for directed retrieval so another predicate in the same file cannot choose the representation |
+| `Canonical.prepareOriginal(graph)` | Recover the IR member before whole-predicate extraction for replay of a witness that refers to the original declarations |
+
+For a fixed check, use the command's **zero-based ordinal** in the resolved
+module. The two predicate graphs must come from that module and the check
+must assert their equivalence. `compareSourceCommands` takes local predicate
+names without the `this/` prefix. It returns one decision per applicable
+check. `normalizeForCommand` selects one of those checks and returns the two
+prepared forms in that context. A rule hit chooses the lesser endpoint by
+repair-observation size, digest and stable form. On a miss the endpoints
+keep their structural forms.
+
+```java
+var decisions = CanonicalAlloyPipeline.compareSourceCommands(module, "p", "q");
+var scoped = CanonicalAlloyPipeline.normalizeForCommand(leftGraph, rightGraph, ordinal);
+boolean sameInCheck = scoped.sameForm();
+String scopedForm = scoped.left().stableForm();
+```
+
+For normalized `List<NormalForm>` inputs, use `CanonicalDistance.prepare` and `CanonicalDistance.distance`. For internal ablation engines, `AlloyAstTermAdapter.fromPredicate` converts predicates to terms. The following example compares two terms directly.
 
 ```java
 import is.fivefivefive.CanDis.core.egraph.AblationEngine;
@@ -164,7 +262,7 @@ AblationEngine.Result result = new SlottedEGraph().compare(formula, permuted);
 
 To emit readable Alloy predicate text from normalized phases, call `CanonicalBacktranslator.predicate`.
 
-References: [`Canonical.java`](../src/is/fivefivefive/CanDis/Canonical.java) · [`AlloyAstTermAdapter.java`](../src/is/fivefivefive/CanDis/adapter/AlloyAstTermAdapter.java) · [`AblationEngine.java`](../src/is/fivefivefive/CanDis/core/egraph/AblationEngine.java) · [`CanonicalBacktranslatorTest.java`](../src/is/fivefivefive/CanDis/CanonicalBacktranslatorTest.java)
+[`Canonical.java`](../src/is/fivefivefive/CanDis/Canonical.java) · [`CanonicalAlloyPipeline.java`](../src/is/fivefivefive/CanDis/CanonicalAlloyPipeline.java) · [`AlloyAstTermAdapter.java`](../src/is/fivefivefive/CanDis/adapter/AlloyAstTermAdapter.java) · [`AblationEngine.java`](../src/is/fivefivefive/CanDis/core/egraph/AblationEngine.java) · [`CanonicalBacktranslatorTest.java`](../src/is/fivefivefive/CanDis/CanonicalBacktranslatorTest.java)
 
 ---
 
@@ -172,14 +270,18 @@ References: [`Canonical.java`](../src/is/fivefivefive/CanDis/Canonical.java) · 
 
 ## 5. Building and Testing Workspace Changes
 
-Compile the entire `src/` tree under JDK 17 against `lib/*` and place `$build_dir` ahead of `lib/*` on the classpath (for deterministic JAR builds with overlapping package names, follow the explicit library order in the [v3.7 reproduction guide](../docs/experimental-results/v3.7/reproduction.md#build-the-measured-jar)):
+Build with JDK 17 and the producer's dependency order. Several JARs contain
+overlapping packages. For the measured archive and its checksum, follow
+[Build the measured producer](../docs/experimental-results/v3.8/reproduction.md#build-the-measured-producer).
 
 ```bash
 python3 scripts/restore_java_artifacts.py
 build_dir=$(mktemp -d)
-find src -name '*.java' -type f | sort > "$build_dir/sources.txt"
-javac --release 17 -encoding UTF-8 -cp 'lib/*' -d "$build_dir" @"$build_dir/sources.txt"
-java -ea -cp "$build_dir:lib/*" is.fivefivefive.CanDis.DependencyCompatibilityTest
+jars=(lib/{AlloyASG-Release,slf4j-simple-2.0.20,commons-cli-1.11.0,json-java,slf4j-api-2.0.20,AlloyParser,AlloyASG,alloy}.jar)
+deps="$(IFS=:; echo "${jars[*]}")"
+find src -name '*.java' -type f | LC_ALL=C sort > "$build_dir/sources.txt"
+javac --release 17 -encoding UTF-8 -cp "$deps" -d "$build_dir" @"$build_dir/sources.txt"
+java -ea -cp "$build_dir:$deps" is.fivefivefive.CanDis.DependencyCompatibilityTest
 ```
 
 ### Local Smoke Runs & Direct Paired Invocation
@@ -190,28 +292,35 @@ ACGN_PIPELINE=workspace LIMIT=100 CAPABILITY_TARGET=2 ./scripts/run_experiments_
 
 # Direct paired run with diagnostic native replay (omit --diagnostic-operations for strict mode)
 batch_dir=$(mktemp -d)
-java -cp "$build_dir:lib/*" is.fivefivefive.CanDis.CanonicalBatchTest \
+java -cp "$build_dir:$deps" is.fivefivefive.CanDis.CanonicalBatchTest \
   classified-data "$batch_dir" --limit 2 --threads 2 --skip-rewards --diagnostic-operations
 ```
 
 ### Verification & CI Regression Commands
 
 ```bash
-# Cold-cache serial runner check against the live v3.7 release JAR
+# Cold-cache serial runner check against the live v3.8 release JAR
 test_dir=$(mktemp -d)
 XDG_CACHE_HOME="$test_dir/cache" python3 -B scripts/test_serial_runner.py "$test_dir/run"
 
-# Lean 4.35.0 rewrite catalog checks (11 modules, 66 decls) and all 89 bounded Java tests
+# Rewrite obligations and bounded Java controls
 bash scripts/run_rewrite_rule_lean_checks.sh
 bash scripts/run_bounded_ci_java_tests.sh
-
-# Full v3.7 evidence bundle verification (Python 3.11+)
-python3 -B docs/experimental-results/v3.7/verify.py --repo .
-
-# Command-scoped rule controls and Lean checks
 bash scripts/proven-rules/test.sh
+
+# Whole-predicate proofs, guards and stable forms with Lean 4.36.0
+bash scripts/predicate_rules/check.sh --development
+
+# Recount the v3.8 headline and check the packaged regressions
+python3 -B docs/experimental-results/v3.8/headline/verify_headline.py --repo .
+python3 -B scripts/predicate_rules/package_regressions.py --check
 ```
 
-CI exercises the default runner from a fresh depth-one blob-filtered checkout with an empty cache (`cold-filtered-runner`), checks archived and v3.7 manifests (`manifest-contracts`), and verifies the full v3.7 evidence bundle (`v37-release-evidence`). [CI workflow](../.github/workflows/bounded-ci.yml)
+The [CI workflow](../.github/workflows/bounded-ci.yml) includes a cold-cache
+runner check, manifest validation and a dedicated v3.8 evidence job.
+To replay the command decisions from the reference sources, run
+`bash scripts/proven-rules/replay-default-pool.sh`. For verification of
+every archived temporal capture, follow the
+[asset instructions](../docs/experimental-results/v3.8/reproduction.md#verify-the-release).
 
 [Libraries and checksums](../lib/README.md) · [Serial regression assertions](../scripts/test_serial_runner.py) · [Memory attribution launcher](../scripts/run_canonical_memory_attribution.sh) · [Experiment diary](../docs/experiment-diary.md)

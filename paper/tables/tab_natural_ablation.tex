@@ -1,6 +1,6 @@
 \begin{table}[H]
 \centering
-\caption{Complete seven-arm natural-corpus ablation across all 61,598 eligible distinct-AST pairs (19,212 correct, 42,386 incorrect). Both \CanDis{} paths (\textsf{Fast Rewrite} and \textsf{Cert.-Integrated}) produced identical distance distributions.}
+\caption{Structural distances for 61,598 distinct-AST pairs (18,778 correct and 42,820 incorrect). Both \CanDis{} arms agree. Fixed-command rules match 15,082 pairs across both labels. Table~\ref{tab:v38-means} separates the resulting scores by label.}
 \label{tab:ablation-natural}
 \scriptsize
 \setlength{\tabcolsep}{2.1pt}
@@ -8,12 +8,12 @@
 \toprule
 Arm & Correct $d=0$ & Incorr.\ $d=0$ & All mean & Corr.\ mean & Inc.\ mean & P50 / P95\\
 \midrule
-Raw & 820 & 0 & 16.606 & 12.906 & 18.283 & 14 / 37\\
-Raw + De Bruijn & 2,160 & 0 & 16.145 & 12.508 & 17.794 & 14 / 36\\
-Java egglog & 820 & 0 & 16.477 & 12.811 & 18.139 & 14 / 36\\
-Java egglog + De Bruijn & 2,160 & 0 & 16.018 & 12.422 & 17.648 & 14 / 36\\
-Slotted & 2,228 & 0 & 16.324 & 12.638 & 17.995 & 14 / 37\\
-\CanDis{} & 5,249 & 0 & 13.373 & 8.416 & 15.619 & 11 / 33\\
+Raw & 820 & 0 & 16.606 & 12.850 & 18.253 & 14 / 37\\
+Raw + De Bruijn & 2,160 & 0 & 16.145 & 12.447 & 17.767 & 14 / 36\\
+Java egglog & 820 & 0 & 16.477 & 12.753 & 18.110 & 14 / 36\\
+Java egglog + De Bruijn & 2,160 & 0 & 16.018 & 12.359 & 17.622 & 14 / 36\\
+Slotted & 2,228 & 0 & 16.324 & 12.562 & 17.974 & 14 / 37\\
+\CanDis{} & 18,778 & 0 & 10.700 & 0.000 & 15.393 & 9 / 31\\
 \bottomrule
 \end{tabular}
 \end{table}

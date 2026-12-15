@@ -1,14 +1,10 @@
 \section{Supporting Calculations, Lean Correspondence, and Verification Scope}
 \label{app:formal-details}
 
-The main paper proves the four core theoretical results over the abstract
-formal model. This appendix provides the two elementary calculations referenced
-in Sections~\ref{sec:background} and~\ref{sec:formalism}, the exact
-paper-to-theorem map and proof dependency structure against the Lean~4.33.0
-development pinned to \CanDis{} v3.4 (distribution snapshot
-\texttt{dd68b772} and measured source revision \texttt{9fadcfbc}), the
-supporting source-rule and paid-witness formalizations, and the exact boundary
-between machine-checked formal proofs and Java implementation checks.
+This appendix gives the calculations used in Sections~\ref{sec:background}
+and~\ref{sec:formalism} and maps the four core results to Lean declarations.
+It also describes the assumptions behind the source rewrites, command-scoped
+equivalences and ranking witnesses, and identifies which checks rely on Java.
 
 \subsection{Supporting Calculations}
 
@@ -37,16 +33,14 @@ any justified leader symmetry preserves the set of caller slots used.
 
 \subsection{Paper-to-Theorem Map and Proof Dependencies}
 
-Table~\ref{tab:lean-correspondence} maps each main-text result (plus the
-typed-slot partitioning property underlying Section~\ref{sec:eval-synthetic})
-to its exact file path and Lean~4.33.0 declaration name(s) in the v3.4
-repository (\texttt{paper-claims/formal/TypedSlottedEGraphsPaper/} is unchanged
-between the measured revision \texttt{9fadcfbc} and tag \texttt{v3.4}).
-Table~\ref{tab:lean-remaining} records the remaining supporting formal results.
+Table~\ref{tab:lean-correspondence} identifies the Lean declarations for the
+four results and the typed-slot partitioning property used in
+Section~\ref{sec:eval-synthetic}. Table~\ref{tab:lean-remaining} lists the
+supporting definitions, lemmas and counterexamples.
 
 \begin{table}[ht]
 \centering
-\caption{Paper-to-theorem map against the Lean~4.33.0 development. Module paths under
+\caption{Correspondence between the paper and Lean declarations. Module paths under
 \texttt{TypedSlottedEGraphsPaper/} live in
 \texttt{paper-claims/formal/TypedSlottedEGraphsPaper/}.}
 \label{tab:lean-correspondence}
@@ -100,7 +94,7 @@ Section~\ref{sec:eval-synthetic}: Typed-slot partition search &
 
 \begin{table}[ht]
 \centering
-\caption{Supporting formalized Lean~4.33.0 results.}
+\caption{Supporting Lean declarations.}
 \label{tab:lean-remaining}
 \scriptsize
 \setlength{\tabcolsep}{2.2pt}
@@ -177,21 +171,16 @@ $\to$ \{\texttt{FiniteNormalization} $\to$ \texttt{NormalizationBridge},\\
 \hspace*{1.2em}\texttt{TraceSemantics} $\to$ \texttt{Reachability}\}\\
 $\to$ \texttt{TheoremBridge} $\to$ \texttt{ClaimLedger} / \texttt{PaperIndex}.
 \end{quote}
-Across the audited Lean~4.33.0 development (\texttt{tcb-manifest.json}
-under \texttt{paper-claims/formal/}), the 146 active mapped units depend solely
-on Lean's standard foundational axioms (\texttt{propext}, \texttt{Quot.sound},
-\texttt{Classical.choice}), with zero project-defined axioms, zero
-\texttt{sorry} placeholders, and zero \texttt{native\_decide} or unsafe
-dependencies.
+The manifest \texttt{paper-claims/formal/tcb-manifest.json} records the
+axiom dependencies for 146 mapped units. The only axioms are
+\texttt{propext}, \texttt{Quot.sound} and \texttt{Classical.choice}.
+The proof policy excludes project-defined axioms, \texttt{sorry} placeholders,
+\texttt{native\_decide} and unsafe proof dependencies.
 
 \subsection{Source-Rewrite, Command-Scoped, and Paid-Witness Models}
 
 \begingroup
 \sloppy
-Beyond the core e-graph soundness theorems in
-Table~\ref{tab:lean-correspondence}, the v3.4 development formalizes three
-targeted Alloy-level subsystems in Lean~4.33.0:
-
 \paragraph{Source rewrites and unary/temporal boundaries.}
 In \texttt{docs/\allowbreak section3-repair-audit/\allowbreak formal/\allowbreak Phase5SourceRules.lean},
 \texttt{unary\_\allowbreak restrictions\_\allowbreak are\_\allowbreak intersection} justifies unary domain/range
@@ -205,28 +194,43 @@ lemmas similarly anchor bindings at their original instant.
 
 \paragraph{Command-scoped rules.}
 The \texttt{Adaptive*.lean} modules under
-\texttt{docs/\allowbreak section3-repair-audit/\allowbreak formal/} formalize the relational semantics
-and integer-width side conditions for the five fixed-command families
-(\texttt{classifier}, \texttt{fiber}, \texttt{role}, \texttt{mixedRole}, and
-\texttt{difference}), while \texttt{Historical\allowbreak CVPairs.lean} (at measured commit
-\texttt{9fadcfbc}) proves the seven recovered CV equivalences, including on
-empty carriers.
+\texttt{docs/\allowbreak section3-repair-audit/\allowbreak formal/} formalize
+the relational semantics and integer-width conditions for \texttt{classifier},
+\texttt{fiber}, \texttt{role}, \texttt{mixedRole} and \texttt{difference}.
+One useful guard follows from a field's range. If each user's
+\texttt{visible} items lie in \texttt{Work}, a universal requirement on
+those items can omit an explicit \texttt{Work} test. The implication from
+visibility to membership suffices even when a carrier is empty.
 
-\paragraph{Finite models of paid ranking witnesses.}
-At measured revision \texttt{9fadcfbc}, Lean modules under
-\texttt{docs/\allowbreak section3-repair-audit/\allowbreak formal/} (\texttt{Original\allowbreak Occurrence\allowbreak Order.lean},
-\texttt{Survivor\allowbreak Witness\allowbreak Order.lean}, \texttt{Temporal\allowbreak Declaration\allowbreak Tie.lean},
-\texttt{SingleSource\allowbreak Class\allowbreak Minimum.lean}, \texttt{Coalesced\allowbreak Declaration\allowbreak Frames.lean},
-and \texttt{Crossed\allowbreak Declaration\allowbreak Replay.lean}) check finite models of declaration
-edits and tie selection. These models separate occurrence identity from edit
-cost, verify that canonical tie ordering preserves the optimal metric value,
-and model coalesced multi-declaration frames so that completing a selected path
-preserves the matrix program, charge, and mapping under the assumed source and
-permutation evidence. All of these are results about formal source and replay
-models rather than an end-to-end proof of the Java frontend.
+\paragraph{Whole-predicate correspondence.}
+Lean~4.36.0 checks the modules under \texttt{docs/predicate-rules/}.
+\texttt{SideRules.sound} covers 42 guarded rules. \texttt{RankedRules}
+and \texttt{MoreRules} prove 501 equivalences in 58 families. Matching two
+variants requires a shared substitution satisfying the declaration guards
+of both. For a signed $w$-bit count, the positivity rule requires a carrier
+bound below $2^{w-1}$.
+
+The Java class \texttt{TheoremIndex} identifies 1,354 further equivalences
+by hashes of both formulas and their hypotheses. Of these, 1,298
+use only the declarations. Another 33 can be applied to whole predicates
+when the model supplies a total order, signal coverage, an outside
+atom, or a positive integer width. The remaining 23 require a check
+at the initial state, an inhabited universe, or a sufficiently wide
+signed integer type. The command reader verifies these conditions
+and replays the original assertion in Alloy
+(Appendix~\ref{app:predicate-rules}).
+
+\paragraph{Declaration edits and ties.}
+Six Lean modules model ranking witnesses on finite inputs
+(\texttt{docs/distance-parity-20261107/}). The occurrence and survivor order
+proofs distinguish the identity of an edit from its cost. The temporal
+tie and minimum proofs show that the canonical choice among equal-cost
+paths preserves the minimum. The frame and replay proofs treat
+declarations edited together. Given the source and permutation evidence,
+completing a selected path preserves the matrix program, cost and mapping.
 \endgroup
 
-\subsection{Formal Proofs vs.\ Implementation Checks and Empirical Evidence}
+\subsection{Scope of Formal Proofs and Implementation Checks}
 
 Table~\ref{tab:lean-correspondence} establishes exactness, realization and
 collision soundness, and coherence-preserving finite unfolding in the abstract
@@ -237,27 +241,23 @@ exercises support contraction, collision, union, symmetry, rebuilding, path
 compression, container laws, binder orbits, and rejection of incomplete
 evidence.
 
-\paragraph{Co-scope binder proofs (v3.6).}
-The v3.6 Lean~4.35.0 model treats the co-scope size as a parameter. For
-homogeneous universal or existential scopes it proves that projecting
-declarations with their domain guards preserves the formula. It proves edit
+\paragraph{Co-scope binder proofs.}
+The \texttt{DependentCoScope} modules treat the co-scope size as a parameter. For
+homogeneous universal or existential scopes they prove that projecting
+declarations with their domain guards preserves the formula. They prove edit
 accounting and ordering for mappings with gaps, the pruning lower bound, and
 ownership of inherited reads. Cross-selection assumes equal matrix costs per
 fixed mapping. Java's paid-alignment search admits up to 64 declarations per
 side and 100,000 visits.
 
-\paragraph{Relational-algebra and guard models (v3.7).}
-Generalizing the static relational-algebra pruning rules and syntactic
-containment tests of Wang et al.~\cite{wang2018rexgen} to typed Alloy
-canonicalization, v3.7 adds five Lean~4.35.0 modules under
-\texttt{docs/\allowbreak section3-\allowbreak repair-\allowbreak audit/\allowbreak formal/}
-covering four production rewrite families
-(\texttt{R0-REL-035}--\texttt{R0-REL-038}) alongside countermodels to unsound
-generalizations (Table~\ref{tab:lean-rexgen}). Across the rewrite-rule
-register, the pinned Lean~4.35.0 gate compiles all 11 modules covering 66
-distinct Lean declarations (69 traceability catalog rows: 24 shared ablation
-and 45 production-only), while the bounded Java test suite exercises all 89
-registered test entry points.
+\paragraph{Relational-algebra and guard models.}
+Five Lean modules formalize the relational-algebra rewrites and containment
+tests that \CanDis{} generalizes from Wang et al.~\cite{wang2018rexgen}.
+Table~\ref{tab:lean-rexgen} identifies the four production families
+(\texttt{R0-REL-035}--\texttt{R0-REL-038}) and countermodels that explain
+their guards. The structural rewrite register links each rule to Lean
+declarations and Java tests. It lists 21 rules shared by production and the
+baselines, three baseline-only rules and 45 production-only rules.
 
 \begin{table}[ht]
 \centering
@@ -300,9 +300,10 @@ Lean module & Rule family & Formalized equations and countermodels\\
 \end{tabular}
 \end{table}
 
-\paragraph{Empirical and bounded verification scope.}
-At \texttt{91d2e4dc}, Alloy checked 5,249 natural zero claims and 29 sampled
-capability subtypes (including 8 temporal formulas). Native traces matched on
-61,598 student--oracle pairs, 938 historical directions, and 1,894,168 ranked
-pairs across 1,059 shards. Java-to-Lean refinement, source-to-certificate wire
-replay, and public repair-sequence linkage remain open.
+\paragraph{Verification boundary.}
+Lean proves the translated statements under their hypotheses. We rely on
+the Java frontend to resolve Alloy expressions and extract those hypotheses,
+and on the Alloy solver to check the specified command. The replay checks
+in Section~\ref{sec:evaluation} cover the measured inputs. End-to-end
+Java-to-Lean refinement, replay from source through the serialized
+certificate, and linkage to the public repair sequence remain open.

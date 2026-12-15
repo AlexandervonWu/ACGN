@@ -1,0 +1,57 @@
+2026-12-15T06:12:15.819893+00:00 JVM exited 21 143 shard-0732 attempt 1
+2026-12-15T06:12:15.836866+00:00 JVM exited 22 143 shard-0771 attempt 1
+2026-12-15T06:12:15.840587+00:00 JVM exited 15 143 shard-0500 attempt 1
+2026-12-15T06:12:15.848933+00:00 JVM exited 14 143 shard-0881 attempt 1
+2026-12-15T06:12:15.850578+00:00 JVM exited 27 143 shard-0726 attempt 1
+2026-12-15T06:12:15.854008+00:00 JVM exited 25 143 shard-0016 attempt 1
+2026-12-15T06:12:15.855624+00:00 JVM exited 5 143 shard-0533 attempt 1
+2026-12-15T06:12:15.855789+00:00 JVM exited 26 143 shard-0714 attempt 1
+2026-12-15T06:12:15.855853+00:00 JVM exited 20 143 shard-0463 attempt 1
+2026-12-15T06:12:15.855872+00:00 JVM exited 23 143 shard-0150 attempt 1
+2026-12-15T06:12:15.857981+00:00 JVM exited 28 143 shard-0017 attempt 1
+2026-12-15T06:12:15.859534+00:00 JVM exited 4 143 shard-0788 attempt 1
+2026-12-15T06:12:15.859612+00:00 JVM exited 6 143 shard-0719 attempt 1
+2026-12-15T06:12:15.862618+00:00 JVM exited 8 143 shard-0756 attempt 1
+2026-12-15T06:12:15.863123+00:00 JVM exited 24 143 shard-0841 attempt 1
+2026-12-15T06:12:15.864173+00:00 JVM exited 2 143 shard-0784 attempt 1
+2026-12-15T06:12:15.864748+00:00 JVM exited 7 143 shard-0879 attempt 1
+2026-12-15T06:12:15.864787+00:00 JVM exited 3 143 shard-0786 attempt 1
+2026-12-15T06:12:15.865018+00:00 JVM exited 10 143 shard-0362 attempt 1
+2026-12-15T06:12:15.866447+00:00 JVM exited 17 143 shard-0758 attempt 1
+2026-12-15T06:12:15.866563+00:00 JVM exited 12 143 shard-0013 attempt 1
+2026-12-15T06:12:15.866615+00:00 JVM exited 19 143 shard-0778 attempt 1
+2026-12-15T06:12:15.866847+00:00 JVM exited 9 143 shard-0769 attempt 1
+2026-12-15T06:12:15.867055+00:00 JVM exited 13 143 shard-0446 attempt 1
+2026-12-15T06:12:15.867215+00:00 JVM exited 0 143 shard-0785 attempt 1
+2026-12-15T06:12:15.867740+00:00 JVM exited 16 143 shard-0760 attempt 1
+2026-12-15T06:12:15.868421+00:00 JVM exited 1 143 shard-0787 attempt 1
+2026-12-15T06:12:15.870409+00:00 JVM exited 18 143 shard-0782 attempt 1
+Traceback (most recent call last):
+  File "/home/augustus/.local/state/acgn-experiments/v3.8-resume/native/run/runner/supervise.py", line 281, in <module>
+    run(json.loads(IDENTITY.read_bytes()))
+  File "/home/augustus/.local/state/acgn-experiments/v3.8-resume/native/run/runner/supervise.py", line 247, in run
+    if f.done():f.result();del tasks[slot]
+                ^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/augustus/.local/state/acgn-experiments/v3.8-resume/native/run/runner/supervise.py", line 178, in worker
+    ret=json.loads(outcome)
+        ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+2026-12-15T09:07:22.829762+00:00 Retired slot for host memory pressure 26 6427865088
+2026-12-15T09:07:53.929769+00:00 Retired slot for host memory pressure 25 6430760960
+2026-12-15T09:08:49.075765+00:00 Retired slot for host memory pressure 24 6425481216

@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-15T11:31:58.813982+00:00",
+  "attemptedRows": 1849678,
+  "candidateRunId": "c61159ec-9241-4836-994d-031fab02239d",
+  "completedShardStatusCounts": {
+    "MATCHED": 1849678
+  },
+  "completedShards": 1042,
+  "hostAvailableBytes": 23108161536,
+  "identitySha256": "ba8342161504906e33f106fb1aac0bfd28b2c03e638721a524166eab7b5e6277",
+  "originalScoreRunId": "9fbe566a-b249-4936-b803-79beb3e079aa",
+  "pendingShards": 0,
+  "running": [],
+  "targetRows": 1849678,
+  "volumeFree": 599833698304
+}

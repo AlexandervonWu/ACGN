@@ -1,0 +1,131 @@
+{
+  "commands": {
+    "path": "/media/augustus/Shitgames/slopcache/v3.8-final/headline/artifacts/planned-commands.txt",
+    "sha256": "4974b78462ade12d9b5e1ed3ad91eb6e1ade0bc184341298d942b9d294f3361e"
+  },
+  "configuration": {
+    "capabilityTarget": 500,
+    "heap": "6g",
+    "limit": 0,
+    "rewardPool": 100,
+    "seed": 55520260811,
+    "workers": 16
+  },
+  "dataset": {
+    "byteCount": 30141317,
+    "fileCount": 66080,
+    "root": "/home/augustus/.codex/worktrees/v38-normalization/ACGN/classified-data",
+    "sha256": "12443944f3545e4dc1fa49d5ad27017541a40a13a713d7a21b32088a72446af3"
+  },
+  "dependencies": [
+    {
+      "path": "lib/AlloyASG-Release.jar",
+      "sha256": "fe672d7e54b75ce2e68fd512a3e0aa11f58cd8694b6b02b8da9606958a4847c4",
+      "sizeBytes": 85380
+    },
+    {
+      "path": "lib/AlloyASG.jar",
+      "sha256": "5adc247bae551739bb61db848eb8ba6ee3292300f126e2b286c3a298a22c9dc6",
+      "sizeBytes": 42535
+    },
+    {
+      "path": "lib/AlloyParser.jar",
+      "sha256": "be040bcd26ddcf042bb629f9c2a8c56e2f8bca0c829281c5cc0d07a047474fe3",
+      "sizeBytes": 121873
+    },
+    {
+      "path": "lib/alloy.jar",
+      "sha256": "8a8746b89d95f28762903c9acbd2bee8aca5014fe49a522b7184ba32ffcc5b58",
+      "sizeBytes": 20971507
+    },
+    {
+      "path": "lib/commons-cli-1.11.0.jar",
+      "sha256": "8f7f8605d68e15bf32db61ec94eac6fdafc51b1bdbe1e0e0802b57d23f387792",
+      "sizeBytes": 110167
+    },
+    {
+      "path": "lib/json-java.jar",
+      "sha256": "7dd2de1533e766e2b6c07d8194da85145ad313a167a4760050f5c9b6839604fe",
+      "sizeBytes": 89800
+    },
+    {
+      "path": "lib/slf4j-api-2.0.20.jar",
+      "sha256": "7e1446499b359675d8aabe6af2de86b85e72ae8a2a932c0b40d0e5ba57097439",
+      "sizeBytes": 70255
+    },
+    {
+      "path": "lib/slf4j-simple-2.0.20.jar",
+      "sha256": "8e701404786a4f87219d39d4853c86dfe4e86ae99376a39749df6c08e75022e0",
+      "sizeBytes": 15705
+    }
+  ],
+  "experimentJar": {
+    "path": "/media/augustus/Shitgames/slopcache/v3.8-final/headline/artifacts/build/acgn-experiments.jar",
+    "sha256": "c778e589a6a52d4afb44ac472c15ca24a5768542abfab2d557384a010351f0ce",
+    "sizeBytes": 5601022
+  },
+  "git": {
+    "commit": "fa0511cb21a2d136e43d2ee8468a21a1fdbe0e38",
+    "dirty": false
+  },
+  "identitySha256": "c6417dff84e72fa0c620812811182cbb4a92b05fa229353b9e85c9e3eec40e90",
+  "reportBindings": [],
+  "repositoryRoot": "/home/augustus/.codex/worktrees/v38-normalization/ACGN",
+  "runId": "2aa28e5b-6489-437d-89b9-7b9152d2201a",
+  "runtime": {
+    "cpu": "x86_64",
+    "host": "augustus-x870e",
+    "java": "Picked up JAVA_TOOL_OPTIONS: -Xmx1g -XX:ActiveProcessorCount=16 -Djava.io.tmpdir=/home/augustus/.local/state/acgn-experiments/v3.8-final/headline/work/tmp\nopenjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment (build 17.0.21.1+2-1-24.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.21.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)",
+    "logicalProcessors": 32,
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]"
+  },
+  "schemaVersion": "acgn-publication-run-v1",
+  "source": {
+    "byteCount": 11378756,
+    "fileCount": 677,
+    "sha256": "c003a01d5730d1517d712a6c123a7a7f1f0f2ba2ca868814f25837dcab985748"
+  },
+  "stages": [
+    {
+      "command": "python3 /media/augustus/Shitgames/slopcache/v3.8-final/headline/artifacts/replay-controls.py /home/augustus/.local/state/acgn-experiments/v3.8-final/headline/archive-v3.4 /media/augustus/Shitgames/slopcache/v3.8-final/headline/artifacts/build/acgn-experiments.jar /media/augustus/Shitgames/slopcache/v3.8-final/headline/artifacts/historical-native-controls",
+      "commandSha256": "b7d72451ee20b4b9b8bc39a12a8a096d84a343164cb79ef7fdded2f1991cf7b7",
+      "name": "historical-native-controls",
+      "outputs": [
+        {
+          "path": "receipt.json",
+          "sha256": "65234353a758cf189006944e52a2c67b8b723a3b89ea733d9b5c415ef9bc5153",
+          "sizeBytes": 428
+        },
+        {
+          "path": "verified-controls.jsonl",
+          "sha256": "dbcba7ce6c13fca1ad37ec94e150bdba15145fc52e7405fc1b77bbbd7ed194f9",
+          "sizeBytes": 199907
+        }
+      ],
+      "recordedAt": "2026-12-15T03:29:32.612570Z",
+      "root": "/media/augustus/Shitgames/slopcache/v3.8-final/headline/artifacts/historical-native-controls"
+    },
+    {
+      "command": "java -Xmx6g -XX:+ExitOnOutOfMemoryError -cp /media/augustus/Shitgames/slopcache/v3.8-final/headline/artifacts/build/acgn-experiments.jar:/home/augustus/.local/state/acgn-experiments/v3.8-final/headline/runtime/lib/AlloyASG-Release.jar:/home/augustus/.local/state/acgn-experiments/v3.8-final/headline/runtime/lib/slf4j-simple-2.0.20.jar:/home/augustus/.local/state/acgn-experiments/v3.8-final/headline/runtime/lib/commons-cli-1.11.0.jar:/home/augustus/.local/state/acgn-experiments/v3.8-final/headline/runtime/lib/json-java.jar:/home/augustus/.local/state/acgn-experiments/v3.8-final/headline/runtime/lib/slf4j-api-2.0.20.jar:/home/augustus/.local/state/acgn-experiments/v3.8-final/headline/runtime/lib/AlloyParser.jar:/home/augustus/.local/state/acgn-experiments/v3.8-final/headline/runtime/lib/AlloyASG.jar:/home/augustus/.local/state/acgn-experiments/v3.8-final/headline/runtime/lib/alloy.jar is.fivefivefive.CanDis.CanonicalBatchTest /home/augustus/.codex/worktrees/v38-normalization/ACGN/classified-data /media/augustus/Shitgames/slopcache/v3.8-final/headline/artifacts/distance_results --threads 16 --reward-pool 100 --diagnostic-operations",
+      "commandSha256": "39482abdb6425c701863def25f2ac2035d85fb7f6e27e16d8ab6da519cb82368",
+      "name": "canonical-batch",
+      "outputs": [
+        {
+          "path": "diagnostic-operations-distances.json",
+          "sha256": "542fe63956a465877a18a77886074d09603e89db6761cdf5561b048f28fbefec",
+          "sizeBytes": 311338364
+        },
+        {
+          "path": "diagnostic-operations-summary.md",
+          "sha256": "efc449dbbd1215a5f971b5f1b4ea82fcde150cf13d181a490e557dedb7715941",
+          "sizeBytes": 26614
+        }
+      ],
+      "recordedAt": "2026-12-15T03:50:03.819137Z",
+      "root": "/media/augustus/Shitgames/slopcache/v3.8-final/headline/artifacts/distance_results"
+    }
+  ],
+  "startedAt": "2026-12-15T03:29:24.585440Z",
+  "status": "running"
+}

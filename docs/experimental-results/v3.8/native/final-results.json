@@ -1,0 +1,72 @@
+{
+  "bulkUUID": "0DFB11BC0DFB11BC",
+  "commit": "fa0511cb21a2d136e43d2ee8468a21a1fdbe0e38",
+  "controlInventorySha256": "a7699e539a6d392be095df782ed8f7f10dc732d40451e88131cc1ac1b79e68bd",
+  "headlineCompletionSha256": "fbbd5760ce048b57fb30dc86fba6375a1e1a7a1b0d7d8af066193339130365fb",
+  "headlineFreezeSha256": "6ea3663c307024e0a5052ac6165d6b9767c908fcba468c89e6dc3fd4e935dc72",
+  "headlineManifestSha256": "8362e0c051061672e9e2b19393568b321d5966b54b934667eaedff167369407d",
+  "headlineNaturalHeap": "6g",
+  "headlineRunId": "9fbe566a-b249-4936-b803-79beb3e079aa",
+  "headlineServiceHistorySha256": "dfe30c7e821d7e79bf7675b699a3267a9b48c0f443557b00015872b907e7c865",
+  "headlineVerificationSha256": "af7fd41325f5c9d49652c1f8f44b07ba86dcbfe37b794d60f0d335e5f7265bba",
+  "jarSha256": "c778e589a6a52d4afb44ac472c15ca24a5768542abfab2d557384a010351f0ce",
+  "nativeModes": {
+    "FLAT_ACTIONS": 1824409,
+    "TEMPORAL_BLOCK_EFFECTS": 25269
+  },
+  "nativeRunId": "c61159ec-9241-4836-994d-031fab02239d",
+  "nonconforming": 0,
+  "orderedDependencies": [
+    {
+      "path": "lib/AlloyASG-Release.jar",
+      "sha256": "fe672d7e54b75ce2e68fd512a3e0aa11f58cd8694b6b02b8da9606958a4847c4",
+      "sizeBytes": 85380
+    },
+    {
+      "path": "lib/slf4j-simple-2.0.20.jar",
+      "sha256": "8e701404786a4f87219d39d4853c86dfe4e86ae99376a39749df6c08e75022e0",
+      "sizeBytes": 15705
+    },
+    {
+      "path": "lib/commons-cli-1.11.0.jar",
+      "sha256": "8f7f8605d68e15bf32db61ec94eac6fdafc51b1bdbe1e0e0802b57d23f387792",
+      "sizeBytes": 110167
+    },
+    {
+      "path": "lib/json-java.jar",
+      "sha256": "7dd2de1533e766e2b6c07d8194da85145ad313a167a4760050f5c9b6839604fe",
+      "sizeBytes": 89800
+    },
+    {
+      "path": "lib/slf4j-api-2.0.20.jar",
+      "sha256": "7e1446499b359675d8aabe6af2de86b85e72ae8a2a932c0b40d0e5ba57097439",
+      "sizeBytes": 70255
+    },
+    {
+      "path": "lib/AlloyParser.jar",
+      "sha256": "be040bcd26ddcf042bb629f9c2a8c56e2f8bca0c829281c5cc0d07a047474fe3",
+      "sizeBytes": 121873
+    },
+    {
+      "path": "lib/AlloyASG.jar",
+      "sha256": "5adc247bae551739bb61db848eb8ba6ee3292300f126e2b286c3a298a22c9dc6",
+      "sizeBytes": 42535
+    },
+    {
+      "path": "lib/alloy.jar",
+      "sha256": "8a8746b89d95f28762903c9acbd2bee8aca5014fe49a522b7184ba32ffcc5b58",
+      "sizeBytes": 20971507
+    }
+  ],
+  "orderedWitnesses": 1849678,
+  "pools": 181,
+  "producerCompletionSha256": "72b8a14d0557590cf87b0de218779063e71ebff8e69b964c4656fdbb1d7bb409",
+  "producerIdentitySha256": "ba8342161504906e33f106fb1aac0bfd28b2c03e638721a524166eab7b5e6277",
+  "rankingSha256": "106a6b1a8b4dc05af2997cfe5685c98e5757312118567254a7f1bf81b54abceb",
+  "referencePairs": 124207,
+  "references": 4323,
+  "rows": 1849678,
+  "status": "VERIFIED",
+  "submissions": 42820,
+  "summarySha256": "959b0c30c55e975673c43fb7233d5a5391500452507d14f9d5c1f8c9cfd51f7e"
+}

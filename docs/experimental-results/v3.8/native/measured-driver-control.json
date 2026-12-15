@@ -1,0 +1,14 @@
+{
+  "checkedCurrentSamples": 2,
+  "controlRowsSha256": "ed93a52ff84d73ec49cf0aa4c192818cd234e43f8fc26888803095fed453098f",
+  "controls": [
+    "FLAT_ACTIONS",
+    "FLAT_ACTIONS",
+    "INJECTED_ARM_BINDING"
+  ],
+  "measuredJarSha256": "c778e589a6a52d4afb44ac472c15ca24a5768542abfab2d557384a010351f0ce",
+  "nativeRunId": "c61159ec-9241-4836-994d-031fab02239d",
+  "producerIdentitySha256": "ba8342161504906e33f106fb1aac0bfd28b2c03e638721a524166eab7b5e6277",
+  "status": "VERIFIED",
+  "wrongDualArmBindingRejected": 1
+}

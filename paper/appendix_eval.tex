@@ -1,8 +1,8 @@
-\section{Experimental Detail and v3.7 Reproduction Receipts}
+\section{Experimental Detail and Reproduction}
 \label{app:evaluation-detail}
 
 All tables, plots, and checksums in this appendix correspond directly to the
-\CanDis{} v3.7 evaluation reported in Section~\ref{sec:evaluation}.
+\CanDis{} v3.8 evaluation reported in Section~\ref{sec:evaluation}.
 
 \subsection{Pipeline Variants}
 
@@ -26,20 +26,62 @@ Raw + De Bruijn & fixed keys with DB leaves & same frontier & binding encoding a
 Java egglog & flattened concrete keys & same frontier & variadic internal baseline\\
 Java egglog + De Bruijn & flattened keys with DB leaves & same frontier & combined internal baseline\\
 Slotted & ordered invocations and integer slots & frontier plus bounded slot canonicalizer & untyped slot-aware baseline\\
-\CanDis{} (Fast Rewrite) & flexible Alloy repair view & staged normalization and reference metric & high-throughput canonical path\\
+\CanDis{} (Fast Rewrite) & flexible Alloy repair view & staged normalization and repair scoring & high-throughput canonical path\\
 \CanDis{} (Cert.-Integrated) & typed $\Seq/\Bag/\Set/\texttt{One}$ ports & certified graph, orbit, rebuild, finite unfolding & in-process certificate and invariant checks\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Per-Invariant Truth-Pool Consolidation}
+\subsection{Reference Pools by Invariant}
 
 \input{figures/scoped-by-invariant}
 
-\subsection{Representation Sizes, Truth Pools, and Distance Distributions}
+\subsection{Representation Sizes and Reference Pools}
 
 \input{tables/tab_representation_sizes}
 \input{tables/tab_truth_pools}
+
+\subsection{Repair Scores and Nearest References}
+\label{app:repair-diagnostics}
+
+For structurally distinct predicates we compare projections that omit
+proof metadata. Each projection consists of a temporal skeleton $T$,
+a phase-local binding prefix $B$ and a normalized matrix $M$. We use
+\[
+ d(\varphi,\psi)=
+ d_{\mathrm{temp}}(T_\varphi,T_\psi)+
+ d_{\mathrm{quant}}(B_\varphi,B_\psi)+
+ d_{\mathrm{matrix}}(M_\varphi,M_\psi).
+\]
+The temporal term uses ordered tree dynamic programming. The binder
+term compares type-compatible mappings over the admitted orbits.
+The matrix term respects each operator's carrier
+($\Seq$, $\Bag$, $\Set$, or singleton). A shared mapping preserves the
+owner of a variable read in a dependent declaration or a nested temporal
+phase. Both engines retain the original declaration orders for replay.
+An action may cost zero or more than one, so the score can differ from
+the action count. The retained-root test in Section~\ref{sec:scoped-pools}
+also prevents interpreting the resulting score as a metric on the pools.
+
+\input{tables/tab_command_means}
+
+For the \StudyIncorrect{} queries the mean minimum is \StudyNearestRaw{}
+node edits on raw ASTs and \StudyNearest{} repair units on the canonical
+representations. The units differ and the two procedures may select
+different references. At radius ten in their respective units, they
+reach \StudyRadiusRaw{} and \StudyRadius{} queries
+(Figure~\ref{fig:distance-coverage}). Table~\ref{tab:distance-summary}
+also gives coverage relative to the size of each query.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/repair-coverage.pdf}
+\caption{Nearest-reference coverage. Each curve counts queries with an
+eligible reference within radius $r$ in that score's own units. All
+\StudyIncorrect{} queries remain in the denominator through $r=50$.}
+\label{fig:distance-coverage}
+\end{figure}
+
 \input{tables/tab_distance_summary}
 
 \subsection{Complete Natural Ablation and Controlled Capability Tables}
@@ -54,87 +96,91 @@ Slotted & ordered invocations and integer slots & frontier plus bounded slot can
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.78\linewidth]{figures/wall-speedup-surface.pdf}
-\caption{Synthetic untyped-to-typed end-to-end wall-time speedup surface
-($\log_{10}$ ratio) over the 44/54 complete matched cells, leaving cells with incomplete observations open. Complements Figure~\ref{fig:synthetic-grid}.}
+\caption{End-to-end wall time on the synthetic grid. Each value is
+the mean paired $\log_{10}$ ratio of untyped to typed time for a cell.
+The surface covers \StudyCells{} of 54 cells. Cells with incomplete
+observations remain open.}
 \label{fig:synthetic-wall-surface}
 \end{figure}
 
-\subsection{Bounded Semantic Checks, Relational-Algebra Delta, and Native Replay}
+\subsection{Checks and Reproduction}
 
-\paragraph{Bounded Alloy validation.}
-Under the exercises' recorded Alloy commands, bounded model checking tested all
-5,249 distinct natural structural-zero claims and found zero counterexamples.
-All seven ablation arms rejected all 4 negative probes. On the controlled
-capability suite, bounded checks tested 29 sampled family/subtype cases
-(including 8 temporal formulas) with zero conclusive failures and zero
-inconclusive checks.
+\paragraph{Bounded validation.}
+Alloy tested \StudyClaims{} distinct natural equality claims across
+the seven arms under the recorded commands. The validation found
+no counterexamples. All seven arms rejected the four negative probes.
+For 17 claims, the solver warned that it would reduce a temporal
+formula to a static one. Each used \texttt{always} or
+\texttt{eventually} on a state-independent formula in a static model.
+We repeated all 17 checks in temporal mode with trace bounds of one
+to ten steps. None produced a counterexample.
+The controlled study also checked \StudyCapChecks{} sampled pairs.
+These checks apply to the finite scopes in the commands.
 
-\paragraph{Incremental impact of the generalized relational-algebra families (v3.6 $\to$ v3.7).}
-The semantic difference between \CanDis{} v3.6 (\texttt{8361da8f}) and v3.7
-(\texttt{91d2e4dc}) is the addition of the four RexGen-generalized
-relational-algebra families~\cite{wang2018rexgen} together with the
-state-relative universe, open-call actual-argument, and projected join-column
-guards. Table~\ref{tab:rexgen-delta} summarizes the exact source-matched
-comparison across the full Alloy4Fun corpus.
+\paragraph{Corpus corrections.}
+We require agreement across the scopes, integer widths and trace states
+we tested. This criterion goes beyond the original exercise command.
+For a student predicate $P$ and an oracle $Q$, a model of
+$P\land\neg Q$ shows underconstraint and a model of $Q\land\neg P$
+shows overconstraint. Of 434 submissions with counterexamples, 157
+moved to the underconstrained category, 135 to the overconstrained
+category and 142 to the category with both kinds of counterexample.
+Two pairs disagree at the original bounds. We found 370 more by
+increasing the scope with four-bit wraparound and two by changing the
+integer width. Another 60 pairs agree at time zero but differ one or
+two steps later on traces satisfying the model facts. The corrected
+labels therefore reflect counterexamples across the tested scopes, widths
+and observation times. We kept all original sources and commands.
+The artifact records the direction, bounds and satisfying model for
+each counterexample, including the failing step for temporal cases.
 
-\begin{table}[H]
-\centering
-\caption{Source-matched corpus impact of adding the four generalized
-relational-algebra rewrite families and soundness guards.}
-\label{tab:rexgen-delta}
-\scriptsize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Metric (61,598 pairs / 181 pools) & Baseline & Full theory & Delta\\
-\midrule
-Correct student--oracle zeros ($d=0$) & 5,137 (26.74\%) & 5,249 (27.32\%) & $+112$ (0 lost)\\
-Incorrect student--oracle false zeros & 0 / 42,386 & 0 / 42,386 & $0$\\
-Within-pool direct reference zeros & 19,271 & 19,938 & $+667$ (0 lost)\\
-Structural forms (of 4,496 unique ASTs) & 1,816 & 1,741 & $-75$ (43 pools)\\
-Fixed-command components & 1,743 & 1,684 & $-59$ (26 pools)\\
-Nearest-ref.\ radius $\le 10$ (42,386 inc.) & 25,036 & 25,061 & $+25$\\
-\bottomrule
-\end{tabular}
-\end{table}
+\paragraph{Reproduction.}
+The measured producer is Git revision \texttt{fa0511cb}. We preserved
+the completed paired run and its manifest when we restarted reference
+ranking with a 12\,GiB JVM heap and a 16\,GiB service limit. The
+continuation verifies the hashes of the original paired outputs before
+ranking.
 
-\paragraph{Native ranking replay.}
-The five-stage experiment checked all 61,598 eligible student--oracle traces
-and 938 historical ranking directions. It recorded zero reward failures in
-the paired and ranking stages. The subsequent v3.7 exhaustive native census
-replayed all 1,894,168 student-to-reference comparisons across 1,059 completed
-shards on the same JAR. Every pair had a matching flat action sequence
-(1,867,495 pairs) or temporal block-effect sequence (26,673 pairs), with zero
-disagreements and zero uncheckable comparisons. Relative to v3.6, 128,421
-ranking scores changed across 21,845 incorrect submissions (changing the minimum
-score for 2,895 submissions and the nearest-reference set for 6,712), while
-1,738,218 ordered programs remained byte-identical and 109 more matched under
-source-bound temporal occurrence translation.
+The separate ranking replay checks 1,824,409 flat action sequences
+and 25,269 temporal block comparisons. One worker exhausted its
+heap. We validated its saved rows and resumed with the same inputs
+and a larger heap. The final audit covers every enrolled comparison
+exactly once. The release includes the measured JAR, the corpus
+fingerprint, the per-pair distances
+and keys, the ranking ledger, the reference-pool partitions, and hashes
+of the ordered repair witnesses. The reproduction guide records the
+commands for rebuilding the study and checking the temporal witnesses.
+The paper tables and plots use the same verified run as the main text.
+\input{tables/tab_reproduction}
 
-\subsection{v3.7 Reproduction Identifiers}
-\begingroup
-\def\UrlBreaks{\do\-\do\_\do\/\do0\do1\do2\do3\do4\do5\do6\do7\do8\do9}
-\Urlmuskip=0mu plus 1mu\relax
-\begin{table}[H]
-\centering
-\caption{Pinned build, corpus, run UUID, and SHA-256 verification identifiers.}
-\label{tab:repro-receipts}
-\scriptsize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}%
->{\raggedright\arraybackslash}p{3.15cm}%
->{\raggedright\arraybackslash}p{8.6cm}@{}}
-\toprule
-Artifact / Stage & Verified identifier\\
-\midrule
-Measured producer & Commit \path{91d2e4dc79f6ea82de3e9b5cfaefbff2cf918c1d} (clean tree; pipeline \path{canonical-alloy-pipeline-v45-projected-support}, Fast \path{typed-fast-distance-v53-local-target-block-order}, Certified \path{certified-fast-rewrite-repair-distance-v36-projected-support}, ablation rules \path{canonical-equivalences-v4-current-universe})\\[3pt]
-Experiment JAR & SHA-256 \path{44a7884de9c91af4f4fa8398f3c15e9b22be49c7ca8c8b772f945efcad9c776a} (5,337,932 bytes)\\[3pt]
-Alloy4Fun corpus & SHA-256 \path{d6741fbf4c4a9b3714d012d068f84cc918052f1f55211bf4d0443b990736a689} (66,080 files, 30,141,317 bytes)\\[3pt]
-Five-stage headline run & UUID \path{924ec356-e39a-478d-8393-5ab1934518eb}; ledger SHA-256 \path{331bf5c347e8609457b995d078db66c82630eb607327e9222d3aec96c1a6797a} (16 workers, 6\,GiB heap, reward pool 100, seed \texttt{55520260811})\\[3pt]
-Natural slot typing & UUID \path{1ac89768-633f-4162-8525-b7e50d81de69} (same corpus, 6\,GiB heap, and JAR)\\[3pt]
-Synthetic slot grid & UUID \path{759bc7e1-8127-4dd7-b628-e18824269029}; source manifest \path{a885e298da79170aea98384cda15d85673ff760ec177c16fa52e9de2dfc3206c}; uncompressed 1,080-trial ledger \path{0ab50765ef08180d5844379d8393e49243608556759e783b69e459214106c5b2} (8 JVMs, 768\,MiB heap, seed \texttt{20261107}, 300\,s deadline)\\[3pt]
-Exhaustive native census & UUID \path{02bd99f9-da49-4a68-9f2f-2f1c13bfd304}; cohort manifest \path{63edeeca4f967bb2632a5b3d7e32259e5e31a6074e3fcb85cde8d31ac2f2812e} (1,059 shards, 1,894,168 witnesses: 1,867,495 flat + 26,673 temporal captures in \path{acgn-v3.7-temporal-witnesses.zip}, 412,199,201 bytes, SHA-256 \path{0453da2c060a272367c857d2b008ab3f37063a69fe525468844faa5068779e60})\\
-\bottomrule
-\end{tabular}
-\end{table}
-\endgroup
+\paragraph{Independent comparison replay.}
+We ran the oracle procedure separately from the exhaustive audit,
+using the measured Java archive, the reference catalog and the
+original Alloy sources. We verified the digest of each source,
+resolved the predicate in its original module and prepared it
+without using its companion as a rewrite target. For a positive
+score, we checked that the two predicates could be placed in a common
+model with the same dependencies, declarations and facts. We then
+queried the whole-predicate matcher and required a structural rule.
+A match that depended solely on the exercise command would fail
+this check. The replay recorded the two reference identifiers, both
+scores and whether a structural rule supplied the link.
+
+After the replay, we compared these records with the exhaustive
+audit, verified that each non-oracle reference occurred exactly once
+and reconstructed both partitions. A singleton contributes a component
+and requires no comparison. The \StudyOraclePairs{} links are minimal
+for a procedure that builds a connected graph in each pool by adding
+one edge per successful comparison. This bound allows other procedures,
+such as indexing identical forms, to combine several references in one
+operation.
+
+\paragraph{Checking score reuse.}
+The ranking analysis uses each reference's own digest before any
+pool merges. It partitions the references within each invariant, then
+removes ineligible references for each query. It tests every remaining
+score against the first eligible member of its group and compares the
+minimum over representatives with the full minimum. Neither the grouping
+nor the ranking analysis assumes that a digest identifies the proof
+or the repair witness. The release includes the per-pool counts and
+a checker that rebuilds these groups from the recorded comparisons.

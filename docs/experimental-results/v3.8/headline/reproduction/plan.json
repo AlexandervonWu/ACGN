@@ -1,0 +1,86 @@
+{
+  "continuation": {
+    "freezeSha256": "d4cf07d605c9c0e0c9cdd2c0d35378c04d2418c84eda0e3b458b8fabcaef127e",
+    "manifestSha256": "7475e8166a85f8432706eba037b06b705d51cc934fd4f3ccc8da7ce0432b4cd5",
+    "retainedStages": [
+      "historical-native-controls",
+      "canonical-batch"
+    ],
+    "runId": "2aa28e5b-6489-437d-89b9-7b9152d2201a"
+  },
+  "controlGates": {
+    "comparison": "Require identical within-run Fast and Certified scores for every measured student, rank and unordered reference pair. Reject all incorrect structural zeros, invalid or unchecked native records and differing ordered action or temporal commitments.",
+    "fixed": "Verify all source selectors, exact AST exclusion sets, current reference memberships, current Slotted inclusion and solver controls. Recount every current reference pair and the full corrected ranking assignment.",
+    "scope": "Exactly 303 reclassified predicates still have checked equivalences at the original exercise command. Record these separately from structural distance. No circumstantial proof may suppress the positive structural distance of a counterexample."
+  },
+  "edition": "v3.8",
+  "historical": {
+    "nativeCommands": {
+      "SAT": 105,
+      "UNSAT": 1234
+    },
+    "scope": "Separate controls only. No archived score, ID or assignment determines the study population."
+  },
+  "natural": {
+    "astIdentical": 4482,
+    "augmenterHeap": "12g",
+    "comparisons": 61598,
+    "correct": 18778,
+    "diagnosticNativeOperations": true,
+    "files": 66080,
+    "heap": "6g",
+    "incorrect": 42820,
+    "reclassified": 434,
+    "rewardPool": 100,
+    "seed": 55520260811,
+    "workers": 16
+  },
+  "recovery": "The completed calibration and paired measurements are preserved in their original location. Verify the original manifest and copy only the two completed stages into the continuation. Start the augmenter again from the first file.",
+  "resourceChange": "User requested a 12 GiB heap for Stage 2 only and a 16 GiB service limit. All other JVM heap sizes and worker counts are unchanged.",
+  "resourceGuard": {
+    "heartbeatSeconds": 30,
+    "hostMinimumAvailableGiB": 6,
+    "minimumInternalDiskGiB": 10,
+    "minimumRunDiskGiB": 32,
+    "mountFilesystem": "ntfs3",
+    "mountUUID": "0DFB11BC0DFB11BC",
+    "serviceMemoryHighGiB": 15,
+    "serviceMemoryMaxGiB": 16,
+    "serviceSwapMax": 0,
+    "startupAvailableGiB": 12
+  },
+  "schema": "acgn-v38-five-stage-schedule-v1",
+  "separateExhaustiveNativeRankingReplay": true,
+  "stages": [
+    "CanonicalBatchTest plus full candidate-binary SAT/UNSAT archived native controls",
+    "Alloy4FunAugmenter and exhaustive current rank score parity with a fresh reference catalog",
+    "Seven natural ablation arms plus bounded semantic checks",
+    "Eleven capability families with 500 positives per family, each evaluated by all seven arms",
+    "Natural two-arm typed/untyped slot study then complete synthetic slot-typing grid"
+  ],
+  "synthetic": {
+    "cells": 54,
+    "generateFigures": true,
+    "heap": "768m",
+    "pairs": 270,
+    "predicates": 540,
+    "seed": 20261107,
+    "source": "synthetic-data/slot-typing-grid",
+    "successStates": [
+      "SUCCESS",
+      "TIMEOUT"
+    ],
+    "timedComparisons": 1080,
+    "timeoutSecondsPerPredicatePerArm": 300,
+    "workers": 8
+  },
+  "versionPins": {
+    "candidate": {
+      "canonicalPipelineVersion": "canonical-alloy-pipeline-v46-predicate-rules",
+      "comparisonVersion": "fixed-command-source-v2-predicate-rules",
+      "fastRewriteMetricVersion": "typed-fast-distance-v54-predicate-rules",
+      "quotientMetricVersion": "certified-fast-rewrite-repair-distance-v37-predicate-rules",
+      "ruleSetVersion": "canonical-equivalences-v5-predicate-rules"
+    }
+  }
+}

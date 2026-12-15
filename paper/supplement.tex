@@ -11,6 +11,7 @@
 \definecolor{slotblue}{RGB}{20,85,155}
 \definecolor{slotorange}{RGB}{180,80,10}
 \input{macros_compressed}
+\input{tables/study_values}
 
 \title{Typed Flexible-Arity Slotted E-Graphs:\\
 Supplementary Material}
@@ -22,20 +23,18 @@ Supplementary Material}
 \begin{document}
 \raggedbottom
 \maketitle
-This supplementary document provides the formal proof correspondence, full
-empirical data, and Alloy rewrite specification accompanying the main paper:
+The appendices document the formal model, the Alloy rewrite engine
+and the experiments on comparison counts and structural equality.
 \begin{itemize}
-\item \textbf{Appendix~\ref{app:formal-details}} maps the main paper's four
-  core theorems to the v3.4 Lean~4.33.0 development and documents the v3.6--v3.7
-  Lean~4.35.0 binder, relational-algebra~\cite{wang2018rexgen}, and soundness-guard
-  models.
-\item \textbf{Appendix~\ref{app:evaluation-detail}} provides the complete v3.7
-  tables, per-invariant truth-pool consolidation plots, incremental
-  relational-algebra impact, and SHA-256 reproduction receipts.
-\item \textbf{Appendix~\ref{app:canon-rules}} records the ordered Alloy rewrite
-  policy, the generalized relational-algebra families derived from
-  RexGen~\cite{wang2018rexgen} with their soundness boundaries, and operator
-  container profiles.
+\item Appendix~\ref{app:formal-details} maps the four core theorems to
+  their Lean declarations and describes the models for binders, relational
+  algebra~\cite{wang2018rexgen}, and whole predicates.
+\item Appendix~\ref{app:evaluation-detail} reports the \CanDis{} v3.8
+  results by invariant, the baseline comparisons, and the run identifiers.
+\item Appendix~\ref{app:canon-rules} specifies the Alloy rewrite policy,
+  the guards for relational laws, and the operator profiles.
+\item Appendix~\ref{app:predicate-rules} describes how predicates acquire
+  shared structural and command-specific representatives.
 \end{itemize}
 \appendix
 \input{appendix_formal}
@@ -43,4 +42,6 @@ empirical data, and Alloy rewrite specification accompanying the main paper:
 \input{appendix_eval}
 \clearpage
 \input{appendixC_vmcai_stage1}
+\clearpage
+\input{appendix_v38}
 \end{document}

@@ -1,4 +1,5 @@
 """Exercise the full and descriptive natural-ablation gates through --report-only."""
+from collections import Counter
 import csv
 import hashlib
 import json
@@ -56,17 +57,58 @@ def report(output, input_path, classes, expected):
     return coverage, run.stderr
 
 
+CORRECTED_CORPUS = "12443944f3545e4dc1fa49d5ad27017541a40a13a713d7a21b32088a72446af3"
+CORRECTED_SELECTORS = "ad5ded1ba90a64cbe5a8acaf7f1b5f727b3b7caa50315604e48161a6ba00f957"
+
+
+def corrected_cohort():
+    """Retain the archived selectors, applying only the reviewed path and label corrections."""
+    manifest = json.loads((FROZEN / BASELINE / "manifest.json").read_text())
+    pairs = FROZEN / BASELINE / "pairs.csv"
+    archived, = (r for r in manifest["outputs"] if r["path"] == pairs.name)
+    if hashlib.sha256(pairs.read_bytes()).hexdigest() != archived["sha256"]:
+        raise ValueError("Changed historical Slotted input")
+
+    labels = {"over": "OVERCONSTRAINED", "under": "UNDERCONSTRAINED", "both": "BOTH"}
+    moves = {}
+    corpus = ROOT / "classified-data"
+    with (ROOT / "docs/predicate-rules/reclassified.csv").open(newline="") as f:
+        for record in csv.DictReader(f):
+            old, new = record["old_path"], record["new_path"]
+            problem, folder, name = new.split("/")
+            if (old != f"{problem}/correct/{name}" or old in moves or folder not in labels
+                    or (corpus / old).exists()
+                    or hashlib.sha256((corpus / new).read_bytes()).hexdigest() != record["sha256"]):
+                raise ValueError(f"Invalid classification correction for {old}")
+            moves[old] = (new, labels[folder])
+    if Counter(status for _, status in moves.values()) != {"OVERCONSTRAINED": 135, "UNDERCONSTRAINED": 157, "BOTH": 142}:
+        raise ValueError("Unexpected classification corrections")
+
+    rows = []
+    with pairs.open(newline="") as f:
+        for row in csv.DictReader(f):
+            path, status = row["relativePath"], row["status"]
+            if row["success"] != "true" or (path in moves and status != "CORRECT"):
+                raise ValueError(f"Invalid archived comparison for {path}")
+            path, status = moves.pop(path, (path, status))
+            rows.append((path, status, row["leftPredicate"], row["rightPredicate"]))
+    digest = hashlib.sha256()
+    for row in sorted(rows):
+        digest.update(("\0".join(row) + "\n").encode())
+    if moves or digest.hexdigest() != CORRECTED_SELECTORS:
+        raise ValueError("Unexpected corrected natural comparison inventory")
+    return rows
+
+
 def main(classes):
-    with (FROZEN / BASELINE / "pairs.csv").open() as f:
-        rows = [(r["relativePath"], r["status"], r["leftPredicate"], r["rightPredicate"])
-                for r in csv.DictReader(f) if r["success"] == "true"]
+    rows = corrected_cohort()
     original = set((ROOT / "scripts/testdata/natural-slotted-zero-paths.txt").read_text().splitlines())
     lost_original = min(original)
     new_slotted, gain, second, third = [p for p, s, _, _ in rows if s == "CORRECT" and p not in original][:4]
     incorrect = next(p for p, s, _, _ in rows if s != "CORRECT")
     live = (original - {lost_original}) | {new_slotted}
     required = original | live
-    sealed = json.loads((FROZEN / BASELINE / "manifest.json").read_text())["datasetSha256"]
+    sealed = CORRECTED_CORPUS
 
     with tempfile.TemporaryDirectory() as tmp:
         output = Path(tmp) / "report"

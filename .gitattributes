@@ -7,3 +7,5 @@
 /docs/experimental-results/v3.6/** -text
 /docs/experimental-results/v3.7/** -text
 /docs/predicate-rules/** -text
+/docs/experimental-results/v3.8/** -text
+/docs/experimental-results/v3.8/headline/**/*.csv whitespace=cr-at-eol

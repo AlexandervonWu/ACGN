@@ -1,0 +1,236 @@
+{
+  "shard-0013": {
+    "rows": 193,
+    "closed": false,
+    "sha256": "bbd4410f0819b40ee95b4557f31f3886facc71ae8204fe4113a3bf5934c17fae",
+    "size": 137507
+  },
+  "shard-0014": {
+    "rows": 2025,
+    "closed": true,
+    "sha256": "0ebaa0307c852d406300653b4663af95c5efc26a5276aca3d97cc562892a54ef",
+    "size": 1444746
+  },
+  "shard-0015": {
+    "rows": 2025,
+    "closed": true,
+    "sha256": "69c19cec1598b5a020356d2ac60eb726b5f963be3e0df147a8b479f214c9a680",
+    "size": 1444821
+  },
+  "shard-0016": {
+    "rows": 497,
+    "closed": false,
+    "sha256": "780f2a7f59718d32839408a16d4eba9355f84a4df22f3d973e363662f7f16d7e",
+    "size": 354268
+  },
+  "shard-0017": {
+    "rows": 321,
+    "closed": false,
+    "sha256": "935869a5d7a4d7efdd23f8efa63df9d0514ac975c3d6ca35b0aa05d4a5f7c511",
+    "size": 228779
+  },
+  "shard-0150": {
+    "rows": 1737,
+    "closed": false,
+    "sha256": "bf17ce921f19eb099399016c66d0a0d1949db8b28d54e2830ba8e8caab913c57",
+    "size": 1228747
+  },
+  "shard-0152": {
+    "rows": 161,
+    "closed": false,
+    "sha256": "84256f7f24cc3ad3bcb4df004abecc694f7c8cad6addd27e04bd2a12a9970827",
+    "size": 113780
+  },
+  "shard-0359": {
+    "rows": 2030,
+    "closed": true,
+    "sha256": "fa190333f20d8e84627ba784acfecaead9e3f70764d1d8916ce5091e96105352",
+    "size": 1456447
+  },
+  "shard-0361": {
+    "rows": 2030,
+    "closed": true,
+    "sha256": "e3fd984e678ad7671c8f982466b5068fb3f288d3dd842ba7c5cede6c7b50f88d",
+    "size": 1456057
+  },
+  "shard-0362": {
+    "rows": 1881,
+    "closed": false,
+    "sha256": "685cf10b3f540c0bdb3fc73e8f4423d8fdf43d0482831a88424afd9612b94b1e",
+    "size": 1349476
+  },
+  "shard-0446": {
+    "rows": 145,
+    "closed": false,
+    "sha256": "956a0b5c8049bafd0ac439daa8cc37b9c33003c769df24f970101efba9eda7c4",
+    "size": 102179
+  },
+  "shard-0454": {
+    "rows": 1914,
+    "closed": true,
+    "sha256": "abb881eeacf63c498f14bac285fb160ab6be4b98ed03e221ae8c930ab3035852",
+    "size": 1350185
+  },
+  "shard-0463": {
+    "rows": 385,
+    "closed": false,
+    "sha256": "b209ded5e1c72b0b82c8e5dac9eff31d25d79620f74704a55a26165f62b41645",
+    "size": 271322
+  },
+  "shard-0500": {
+    "rows": 113,
+    "closed": false,
+    "sha256": "cd00693a2e47471ae8535245fb9a83b7608f7ff8de29928c3642a7dbefc8ba52",
+    "size": 79627
+  },
+  "shard-0510": {
+    "rows": 1914,
+    "closed": true,
+    "sha256": "3af802eff8e4604dc418eea5b4e146320e9adb1b1fa578a2498e8e155d1b7351",
+    "size": 1350143
+  },
+  "shard-0521": {
+    "rows": 1914,
+    "closed": true,
+    "sha256": "4bc1c39f1208b0384509f5626336b259168c51c62af75bf462861f55573e53aa",
+    "size": 1350185
+  },
+  "shard-0522": {
+    "rows": 1914,
+    "closed": true,
+    "sha256": "db0c3a0131fa51f45d529d1a0018c29a4369c8cb131bc80eaf5c2789364c68fc",
+    "size": 1349648
+  },
+  "shard-0533": {
+    "rows": 57,
+    "closed": false,
+    "sha256": "a3d2a9e18d01a9770c177edb8e555fd4ea749856bc8f3b5f70b54e12d0481697",
+    "size": 40122
+  },
+  "shard-0545": {
+    "rows": 1914,
+    "closed": true,
+    "sha256": "c6c1c0f2a019baedffde3fd35675b01626912cf8f3b233fae009009605f41500",
+    "size": 1350140
+  },
+  "shard-0585": {
+    "rows": 1914,
+    "closed": true,
+    "sha256": "0523d7de0eac1a1cf139a9dd136f5b1d6d8f195f4f88bc84a4528eb7813fbbdb",
+    "size": 1350185
+  },
+  "shard-0714": {
+    "rows": 1505,
+    "closed": false,
+    "sha256": "5a53d9efba7a5647a7059450e38f264367973f570fe32106d9a2e4d5c3551dd3",
+    "size": 1061164
+  },
+  "shard-0719": {
+    "rows": 1441,
+    "closed": false,
+    "sha256": "5c53d3826a60295f446247e475c4e33da3c484927e7332a9f1a93d85ced0b217",
+    "size": 1016141
+  },
+  "shard-0726": {
+    "rows": 17,
+    "closed": false,
+    "sha256": "4efc01b361601d9861b5d0de4a11b9067901995492d6d5a5b47b05a813ccb686",
+    "size": 11979
+  },
+  "shard-0732": {
+    "rows": 1553,
+    "closed": false,
+    "sha256": "7dc193d95f9d3d1ae00d60eb1cdbf93fca3b4078636cca542abd559a70cbfbb8",
+    "size": 1095314
+  },
+  "shard-0756": {
+    "rows": 1105,
+    "closed": false,
+    "sha256": "aa8b4237bfd45e0a6f9a82c39fca0192b7e2514dd1a4b901f82375d985db61f0",
+    "size": 778899
+  },
+  "shard-0758": {
+    "rows": 1809,
+    "closed": false,
+    "sha256": "033b91a3b3df6ec7a8945ee644807391cde7dd6decf7be1726618bf15d93b303",
+    "size": 1276047
+  },
+  "shard-0760": {
+    "rows": 321,
+    "closed": false,
+    "sha256": "3c99746582e716606f4d97d8ed1d72ede6f0c0eec3e524da678ef656c8a6c718",
+    "size": 225987
+  },
+  "shard-0769": {
+    "rows": 1585,
+    "closed": false,
+    "sha256": "9c5296a2c396b932ef8d09f65ca07863af29998bac8964787787b48c3da868a7",
+    "size": 1117916
+  },
+  "shard-0771": {
+    "rows": 1561,
+    "closed": false,
+    "sha256": "ea680e10f54de6f2b10a414d6afd15c8e63e0c1e8db6566ad757004c16969ad2",
+    "size": 1100972
+  },
+  "shard-0778": {
+    "rows": 1577,
+    "closed": false,
+    "sha256": "7c626f9a4c71ffd34cf92385cb8f6d5a4c6e73a7e063644b4f315f22750c7502",
+    "size": 1112268
+  },
+  "shard-0782": {
+    "rows": 329,
+    "closed": false,
+    "sha256": "61fdd054d0fa591f9df16890535e2073a0b5179c7458e8c40a272157e9acae4a",
+    "size": 231856
+  },
+  "shard-0784": {
+    "rows": 921,
+    "closed": false,
+    "sha256": "7d19a783db0463972dc815bb96634964ce0e3f41aba9ee66afd0dbf0e82b2b83",
+    "size": 649235
+  },
+  "shard-0785": {
+    "rows": 1089,
+    "closed": false,
+    "sha256": "206d34026e7456e4f07bfe366cda881c570d2a92c852c5a70caee73d1f864bca",
+    "size": 767787
+  },
+  "shard-0786": {
+    "rows": 1057,
+    "closed": false,
+    "sha256": "d6b9d6b4614ba026f6e0e18f8d4eb14c06a746136e051ca9b38b8bf9070d0697",
+    "size": 745203
+  },
+  "shard-0787": {
+    "rows": 913,
+    "closed": false,
+    "sha256": "2fd9fa55e678621bb097acd631640715874400c571565e30a8cdde6b4ffa3c98",
+    "size": 643591
+  },
+  "shard-0788": {
+    "rows": 1105,
+    "closed": false,
+    "sha256": "a340035936f9aa4a167504fc225ce552791c9d888db0adc54bc8d031f046458f",
+    "size": 779139
+  },
+  "shard-0841": {
+    "rows": 1713,
+    "closed": false,
+    "sha256": "4c8f7b13e5980c9557ede4a964d4317b34505f9776e407cc68af4597bc771cf7",
+    "size": 1209997
+  },
+  "shard-0879": {
+    "rows": 1625,
+    "closed": false,
+    "sha256": "4aec9f687a42b5dec7f1f17235280bdb8a64449b04e4c6b6a660d6551ddb0f1c",
+    "size": 1145307
+  },
+  "shard-0881": {
+    "rows": 1217,
+    "closed": false,
+    "sha256": "db02c7f6ad59a7b471da97d1a7f929259b35e0a9eee8b98e2c882c1d2cd75782",
+    "size": 857564
+  }
+}

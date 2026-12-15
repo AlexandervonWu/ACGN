@@ -1,6 +1,6 @@
 \begin{table}[H]
 \centering
-\caption{Slot-typing ablation. Upper panel: matched natural corpus ($n=61{,}598$ eligible pairs). Lower panel: synthetic grid ($2\le N\le 10$ bindings, $1\le M\le N$ types, 300\,s deadline per predicate and arm), reporting completions and median times among successful trials; the \textsf{Matched} row restricts to the 442 predicates completed by both arms.}
+\caption{Slot typing on 61,598 natural pairs and a synthetic grid with $2\le N\le 10$ bindings and $1\le M\le N$ types. Each synthetic trial has a 300\,s deadline. Medians use successful trials. The \textsf{Matched} row uses the 442 predicates both arms completed.}
 \label{tab:typing-ablation}
 \scriptsize
 \setlength{\tabcolsep}{2.8pt}
@@ -8,8 +8,8 @@
 \toprule
 Natural arm & $d=0$ & Mean dist. & \shortstack{Process\\wall (s)} & Eng.\ CPU (s) & Peak heap (MiB) & Max RSS (MiB)\\
 \midrule
-Untyped slots & 2,228 & 16.324 & 19.730 & 20.033 & 909.7 & 1,705.6\\
-Typed slots & 2,228 & 16.421 & 19.800 & 10.960 & 727.1 & 1,381.2\\
+Untyped slots & 2,228 & 16.324 & 19.420 & 19.297 & 912.1 & 1,669.5\\
+Typed slots & 2,228 & 16.421 & 19.260 & 10.711 & 810.2 & 1,468.9\\
 \bottomrule
 \end{tabular}
 
@@ -21,17 +21,17 @@ Typed slots & 2,228 & 16.421 & 19.800 & 10.960 & 727.1 & 1,381.2\\
 $N$ & Predicates & Untyped & Typed & Untyped & Typed & Untyped & Typed\\
 \midrule
 2 & 20 & 20 & 20 & 0.014 & 0.016 & 0.164 & 0.164\\
-3 & 30 & 30 & 30 & 0.015 & 0.018 & 0.164 & 0.164\\
-4 & 40 & 40 & 40 & 0.025 & 0.021 & 0.200 & 0.200\\
-5 & 50 & 50 & 50 & 0.050 & 0.027 & 0.201 & 0.200\\
-6 & 60 & 60 & 60 & 0.208 & 0.028 & 0.400 & 0.200\\
-7 & 70 & 70 & 70 & 0.742 & 0.030 & 0.914 & 0.200\\
-8 & 80 & 80 & 80 & 3.955 & 0.033 & 4.140 & 0.201\\
-9 & 90 & 90 & 90 & 37.920 & 0.038 & 38.100 & 0.201\\
-10 & 100 & 2 & 90 & 269.244 & 0.038 & 269.404 & 0.201\\
+3 & 30 & 30 & 30 & 0.016 & 0.018 & 0.164 & 0.164\\
+4 & 40 & 40 & 40 & 0.025 & 0.020 & 0.200 & 0.164\\
+5 & 50 & 50 & 50 & 0.049 & 0.024 & 0.200 & 0.200\\
+6 & 60 & 60 & 60 & 0.214 & 0.028 & 0.400 & 0.200\\
+7 & 70 & 70 & 70 & 0.725 & 0.032 & 0.914 & 0.200\\
+8 & 80 & 80 & 80 & 4.007 & 0.032 & 4.190 & 0.200\\
+9 & 90 & 90 & 90 & 38.549 & 0.036 & 38.728 & 0.200\\
+10 & 100 & 2 & 90 & 268.371 & 0.038 & 268.556 & 0.200\\
 \midrule
-All & 540 & 442 & 530 & 0.672 & 0.030 & 0.848 & 0.200\\
-Matched & 442 & 442 & 442 & 0.672 & 0.029 & 0.848 & 0.200\\
+All & 540 & 442 & 530 & 0.674 & 0.029 & 0.864 & 0.200\\
+Matched & 442 & 442 & 442 & 0.674 & 0.028 & 0.864 & 0.200\\
 \bottomrule
 \end{tabular}
 \end{table}

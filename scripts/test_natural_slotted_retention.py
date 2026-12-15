@@ -7,6 +7,8 @@ import subprocess
 import sys
 import tempfile
 
+from test_natural_slotted_coverage import corrected_cohort
+
 ROOT = Path(__file__).resolve().parents[1]
 GAIN = "classroom_fol/correct/22c33R4ECiCdiSyMg_inv1.als"
 # Sorted path, status, left and right predicate (each NUL-terminated), source bytes, then 0xff.
@@ -19,14 +21,13 @@ def prepare_cohort(work):
         raise ValueError("Expected 2,228 distinct original slotted zero paths plus one gain")
     selected = set(paths) | {GAIN}
     expected = {}
-    # The archived arm records ordered predicate names for every measured path.
-    with (ROOT / "egraph_ablation/slotted-egraph/pairs.csv").open() as stream:
-        for row in csv.DictReader(stream):
-            path = row["relativePath"]
-            if path in selected:
-                if path in expected or row["success"] != "true" or row["status"] != "CORRECT":
-                    raise ValueError(f"Historical endpoint identity is invalid for {path}")
-                expected[path] = (row["status"], row["leftPredicate"], row["rightPredicate"])
+    for path, status, left, right in corrected_cohort():
+        if path in selected:
+            if path in expected or status != "CORRECT":
+                raise ValueError(f"Historical endpoint identity is invalid for {path}")
+            expected[path] = (status, left, right)
+    if expected.keys() != selected:
+        raise ValueError("An original Slotted zero or the gain witness left the corrected cohort")
 
     digest = hashlib.sha256()
     for path in sorted(selected):

@@ -1,0 +1,71 @@
+\section{When Two Predicates Share a Canonical Form}
+\label{app:predicate-rules}
+
+A proof of equivalence may require information that the expression alone
+does not supply. Consider \verb|#A > 0| and \verb|some A|. With four-bit
+signed integers, any nonempty subset of seven atoms has a positive count.
+A set of eight atoms can instead have count $-8$ under wraparound.
+The two predicates can therefore share a representative in the smaller
+scope. Importing this equality into a larger scope would be unsound.
+
+\paragraph{Structural normalization.}
+The normalizer starts with the resolved body of a closed predicate. For
+example, it can turn \verb|no (A - B)| into \verb|A in B| without
+consulting a command. A template proposes a replacement. The implementation
+rebuilds the candidate using the original relations and fresh local
+variables and checks the instantiated theorem, including its premises.
+A substitution that loses a variable binding or changes a type fails
+this check. The normalizer first gives count-free classifiers a common
+spelling. For instance, given $J\subseteq T$, a comprehension that
+selects the members of $T$ with two distinct predecessors defines the
+same $J$ as a biconditional that tests for more than one predecessor
+using the multiplicity test \texttt{not lone}. This step uses no
+integer arithmetic. Subsequent extraction takes only decreasing steps
+in a fixed order on formula trees.
+
+A smaller expression can hide a match that the relational normalizer
+already found. We therefore keep the original root and the simplified
+one in the same class. For predicates submitted together, we also
+connect roots that instantiate a common theorem. The normalizer selects
+a representative of each connected class and prepares both endpoints
+from that representative. This permits a chain of justified steps even
+when no single rule relates the two endpoints. The chosen representative
+depends on the set of predicates submitted together. We make no claim
+of a unique normal form across arbitrary extensions of that set.
+
+\paragraph{Command-specific normalization.}
+The reader checks for a fixed equivalence assertion between the two
+predicates. A match requires the hypotheses of the selected law, including
+any model facts, integer width, and temporal conditions. The reader
+then runs the original assertion in Alloy. It accepts the match only
+if the counterexample search is unsatisfiable and the scope and rule
+witnesses agree with those used for matching. For that check, both
+predicates receive the same stable form. A failed premise leaves the
+structural comparison in effect. The command result never changes the
+representation used to rank a submission against other models.
+
+\paragraph{Reference pools.}
+Within each invariant, the analysis starts with one node per distinct
+reference AST. It first connects references with zero distance after
+independent preparation. Either the selected roots or the retained
+originals can justify such an edge. The first partition is the set of
+connected components of these edges. The analysis then adds the whole-predicate edges that
+hold under the resolved declarations, model facts and integer semantics.
+Finally, it adds the edges justified under the pool's common command.
+Each of the latter two partitions has
+one stored form per class. The representative minimizes tree size with
+deterministic ties broken by the digest and then the complete form.
+The verifier reconstructs both partitions, checks the chosen forms,
+and verifies the key of every member. Counts of matches on individual
+pairs and counts of pairs connected by a path answer different questions.
+
+\paragraph{Evidence and scope.}
+Tests compare the actual canonical forms for the 42 guarded side rules,
+501 variants in 58 families, and 1,354 indexed equivalences on resolved
+examples. The Lean audit checks the underlying propositions. The Java
+translation, recovery of premises, and interface to the solver remain
+part of the trusted implementation. These examples also informed the
+rule design, so recognition on the corpus measures coverage of those
+examples and their variants.
+
+\input{appendix_rewrite_families}

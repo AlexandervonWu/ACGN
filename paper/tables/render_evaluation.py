@@ -1,0 +1,189 @@
+"""Render text quantities, timing and command-distance tables from one verified study."""
+import argparse
+from collections import Counter
+import csv
+import gzip
+import hashlib
+import json
+from pathlib import Path
+
+from render_study import ARMS, CANDIS, CERTIFIED, load_study, panel, require, row, table
+
+
+def render(study):
+    h, natural, cap, pools = load_study(study)
+    hashes = dict(line.split("  ", 1)[::-1] for line in (study / "HEADLINE-SHA256SUMS").read_text().splitlines())
+
+    def bound(name):
+        path = study / name
+        require(hashlib.sha256(path.read_bytes()).hexdigest() == hashes[name], "Changed input " + name)
+        return path
+
+    by_group = {k: Counter() for k in ("Correct", "Incorrect", "All")}
+    exceptions = set()
+    witnesses = Counter()
+    with (Path(__file__).resolve().parents[2] / "docs/predicate-rules/residual-review.csv").open(newline="") as stream:
+        expected = {r["path"] for r in csv.DictReader(stream) if r["resolution"] == "COUNTERMODEL"}
+    with gzip.open(bound("paired-comparisons.jsonl.gz"), "rt") as stream:
+        for record in map(json.loads, stream):
+            command, = record["decisions"]
+            d, score = record["distance"], command["comparisonDistance"]
+            correct = record["status"] == "CORRECT"
+            require((record["leftStructuralKey"] == record["rightStructuralKey"]) == (d == 0)
+                    and (command["leftCanonicalKey"] == command["rightCanonicalKey"]) == (score == 0)
+                    and score == (0 if command["rules"] else d) and (correct or d > 0)
+                    and (not command["rules"] or command["native"] == "UNSAT"),
+                    "Unexpected root keys or scores for " + record["path"])
+            if d == 0:
+                if record["jointRootRules"]:
+                    witnesses["joint"] += 1
+                elif record["originalRootWitness"]:
+                    witnesses["original"] += 1
+                elif record["leftRootRules"] or record["rightRootRules"]:
+                    witnesses["individual"] += 1
+                else:
+                    witnesses["other"] += 1
+            if not correct and score == 0:
+                exceptions.add(record["path"])
+            for name in ("All", "Correct" if correct else "Incorrect"):
+                by_group[name].update(pairs=1, structural=d, scoped=score, zeros=d == 0, equal=score == 0,
+                                      hits=bool(command["rules"]))
+    gains = h["command"]["additionalCorrectPairs"]
+    require(by_group["All"]["zeros"] == h["structuralZeros"]
+            and by_group["All"]["hits"] == h["command"]["matchedPaths"]
+            and exceptions == expected and len(exceptions) == by_group["Incorrect"]["equal"] == 303
+            and gains == 0 and by_group["Correct"]["equal"] == h["structuralZeros"] == h["correct"]
+            and by_group["All"]["pairs"] == h["measured"] and by_group["Correct"]["pairs"] == h["correct"]
+            and by_group["Incorrect"]["pairs"] == h["incorrect"], "Pair totals differ")
+    means = table("v38-means", "Student--oracle distances on distinct ASTs. "
+                  "Scoped scores use the original exercise check. Labels also reflect counterexamples "
+                  "at other scopes, integer widths and observation times.", 3,
+                  panel(row("Class", "Pairs", r"Structural $d=0$", r"Scoped $d=0$", "Mean structural", "Mean scoped"),
+                        [row(name, x["pairs"], x["zeros"], x["equal"], f"{x['structural']/x['pairs']:.3f}",
+                             f"{x['scoped']/x['pairs']:.3f}") for name, x in by_group.items()]))
+    arms = h["armStats"]
+    engine_names = dict(ARMS)
+    engine_names["canonical"] = CANDIS + " (Fast)"
+    engine_names[CERTIFIED] = CANDIS + " (Certified)"
+    times, scores = [], []
+    for key, label in engine_names.items():
+        arm = arms[key]
+        times.append(row(label, f"{arm['processElapsedSeconds']:.2f}", f"{arm['engineCpuNanos']/1e9:,.2f}",
+                         f"{arm['maxFileWallSeconds']:.3f}", f"{arm['peakUsedHeapBytes']/2**20:,.1f}",
+                         f"{arm['maximumRssKb']/1024:,.1f}"))
+        scores.append(row(label, arm["correctEquivalentPairs"], arm["incorrectEquivalentPairs"],
+                          sum(f["arms"][key]["zero"] for f in cap["families"])))
+    runtime = table("eval-runtime", "Natural ablation in a fresh 16-worker JVM for each arm. "
+                    "CPU time sums worker measurements. RSS is the maximum resident set size.", 3,
+                    panel(row("Arm", "Wall (s)", "CPU (s)", "Max file (s)", "Heap (MiB)", "RSS (MiB)"), times))
+    effectiveness = table("eval-effectiveness", "Matches by pipeline. The first two counts split "
+                          "natural pairs by corrected label. The controlled pairs are all positive.", 4,
+                          panel(row("Arm", "Correct", "Incorrect", "Controlled"), scores))
+
+    nearest, grid, pool = h["nearest"], h["synthetic"], h["correctPools"]
+    reproduction = table("reproduction", "Identifiers of the measured artifacts. The release receipt "
+                         "gives the complete Git and SHA-256 digests.", 4,
+                         panel(row("Artifact", "Identifier"),
+                               [row(label, r"\texttt{" + value + "}") for label, value in (
+                                   ("Paired run", json.loads(bound("reproduction/stage1-manifest.json").read_bytes())["runId"]),
+                                   ("Continuation", h["runId"]), ("Synthetic grid", grid["runId"]),
+                                   ("Producer commit (prefix)", h["source"]["commit"][:16]),
+                                   ("Corpus SHA-256 (prefix)", h["dataset"]["sha256"][:16]),
+                                   ("JAR SHA-256 (prefix)", h["provenance"]["sha256"][:16]))]))
+    slotted = {r["engine"]: r for r in natural["runs"]}
+    with bound("ast-identical-cross-file.csv").open(newline="") as stream:
+        exclusions = sum(1 for _ in csv.DictReader(stream))
+    require(not h["missingStructuralZerosVersusSlotted"] and not nearest["numericRankingDisagreements"]
+            and not pool["poolsWithMissingContext"], "Unexpected regression or incompatible pool")
+    analysis = json.loads((study.parent / "comparison-reduction/summary.json").read_bytes())
+    star, full = analysis["oracle"], analysis["exhaustive"]
+    partitions = analysis["partitions"]
+    own, shared = partitions["ownDigest"], partitions["sharedClass"]
+    require(analysis["runId"] == h["runId"] and analysis["scores"] == nearest["comparisons"]
+            and analysis["queries"] == h["incorrect"] and analysis["refs"] == pool["references"]
+            and analysis["pools"] == pool["groups"] and full["pairs"] == pool["pairs"]
+            and full["structuralZeros"] == pool["structuralZeros"]
+            and sum(p["initialDigests"] for p in pools) == own["classes"]
+            and star["pairs"] == star["links"] == pool["references"] - pool["groups"]
+            and shared["classes"] == pool["groups"] and not shared["missingFixedAliases"]
+            and not own["variableQueries"] and not own["fallbackIncreases"]
+            and sum(witnesses.values()) == h["correct"], "Comparison analysis mismatch")
+    comparisons = table("pool-comparisons", "Grouping references within invariants. The proof column "
+                        "counts only positive scores joined by a model-valid rule. Each remaining pair "
+                        "in a component is connected by a path.", 4,
+                        panel(row("Procedure", "Pairs tested", "Direct zeros", "Proofs", "By path", "Components"),
+                              [row(name, a["pairs"], a["structuralZeros"], a["modelProofs"], a["closureOnly"],
+                                   shared["classes"]) for name, a in (("Exhaustive", full), ("Oracle first", star))]))
+    reuse = table("score-reuse", "Retrospective grouping of eligible ranking scores. The last two columns "
+                  "count queries with variation inside some group and queries whose minimum rises when "
+                  "we retain the first eligible member of each group.", 4,
+                  panel(row("Group by", "Groups in pools", "Query--group pairs", "Variation", "Higher minimum"),
+                        [row("Reference AST", analysis["refs"], analysis["scores"], 0, 0)] +
+                        [row(label, x["classes"], x["fallbackScores"], x["variableQueries"], x["fallbackIncreases"])
+                         for label, x in (("Initial digest", own), ("Zero component", partitions["zeroComponent"]),
+                                          ("Shared form", shared))]))
+    numbers = dict(StudyFiles=h["dataset"]["fileCount"], StudyPaired=h["measured"], StudyIdentical=h["astIdentical"],
+                   StudyCorrect=h["correct"], StudyIncorrect=h["incorrect"], StudyBoth=h["statuses"]["BOTH"],
+                   StudyUnder=h["statuses"]["UNDERCONSTRAINED"], StudyOver=h["statuses"]["OVERCONSTRAINED"],
+                   StudyZeros=h["structuralZeros"], StudyCoverage=f"{100*h['structuralZeros']/h['correct']:.2f}",
+                   StudyExtra=h["additionalStructuralZerosVersusSlotted"], StudyClaims=h["naturalSemanticClaims"],
+                   StudyHits=h["command"]["matchedPaths"], StudyGains=gains, StudyScoped=by_group["All"]["equal"],
+                   StudyLimited=len(exceptions),
+                   StudyMean=f"{by_group['All']['structural']/h['measured']:.3f}",
+                   StudyMeanScoped=f"{by_group['All']['scoped']/h['measured']:.3f}",
+                   StudyPools=pool["groups"], StudyRefs=pool["references"], StudyPoolPairs=pool["pairs"],
+                   StudyDirect=pool["structuralClasses"], StudyShared=pool["normalizedStructuralClasses"],
+                   StudyDirectZeros=pool["structuralZeros"],
+                   StudyComponents=pool["commandScopedComponents"], StudyPoolHits=pool["matches"],
+                   StudySingle=sum(int(r["normalizedStructuralClasses"]) == 1 for r in pools),
+                   StudyIndependentSingle=sum(int(r["structuralClasses"]) == 1 for r in pools),
+                   StudyRanks=nearest["comparisons"], StudyExcluded=exclusions,
+                   StudyNearest=f"{nearest['means']['canonicalDistance']:.3f}",
+                   StudyNearestRaw=f"{nearest['means']['rawAstDistance']:.3f}",
+                   StudyRadius=nearest["coverage"]["canonicalDistance"]["10"],
+                   StudyRadiusRaw=nearest["coverage"]["rawAstDistance"]["10"],
+                   StudyCapChecks=h["capabilityBoundedChecks"], StudyCapPairs=h["capabilityPairs"],
+                   StudyTyped=grid["all"]["typed"]["completed"], StudyUntyped=grid["all"]["untyped"]["completed"],
+                   StudyCommon=grid["jointlyCompleted"], StudyCells=grid["completeCells"],
+                   StudyEngineRatio=f"{grid['ratioOfMatchedMedians']['medianEngineSeconds']:.2f}",
+                   StudyWallRatio=f"{grid['ratioOfMatchedMedians']['medianWallSeconds']:.2f}",
+                   StudyMultiTyped=grid["multiType"]["typed"]["completed"],
+                   StudyMultiUntyped=grid["multiType"]["untyped"]["completed"],
+                   StudyMultiTrials=grid["multiType"]["typed"]["trials"],
+                   StudyNaturalTyped=slotted["slotted-egraph-typed"]["equivalentPairs"],
+                   StudyNaturalUntyped=slotted["slotted-egraph"]["equivalentPairs"],
+                   StudyCpuTyped=f"{slotted['slotted-egraph-typed']['engineCpuNanos']/1e9:.2f}",
+                   StudyCpuUntyped=f"{slotted['slotted-egraph']['engineCpuNanos']/1e9:.2f}",
+                   StudyTimeRatio=f"{arms[CERTIFIED]['processElapsedSeconds']/arms['canonical']['processElapsedSeconds']:.1f}",
+                   StudyRssRatio=f"{arms[CERTIFIED]['maximumRssKb']/arms['canonical']['maximumRssKb']:.1f}")
+    numbers.update(StudyJoint=witnesses["joint"], StudyOriginal=witnesses["original"],
+                   StudyIndividual=witnesses["individual"], StudyOther=witnesses["other"],
+                   StudyOraclePairs=star["pairs"], StudyOracleZeros=star["structuralZeros"],
+                   StudyOracleProofs=star["modelProofs"], StudyProofEdges=full["modelProofs"],
+                   StudySavedRate=f"{100*(1-star['pairs']/full['pairs']):.2f}",
+                   StudyNontransitive=analysis["nontransitivePools"], StudyDigests=own["classes"],
+                   StudyReuse=own["fallbackScores"], StudyLost=shared["fixedIncreases"],
+                   StudyLowerBound=shared["bestPossibleFixedIncreases"],
+                   StudyReuseRate=f"{100*(1-own['fallbackScores']/analysis['scores']):.2f}")
+    out = [r"% Generated from the verified v3.8 study by render_evaluation.py."]
+    for name, value in numbers.items():
+        text = f"{value:,}" if isinstance(value, int) else str(value)
+        out.append(r"\newcommand{\%s}{%s}" % (name, text))
+    return {"tab_pool_comparisons.tex": comparisons, "tab_score_reuse.tex": reuse,
+            "study_values.tex": "\n".join(out)+"\n", "tab_command_means.tex": means,
+            "tab_effectiveness.tex": effectiveness, "tab_runtime.tex": runtime, "tab_reproduction.tex": reproduction}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("study", type=Path)
+    parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parent)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    for name, text in render(args.study).items():
+        dest = args.output / name
+        if args.check:
+            require(dest.read_text() == text, "Outdated study table " + name)
+        else:
+            args.output.mkdir(parents=True, exist_ok=True)
+            dest.write_text(text)

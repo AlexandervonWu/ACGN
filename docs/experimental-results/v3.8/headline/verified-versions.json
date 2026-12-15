@@ -1,0 +1,9 @@
+{
+  "armManifests": 16,
+  "canonicalPipelineVersion": "canonical-alloy-pipeline-v46-predicate-rules",
+  "comparisonVersion": "fixed-command-source-v2-predicate-rules",
+  "diagnosticHeaders": 2,
+  "fastRewriteMetricVersion": "typed-fast-distance-v54-predicate-rules",
+  "quotientMetricVersion": "certified-fast-rewrite-repair-distance-v37-predicate-rules",
+  "ruleSetVersion": "canonical-equivalences-v5-predicate-rules"
+}

@@ -1,0 +1,102 @@
+{
+  "approvedJar": "/home/augustus/.local/state/acgn-experiments/v3.8-resume/acgn-experiments.jar",
+  "approvedJarSha256": "c778e589a6a52d4afb44ac472c15ca24a5768542abfab2d557384a010351f0ce",
+  "bulk": "/media/augustus/Shitgames/slopcache/v3.8-resume/headline",
+  "classpath": "/home/augustus/.local/state/acgn-experiments/v3.8-resume/headline/runtime/lib/AlloyASG-Release.jar:/home/augustus/.local/state/acgn-experiments/v3.8-resume/headline/runtime/lib/slf4j-simple-2.0.20.jar:/home/augustus/.local/state/acgn-experiments/v3.8-resume/headline/runtime/lib/commons-cli-1.11.0.jar:/home/augustus/.local/state/acgn-experiments/v3.8-resume/headline/runtime/lib/json-java.jar:/home/augustus/.local/state/acgn-experiments/v3.8-resume/headline/runtime/lib/slf4j-api-2.0.20.jar:/home/augustus/.local/state/acgn-experiments/v3.8-resume/headline/runtime/lib/AlloyParser.jar:/home/augustus/.local/state/acgn-experiments/v3.8-resume/headline/runtime/lib/AlloyASG.jar:/home/augustus/.local/state/acgn-experiments/v3.8-resume/headline/runtime/lib/alloy.jar",
+  "commit": "fa0511cb21a2d136e43d2ee8468a21a1fdbe0e38",
+  "controlHashes": {
+    "check-ranking-scores.py": "83afca3f98d708bd2bc59fac69e81b16b341e479430df8a19ff19d034e63cead",
+    "preflight/cohort.json": "c204df9851f6a87bc7eda717dd8b32b941121b2a27eab4a99239d78bcdbfc35b",
+    "preflight/driver-hashes.json": "9eea7dc77d7f752ff1c1c935c539c4b014c9d765802bdd6ea473ade565ba4f03",
+    "preflight/historical-inputs.json": "e00d6befc279dabdd572d84c7d86323f9da2a2706f149f28092c617bc8e1fdbf",
+    "preflight/independent-checks.json": "b1231fa7ebb41a4697d17b1aa05a47327f37eab6647fde1b968f0e90df75a46c",
+    "preflight/plan.json": "9afe41f2afc4cea18297c06b46a337ad2e24dfe7392b3617e459bde764347eb1",
+    "replay-controls.py": "ac363d135bb59b0c5495d01521512d7c9d8b4e7a45ec9ad31a2e58df5210799e",
+    "run-once.py": "e845f056102575badb25b6378b0cb4ec6c392ea47bd80de8c6b078c68130af92",
+    "supervisor.py": "48e2d7eacb385909679e34b8bea4406626de78165b0f3b3f45f6d7e1aca3d8bd"
+  },
+  "cpuSet": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "datasetTree": "d6190687c0fae8153d86f8cc398a35adbf7e94c9",
+  "dependencies": [
+    {
+      "path": "lib/AlloyASG-Release.jar",
+      "sha256": "fe672d7e54b75ce2e68fd512a3e0aa11f58cd8694b6b02b8da9606958a4847c4",
+      "sizeBytes": 85380
+    },
+    {
+      "path": "lib/slf4j-simple-2.0.20.jar",
+      "sha256": "8e701404786a4f87219d39d4853c86dfe4e86ae99376a39749df6c08e75022e0",
+      "sizeBytes": 15705
+    },
+    {
+      "path": "lib/commons-cli-1.11.0.jar",
+      "sha256": "8f7f8605d68e15bf32db61ec94eac6fdafc51b1bdbe1e0e0802b57d23f387792",
+      "sizeBytes": 110167
+    },
+    {
+      "path": "lib/json-java.jar",
+      "sha256": "7dd2de1533e766e2b6c07d8194da85145ad313a167a4760050f5c9b6839604fe",
+      "sizeBytes": 89800
+    },
+    {
+      "path": "lib/slf4j-api-2.0.20.jar",
+      "sha256": "7e1446499b359675d8aabe6af2de86b85e72ae8a2a932c0b40d0e5ba57097439",
+      "sizeBytes": 70255
+    },
+    {
+      "path": "lib/AlloyParser.jar",
+      "sha256": "be040bcd26ddcf042bb629f9c2a8c56e2f8bca0c829281c5cc0d07a047474fe3",
+      "sizeBytes": 121873
+    },
+    {
+      "path": "lib/AlloyASG.jar",
+      "sha256": "5adc247bae551739bb61db848eb8ba6ee3292300f126e2b286c3a298a22c9dc6",
+      "sizeBytes": 42535
+    },
+    {
+      "path": "lib/alloy.jar",
+      "sha256": "8a8746b89d95f28762903c9acbd2bee8aca5014fe49a522b7184ba32ffcc5b58",
+      "sizeBytes": 20971507
+    }
+  ],
+  "gitTree": "248e6fddcb02b0a27efa1ac3416495d290925146",
+  "historyCommit": "9551f35d0f011ef1ac2c6382eaf32574d1322ff8",
+  "mountUUID": "0DFB11BC0DFB11BC",
+  "source": "/home/augustus/.codex/worktrees/v38-normalization/ACGN",
+  "startedAt": "2026-12-15T04:03:40.828032+00:00",
+  "syntheticTree": "2627b069f2e48599dff1d941dfdd771b8027cc37",
+  "systemdInvocation": "0df1e33e2ac04f61a0a2820d231d8588"
+}

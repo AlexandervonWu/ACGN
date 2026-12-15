@@ -1,0 +1,12 @@
+{
+  "checkerSha256": "c97049e5331bb07326de4187aacb63502bafa161a34ddc5850733b35a94e36ef",
+  "combinedInputsSha256": "ec07828d6ffe1f78bb1a2b273351f800927fbd982771dcfd27f276e660ba155b",
+  "freshScalarDisagreements": 0,
+  "manifestSha256": "ab3d823e24b514cf28438d956ad9a68220bb8433290a94d62fdd41ba7643ad67",
+  "rawAugmenterSha256": "e6b09a9689f73ee0b5486a02a7e1dc531c885e3ec925ff1b48a9ff37ca7bd61c",
+  "references": 4323,
+  "rows": 1849678,
+  "status": "VERIFIED",
+  "submissions": 42820,
+  "zeroScoreRows": 0
+}
