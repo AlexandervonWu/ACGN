@@ -216,6 +216,86 @@ final class RankedRules {
         return result;
     }
 
+    // A family may omit an upper bound in one spelling, e.g. the target
+    // type in "all x:A | some x.R". Bind it only to a declaration satisfying
+    // every guard. No field, lower bound, or arbitrary formula can be invented.
+    private Map<String,String> complete(Family family, Binding binding, List<String> names) {
+        var args = new HashMap<>(binding.args);
+        if (family.guards.contains("partition:A:B:C")) {
+            // Only the other child of a proved two-way partition can fill a
+            // missing child slot. Both children must occur in the final pair.
+            for (String child : List.of("B", "C")) {
+                if (args.containsKey(child)) continue;
+                for (var name : names) {
+                    args.put(child, name);
+                    if (partition(args)) break;
+                    args.remove(child);
+                }
+            }
+        }
+        if (!guarded(family, args)) return null;
+        for (var guard : family.guards) {
+            if (guard.startsWith("partition:")) continue;
+            String upper = guard.substring(guard.lastIndexOf(':') + 1);
+            if (args.containsKey(upper)) continue;
+            for (var name : names) {
+                args.put(upper, name);
+                if (guarded(family, args)) break;
+                args.remove(upper);
+            }
+        }
+        return args;
+    }
+
+    private static FormulaShape instantiate(FormulaShape pattern, Map<String,String> args) {
+        var name = slot(pattern.tag());
+        if (name != null) return args.containsKey(name) ? n(args.get(name)) : null;
+        if (pattern.children().isEmpty()) return pattern;
+        var xs = new ArrayList<FormulaShape>();
+        for (var c : pattern.children()) {
+            var x = instantiate(c, args);
+            if (x == null) return null;
+            xs.add(x);
+        }
+        return new FormulaShape(pattern.tag(), List.copyOf(xs));
+    }
+
+    void candidates(FormulaShape input, FormulaShape stripped, Set<FormulaShape> output) {
+        var value = normalize(stripped);
+        var names = sets.keySet().stream().sorted().toList();
+        for (var family : FAMILIES) {
+            var best = input;
+            int limit = SideRules.nodes(best);
+            for (var binding : new LinkedHashSet<>(forms(family, input, value))) {
+                var args = complete(family, binding, names);
+                if (args == null) continue;
+                for (int i = 0; i < family.forms.size(); i++) {
+                    if (i == binding.index) continue;
+                    var pattern = family.forms.get(i).raw;
+                    if (SideRules.nodes(pattern) > limit) continue;
+                    var target = instantiate(pattern, args);
+                    if (target == null || SideRules.ORDER.compare(target, best) >= 0) continue;
+                    // The original pair reader requires the two child names
+                    // to occur across the union of both spellings.
+                    if (family.guards.contains("partition:A:B:C") && !hasPartition(family, binding, target))
+                        continue;
+                    best = target;
+                    limit = SideRules.nodes(best);
+                }
+            }
+            if (best != input) output.add(best);
+        }
+    }
+
+    private boolean hasPartition(Family family, Binding binding, FormulaShape target) {
+        for (var candidate : forms(family, target, normalize(target))) {
+            var args = new HashMap<>(binding.args);
+            candidate.args.forEach(args::putIfAbsent);
+            if (args.entrySet().containsAll(candidate.args.entrySet()) && guarded(family, args)) return true;
+        }
+        return false;
+    }
+
     // Each variant has a theorem relating it to form zero. Prefer raw
     // matches, retaining distinct indices even when two forms normalize alike.
     Stream<String> matches(FormulaShape l, FormulaShape r) {

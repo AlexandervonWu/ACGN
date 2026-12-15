@@ -20,7 +20,7 @@ public final class CoalescedDeclarationWitnessTest {
         var module = AlloyUtil.compileAlloyModule(root.resolve(path + "_inv7.als").toString());
         var visitor = new MASGVisitor(new GlobalVariables(), module);
         visitor.visit(new ModelUnit(null, module), null);
-        var prepared = Canonical.prepare(visitor.getForest().get(visitor.getForestId("inv7")));
+        var prepared = Canonical.prepareOriginal(visitor.getForest().get(visitor.getForestId("inv7")));
         return new Endpoint(prepared, CanonicalAlloyPipeline.prepare(prepared));
     }
 

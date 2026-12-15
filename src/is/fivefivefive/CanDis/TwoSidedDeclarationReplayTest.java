@@ -106,8 +106,22 @@ public final class TwoSidedDeclarationReplayTest {
         for (String id : SUBMISSIONS) {
             var candidate = prepare(id);
             boolean forgeryControls = id.equals(SUBMISSIONS.get(0));
-            checkDirection(candidate, reference, false, forgeryControls);
-            checkDirection(reference, candidate, true, forgeryControls);
+            // Exercise the current predicate extraction in both directions.
+            for (boolean reverse : List.of(false,true)) {
+                var left = reverse ? reference : candidate;
+                var right = reverse ? candidate : reference;
+                var fast = CanonicalRepairTraces.fast(left,right);
+                var certified = CanonicalRepairTraces.certified(CanonicalAlloyPipeline.prepare(left),
+                        CanonicalAlloyPipeline.prepare(right));
+                var checked = NativeOperationComparison.compare(left,right,fast,certified);
+                check(checked.status() == NativeOperationComparison.Status.MATCHED
+                        && fast.distance() == certified.distance() && fast.distance() > 0,
+                        "Normalized ordered replay " + id + " " + checked.reason());
+            }
+            // The fixed 15-action witness concerns the three declared binders.
+            // Keep the complete path and every forgery control on that source.
+            checkDirection(candidate.originalRoot(), reference.originalRoot(), false, forgeryControls);
+            checkDirection(reference.originalRoot(), candidate.originalRoot(), true, forgeryControls);
         }
         System.out.println("TwoSidedDeclarationReplayTest passed six source pairs in both directions");
     }

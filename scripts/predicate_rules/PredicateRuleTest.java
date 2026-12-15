@@ -2,6 +2,11 @@ package is.fivefivefive.CanDis.augmentation;
 
 import edu.mit.csail.sdg.alloy4.A4Reporter;
 import edu.mit.csail.sdg.parser.CompUtil;
+import is.fivefivefive.ACGN.util.GlobalVariables;
+import is.fivefivefive.ACGN.visitor.MASGVisitor;
+import is.fivefivefive.CanDis.CanonicalAlloyPipeline;
+import is.fivefivefive.CanDis.augmentation.rules.PredicateNormalizer;
+import parser.ast.nodes.ModelUnit;
 import java.io.*;
 import java.util.*;
 import java.util.concurrent.ForkJoinPool;
@@ -36,6 +41,8 @@ public final class PredicateRuleTest {
             String[] cells=line.split(",",-1);
             need(moved.put(cells[0],cells[1])==null,"Duplicate move");
         }
+        var structural = java.util.concurrent.ConcurrentHashMap.<String>newKeySet();
+        var scoped = java.util.concurrent.ConcurrentHashMap.<String>newKeySet();
         var workers=new ForkJoinPool(6);
         try {
             int hits=workers.submit(() -> lines.parallelStream().mapToInt(line -> {
@@ -57,9 +64,31 @@ public final class PredicateRuleTest {
                 var rules=ProvenRulesCommand.rules(m,i,frame,pair[0],pair[1]);
                 need(expected.isEmpty() ? rules.isEmpty() : !rules.isEmpty() && rules.get(0).startsWith(expected),
                         line+" vs "+rules);
+                // Use one resolved source example for each complete indexed theorem.
+                // Check the actual extracted bytes before invoking a distance metric.
+                if (!expected.isEmpty() && !expected.endsWith(":")) {
+                    var ordinary=PredicateNormalizer.structural(m,pair[0],pair[1]).contains(expected);
+                    var covered=ordinary ? structural : scoped;
+                    if (covered.add(expected)) {
+                        var left=pair[0].label.replaceFirst("^this/","");
+                        var right=pair[1].label.replaceFirst("^this/","");
+                        var visitor=new MASGVisitor(new GlobalVariables(),Set.of(left,right),m);
+                        visitor.visit(new ModelUnit(null,m),null);
+                        var a=visitor.getForest().get(visitor.getForestId(left));
+                        var b=visitor.getForest().get(visitor.getForestId(right));
+                        var normalized=ordinary ? new CanonicalAlloyPipeline.NormalizedPair(
+                                CanonicalAlloyPipeline.prepare(a),CanonicalAlloyPipeline.prepare(b))
+                                : CanonicalAlloyPipeline.normalizeForCommand(a,b,i);
+                        need(normalized.sameForm() && normalized.left().stableForm()
+                                .equals(normalized.right().stableForm()),"Unequal canonical forms "+line);
+                    }
+                }
                 return rules.isEmpty() ? 0 : 1;
             }).sum()).get();
             need(hits==13576,"Development matches "+hits);
+            need(structural.size()==1286 && scoped.size()==68 && Collections.disjoint(structural,scoped),
+                    "Incomplete canonical form checks "+structural.size()+" / "+scoped.size());
+            System.out.println("Equal canonical forms for 1286 structural and 68 command-scoped indexed proofs");
         } finally {
             workers.shutdown();
         }

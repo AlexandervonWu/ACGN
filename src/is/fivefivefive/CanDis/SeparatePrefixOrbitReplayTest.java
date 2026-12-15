@@ -17,7 +17,7 @@ public final class SeparatePrefixOrbitReplayTest {
     private record Pair(Canonical.Prepared a,Canonical.Prepared b,CanonicalAlloyPipeline.Prepared ca,CanonicalAlloyPipeline.Prepared cb){Pair reverse(){return new Pair(b,a,cb,ca);}}
     private static List<Canonical.Prepared> prepare(String text,String...names)throws Exception {
         var module=CompUtil.parseEverything_fromString(A4Reporter.NOP,text);var v=new MASGVisitor(new GlobalVariables(),Set.of(names),module);v.visit(new ModelUnit(null,module),null);
-        var result=new ArrayList<Canonical.Prepared>();for(var name:names)result.add(Canonical.prepare(v.getForest().get(v.getForestId(name))));return result;
+        var result=new ArrayList<Canonical.Prepared>();for(var name:names)result.add(Canonical.prepareOriginal(v.getForest().get(v.getForestId(name))));return result;
     }
     private static Pair source(String stem,String name)throws Exception {
         var forms=prepare(Files.readString(Path.of(System.getProperty("acgn.test.repoRoot", "."), "classified-data",stem.startsWith("xJnit")?"coursesOld":"classroom_fol","both",stem+".als")),name,name+"c");

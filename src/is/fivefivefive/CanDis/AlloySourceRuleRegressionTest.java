@@ -275,7 +275,7 @@ public final class AlloySourceRuleRegressionTest {
             var module = AlloyUtil.compileAlloyModule(group.resolve(file).toString());
             var visitor = new MASGVisitor(new GlobalVariables(), module);
             visitor.visit(new ModelUnit(null, module), null);
-            endpoints.add(Canonical.prepare(graph(visitor, "inv7")));
+            endpoints.add(Canonical.prepareOriginal(graph(visitor, "inv7")));
         }
         for (int side = 0; side < endpoints.size(); side++) {
             var left = endpoints.get(side);

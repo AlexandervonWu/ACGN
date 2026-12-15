@@ -31,8 +31,8 @@ def main():
                              "pred inv[x: A] { some x.r }\n"
                              "pred invc[x: A] { no x.r }\n")
     expected_refusals = {}
-    expected_metric = "typed-fast-distance-v53-local-target-block-order"
-    expected_quotient = "certified-fast-rewrite-repair-distance-v36-projected-support"
+    expected_metric = "typed-fast-distance-v54-predicate-rules"
+    expected_quotient = "certified-fast-rewrite-repair-distance-v37-predicate-rules"
     if args.engine == "measured-v34":
         expected_quotient = "certified-fast-rewrite-repair-distance-v25-retained-phase-representation"
         expected_metric = "typed-fast-distance-v38-selected-temporal-references"
@@ -104,6 +104,9 @@ def main():
             assert row["success"] and row["nativeOperationStatus"] == "MATCHED", (label, row)
             assert row["nativeOperationReason"] == "CHECKED_NATIVE_ACTIONS_EQUAL"
             assert coverage["matched"] == 1 and not coverage["uncheckedReasons"]
+            if label == "wnq" and args.engine == "workspace":
+                assert row["statusFolder"] == "CORRECT" and row["distance"] == row["legacyCanonicalDistance"] == 0
+                assert row["leftStructuralKey"] == row["rightStructuralKey"]
             if label in ("mixed-multiplicity", "parameterized"):
                 certified = [row[key] for key in ("distance", "quotientTemporalDistance",
                                                   "quotientQuantifierDistance", "quotientMatrixDistance")]

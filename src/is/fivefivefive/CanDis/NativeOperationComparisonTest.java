@@ -665,24 +665,29 @@ public final class NativeOperationComparisonTest {
             throw new IllegalArgumentException("Usage: NativeOperationComparisonTest [receipt-directory [--measured-v34]]");
         Path root=args.length==0?Files.createTempDirectory("native-operation-comparison-"):Path.of(args[0]);Files.createDirectories(root);
         var evidence=new JSONArray();
-        for(var witness:List.of(new String[]{"SASEHD8jPo2HgsuoJ_inv14","inv14","27"},new String[]{"JoNXaXfKNJzGh3BFa_inv12","inv12","22"})) {
+        for(var witness:List.of(new String[]{"SASEHD8jPo2HgsuoJ_inv14","inv14","27","31"},new String[]{"JoNXaXfKNJzGh3BFa_inv12","inv12","22","24"})) {
             String text=Files.readString(Path.of("classified-data/classroom_fol/both",witness[0]+".als"));var p=pair(text,witness[1],witness[1]+"c");
             for(int direction=0;direction<2;direction++) {
                 var q=direction==0?p:new Pair(p.right,p.left,p.exactRight,p.exactLeft);var result=compare(q);
                 Files.writeString(root.resolve(witness[0]+"-"+direction+".json"),result.evidence().toString(2),StandardOpenOption.CREATE_NEW);
                 check(result.status()==NativeOperationComparison.Status.MATCHED,"natural source typed replay/operation equality "+witness[0]+" "+direction+": "+result.evidence());
-                var report=result.evidence().getJSONObject("diagnostic");int total=Integer.parseInt(witness[2]);
-                check(report.getJSONObject("fast").getInt("distance")==total && report.getJSONObject("certified").getInt("distance")==total,"natural scalar unchanged");
+                var report=result.evidence().getJSONObject("diagnostic");int total=Integer.parseInt(witness[args.length==2 ? 2 : 3]);
+                check(report.getJSONObject("fast").getInt("distance")==total && report.getJSONObject("certified").getInt("distance")==total,"natural scalar for selected normalization");
                 check(NativeOperationComparison.compareCaptured(q.left,q.right,report).status()==NativeOperationComparison.Status.MATCHED,"independent captured replay");
                 var alias=copy(report);var immutable=NativeOperationComparison.compareCaptured(q.left,q.right,alias);
                 alias.getJSONObject("fast").put("distance",-1);
                 check(immutable.evidence().getJSONObject("diagnostic").getJSONObject("fast").getInt("distance")==total,"checked result retains immutable receipt snapshot");
                 var bad=copy(report);bad.getJSONArray("nativeOperationEndpoints").put(0,"foreign-source");invalid(q,bad,"source substitution");
                 bad=copy(report);bad.getJSONObject("fast").getJSONArray("phases").getJSONObject(0).getJSONObject("alphaMapping").put("foreign","_q0");invalid(q,bad,"binder corruption");
-                bad=copy(report);bad.getJSONObject("fast").getJSONObject("declarationSlice").getJSONArray("components").getJSONObject(0)
-                        .getJSONObject("receipt").getJSONArray("source").getJSONObject(0).getJSONArray("tuple").put(1,"foreign-type");invalid(q,bad,"type corruption");
+                bad=copy(report);
+                var receipt=bad.getJSONObject("fast").getJSONObject("declarationSlice").getJSONArray("components")
+                        .getJSONObject(0).getJSONObject("receipt");
+                // A normalized predicate may have eliminated the entire source prefix.
+                boolean hasSource=!receipt.getJSONArray("source").isEmpty();
+                receipt.getJSONArray(hasSource ? "source":"target").getJSONObject(0)
+                        .getJSONArray("tuple").put(1,"foreign-type");invalid(q,bad,"type corruption");
                 bad=copy(report);bad.getJSONObject("fast").getJSONArray("phases").getJSONObject(0).getJSONObject("receipt").put("cost",-1);invalid(q,bad,"matrix charge corruption");
-                bad=copy(report);bad.getJSONObject("certified").getJSONObject("selectedDeclarationPermutation").getJSONArray("left").put(0,999);invalid(q,bad,"source permutation corruption");
+                bad=copy(report);bad.getJSONObject("certified").getJSONObject("selectedDeclarationPermutation").getJSONArray(hasSource ? "left":"right").put(0,999);invalid(q,bad,"permutation corruption");
                 bad=copy(report);bad.getJSONObject("fast").put("declarationSlice",new JSONObject().put("status","BLOCKED"));
                 check(NativeOperationComparison.compareCaptured(q.left,q.right,bad).status()==NativeOperationComparison.Status.UNCHECKABLE,"missing receipt not matched or invented mismatch");
                 int[] drift={total+1,0,report.getJSONObject("fast").getInt("quantifierDistance"),report.getJSONObject("fast").getInt("matrixDistance")+1};

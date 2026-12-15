@@ -23,15 +23,15 @@ public final class PredicateTheorems {
     private static void require(boolean condition) { if (!condition) throw MISS; }
 
     private final CompModule module;
-    private final boolean temporal, mutable, dynamicUniverse;
+    private final boolean temporal, mutable, dynamicUniverse, structural;
     private final int width;
     private final Map<Expr,String> symbols = new LinkedHashMap<>();
     private final Set<Func> expanding = new HashSet<>();
     private int next, fuel = 8192;
 
-    private PredicateTheorems(CompModule m, boolean temporal, int width) {
+    private PredicateTheorems(CompModule m, boolean temporal, int width, boolean structural) {
         module = m;
-        this.temporal = temporal;
+        this.structural = structural;
         this.width = width;
         boolean varies = false, dynamic = false;
         for (var s : m.getAllReachableSigs()) {
@@ -42,6 +42,7 @@ public final class PredicateTheorems {
         }
         mutable = varies;
         dynamicUniverse = dynamic;
+        this.temporal = temporal || (structural && mutable);
     }
 
     public static List<String> match(CompModule m, Func a, Func b, boolean temporal, int width) {
@@ -51,9 +52,31 @@ public final class PredicateTheorems {
         return reverse == null ? List.of() : List.of(reverse);
     }
 
+    /**
+     * Rebuild the entire proposition and its declaration premises independently
+     * of the candidate index. Width zero disables arithmetic assumptions. An
+     * Alloy carrier is finite, but no particular bound or fact may be assumed.
+     */
+    public static List<String> structural(CompModule m, Expr left, Expr right) {
+        if (m == null || left == null || right == null || !left.errors.isEmpty() || !right.errors.isEmpty()
+                || !left.type().is_bool || !right.type().is_bool) return List.of();
+        boolean temporal = left.hasTemporal() || right.hasTemporal();
+        var proofs = new TreeSet<String>();
+        for (boolean swap : new boolean[]{false, true}) {
+            try {
+                var t = new PredicateTheorems(m, temporal, 0, true);
+                String hit = swap ? t.lookup(right, left) : t.lookup(left, right);
+                if (hit != null) proofs.add(hit);
+            } catch (Unsupported ignored) {
+                // An unsupported translation cannot justify this orientation.
+            }
+        }
+        return List.copyOf(proofs);
+    }
+
     private static String lookup(CompModule m, Func a, Func b, boolean temporal, int width) {
         try {
-            var t = new PredicateTheorems(m, temporal, width);
+            var t = new PredicateTheorems(m, temporal, width, false);
             return t.lookup(a.getBody(), b.getBody());
         } catch (Unsupported ignored) {
             return null;
@@ -314,6 +337,9 @@ public final class PredicateTheorems {
 
         String temporal(String op, List<Expr> args) {
             require(temporal);
+            // A proof anchored at time zero is shift-invariant for the
+            // future-only fragment. A past operator can observe that origin.
+            if (structural) require(!Set.of("BEFORE", "ONCE", "HISTORICALLY", "SINCE", "TRIGGERED").contains(op));
             if (op.equals("AFTER") || op.equals("BEFORE")) {
                 boolean future=op.equals("AFTER");
                 String body=at("("+time+(future ? " + 1)" : " - 1)")).prop(args.get(0));
@@ -544,6 +570,7 @@ public final class PredicateTheorems {
             hit=registered(header(params,stronger)+tail);
             if (hit != null) return hit;
         }
+        if (structural) return null;
         for (String extra : extras(keys)) {
             hit=registered(basic+" "+extra+tail);
             if (hit != null) return hit;

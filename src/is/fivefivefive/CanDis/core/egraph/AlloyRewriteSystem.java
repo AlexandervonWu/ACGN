@@ -15,7 +15,7 @@ import is.fivefivefive.CanDis.theory.LeanVerifiedRewrite;
 /** Shared, terminating orientation of the Alloy equivalences used by the baselines. */
 final class AlloyRewriteSystem {
     static final int MAX_ITERATIONS = 32;
-    static final String RULE_SET_VERSION = "canonical-equivalences-v4-current-universe";
+    static final String RULE_SET_VERSION = "canonical-equivalences-v5-predicate-rules";
     private static final List<String> RULE_NAMES = List.of(
             "operator aliases",
             "NOOP elimination",

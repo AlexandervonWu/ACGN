@@ -21,7 +21,7 @@ public final class GroupedPaidOrbitReplayTest {
     private static Pair prepare(String text,String name)throws Exception {
         var module=CompUtil.parseEverything_fromString(A4Reporter.NOP,text);
         var v=new MASGVisitor(new GlobalVariables(),Set.of(name,name+"c"),module);v.visit(new ModelUnit(null,module),null);
-        var a=Canonical.prepare(v.getForest().get(v.getForestId(name)));var b=Canonical.prepare(v.getForest().get(v.getForestId(name+"c")));
+        var a=Canonical.prepareOriginal(v.getForest().get(v.getForestId(name)));var b=Canonical.prepareOriginal(v.getForest().get(v.getForestId(name+"c")));
         return new Pair(a,b,CanonicalAlloyPipeline.prepare(a),CanonicalAlloyPipeline.prepare(b));
     }
     private static Pair source(String stem,String name)throws Exception {

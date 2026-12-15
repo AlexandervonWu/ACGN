@@ -4,6 +4,7 @@ import edu.mit.csail.sdg.ast.*;
 import edu.mit.csail.sdg.parser.CompModule;
 import java.util.*;
 import org.json.JSONObject;
+import is.fivefivefive.CanDis.augmentation.rules.PredicateNormalizer;
 
 /** A pair-level equality in a single command, never a replacement global canonical key. */
 public final class CommandComparison {
@@ -11,8 +12,8 @@ public final class CommandComparison {
     public static final String VERSION = "fixed-command-source-v2-predicate-rules";
 
     public record Decision(String check, int ordinal, int bitwidth, int traceMin, int traceMax,
-                           Map<String,Integer> carrierBounds, List<String> rules) {
-        public Decision { carrierBounds=Map.copyOf(carrierBounds); rules=List.copyOf(rules); }
+                           Map<String,Integer> carrierBounds, List<String> rules, List<String> structuralRules) {
+        public Decision { carrierBounds=Map.copyOf(carrierBounds); rules=List.copyOf(rules); structuralRules=List.copyOf(structuralRules); }
         public boolean matched() { return !rules.isEmpty(); }
         public JSONObject json(int structuralDistance) {
             if (structuralDistance < 0) throw new IllegalArgumentException("missing structural comparison");
@@ -63,6 +64,6 @@ public final class CommandComparison {
                 throw new IllegalStateException("Native check or command scope contradicts "+hits);
         }
         return new Decision(module.getAllCommands().get(index).label,index,frame.solution().getBitwidth(),
-                frame.solution().getMinTrace(),frame.solution().getMaxTrace(),frame.carrierBounds(),hits);
+                frame.solution().getMinTrace(),frame.solution().getMaxTrace(),frame.carrierBounds(),hits,PredicateNormalizer.structural(module,pair[0],pair[1]));
     }
 }

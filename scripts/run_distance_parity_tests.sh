@@ -162,7 +162,7 @@ if [[ $mode == --measured-v34 ]]; then
         case "$name" in
             # These assertions describe the producer's projection, universe
             # membership, typed owner partitions and grouped permutation API.
-            CanonicalAlloyPipelineTest|EGraphSaturationTest|metric.QuotientRepairDistanceTest|GroupedPaidOrbitReplayTest|SeparatePrefixOrbitReplayTest)
+            CanonicalAlloyPipelineTest|EGraphSaturationTest|metric.QuotientRepairDistanceTest|GroupedPaidOrbitReplayTest|SeparatePrefixOrbitReplayTest|core.RetainedPaidCompletionTest|core.FastLocalPaidScopeTest|ScopeBlockTieReplayTest|RetainedPaidCandidateReplayTest)
                 sources+=("$runtime/source/$source_path") ;;
             *) sources+=("$ROOT/$source_path") ;;
         esac

@@ -50,7 +50,7 @@ public final class DeclarationOrbitWitnessTest {
     private record Endpoint(Canonical.Prepared fast, CanonicalAlloyPipeline.Prepared certified) {}
 
     private static Endpoint prepare(MASGVisitor visitor, String predicate) {
-        var fast = Canonical.prepare(visitor.getForest().get(visitor.getForestId(predicate)));
+        var fast = Canonical.prepareOriginal(visitor.getForest().get(visitor.getForestId(predicate)));
         return new Endpoint(fast, CanonicalAlloyPipeline.prepare(fast));
     }
 

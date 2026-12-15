@@ -209,8 +209,11 @@ public final class CanonicalAlloyPipelineTest {
                     prepare(visitor, "leftUnivJoinLeft");
             CanonicalAlloyPipeline.Prepared leftUnivJoinRight =
                     prepare(visitor, "leftUnivJoinRight");
-            CanonicalAlloyPipeline.Prepared subtypeBoundaryJoin =
-                    prepare(visitor, "subtypeBoundaryJoin");
+            // Inspect the original JOIN certificate. The whole-predicate
+            // projection is allowed to remove its quantified operand.
+            CanonicalAlloyPipeline.Prepared subtypeBoundaryJoin = CanonicalAlloyPipeline.prepare(
+                    Canonical.prepareIndependent(visitor.getForest().get(
+                            visitor.getForestId("subtypeBoundaryJoin"))).originalRoot());
             CanonicalAlloyPipeline.Prepared relationFamilyJoin =
                     prepare(visitor, "relationFamilyJoin");
             CanonicalAlloyPipeline.Prepared disjointBoundaryJoin =
@@ -3886,7 +3889,7 @@ public final class CanonicalAlloyPipelineTest {
         check(id != null, "missing MASG predicate " + predicate);
         Multigraph graph = visitor.getForest().get(id);
         check(graph != null, "missing MASG graph " + predicate);
-        Canonical.Prepared prepared = Canonical.prepare(graph);
+        Canonical.Prepared prepared = Canonical.prepareIndependent(graph).originalRoot();
         check(!prepared.normalizedForms().isEmpty(),
                 "missing normalized form for " + predicate);
         NormalForm root = prepared.normalizedForms().get(0);

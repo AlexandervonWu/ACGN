@@ -9,8 +9,8 @@ import edu.mit.csail.sdg.translator.CommandScopeFrame;
 import java.nio.file.Path;
 import java.util.*;
 
-/** Whole-predicate comparison in a single static command. Rule identifiers
- * describe the proof path. They never replace the structural canonical key. */
+/** Whole-predicate rules for static models. Structural use has no command,
+ * scope or bitwidth assumptions. The scoped reader also supports bounded counts. */
 public final class SideRules {
     private record Rule(String id, String guard, FormulaShape left, FormulaShape right,
                         boolean binds) {}
@@ -22,6 +22,9 @@ public final class SideRules {
     private static final Set<String> TESTS = Set.of("EQUALS", "NOT_EQUALS", "IN", "NOT_IN",
             "NO", "SOME", "ONE", "LONE", "GT", "CARDINALITY", "CAST2SIGINT", "const:NUMBER:0:");
     private static final List<Rule> RULES = load();
+    private static final Set<String> QUANTIFIERS = Set.of("qt:ALL", "qt:NO", "qt:SOME", "qt:ONE", "qt:LONE");
+    private static final java.util.regex.Pattern ATOM_DECL =
+            java.util.regex.Pattern.compile("decl:([1-9][0-9]*):(?:true|false):false:false");
     private final CompModule module;
     private final Command command;
     private final Map<String, Sig> sigs = new HashMap<>();
@@ -73,9 +76,13 @@ public final class SideRules {
             return List.of();
         }
         if (a.equals(b)) return List.of();
-        var proof = matcher.compare(a,b);
+        return matcher.proof(a, b);
+    }
+
+    private List<String> proof(FormulaShape a, FormulaShape b) {
+        var proof = compare(a, b);
         if (!proof.rules.isEmpty()) return proof.rules.stream().map(id -> "SIDE:" + id).toList();
-        return matcher.ranked(a,b).limit(1).toList();
+        return ranked(a, b).limit(1).toList();
     }
 
     java.util.stream.Stream<String> ranked(FormulaShape a, FormulaShape b) {
@@ -83,10 +90,15 @@ public final class SideRules {
     }
 
     SideRules(CompModule module, int ordinal, int bitwidth) {
+        this(module, module.getAllCommands().get(ordinal), bitwidth);
+    }
+
+    private SideRules(CompModule module, Command command, int bitwidth) {
         this.module = module;
         this.width = bitwidth;
-        this.command = module.getAllCommands().get(ordinal);
-        if (command.parent != null || !command.getGrowableSigs().isEmpty() ||
+        this.command = command;
+        if (command == null ? module.getAllReachableFacts().hasTemporal() :
+                command.parent != null || !command.getGrowableSigs().isEmpty() ||
                 CompUtil.isTemporalModel(module.getAllReachableSigs(), command))
             throw new IllegalArgumentException("Expected a fixed static command");
         for (Sig s : module.getAllReachableSigs()) {
@@ -97,6 +109,133 @@ public final class SideRules {
                 if (f.isVariable != null || fields.put("field:" + s.label + "/" + f.label, f) != null)
                     throw new IllegalArgumentException("Mutable or ambiguous field");
         }
+    }
+
+    static int nodes(FormulaShape t) {
+        int n = 1;
+        for (var child : t.children()) n += nodes(child);
+        return n;
+    }
+
+    static final Comparator<FormulaShape> ORDER = Comparator.comparingInt(SideRules::nodes)
+            .thenComparing(FormulaShape::toString);
+
+    // Check the lexical scope before treating a de Bruijn reference as a single atom.
+    // In a declaration list, each domain sees only earlier declarations.
+    private boolean closed(FormulaShape t, int depth) {
+        var op = t.tag();
+        int n = t.children().size();
+        if (op.startsWith("bound:")) {
+            int i = Integer.parseInt(op.substring(6));
+            return n == 0 && i > 0 && i <= depth;
+        }
+        if (n == 0) return sigs.containsKey(op) || fields.containsKey(op)
+                || op.equals("sig:none") || op.equals("const:IDEN:0:");
+        if (op.startsWith("qt:")) {
+            if (n < 2 || !QUANTIFIERS.contains(op)) return false;
+            for (int i = 0; i < n - 1; i++) {
+                var d = child(t, i);
+                var decl = ATOM_DECL.matcher(d.tag());
+                if (!decl.matches() || d.children().size() != 1) return false;
+                var domain = child(d, 0);
+                if (!domain.tag().equals("ONEOF") || domain.children().size() != 1
+                        || !closed(child(domain, 0), depth)) return false;
+                depth += Integer.parseInt(decl.group(1));
+            }
+            return closed(child(t, n - 1), depth);
+        }
+        boolean accepted = switch (op) {
+            case "AND", "OR" -> true;
+            case "NOT", "SOME", "NO", "ONE", "LONE", "CLOSURE", "RCLOSURE", "TRANSPOSE" -> n == 1;
+            case "IN", "NOT_IN", "EQUALS", "NOT_EQUALS", "IFF", "IMPLIES", "PLUS", "MINUS",
+                 "INTERSECT", "DOMAIN", "JOIN", "ARROW", "ANY_ARROW_LONE", "LONE_ARROW_ANY",
+                 "SOME_ARROW_ANY", "ANY_ARROW_SOME", "ONE_ARROW_ANY", "ANY_ARROW_ONE", "ONE_ARROW_SOME" -> n == 2;
+            default -> false; // In particular no cardinality, casts, calls or temporal operators.
+        };
+        if (!accepted) return false;
+        for (var c : t.children()) if (!closed(c, depth)) return false;
+        return true;
+    }
+
+    /** Recheck the two resolved endpoints independently of candidate generation. */
+    public static List<String> structural(CompModule module, FormulaShape left, FormulaShape right) {
+        if (module == null || left == null || right == null || left.equals(right)) return List.of();
+        try {
+            var reader = new SideRules(module, null, 0);
+            if (!reader.closed(left, 0) || !reader.closed(right, 0)) return List.of();
+            var ids = new TreeSet<>(reader.proof(left, right));
+            ids.addAll(reader.proof(right, left));
+            return List.copyOf(ids);
+        } catch (IllegalArgumentException unsupported) {
+            return List.of();
+        }
+    }
+
+    /** Strict descent in (tree size, spelling), independent of any comparison partner. */
+    public static List<FormulaShape> candidates(CompModule module, FormulaShape input) {
+        if (module == null || input == null) return List.of();
+        try {
+            var reader = new SideRules(module, null, 0);
+            if (!reader.closed(input, 0)) return List.of();
+            var results = new TreeSet<>(ORDER);
+            var steps = new ArrayList<String>();
+            var witness = new WitnessProjection(reader.sigs, reader.fields, steps);
+            var stripped = witness.stripOwner(input);
+            var expanded = reader.expandArrow(stripped, steps);
+            if (reader.supported(expanded)) {
+                var reduced = reader.reduce(expanded);
+                if (!reduced.equals(expanded) || !steps.isEmpty()) results.add(reduced);
+                if (WitnessProjection.quantified(expanded)) {
+                    var projected = witness.normalize(expanded);
+                    if (!steps.isEmpty()) results.add(projected);
+                }
+            }
+            results.removeIf(x -> !reader.closed(x, 0) || reader.compare(input, x).rules.isEmpty());
+            new RankedRules(reader.sigs, reader.fields).candidates(input, stripped, results);
+            return List.copyOf(results.headSet(input));
+        } catch (IllegalArgumentException unsupported) {
+            return List.of();
+        }
+    }
+
+    // Substitute only symbols obtained from the source or its field declaration.
+    private FormulaShape rewrite(Rule rule, FormulaShape from, FormulaShape to, FormulaShape value) {
+        if (!from.tag().equals(value.tag()) || rule.guard.equals("modulo") || rule.guard.equals("signed"))
+            return null;
+        var args = new HashMap<String, FormulaShape>();
+        if (!unify(from, value, args, rule.binds)) return null;
+        if (rule.guard.equals("endpoints") || rule.guard.equals("domain")) {
+            var field = fields.get(args.get("R").tag());
+            if (field == null) return null;
+            args.putIfAbsent("A", new FormulaShape("sig:" + field.sig.label, List.of()));
+            if (rule.guard.equals("endpoints") && !args.containsKey("B")) {
+                var target = range(field);
+                if (target == null || !sigs.containsKey("sig:" + target.label)) return null;
+                args.put("B", new FormulaShape("sig:" + target.label, List.of()));
+            }
+        }
+        return guard(rule.guard, args) ? instantiate(to, args) : null;
+    }
+
+    // Congruence follows exactly the Boolean contexts and unchanged domains
+    // recognized by compare. Never rewrite a binder domain or relation operand.
+    private FormulaShape reduce(FormulaShape value) {
+        FormulaShape best = value;
+        for (var rule : RULES) {
+            var next = rewrite(rule, rule.left, rule.right, value);
+            if (next != null && ORDER.compare(next, best) < 0) best = next;
+            next = rewrite(rule, rule.right, rule.left, value);
+            if (next != null && ORDER.compare(next, best) < 0) best = next;
+        }
+        boolean binds = value.tag().startsWith("qt:");
+        if (binds || CONNECTIVES.contains(value.tag())) {
+            var children = new ArrayList<>(value.children());
+            for (int i = binds ? children.size() - 1 : 0; i < children.size(); i++)
+                children.set(i, reduce(children.get(i)));
+            var nested = new FormulaShape(value.tag(), List.copyOf(children));
+            if (ORDER.compare(nested, best) < 0) best = nested;
+        }
+        return best;
     }
 
     private static FormulaShape child(FormulaShape x, int i) { return x.children().get(i); }
@@ -125,9 +264,8 @@ public final class SideRules {
                 || x.tag().equals("ARROW") && single(child(x, 0)) && single(child(x, 1));
     }
 
-    private boolean unify(FormulaShape p, FormulaShape v, Map<String, FormulaShape> args,
-                          boolean binds) {
-        String slot = switch (p.tag()) {
+    private static String slot(FormulaShape p) {
+        return switch (p.tag()) {
             case "sig:this/A" -> "A";
             case "sig:this/B" -> "B";
             case "sig:this/C" -> "C";
@@ -135,6 +273,11 @@ public final class SideRules {
             case "field:this/A/R" -> "R";
             default -> null;
         };
+    }
+
+    private boolean unify(FormulaShape p, FormulaShape v, Map<String, FormulaShape> args,
+                          boolean binds) {
+        String slot = slot(p);
         if (slot != null) {
             // Parameters travelling across binders must be closed. R may itself be ^F.
             if (slot.equals("R")) {
@@ -159,14 +302,18 @@ public final class SideRules {
                 && u.parents.stream().allMatch(parent -> subset(parent, a));
     }
 
-    private static boolean rangeInside(Sig.Field f, Sig a) {
-        if (f == null) return false;
+    private static Sig range(Sig.Field f) {
+        if (f == null) return null;
         Expr e = f.decl().expr.deNOP();
         if (e instanceof ExprUnary u && switch (u.op) {
             case SETOF, ONEOF, SOMEOF, LONEOF -> true;
             default -> false;
         }) e = u.sub.deNOP();
-        return e instanceof Sig target && subset(target, a);
+        return e instanceof Sig target ? target : null;
+    }
+
+    private static boolean rangeInside(Sig.Field f, Sig a) {
+        return subset(range(f), a);
     }
 
     private void resolveCaps() {
@@ -238,15 +385,17 @@ public final class SideRules {
                 && guard(rule.guard, args);
     }
 
-    // Only closed signatures and one resolved binary field can pass the endpoint guard.
     private static FormulaShape instantiate(FormulaShape pattern, Map<String,FormulaShape> args) {
-        return switch (pattern.tag()) {
-            case "sig:this/A" -> args.get("A");
-            case "sig:this/B" -> args.get("B");
-            case "field:this/A/R" -> args.get("R");
-            default -> new FormulaShape(pattern.tag(),
-                    pattern.children().stream().map(t -> instantiate(t,args)).toList());
-        };
+        var name = slot(pattern);
+        if (name != null) return args.get(name);
+        if (pattern.children().isEmpty()) return pattern;
+        var xs = new ArrayList<FormulaShape>();
+        for (var c : pattern.children()) {
+            var x = instantiate(c, args);
+            if (x == null) return null;
+            xs.add(x);
+        }
+        return new FormulaShape(pattern.tag(), List.copyOf(xs));
     }
 
     private FormulaShape expandArrow(FormulaShape t, List<String> steps) {
@@ -378,7 +527,7 @@ public final class SideRules {
         var trace = new Match(new ArrayList<>(), new ArrayList<>());
         boolean project = WitnessProjection.quantified(l) || WitnessProjection.quantified(r);
         var w = new WitnessProjection(sigs, fields, trace.rules);
-        if (project) {
+        if (project || command == null) {
             l = expandArrow(w.stripOwner(l), trace.rules);
             r = expandArrow(w.stripOwner(r), trace.rules);
         }

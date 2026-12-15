@@ -63,6 +63,10 @@ public final class NativeOperationComparison {
     static Result invalid(String reason) { return new Result(Status.INVALID_REPLAY,reason,new JSONObject()); }
 
     static Result compare(Canonical.Prepared a,Canonical.Prepared b,CanonicalAlloyPipeline.Prepared ca,CanonicalAlloyPipeline.Prepared cb) {
+        if (Canonical.originalRootsMatch(a,b)) {
+            a = a.originalRoot();
+            b = b.originalRoot();
+        }
         if(TemporalOperationCorrespondence.temporal(a)||TemporalOperationCorrespondence.temporal(b)) {
             try {return compare(a,b,CanonicalRepairTraces.fast(a,b),CanonicalRepairTraces.certified(ca,cb));}
             catch(RuntimeException e){return failure(e,null);}
@@ -72,11 +76,19 @@ public final class NativeOperationComparison {
     }
 
     static Result compareOutcome(Canonical.Prepared a,Canonical.Prepared b,DistanceReplayDiagnostics.Capture capture) {
+        if (Canonical.originalRootsMatch(a,b)) {
+            a = a.originalRoot();
+            b = b.originalRoot();
+        }
         if(capture.failure()!=null)return failure(capture.failure(),capture.report());
         return compareSelected(a,b,capture::report);
     }
 
     static Result compare(Canonical.Prepared a,Canonical.Prepared b,NativeRepairTrace fast,NativeRepairTrace certified) {
+        if (Canonical.originalRootsMatch(a,b)) {
+            a = a.originalRoot();
+            b = b.originalRoot();
+        }
         if(TemporalOperationCorrespondence.temporal(a)||TemporalOperationCorrespondence.temporal(b)) {
             JSONObject report=null;
             try {
@@ -89,6 +101,10 @@ public final class NativeOperationComparison {
 
     /** Recheck a diagnostic using its actual immutable numeric selections. */
     static Result compareCaptured(Canonical.Prepared a,Canonical.Prepared b,NativeRepairTrace fast,NativeRepairTrace certified,JSONObject report) {
+        if (Canonical.originalRootsMatch(a,b)) {
+            a = a.originalRoot();
+            b = b.originalRoot();
+        }
         try {
             if(!TemporalOperationCorrespondence.temporal(a)&&!TemporalOperationCorrespondence.temporal(b)) {
                 TemporalOperationCorrespondence.replay(fast,report.getJSONObject("fast"));
@@ -130,6 +146,10 @@ public final class NativeOperationComparison {
     /** Replays a captured diagnostic against fresh authority from these exact
      * frozen endpoint objects. No JSON success flag is accepted as authority. */
     static Result compareCaptured(Canonical.Prepared a,Canonical.Prepared b,JSONObject report) {
+        if (Canonical.originalRootsMatch(a,b)) {
+            a = a.originalRoot();
+            b = b.originalRoot();
+        }
         try {
             boundedJson(report,new long[]{120_000,4_000_000},0);
             var order=a.multiplicityOrderWith(b);

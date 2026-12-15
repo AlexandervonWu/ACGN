@@ -100,8 +100,8 @@ public final class LocalOwnerTraceTest {
         String actualVersion = b.getString("metricVersion");
         String comparisonVersion = switch (actualVersion) {
             case "typed-fast-distance-v50-rexgen-relations", "typed-fast-distance-v51-actual-support", "typed-fast-distance-v52-projected-support",
-                    "typed-fast-distance-v53-local-target-block-order" -> "typed-fast-distance-v49-guarded-co-scopes";
-            case "certified-fast-rewrite-repair-distance-v34-rexgen-relations", "certified-fast-rewrite-repair-distance-v35-actual-support", "certified-fast-rewrite-repair-distance-v36-projected-support" -> "certified-fast-rewrite-repair-distance-v33-guarded-co-scopes";
+                    "typed-fast-distance-v53-local-target-block-order", "typed-fast-distance-v54-predicate-rules" -> "typed-fast-distance-v49-guarded-co-scopes";
+            case "certified-fast-rewrite-repair-distance-v34-rexgen-relations", "certified-fast-rewrite-repair-distance-v35-actual-support", "certified-fast-rewrite-repair-distance-v36-projected-support", "certified-fast-rewrite-repair-distance-v37-predicate-rules" -> "certified-fast-rewrite-repair-distance-v33-guarded-co-scopes";
             default -> actualVersion;
         };
         boolean fastBinderUpdate = List.of("typed-fast-distance-v40-dependent-multiplicity-alignment",
