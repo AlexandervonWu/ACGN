@@ -1,0 +1,83 @@
+import edu.mit.csail.sdg.alloy4.A4Reporter;
+import edu.mit.csail.sdg.ast.*;
+import edu.mit.csail.sdg.parser.CompUtil;
+import edu.mit.csail.sdg.translator.*;
+import java.nio.file.*;
+import java.security.MessageDigest;
+import java.util.*;
+import org.json.JSONObject;
+
+/** Replay the two directional counterexamples under exactly the same scope and integer semantics. */
+public final class CheckLabel {
+    static class Bounds extends A4Reporter {
+        final Map<String,Integer> sizes = new TreeMap<>();
+        public void actualScopes(Iterable<Sig> sigs, Map<Sig.PrimSig,Integer> actual, Set<Sig> exact) {
+            actual.forEach((sig,n) -> sizes.put(sig.label,n));
+        }
+    }
+
+    public static void main(String[] args) throws Exception {
+        Path file = Path.of(args[0]).toRealPath();
+        int scope = Integer.parseInt(args[1]);
+        boolean under = switch (args[2]) {
+            case "under" -> true;
+            case "over" -> false;
+            default -> throw new IllegalArgumentException("Expected under or over");
+        };
+        var m = CompUtil.parseEverything_fromFile(A4Reporter.NOP,null,file.toString());
+        var check = m.getAllCommands().stream().filter(c -> c.check && c.label.equals("correct")).toList();
+        if (check.size()!=1) throw new IllegalArgumentException("Missing unique check");
+        var c = check.get(0);
+        if (!(c.nameExpr.referenced() instanceof Assert ass)
+                || !(ass.expr.deNOP() instanceof ExprBinary iff) || iff.op != ExprBinary.Op.IFF
+                || !(iff.left.deNOP() instanceof ExprCall a) || !(iff.right.deNOP() instanceof ExprCall b)
+                || !a.args.isEmpty() || !b.args.isEmpty() || !b.fun.label.equals(a.fun.label+"c")
+                || !c.scope.isEmpty() || c.parent!=null || c.overall>3 || c.bitwidth>4)
+            throw new IllegalArgumentException("Unexpected command");
+        Expr directional = under ? a.and(b.not()) : a.not().and(b);
+        // Keep the original command facts. Surface temporal operators hidden in calls.
+        Expr formula = m.getAllReachableFacts().and(directional);
+        if (!CompUtil.isTemporalModel(m.getAllReachableSigs(),c) &&
+                (a.fun.getBody().hasTemporal() || b.fun.getBody().hasTemporal()))
+            formula = formula.and(ExprConstant.TRUE.after());
+        String method = "direct";
+        if (scope==19 && a.fun.label.equals("this/inv9")) {
+            if (under) {
+                // SAT witness search only. A four-bit count of 17 is 1.
+                method = "fan";
+                formula = formula.and(CompUtil.parseOneExpression_fromString(m,
+                    "no begin & end and some (Workstation - begin - end) and " +
+                    "succ = begin -> (Workstation - begin - end) + (Workstation - begin - end) -> end"));
+            } else {
+                // Consequences of the reference predicate: every workstation is
+                // reachable by following the unique successor from begin. The walk
+                // reaches the sink end and hence cannot repeat any workstation.
+                method = "finite-path";
+                formula = formula.and(CompUtil.parseOneExpression_fromString(m,
+                    "no succ.begin and (all w : Workstation - begin | one succ.w) and " +
+                    "(all w : Workstation | w not in w.^succ and w not in ^succ.w)"));
+            }
+        } else if (scope==16 && under && a.fun.label.equals("this/inv9")) {
+            method = "square";
+            formula = formula.and(CompUtil.parseOneExpression_fromString(m,
+                    "some File and link = File -> File"));
+        }
+        var solve = new Command(c.pos,c.nameExpr,c.label,false,scope,4,c.maxseq,c.minprefix,c.maxprefix,
+                c.expects,c.scope,c.additionalExactScopes,c.commandKeyword,formula,null);
+        var opts = new A4Options();
+        opts.noOverflow = false;
+        var bounds = new Bounds();
+        var sol = TranslateAlloyToKodkod.execute_command(bounds,m.getAllReachableSigs(),solve,opts);
+        if (sol.getBitwidth()!=4 || bounds.sizes.isEmpty()) throw new IllegalStateException("Missing bounds");
+        var result = new JSONObject().put("sha256",HexFormat.of().formatHex(
+                MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file))))
+                .put("method",method).put("scope",scope).put("bitwidth",4).put("bounds",bounds.sizes)
+                .put("direction",args[2]).put("sat",sol.satisfiable());
+        if (sol.satisfiable()) {
+            if (!Boolean.valueOf(under).equals(sol.eval(a)) || !Boolean.valueOf(!under).equals(sol.eval(b)))
+                throw new IllegalStateException("Countermodel failed evaluation");
+            result.put("model",sol.toString());
+        }
+        System.out.println(result);
+    }
+}
