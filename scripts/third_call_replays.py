@@ -32,9 +32,10 @@ NAT_FIELDS = ("occurrence owner visit before first_visit first_after second_visi
 # Frozen source object records, not a learn-current-source mode. Field arity -1
 # identifies the checked SIGNATURES initializer; all other arities count parameters.
 # visitCall, attachSourceMetadata and appendChild use the endpoint-aware v3.4
-# methods from 9fadcfbc. The other records retain their workspace bindings.
+# methods from 9fadcfbc. The visitor-reset record includes the per-model
+# predicate root list introduced in the v3.8 producer fa0511cb.
 CALL_SOURCE_OBJECTS = {
-    "visitor-reset": ("is.fivefivefive.ACGN.visitor.MASGVisitor", "visit", "2", "73683c3b95ce9da53c0b653390f017c5b82dc4dbdb00feff4a4595354067718b", "e89e776f9598f418930d95d58bbda398be1edcea28aab4313d884e21faab2c0e", "resolve"),
+    "visitor-reset": ("is.fivefivefive.ACGN.visitor.MASGVisitor", "visit", "2", "049dbc55e4af18a087e4a3de112b7c710dfb7e1ca7f494b0800391b461eff1e3", "a233ad63433e292ea063dfed8dc8e07a82422b143853dac47acb92d58008f376", "resolve"),
     "declaration-index": ("is.fivefivefive.ACGN.visitor.MASGVisitor", "indexCallableDeclarations", "1", "1b4df432580f2c90db961cf0a7a9cba309a9b6eaef82694e4d1884ac319b69c3", "692bdee7e6a5240a7ac6328281fd19e108fe6f982de03094b858ae30d880fa2b", "resolve"),
     "declaration-register": ("is.fivefivefive.ACGN.visitor.MASGVisitor", "registerCallable", "2", "d6a6382bf5a7aadc1c7ddd88d14a0ed946ba0ba6560fee198c32d3668e428fc0", "899e2be9854bcfc032ff399016e68d1e4fc1a78e3e386dad43cdd51cc71faa22", "resolve"),
     "declaration-alias": ("is.fivefivefive.ACGN.visitor.MASGVisitor", "putCallableAlias", "2", "b7ac72cbccb6ff3d1181abc77fe99ef9a5f3104e3d3771b9bc71ca58b5633b09", "b39f31703b09793e494a7bce10682db5314714a2801fd149cb90e38203826b11", "resolve"),
@@ -356,6 +357,9 @@ def source_mutations():
     symbol = "src/is/fivefivefive/ACGN/alloy/CallSymbol.java"
     extractor = "CallAuthorityTransitionsExtractor"
     return [
+        ("call-omitted-predicate-root-reset", visitor,
+         "nextCallOccurrenceId = 0;\n        predicateRoots = new ArrayList<>();",
+         "nextCallOccurrenceId = 0;", extractor),
         ("call-grouped-declaration-arity", visitor, "arity += declaration.getNames().size();", "arity += 1;", extractor),
         ("call-import-observed-arity", visitor, "signature.arity(),", "observedArity,", extractor),
         ("call-synthesized-ledger-entry", ledger,

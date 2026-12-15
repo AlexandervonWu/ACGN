@@ -208,7 +208,15 @@ bound, argument order, multiplicity, nested calls, or barriers. Each must fail
 with exit 1 because `decide` proves the target proposition false, not because of
 an import, parse, scope, or unknown-name error.
 
-The ten source controls change grouped-name arity, imported arity assignment,
+The v3.8 visitor creates a fresh list of predicate roots for each model
+immediately after resetting the call occurrence ID. The two visitor-reset
+fingerprints bind that assignment in the resolved method from producer
+`fa0511cb`. The call counters, declaration lookup and argument order are
+unchanged. A control removes only the list assignment to reinstate the
+earlier method body. The extractor must reject that body too. This checks
+the method boundary without adding a claim about predicate semantics.
+
+The other ten source controls change grouped-name arity, imported arity assignment,
 ledger synthesis, instance-to-static arity storage, counter increment, reuse
 guard, argument order, repeat traversal, nesting, or CALL commutativity. They
 are unique literal replacements applied only in isolated snapshots. Each must
@@ -228,7 +236,7 @@ PROVED: the general Lean models and their stated contracts.
 CHECKED: the finite javac-resolved source grammar and strict TSV/token encoding.
 TESTED: 91 real parser/MASG/certification-source IR/certified occurrences;
 441 boundary-specific Java rejections; 17 synthetic encoder unit tests;
-13 false-proposition replays. The ten isolated source mutations are registered
+13 false-proposition replays. The eleven isolated source mutations are registered
 for final local validation; their execution results belong to the generated
 evidence below, not this pre-run note.
 TRUSTED: installed Lean kernel and standard axioms; JDK17 javac/JVM and Java

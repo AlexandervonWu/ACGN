@@ -196,7 +196,7 @@ arbitrary nonzero code. Reports and evidence must never be hand-edited.
 The area workers confirmed all trace/source filenames, disjoint replay
 namespaces, source extractors, and the three JOIN imports in the profile.
 CALL has 91 observations and replay theorems, 43 source objects, 23 general
-theorems, 13 Lean negatives and ten source controls. JOIN has 1,021 observations,
+theorems, 13 Lean negatives and eleven source controls. JOIN has 1,021 observations,
 1,025 replay theorems, four source objects, 34 general theorems, 12 Lean
 negatives and 12 source controls. Registry's census is recorded above. No
 generated Java helper is required. These counts are enforced by the area

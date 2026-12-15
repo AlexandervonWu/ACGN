@@ -244,7 +244,8 @@ class CallEncoderTests(unittest.TestCase):
 
     def test_source_mutation_contract(self):
         controls = source_mutations()
-        self.assertEqual(len(controls), 10)
+        self.assertEqual(len(controls), 11)
+        self.assertIn("call-omitted-predicate-root-reset", {entry[0] for entry in controls})
         self.assertEqual(len({entry[0] for entry in controls}), len(controls))
         root = Path(__file__).resolve().parents[1]
         for label, source, old, new, extractor in controls:
