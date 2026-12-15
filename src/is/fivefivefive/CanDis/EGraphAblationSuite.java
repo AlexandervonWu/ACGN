@@ -29,13 +29,13 @@ import is.fivefivefive.CanDis.core.egraph.JavaEgglog;
 
 /** Launches each ablation arm in a fresh JVM and combines time/RSS measurements. */
 public final class EGraphAblationSuite {
-    // Fingerprints of the original natural corpus and its sorted, LF-terminated slotted zero paths.
+    // Fingerprints of the corrected natural corpus and its sorted, LF-terminated slotted zero paths.
     // The paths are taken from the 2026-11-21 natural ablation's pair-distances.csv.gz.
     private static final String NATURAL_CORPUS_SHA256 =
-            "d6741fbf4c4a9b3714d012d068f84cc918052f1f55211bf4d0443b990736a689";
+            "0354ac89cf5b230da9ce20bcd86a437161d7b83c6223e3cb029deef5d8ebe22a";
     // Sorted path, status, left predicate, right predicate, NUL-delimited with LF per row.
     private static final String MEASURED_COHORT_SHA256 =
-            "9f5ab3727bcb3395fa482f505ccee0bd3233e9b0cd076fbd6d55ad43266e753a";
+            "ba78f268c739369333f27cbc980310a6c065c656717d0bece40ea092460dca78";
     private static final String ORIGINAL_ZEROS_SHA256 =
             "b4ef549c055166745174c1856e7efa46ed1dfc75c422c07d8c85086d12917cf5";
     // DatasetConventions.normalizeStatusFolder maps the corpus's negative labels to these values.
@@ -738,7 +738,7 @@ public final class EGraphAblationSuite {
                 }
                 if (!MEASURED_COHORT_SHA256.equals(run.cohortSha256)) {
                     issues.add(run.engine + " has different source paths, status labels or selected predicates"
-                            + " from the original corpus");
+                            + " from the registered corpus");
                 }
                 if (run.failures != 0 || run.files != context.datasetFileCount
                         || run.files != run.successes + run.skipped

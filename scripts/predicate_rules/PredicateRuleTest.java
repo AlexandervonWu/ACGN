@@ -31,6 +31,11 @@ public final class PredicateRuleTest {
             lines=input.lines().skip(1).toList();
         }
         need(lines.size()==19212,"Incomplete development inventory");
+        Map<String,String> moved=new HashMap<>();
+        for (String line:Files.readAllLines(Path.of("docs/predicate-rules/reclassified.csv")).subList(1,132)) {
+            String[] cells=line.split(",",-1);
+            need(moved.put(cells[0],cells[1])==null,"Duplicate move");
+        }
         var workers=new ForkJoinPool(6);
         try {
             int hits=workers.submit(() -> lines.parallelStream().mapToInt(line -> {
@@ -44,7 +49,7 @@ public final class PredicateRuleTest {
                 };
                 if (expected==null) return 0;
                 var m=CompUtil.parseEverything_fromFile(A4Reporter.NOP,null,
-                        Path.of("classified-data",row[0]).toAbsolutePath().toString());
+                        Path.of("classified-data",moved.getOrDefault(row[0],row[0])).toAbsolutePath().toString());
                 int i=0;
                 while (!m.getAllCommands().get(i).label.equals("correct")) i++;
                 var pair=CommandComparison.assertionPair(m,m.getAllCommands().get(i));
