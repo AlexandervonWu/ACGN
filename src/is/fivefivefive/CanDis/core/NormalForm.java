@@ -4810,7 +4810,9 @@ public class NormalForm {
                             "A local alpha identity was issued twice");
                 }
                 if (needsDomainConstraint(domain, varType)) {
-                    constraints.add(domainConstraint(qv, candidateCopy, domain.domain));
+                    var guard = domainConstraint(qv, candidateCopy, domain.domain);
+                    orderLocalGuardDomain(guard.getChildren().get(1));
+                    constraints.add(guard);
                 }
                 String key = bindingKey(candidate);
                 if (key != null) {
@@ -6574,6 +6576,20 @@ public class NormalForm {
         return false;
     }
 
+    // Repeated prenex passes can emit the same local guard. Give the copies
+    // the live ACI order before certification records relative JOIN paths.
+    // Keep every occurrence and stop at ordered operands and scope boundaries.
+    private static void orderLocalGuardDomain(EGraphNode domain) {
+        if ((domain.getOpcode() != Opcode.PLUS && domain.getOpcode() != Opcode.INTERSECT)
+                || !domain.isSetFlexibleArity() || domain.getMetatype() != Metatype.SET) {
+            return;
+        }
+        var children = new ArrayList<>(domain.getChildren());
+        children.forEach(NormalForm::orderLocalGuardDomain);
+        children.sort(Comparator.comparing(NormalForm::sortKey));
+        domain.setNormalizedChildren(children);
+    }
+
     private static EGraphNode domainConstraint(QuantiVar qv, EGraphNode sourceVariable, EGraphNode domain) {
         EGraphNode constraint = syntheticNode(sourceVariable, Opcode.IN, -1);
         EGraphNode variable = EGraphNode.inOwningArena(
@@ -6612,7 +6628,9 @@ public class NormalForm {
                 && source.getSemanticIdentity() != null
                 && binding.getOriginalNames().contains(source.getSemanticIdentity())
                 && binding.getOriginalNames().contains(source.getSourceName())
-                && exact != null && exact.relationArity() == 1
+                && exact != null
+                && ((exact.kind() == ExactAlloyType.Kind.RELATION && exact.relationArity() >= 1)
+                        || authenticatedEmptyBindingType(exact))
                 && exact.hasParserAuthenticatedAncestry()
                 && exact.sameOccurrenceEvidenceAs(source.getExactAlloyType());
     }
