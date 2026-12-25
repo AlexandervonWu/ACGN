@@ -2,6 +2,7 @@ package is.fivefivefive.CanDis.theory;
 
 import java.util.ArrayList;
 import java.util.ArrayDeque;
+import java.util.BitSet;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -2467,9 +2468,11 @@ public final class TheoryAlloyAdapter {
                 Map<String, TemporalReferencePlan> temporalReferences) {
             List<LocalCoordinate> locals = new ArrayList<>();
             List<OnePort> explicitDomains = new ArrayList<>();
+            List<EClassRef> children = source.getChildClasses();
+            BitSet builtDomains = new BitSet(children.size());
             int nextDisjointnessClass = 1;
-            for (EClassRef childRef : source.getChildClasses()) {
-                EClassRef canonical = childRef.canonical();
+            for (int childIndex = 0; childIndex < children.size(); childIndex++) {
+                EClassRef canonical = children.get(childIndex).canonical();
                 EGraphNode child = canonical.getEClass().getRepresentative();
                 if (!isRelDecl(child.getOpcode())) {
                     continue;
@@ -2491,8 +2494,9 @@ public final class TheoryAlloyAdapter {
                     // an ambient dependency into a generated-name-free annotation.
                     OnePort operand = buildChildOperand(domainRef, declarationNames,
                             context, bindings, temporalReferences);
-                    // Source grouping must not duplicate an equal typed ambient
-                    // operand. Every original domain occurrence is still built below.
+                    // Construction records source evidence even when equal operands
+                    // share a port. Mark the declaration occurrence before interning.
+                    builtDomains.set(childIndex);
                     int domainIndex = explicitDomains.indexOf(operand);
                     if (domainIndex < 0) {
                         domainIndex = explicitDomains.size();
@@ -2566,23 +2570,22 @@ public final class TheoryAlloyAdapter {
             activeLocalBinders.addLast(frame);
             TypedInvocation body;
             try {
-                // Construct original domain occurrences too. Descriptor syntax
-                // retains local dependencies, but is not a JOIN certificate.
-                // Each domain sees only ambient and earlier declaration slots;
-                // a grouped declaration's variables enter together afterwards.
-                // Existing source commitments, result proofs and occurrence
-                // bindings authorize projection of these exact subtrees.
+                // Rebuilding an outer-only domain with extra prefix slots can miss
+                // the invocation cache and certify the same JOIN path twice.
+                // Always introduce the entire group after handling its domain.
                 TypedSlotContext domainContext = context;
                 Map<String, TypedSlot> domainBindings = new LinkedHashMap<>(bindings);
                 int declared = 0;
-                for (EClassRef childRef : source.getChildClasses()) {
-                    EClassRef canonical = childRef.canonical();
+                for (int childIndex = 0; childIndex < children.size(); childIndex++) {
+                    EClassRef canonical = children.get(childIndex).canonical();
                     EGraphNode declaration = canonical.getEClass().getRepresentative();
                     if (!isRelDecl(declaration.getOpcode())) continue;
-                    Map<String, String> declarationNames = composeSlotNames(
-                            canonical.getSlotMap(), outerNames);
-                    buildChildOperand(declaration.getChildClasses().get(0), declarationNames,
-                            domainContext, domainBindings, temporalReferences);
+                    if (!builtDomains.get(childIndex)) {
+                        Map<String, String> declarationNames = composeSlotNames(
+                                canonical.getSlotMap(), outerNames);
+                        buildChildOperand(declaration.getChildClasses().get(0), declarationNames,
+                                domainContext, domainBindings, temporalReferences);
+                    }
                     for (int index = 1; index < declaration.getChildren().size(); index++) {
                         EGraphNode variable = declaration.getChildren().get(index);
                         if (variable.getOpcode() != Opcode.VARIABLE) continue;

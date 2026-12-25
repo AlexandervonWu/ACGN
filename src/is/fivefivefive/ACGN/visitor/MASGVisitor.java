@@ -998,7 +998,7 @@ public class MASGVisitor implements GenericVisitor<AugmentedNode, ScopeTreeNode>
     public AugmentedNode visit(ConstExpr n, ScopeTreeNode arg) {
         String val = n.getValue();
         if (n.isBoolean()) {
-            if (val.equalsIgnoreCase("true")) {
+            if (val.isEmpty() ? ResolvedCallOrigins.originalBoolean(n) : val.equalsIgnoreCase("true")) {
                 Symbol boolSymbol = new ConstSymbol("true", true, false);
                 AugmentedNode node = new AugmentedNode(124, 1, boolSymbol);
                 node.setMaxDownlinks(0);

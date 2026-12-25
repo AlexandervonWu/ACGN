@@ -2456,12 +2456,18 @@ public class NormalForm {
             return;
         }
         boolean[] changed = new boolean[1];
-        java.util.Set<String> dualizedReferences = new java.util.LinkedHashSet<>();
+        // IFF expansion can copy a phase reference into both polarities. Changing
+        // that child in place is sound only if both matrices use it under NOT.
+        Set<Long> bareReferences = new java.util.HashSet<>();
+        collectBareTemporalReferences(matrixEGraphRoot, bareReferences);
+        collectBareTemporalReferences(certificationMatrixEGraphRoot, bareReferences);
+        Set<Long> dualizedReferences = new java.util.HashSet<>();
         List<TemporalDualization> stagedDualizations = new ArrayList<>();
         EGraphNode rewrittenMatrix = pushTemporalNegations(
                 matrixEGraphRoot,
                 changed,
                 true,
+                bareReferences,
                 dualizedReferences,
                 stagedDualizations);
         EGraphNode rewrittenCertification = certificationMatrixEGraphRoot;
@@ -2470,6 +2476,7 @@ public class NormalForm {
                     certificationMatrixEGraphRoot,
                     new boolean[1],
                     false,
+                    bareReferences,
                     dualizedReferences,
                     stagedDualizations);
         }
@@ -2484,11 +2491,25 @@ public class NormalForm {
         }
     }
 
+    private static void collectBareTemporalReferences(EGraphNode root, Set<Long> bare) {
+        if (root == null) return;
+        if (root.hasTemporalReferenceAuthority()) bare.add(root.temporalReferenceAuthorityId());
+        // Inspect incoming edges, since a leaf itself may be shared.
+        root.forEachAdmittedReachableNode(parent -> {
+            List<EGraphNode> children = parent.getChildren();
+            if (parent.getOpcode() == Opcode.NOT && children.size() == 1) return;
+            for (EGraphNode child : children) {
+                if (child.hasTemporalReferenceAuthority()) bare.add(child.temporalReferenceAuthorityId());
+            }
+        });
+    }
+
     private EGraphNode pushTemporalNegations(
             EGraphNode node,
             boolean[] changed,
             boolean applyTemporalDualization,
-            java.util.Set<String> dualizedReferences,
+            Set<Long> bareReferences,
+            Set<Long> dualizedReferences,
             List<TemporalDualization> stagedDualizations) {
         if (node == null) {
             return null;
@@ -2496,15 +2517,16 @@ public class NormalForm {
         if (node.getOpcode() == Opcode.NOT && node.getChildren().size() == 1) {
             EGraphNode reference = node.getChildren().get(0);
             int[] target = temporalReferenceTarget(reference);
-            boolean dualized = target != null
+            long id = reference.temporalReferenceAuthorityId();
+            boolean dualized = target != null && !bareReferences.contains(id)
                     && (applyTemporalDualization
-                            ? (dualizedReferences.contains(reference.getSourceName())
+                            ? (dualizedReferences.contains(id)
                                     || stageTemporalChildren(
                                             target[0], target[1], stagedDualizations))
-                            : dualizedReferences.contains(reference.getSourceName()));
+                            : dualizedReferences.contains(id));
             if (dualized) {
                 if (applyTemporalDualization) {
-                    dualizedReferences.add(reference.getSourceName());
+                    dualizedReferences.add(id);
                 }
                 changed[0] = true;
                 var rewritten = cloneEGraph(reference);
@@ -2520,6 +2542,7 @@ public class NormalForm {
                     child,
                     changed,
                     applyTemporalDualization,
+                    bareReferences,
                     dualizedReferences,
                     stagedDualizations);
             if (rewrittenChild != null) {
@@ -3291,6 +3314,10 @@ public class NormalForm {
         if (node == null) {
             return null;
         }
+        if (BranchExpansion.retain(node)) {
+            // Keep operand polarity and declaration scopes in this branch.
+            return node;
+        }
         if (node.getOpcode() == Opcode.IMPLIES
                 && EGraphNode.hasBooleanRewriteAuthority(node)
                 && EGraphNode.hasBooleanOperands(node)
@@ -3967,7 +3994,8 @@ public class NormalForm {
         boolean booleanIte = node.getOpcode() == Opcode.ITE;
         if ((isBooleanBranchConnective(node.getOpcode()) || booleanIte)
                 && (!EGraphNode.hasBooleanRewriteAuthority(node)
-                        || !EGraphNode.hasBooleanOperands(node))) {
+                        || !EGraphNode.hasBooleanOperands(node)
+                        || BranchExpansion.retain(node))) {
             slots.enterStructure(null);
             List<EGraphNode> retainedChildren = new ArrayList<>();
             for (int i = 0; i < node.getChildren().size(); i++) {
@@ -4041,7 +4069,7 @@ public class NormalForm {
                     quantifier, canLiftSome, canLiftAll, globalLift)
                     || globalLift && quantifier == boundaryAllowance;
             boolean connectiveAdmitsWitnessLift = canLiftSome || canLiftAll;
-            if (requiresLocalSourceDomain(node) || !directlyLiftable
+            if (nestedCount(quantifier) || requiresLocalSourceDomain(node) || !directlyLiftable
                     && (!connectiveAdmitsWitnessLift
                             || !hasScopedInhabitedCarrierWitness(
                                     node, env, quantifier, globalLift))) {
@@ -4136,6 +4164,12 @@ public class NormalForm {
         List<EGraphNode> rewritten = new ArrayList<>();
         Quantifier reusable = reusableAcrossBranches(node.getOpcode());
         Quantifier completeBoundary = completeBoundaryQuantifier(node);
+        // A common domain permits crossing this connective, never an outer
+        // guard. For example, an empty universal would erase a subset test.
+        if (completeBoundary == Quantifier.ALL && !canLiftAll
+                || completeBoundary == Quantifier.SOME && !canLiftSome) {
+            completeBoundary = null;
+        }
         slots.enterStructure(reusable);
         PrenexSlotAllocator branchBase = reusable == null ? null : slots.copy();
         Map<Integer, EGraphNode> rewrittenByIndex = new HashMap<>();
@@ -4563,6 +4597,16 @@ public class NormalForm {
         EGraphNode positive = prenex(node, env, nextVarId, false, constraints, bindingPath + "/positive",
                 canLiftSome, canLiftAll, globalLift, slots);
         return positive == null ? null : syntheticUnary(node, Opcode.NOT, positive, -1);
+    }
+
+    // One visit lifts an entire tuple. Do not flatten a second count into
+    // the same prefix run, even if later passes no longer see the outer node.
+    private boolean nestedCount(Quantifier quantifier) {
+        return switch (quantifier) {
+            case ONE, LONE, NOTONE, NOTLONE -> !matrixQuantiVars.isEmpty()
+                    && matrixQuantiVars.get(matrixQuantiVars.size() - 1).getQuantifier() == quantifier;
+            default -> false;
+        };
     }
 
     private static boolean canLiftQuantifier(
@@ -6585,7 +6629,8 @@ public class NormalForm {
         boolean booleanIte = opcode == Opcode.ITE;
         if ((isBooleanBranchConnective(opcode) || booleanIte)
                 && (!EGraphNode.hasBooleanRewriteAuthority(node)
-                        || !EGraphNode.hasBooleanOperands(node))) {
+                        || !EGraphNode.hasBooleanOperands(node)
+                        || BranchExpansion.retain(node))) {
             EGraphNode retained = copyShallow(node, opcode);
             for (EGraphNode child : node.getChildren()) {
                 EGraphNode retainedChild = toNNF(child, false);

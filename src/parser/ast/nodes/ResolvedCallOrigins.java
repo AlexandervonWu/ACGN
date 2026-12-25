@@ -1,6 +1,7 @@
 package parser.ast.nodes;
 
 import edu.mit.csail.sdg.ast.ExprCall;
+import edu.mit.csail.sdg.ast.ExprConstant;
 import java.util.IdentityHashMap;
 import java.util.Map;
 import parser.etc.NodeMap;
@@ -12,6 +13,9 @@ import parser.etc.NodeMap;
  */
 public final class ResolvedCallOrigins extends NodeMap {
   private final Map<Call, ExprCall> originals = new IdentityHashMap<>();
+  // ConstExpr.findValue erases both Boolean constants to the same empty string.
+  private final Map<ConstExpr, Boolean> booleans = new IdentityHashMap<>();
+  private final ResolvedNumericCasts numericCasts = new ResolvedNumericCasts();
   private final NodeMap inherited;
   private boolean sealed;
   private final Object sessionIdentity = new Object();
@@ -29,9 +33,14 @@ public final class ResolvedCallOrigins extends NodeMap {
 
   @Override
   public void addToMap(Object source, Node adapter) {
+    if (!sealed) numericCasts.capture(source, adapter);
     bindings.capture(source, adapter);
     if (!sealed && source instanceof ExprCall resolved && adapter instanceof Call call) {
       originals.putIfAbsent(call, resolved);
+    }
+    if (!sealed && source instanceof ExprConstant constant && adapter instanceof ConstExpr leaf
+        && (constant.op == ExprConstant.Op.TRUE || constant.op == ExprConstant.Op.FALSE)) {
+      booleans.putIfAbsent(leaf, constant.op == ExprConstant.Op.TRUE);
     }
     // Non-root callers with existing maps still receive every original mapping.
     // Ordinary null-parent models previously retained no public adapter map.
@@ -55,7 +64,18 @@ public final class ResolvedCallOrigins extends NodeMap {
     return inherited != null ? inherited.findSrc(node) : super.findSrc(node);
   }
 
-  void seal(edu.mit.csail.sdg.parser.CompModule module) { bindings.seal(module); sealed = true; }
+  void seal(edu.mit.csail.sdg.parser.CompModule module) {
+    numericCasts.restore();
+    bindings.seal(module);
+    sealed = true;
+  }
+
+  public static boolean originalBoolean(ConstExpr leaf) {
+    Boolean value = leaf.getNodeMap() instanceof ResolvedCallOrigins origins && origins.sealed
+        ? origins.booleans.get(leaf) : null;
+    if (value == null) throw new IllegalStateException("Missing resolved Boolean constant");
+    return value;
+  }
 
   public static ExprCall original(Call call) {
     return call.getNodeMap() instanceof ResolvedCallOrigins origins && origins.sealed

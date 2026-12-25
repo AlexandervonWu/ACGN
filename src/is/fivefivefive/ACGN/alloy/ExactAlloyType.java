@@ -882,6 +882,29 @@ public final class ExactAlloyType implements Serializable {
         return kind;
     }
 
+    /** Declaring label for an overloaded field whose exact type selects one declaration. */
+    public String overloadedFieldOwner(String name) {
+        if (kind != Kind.RELATION || relationArity < 2 || parserModuleAuthority == null) {
+            return null;
+        }
+        String owner = null;
+        int declarations = 0;
+        for (Sig sig : parserModuleAuthority.getAllReachableSigs()) {
+            for (Sig.Field field : sig.getFields()) {
+                String simple = field.label.substring(field.label.lastIndexOf('/') + 1);
+                if (!simple.equals(name)) continue;
+                declarations++;
+                if (equals(from(field.type()))) {
+                    if (owner != null) throw new IllegalStateException("Ambiguous field owner for " + name);
+                    owner = sig.label;
+                }
+            }
+        }
+        if (declarations < 2) return null;
+        if (owner == null) throw new IllegalStateException("Missing field owner for " + name);
+        return owner;
+    }
+
     public List<List<String>> alternatives() {
         return alternatives;
     }

@@ -2128,7 +2128,7 @@ public final class EGraphNode {
             }
         }
 
-        if (opcode == Opcode.IMPLIES && childClasses.size() == 2) {
+        if (opcode == Opcode.IMPLIES && childClasses.size() == 2 && !BranchExpansion.retain(this)) {
             EGraphNode left = childClasses.get(0).getEClass().getRepresentative();
             EGraphNode right = childClasses.get(1).getEClass().getRepresentative();
             if (!isBooleanConstant(left, false) && !isBooleanConstant(left, true)
