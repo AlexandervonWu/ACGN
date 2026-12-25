@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 for law in Atoms Binders Branches Numeric Temporal LocalDomainSchedule JoinRendering EndpointRendering UnusedRelation \
-           UnarySet PrinterDomains NativeDomainGuards RelationReplay OpenCalls SymbolicBounds; do
+           UnarySet PrinterDomains NativeDomainGuards RelationReplay QuantifierFamilies OpenCalls SymbolicBounds; do
     echo "Checking $law.lean"
     "${LEAN_BIN:-lean}" -DwarningAsError=true "docs/replay-safety/$law.lean"
 done

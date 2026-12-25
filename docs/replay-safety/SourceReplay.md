@@ -117,6 +117,15 @@ difference always wins.
   do not establish a difference between the two propositions. Such an
   outcome is recorded under `bodyPointwise` or `rootPointwise` and remains
   inconclusive.
+* A [quantifier prefix](QuantifierFamilies.lean) may include grouped
+  names, disjointness, or alternating universal and existential choices.
+  The checker can expose one nested path through positive connectives.
+  It checks each side's own restrictions under a common sequence of
+  choices. For nullary temporal predicates, it can compare below matching
+  ALWAYS or EVENTUALLY wrappers by asking for a disagreement at any
+  reachable state. The corresponding variables stay fixed within the
+  quantified matrix. The original model and time bounds remain in effect.
+  Inconclusive evidence is recorded under `bodyPrefix` or `rootPrefix`.
 * For eligible predicates whose calls prevent translation, [call
   abstraction](OpenCalls.md) checks the comparison under arbitrary
   consistent interpretations of matching calls. Only an UNSAT result

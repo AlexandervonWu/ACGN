@@ -2,6 +2,8 @@ package is.fivefivefive.CanDis;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.LinkedHashSet;
+import java.util.Set;
 import edu.mit.csail.sdg.ast.*;
 
 /** Checker-only laws in docs/replay-safety/RelationReplay.lean. */
@@ -36,6 +38,30 @@ final class RelationReplay {
         return plain(e) ? e : null;
     }
 
+    static boolean plainSubset(Expr expr) {
+        if (expr.mult() != ExprUnary.Op.SETOF) return false;
+        Expr e = expr.deNOP();
+        return plain(e instanceof ExprUnary u && u.op == ExprUnary.Op.SETOF ? u.sub : e);
+    }
+
+    // On an admissible subset its own repeated guard is true. Require total,
+    // independent membership tests for all the other conjuncts.
+    private static Expr constantOnSubsets(Expr expression, ExprVar v, Expr bound) {
+        Expr e = expression.deNOP();
+        if (e instanceof ExprList l && l.op == ExprList.Op.AND) {
+            Expr invariant = ExprConstant.TRUE;
+            for (Expr child : l.args) {
+                Expr term = constantOnSubsets(child, v, bound);
+                if (term == null) return null;
+                invariant = invariant.and(term);
+            }
+            return invariant;
+        }
+        if (!(e instanceof ExprBinary b) || b.op != ExprBinary.Op.IN) return null;
+        if (b.left.deNOP() == v && b.right.deNOP() == bound.deNOP()) return ExprConstant.TRUE;
+        return !e.hasVar(v) && plain(b.left) && plain(b.right) ? e : null;
+    }
+
     private static boolean emptyAt(Expr expr, ExprVar v) {
         Expr e = expr.deNOP();
         if (e == v) return true;
@@ -48,29 +74,47 @@ final class RelationReplay {
 
     /** Rebuild only supported quantifiers and temporal wrappers, in their original scopes. */
     static Expr reduce(Expr expr) {
+        return reduce(expr, new LinkedHashSet<>());
+    }
+
+    static Expr reduce(Expr expr, Set<String> laws) {
         Expr e = expr.deNOP();
         if (e instanceof ExprList l && (l.op == ExprList.Op.AND || l.op == ExprList.Op.OR)) {
             List<Expr> terms = new ArrayList<>();
             boolean changed = false;
             for (Expr term : l.args) {
-                Expr reduced = reduce(term);
+                Expr reduced = reduce(term, laws);
                 terms.add(reduced);
                 changed |= reduced != term;
             }
             return changed ? ExprList.make(l.pos, l.closingBracket, l.op, terms) : expr;
         }
         if (e instanceof ExprUnary u && (u.op == ExprUnary.Op.EVENTUALLY || u.op == ExprUnary.Op.ALWAYS)) {
-            Expr p = reduce(u.sub);
+            Expr p = reduce(u.sub, laws);
             return p == u.sub ? expr : u.op.make(u.pos, p);
+        }
+        if (e instanceof ExprQt one && one.op == ExprQt.Op.ONE && one.decls.size() == 1) {
+            Decl d = one.decls.get(0);
+            Expr domain = subset(d);
+            if (domain != null) {
+                Expr invariant = constantOnSubsets(one.sub, (ExprVar)d.get(), domain);
+                if (invariant != null) {
+                    laws.add("ReplaySafety.QuantifierFamilies.uniqueSubset");
+                    return domain.no().and(invariant);
+                }
+            }
         }
         if (e instanceof ExprQt no && no.op == ExprQt.Op.NO && no.decls.size()==1) {
             Decl d = no.decls.get(0);
             if (subset(d) != null && no.sub.deNOP() instanceof ExprBinary b && b.op == ExprBinary.Op.IN
-                    && b.left.deNOP() == d.get() && plain(b.right)) return ExprConstant.FALSE;
+                    && b.left.deNOP() == d.get() && plain(b.right)) {
+                laws.add("ReplaySafety.RelationReplay.noSubset");
+                return ExprConstant.FALSE;
+            }
         }
         if (!(e instanceof ExprQt q) || q.op != ExprQt.Op.ALL && q.op != ExprQt.Op.SOME)
             return expr;
-        Expr matrix = reduce(q.sub);
+        Expr matrix = reduce(q.sub, laws);
         List<Decl> ds = new ArrayList<>(q.decls);
         for (int i=ds.size()-1; i>=0; i--) {
             Decl d = ds.get(i);
@@ -81,11 +125,13 @@ final class RelationReplay {
             for (int j=i+1; j<ds.size(); j++) laterUse |= ds.get(j).expr.hasVar(v);
             if (laterUse) continue;
             if (!matrix.hasVar(v)) {
+                laws.add("ReplaySafety.RelationReplay.unused");
                 ds.remove(i);
                 continue;
             }
             if (q.op == ExprQt.Op.SOME && matrix.deNOP() instanceof ExprUnary u
                     && u.op == ExprUnary.Op.NO && emptyAt(u.sub, v)) {
+                laws.add("ReplaySafety.RelationReplay.emptyWitness");
                 matrix = ExprConstant.TRUE;
                 ds.remove(i);
                 continue;
@@ -96,6 +142,7 @@ final class RelationReplay {
             if (neg) test = ((ExprUnary)test).sub.deNOP();
             if (test instanceof ExprBinary eq && eq.op == ExprBinary.Op.EQUALS
                     && eq.left.deNOP() == v && eq.right.deNOP() == v) {
+                laws.add("ReplaySafety.RelationReplay.unused");
                 matrix = neg ? ExprConstant.FALSE : ExprConstant.TRUE;
                 ds.remove(i);
                 continue;
@@ -104,6 +151,7 @@ final class RelationReplay {
                     || b.op != ExprBinary.Op.IN && b.op != ExprBinary.Op.NOT_IN) continue;
             Expr rhs = b.right.deNOP();
             if (!plain(rhs) || rhs != v && rhs.hasVar(v)) continue;
+            laws.add("ReplaySafety.RelationReplay.subsetBounds");
             if (neg != (b.op == ExprBinary.Op.NOT_IN)) matrix = ExprConstant.FALSE;
             else matrix = rhs == v ? ExprConstant.TRUE : bound.in(rhs);
             ds.remove(i);
@@ -147,8 +195,8 @@ final class RelationReplay {
         return new Part(q.op, ds, body);
     }
 
-    private static Expr membership(Decl d) {
-        Expr v = d.get(), domain = d.expr.deNOP();
+    static Expr membership(Expr v, Expr bound) {
+        Expr domain = bound.deNOP();
         if (domain instanceof ExprUnary u) {
             switch (u.op) {
                 case ONEOF: return v.one().and(v.in(u.sub));
@@ -163,7 +211,7 @@ final class RelationReplay {
 
     private static Expr instance(Part p, List<Decl> shared) {
         Expr guard = ExprConstant.TRUE;
-        for (Decl d : p.decls) guard = guard.and(membership(d));
+        for (Decl d : p.decls) guard = guard.and(membership(d.get(), d.expr));
         Expr v = p.op == ExprQt.Op.SOME ? guard.and(p.matrix) : guard.implies(p.matrix);
         for (int i=shared.size()-1; i>=0; i--) {
             ExprVar original = (ExprVar)p.decls.get(i).get();

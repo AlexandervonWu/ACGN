@@ -2,6 +2,7 @@ package is.fivefivefive.CanDis;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.LinkedHashSet;
 import java.util.Objects;
 
 import edu.mit.csail.sdg.alloy4.A4Reporter;
@@ -150,6 +151,8 @@ final class SourceReplayChecker {
         if (higherOrder(original)) {
             if (!temporal) projectUnused(q, reason);
             if (!q.row.has(q.kind + "Fallback")) retryRelations(q, reason);
+            if ((!temporal || q.source.count() == 0) && "ERROR".equals(q.row.optString(q.kind)))
+                retryPrefix(q, reason);
         }
         if (!"ERROR".equals(q.row.optString(q.kind)) || !OpenCallReplay.retry(this, q, original)) return;
         var proof = q.row.getJSONObject(q.kind + "OpenCall");
@@ -187,13 +190,14 @@ final class SourceReplayChecker {
                 || u.op != ExprUnary.Op.ALWAYS && u.op != ExprUnary.Op.EVENTUALLY)) return;
         JSONObject details = new JSONObject().put("directError", reason);
         try {
-            Expr a = RelationReplay.reduce(left), b = RelationReplay.reduce(right);
+            var laws = new LinkedHashSet<String>();
+            Expr a = RelationReplay.reduce(left, laws), b = RelationReplay.reduce(right, laws);
             if (a != left || b != right) {
                 Expr retry = difference(q.source, a, b);
                 var answer = solve(temporal ? retry.eventually() : retry);
                 result(q, answer);
-                q.row.put(q.kind + "Fallback", details.put("law", "ReplaySafety.RelationReplay.subsetBounds")
-                        .put("method", "exact reduction"));
+                q.row.put(q.kind + "Fallback", details.put("law", laws.iterator().next())
+                        .put("laws", new JSONArray(laws)).put("method", "exact reduction"));
                 q.row.remove(q.kind + "Error");
                 return;
             }
@@ -215,6 +219,28 @@ final class SourceReplayChecker {
             q.row.remove(q.kind + "Error");
         } catch (RuntimeException | StackOverflowError failure) {
             q.row.put(q.kind + "Pointwise", details.put("retryError", error(failure)));
+        }
+    }
+
+    private void retryPrefix(Query q, String reason) {
+        var proof = new JSONObject().put("directError", reason)
+                .put("law", "ReplaySafety.QuantifierFamilies.liftPrefix")
+                .put("method", "sufficient condition");
+        try {
+            Expr diff = QuantifierFamilies.difference(q.source.getBody(), q.candidate);
+            if (diff == null) return;
+            Expr test = bind(q.source, diff);
+            if (temporal) proof.put("states", "all");
+            var answer = solve(temporal ? test.eventually() : test);
+            if (answer.satisfiable()) {
+                q.row.put(q.kind + "Prefix", proof.put("outcome", "INCONCLUSIVE"));
+                return;
+            }
+            result(q, answer);
+            q.row.put(q.kind + "Fallback", proof);
+            q.row.remove(q.kind + "Error");
+        } catch (RuntimeException | StackOverflowError failure) {
+            q.row.put(q.kind + "Prefix", proof.put("retryError", error(failure)));
         }
     }
 
