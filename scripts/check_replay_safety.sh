@@ -3,7 +3,8 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
-for law in Atoms Binders Branches Numeric Temporal LocalDomainSchedule JoinRendering EndpointRendering UnusedRelation; do
+for law in Atoms Binders Branches Numeric Temporal LocalDomainSchedule JoinRendering EndpointRendering UnusedRelation \
+           UnarySet PrinterDomains NativeDomainGuards RelationReplay OpenCalls SymbolicBounds; do
     echo "Checking $law.lean"
     "${LEAN_BIN:-lean}" -DwarningAsError=true "docs/replay-safety/$law.lean"
 done
@@ -19,7 +20,8 @@ if [[ -z "$classes" ]]; then
 fi
 for test in AtomicReplayRegressionTest BinderReplayRegressionTest BranchReplayRegressionTest \
             NumericReplayRegressionTest TemporalReplayRegressionTest core.TemporalOccurrenceAccountingTest \
-            AmbientJoinReplayRegressionTest CallRenderingRegressionTest; do
+            AmbientJoinReplayRegressionTest CallRenderingRegressionTest \
+            UnarySetReplayRegressionTest PrinterDomainsRegressionTest NativeDomainGuardReplayTest; do
     echo "Running $test"
     if ! java -ea -Xmx1g -Djava.io.tmpdir="$work" -Dorg.slf4j.simpleLogger.defaultLogLevel=error \
             -cp "$classes:lib/*" "is.fivefivefive.CanDis.$test" >"$work/log" 2>&1; then
@@ -29,7 +31,9 @@ for test in AtomicReplayRegressionTest BinderReplayRegressionTest BranchReplayRe
     tail -n 1 "$work/log"
 done
 
-echo "Running SourceReplayTest"
 javac -proc:none --release 17 -encoding UTF-8 -cp "$classes:lib/*" -d "$work" scripts/source-replay/*.java
-java -ea -Xmx1g -Djava.io.tmpdir="$work" -Dorg.slf4j.simpleLogger.defaultLogLevel=error \
-    -cp "$work:$classes:lib/*" is.fivefivefive.CanDis.SourceReplayTest
+for test in SourceReplayTest RelationReplayTest OpenCallReplayTest SymbolicBoundsReplayTest; do
+    echo "Running $test"
+    java -ea -Xmx1g -Djava.io.tmpdir="$work" -Dorg.slf4j.simpleLogger.defaultLogLevel=error \
+        -cp "$work:$classes:lib/*" "is.fivefivefive.CanDis.$test"
+done

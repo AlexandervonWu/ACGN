@@ -19,6 +19,7 @@ final class SourceReplayChecker {
     record Query(Func source, Expr candidate, Expr diff, JSONObject row, String kind) {}
     private final CompModule module;
     private final Expr facts;
+    private Expr activeFacts;
     private final JSONObject file;
     private boolean viable;
     boolean temporal;
@@ -28,6 +29,7 @@ final class SourceReplayChecker {
         this.module = module;
         this.file = file;
         facts = module.getAllReachableFacts();
+        activeFacts = facts;
         temporal = CompUtil.isTemporalModel(module.getAllReachableSigs(), command(facts));
         for (Func f : module.getAllReachableUserDefinedFunc()) {
             if (f.getBody().hasTemporal()) {
@@ -42,12 +44,19 @@ final class SourceReplayChecker {
                         : new Command(false, 3, 4, 3, null, expr);
     }
 
+    private int skolemDepth;
+
     A4Solution solve(Expr query) {
-        Expr combined = facts.and(query);
+        return solve(query, skolemDepth);
+    }
+
+    A4Solution solve(Expr query, int depth) {
+        Expr combined = activeFacts.and(query);
         if (temporal) combined = combined.and(ExprConstant.TRUE.after());
         if (!combined.errors.isEmpty() || combined.ambiguous)
             throw new IllegalArgumentException("Unresolved formula " + combined.errors);
         var options = new A4Options();
+        if (depth > 0) options.skolemDepth = depth;
         options.noOverflow = true;
         options.solver = SATFactory.DEFAULT;
         return Objects.requireNonNull(TranslateAlloyToKodkod.execute_command(
@@ -62,8 +71,30 @@ final class SourceReplayChecker {
     boolean checkContext() {
         file.put("temporal", temporal);
         viable = false;
+        activeFacts = facts;
+        skolemDepth = 0;
         try {
-            var context = solve(ExprConstant.TRUE);
+            A4Solution context;
+            try {
+                context = solve(ExprConstant.TRUE);
+            } catch (ErrorType err) {
+                if (!higherOrder(err)) throw err;
+                file.put("contextFallback", new JSONObject().put("directError", error(err))
+                        .put("law", "ReplaySafety.RelationReplay.dependentSkolem")
+                        .put("skolemDepth", 8));
+                try {
+                    context = solve(ExprConstant.TRUE, 8);
+                } catch (ErrorType deep) {
+                    if (!higherOrder(deep) || temporal) throw deep;
+                    Expr reduced = RelationReplay.reduce(facts);
+                    if (reduced == facts) throw deep;
+                    file.getJSONObject("contextFallback").put("reduction",
+                            "ReplaySafety.RelationReplay.emptyWitness").put("depthError", error(deep));
+                    activeFacts = reduced;
+                    context = solve(ExprConstant.TRUE, 8);
+                }
+                skolemDepth = 8;
+            }
             viable = context.satisfiable();
             file.put("context", viable ? "SAT" : "UNSAT").put("width", context.getBitwidth())
                 .put("traceMin", context.getMinTrace()).put("traceMax", context.getMaxTrace());
@@ -73,8 +104,11 @@ final class SourceReplayChecker {
         return viable;
     }
 
-    private static Expr difference(Func f, Expr reference, Expr candidate) {
-        Expr diff = reference.iff(candidate).not();
+    static Expr difference(Func f, Expr reference, Expr candidate) {
+        return bind(f, reference.iff(candidate).not());
+    }
+
+    private static Expr bind(Func f, Expr diff) {
         if (!f.decls.isEmpty()) {
             for (Decl d : f.decls) {
                 if (d.disjoint != null && d.names.size() > 1)
@@ -105,12 +139,28 @@ final class SourceReplayChecker {
     }
 
     // Never intercept a satisfiable difference, a batch failure, or a different diagnostic.
+    private static boolean higherOrder(Throwable t) {
+        return t instanceof ErrorType err && err.msg != null
+                && err.msg.contains("higher-order quantification that could not be skolemized");
+    }
+
     private void refused(Query q, Throwable original) {
         String reason = error(original);
         q.row.put(q.kind, "ERROR").put(q.kind + "Error", reason);
-        if (temporal || !(original instanceof ErrorType err) || err.msg == null
-                || !err.msg.contains("higher-order quantification that could not be skolemized")) return;
+        if (higherOrder(original)) {
+            if (!temporal) projectUnused(q, reason);
+            if (!q.row.has(q.kind + "Fallback")) retryRelations(q, reason);
+        }
+        if (!"ERROR".equals(q.row.optString(q.kind)) || !OpenCallReplay.retry(this, q, original)) return;
+        var proof = q.row.getJSONObject(q.kind + "OpenCall");
+        if (higherOrder(original) && proof.optBoolean("transferable")
+                && "UNSAT".equals(proof.optString("verdict"))) {
+            q.row.put(q.kind, "UNSAT").put(q.kind + "Fallback", proof);
+            q.row.remove(q.kind + "Error");
+        }
+    }
 
+    private void projectUnused(Query q, String reason) {
         try {
             var projection = UnusedRelationFallback.project(q.source.getBody());
             if (projection.removed().isEmpty()) return;
@@ -128,6 +178,43 @@ final class SourceReplayChecker {
             q.row.remove(q.kind + "Error");
         } catch (RuntimeException | StackOverflowError retryFailure) {
             q.row.put(q.kind, "ERROR").put(q.kind + "RetryError", error(retryFailure));
+        }
+    }
+
+    private void retryRelations(Query q, String reason) {
+        Expr left = q.source.getBody(), right = q.candidate;
+        if (temporal && (!(left.deNOP() instanceof ExprUnary u)
+                || u.op != ExprUnary.Op.ALWAYS && u.op != ExprUnary.Op.EVENTUALLY)) return;
+        JSONObject details = new JSONObject().put("directError", reason);
+        try {
+            Expr a = RelationReplay.reduce(left), b = RelationReplay.reduce(right);
+            if (a != left || b != right) {
+                Expr retry = difference(q.source, a, b);
+                var answer = solve(temporal ? retry.eventually() : retry);
+                result(q, answer);
+                q.row.put(q.kind + "Fallback", details.put("law", "ReplaySafety.RelationReplay.subsetBounds")
+                        .put("method", "exact reduction"));
+                q.row.remove(q.kind + "Error");
+                return;
+            }
+        } catch (RuntimeException | StackOverflowError failure) {
+            details.put("reductionError", error(failure));
+        }
+        if (temporal) return;
+        try {
+            Expr diff = RelationReplay.pointwise(left, right);
+            if (diff == null) return;
+            var answer = solve(bind(q.source, diff));
+            if (answer.satisfiable()) {
+                q.row.put(q.kind + "Pointwise", details.put("outcome", "INCONCLUSIVE"));
+                return;
+            }
+            result(q, answer);
+            q.row.put(q.kind + "Fallback", details.put("law", "ReplaySafety.RelationReplay.pointwise")
+                    .put("method", "sufficient condition"));
+            q.row.remove(q.kind + "Error");
+        } catch (RuntimeException | StackOverflowError failure) {
+            q.row.put(q.kind + "Pointwise", details.put("retryError", error(failure)));
         }
     }
 

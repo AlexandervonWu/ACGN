@@ -29,7 +29,7 @@ public final class SourceReplay {
         return f.label.replaceFirst("^this/", "");
     }
 
-    private static Expr reparse(CompModule m, Func f, JSONObject p) {
+    static Expr reparse(CompModule m, Func f, JSONObject p) {
         var params = p.getJSONArray("params");
         if (params.length() != f.count()) throw new IllegalArgumentException("Formal count changed");
         Set<String> bound = new HashSet<>();
@@ -154,6 +154,10 @@ public final class SourceReplay {
             stage = "context";
             checkpoint.accept(out);
             checker.checkContext();
+            if ("ERROR".equals(out.optString("context")) && SymbolicBoundsReplay.retry(path, out)) {
+                checkpoint.accept(out);
+                return;
+            }
             checkpoint.accept(out);
             stage = "solve";
             for (int start=0; start<checker.queries.size(); start+=batch) {
