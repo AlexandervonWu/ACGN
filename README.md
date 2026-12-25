@@ -23,7 +23,7 @@ To compare each local predicate with its independently prepared Alloy expression
 ./scripts/check_replay_safety.sh
 ```
 
-The second command also requires Lean. The fallback operates only in the checker and records the direct solver refusal alongside the retry.
+The second command also requires Lean. Checker retries record the original solver refusal. The [native producer repairs](docs/replay-safety/NativeDomainGuards.md) preserve binding types and proof locations before verification.
 
 <a id="whats-new-in-v38"></a>
 

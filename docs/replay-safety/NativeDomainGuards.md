@@ -95,9 +95,38 @@ programs. They do not establish logical equivalence of the two predicates.
 
 The new guard test passed 154 checks, the native operation test passed
 761 and the native phase test passed 146. Five older stand-alone tests
-still stopped at the same assertions on both builds. These were
+failed on stock v3.8, the earlier repaired build and this producer.
+Four stopped at the same assertion in all three builds. These were
 `GroupedDomainEvidenceReplayTest` (disjoint payload),
-`GuardedJoinDuplicateReplayTest` (duplicate count),
 `GuardedJoinOccurrenceReplayTest` (scan costs),
 `GuardedJoinErasureReplayTest` (D3n2 cost) and the heterogeneous mode of
 `GuardedJoinRelationalDuplicateTest` (relational duplicate count).
+
+The fifth fixture, `GuardedJoinDuplicateReplayTest`, already failed its
+hard-coded owner path on stock v3.8. Its four JOIN proofs accounted for
+three live sites and one duplicate. Both repaired builds stop earlier at
+the duplicate count. The [branch guard](Branches.md) retains nested
+implications around `ordering/gte`, leaving all four JOINs live. The
+fixture's original native comparison matched on all three builds, with
+distance 43 on stock and 50 on both repaired builds. Replacing the call
+with a membership test as a control restored three live sites and one
+duplicate on all three builds.
+
+## Reach in the original classified study
+
+A separate logging build counted uses of the two changes during joint
+and independent preparation of all 66,080 files, including 4,482 raw
+matches. Source paths, hashes and predicate names were reconciled against
+the prior study. Neither mode encountered a newly authenticated n-ary
+guard. Twelve student predicates reached the local ordering rule in both
+modes, three of which actually reordered children. All 12 preserved their
+printed text and structural digests in both modes. None of the 4,323
+ranking references reached either change.
+
+An uninstrumented producer then repeated all 12 affected student–oracle
+comparisons and every eligible directed ranking comparison incident on
+these queries. All 12 paired and 333 ranking native comparisons matched.
+Both engines reproduced all previous distances. Every paired structural
+key, fixed-command key and command decision was unchanged. This verifies
+the affected subset of the previous study. The entire ranking was not
+recomputed.

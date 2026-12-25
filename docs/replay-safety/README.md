@@ -1,6 +1,6 @@
 # Replay repairs on the v3.8 codebase
 
-These are source changes based on tag `v3.8` at `9e7c51c8`. Rebuild prepared forms from source when testing them. The original v3.8 JAR, study ledgers, input models and command bounds remain unchanged. The source replay below covers the frozen full v3.8 cohort. The focused comparisons identify their own smaller selections.
+These are source changes based on tag `v3.8` at `9e7c51c8`. Rebuild prepared forms from source when testing them. The original v3.8 JAR, study ledgers, input models and command bounds remain unchanged. The source replay below covers the frozen full v3.8 cohort. See the [matched study comparison](Comparison.md) for changes to scores and rankings. The focused comparisons identify their own smaller selections.
 
 ## Where the changes belong
 
@@ -16,8 +16,15 @@ Each note records the static review of callers, shared data, proof assumptions a
 | Local declaration domains | [Construction and proof accounting](LocalDomainSchedule.md) | [Lean](LocalDomainSchedule.lean) | Certified operand preparation and original JOIN proof paths |
 | Grouping join operands and expanding endpoint calls | [Call rendering](CallRendering.md) | [Join syntax](JoinRendering.lean), [endpoint semantics](EndpointRendering.lean) | Emitted Alloy only |
 | Unused universal relation declarations | [Source checker](SourceReplay.md) | [Lean](UnusedRelation.lean) | Retry of a refused solver query only |
+| Guard types and operand positions | [Native guard production](NativeDomainGuards.md) | [Lean](NativeDomainGuards.lean) | Shared typed guard creation and local guard ordering before certification |
+| Explicit unary SET domains | [Unary multiplicity](UnarySet.md) | [Lean](UnarySet.lean) | Emitted Alloy only |
+| Relation carriers, empty relations, applications and guarded sums | [Printer domains](PrinterDomains.md) | [Lean](PrinterDomains.lean) | Emitted Alloy only |
+| Quantified relations and reachable facts | [Quantified replay](RelationReplay.md) | [Lean](RelationReplay.lean) | Retry of a refused comparison or context |
+| Grouped, nested and temporal assignments | [Quantifier review](RelationReplay.md) | [Lean](QuantifierFamilies.lean) | Checker retries, including retained disjointness and all-state comparisons |
+| Calls to higher-order predicates | [Call abstraction](OpenCalls.md) | [Lean](OpenCalls.lean) | Sufficient comparison after a direct refusal |
+| Defined fields in symbolic bounds | [Isolated solver retry](SymbolicBounds.md) | [Lean](SymbolicBounds.lean) | Retry of a failed static context in a child JVM |
 
-No distance costs, ledger formats, solver settings or certificate verification conditions changed. The adapter can change raw AST fingerprints and pair selection. Existing published comparisons below retain their original IDs, oracle and eligible references. The branch guard is deliberately conservative for calls and does not inspect arithmetic hidden behind a temporal REF.
+Distance costs, native ledger formats, semantic bounds and certificate verification conditions are unchanged. The [source checker](SourceReplay.md) records changes to solver encoding on retries. The adapter can change raw AST fingerprints and pair selection. Existing published comparisons below retain their original IDs, oracle and eligible references. The branch guard is deliberately conservative for calls and does not inspect arithmetic hidden behind a temporal REF.
 
 ## Run the focused checks
 
@@ -27,7 +34,7 @@ From the repository root with the pinned libraries, Java 17 and the repository L
 ./scripts/check_replay_safety.sh
 ```
 
-This checks nine Lean files with warnings treated as errors, builds the Java sources in a temporary directory and runs nine regression programs. Bounded CI reuses its own compiled classes. The tests include negative controls with counterexamples. They do not prove Java refinement or establish unbounded equivalence of arbitrary Alloy models.
+This checks sixteen Lean files with warnings treated as errors, builds the Java sources in a temporary directory and runs fifteen regression programs. Bounded CI reuses its own compiled classes. The tests include negative controls with counterexamples. They do not prove Java refinement or establish unbounded equivalence of arbitrary Alloy models.
 
 ## Full v3.8 source replay after the call rendering repair
 
