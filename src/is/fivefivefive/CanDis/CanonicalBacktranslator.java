@@ -12,6 +12,8 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 import is.fivefivefive.ACGN.alloy.CallSymbol;
+import is.fivefivefive.ACGN.alloy.ExactAlloyType;
+import is.fivefivefive.ACGN.alloy.SigSymbol;
 import is.fivefivefive.ACGN.asg.Multigraph;
 import is.fivefivefive.CanDis.ir.IRAgent;
 import is.fivefivefive.CanDis.core.EGraphNode;
@@ -264,7 +266,7 @@ public final class CanonicalBacktranslator {
         }
         String disj = first.isDisj() && bindings.size() > 1 ? "disj " : "";
         return disj + String.join(", ", names) + ": "
-                + cardinalityPrefix(first.getCardinality()) + alloyType(carrierTypeName(first));
+                + cardinalityPrefix(first) + carrierTypeName(first);
     }
 
     private static String matrixFormula(EGraphNode node) {
@@ -284,6 +286,10 @@ public final class CanonicalBacktranslator {
             case GLOBALBINDING:
                 String name = alloyName(firstNonEmpty(node.getSourceName(), node.getSourceType()));
                 var type = node.getExactAlloyType();
+                if ("none".equals(name) && SigSymbol.BUILTIN_NONE_IDENTITY.equals(node.getSemanticIdentity())
+                        && relationArity(type) > 1) {
+                    return "(" + String.join(" -> ", Collections.nCopies(type.relationArity(), "none")) + ")";
+                }
                 String owner = type == null ? null : type.overloadedFieldOwner(name);
                 // Resolve this leaf before a surrounding intersection can select a different overload.
                 return owner == null ? name : "(let _field = (" + owner + " <: " + name + ") | _field)";
@@ -494,9 +500,7 @@ public final class CanonicalBacktranslator {
         String result = parts.get(parts.size() - 1);
         // Alloy reads x.f[y] as f[x,y]. Only the initial right operand is
         // exposed here, since each subsequent join is already grouped.
-        if (parts.size() > 1 && result.stripTrailing().endsWith("]")) {
-            result = "(" + result + ")";
-        }
+        if (parts.size() > 1) result = protectApplication(result);
         for (int i = parts.size() - 2; i >= 0; i--) {
             result = "(" + parts.get(i) + " " + operator + " " + result + ")";
         }
@@ -522,7 +526,11 @@ public final class CanonicalBacktranslator {
 
     private static String unarySymbol(EGraphNode node, String operator, Map<String, String> aliases) {
         EGraphNode child = firstChild(node);
-        return child == null ? "none" : "(" + operator + matrixFormula(child, aliases) + ")";
+        return child == null ? "none" : "(" + operator + protectApplication(matrixFormula(child, aliases)) + ")";
+    }
+
+    private static String protectApplication(String operand) {
+        return operand.stripTrailing().endsWith("]") ? "(" + operand + ")" : operand;
     }
 
     private static String postfixSymbol(EGraphNode node, String operator) {
@@ -620,7 +628,8 @@ public final class CanonicalBacktranslator {
                     declarations.add(declaration);
                 }
             } else {
-                String body = matrixFormula(child, aliases);
+                String body = node.getOpcode() == Opcode.SUM && child.getOpcode() == Opcode.AND
+                        ? guardedSummand(node, child, aliases) : matrixFormula(child, aliases);
                 if (!isTrue(body)) {
                     bodies.add(body);
                 }
@@ -635,6 +644,37 @@ public final class CanonicalBacktranslator {
         }
         return "(" + quantifierKeyword(node.getOpcode()) + " "
                 + String.join(", ", declarations) + " | " + body + ")";
+    }
+
+    // Local SUM retains the source domains. Remove only repeated membership tests
+    // already enforced by those same singleton declarations, preserving the integer term.
+    private static String guardedSummand(EGraphNode sum, EGraphNode body, Map<String, String> aliases) {
+        Map<String, String> domains = new HashMap<>();
+        for (EGraphNode declaration : sum.getChildren()) {
+            if (!isRelDecl(declaration.getOpcode())) continue;
+            List<EGraphNode> parts = declaration.getChildren();
+            if (parts.isEmpty() || parts.get(0).getOpcode() != Opcode.ONE
+                    || parts.get(0).getChildren().size() != 1) continue;
+            String domain = matrixFormula(firstChild(parts.get(0)), aliases);
+            for (int i = 1; i < parts.size(); i++) {
+                domains.put(variableName(parts.get(i), aliases), domain);
+            }
+        }
+        EGraphNode value = null;
+        for (EGraphNode part : body.getChildren()) {
+            var type = part.getExactAlloyType();
+            if (type != null && type.kind() == ExactAlloyType.Kind.INT && value == null) {
+                value = part;
+                continue;
+            }
+            List<EGraphNode> args = part.getChildren();
+            if (part.getOpcode() != Opcode.IN || args.size() != 2 || args.get(0).getOpcode() != Opcode.VARIABLE
+                    || !matrixFormula(args.get(1), aliases).equals(domains.get(variableName(args.get(0), aliases)))) {
+                throw new IllegalStateException("Unexpected conjunct in numeric sum");
+            }
+        }
+        if (value == null) throw new IllegalStateException("Missing integer summand");
+        return matrixFormula(value, aliases);
     }
 
     private static String relDeclFormula(EGraphNode relDecl, Map<String, String> aliases) {
@@ -830,8 +870,8 @@ public final class CanonicalBacktranslator {
         return "(" + String.join(" " + operator + " ", parts) + ")";
     }
 
-    private static String cardinalityPrefix(Cardinality cardinality) {
-        switch (cardinality) {
+    private static String cardinalityPrefix(QuantiVar binding) {
+        switch (binding.getCardinality()) {
             case SOME:
                 return "some ";
             case ONE:
@@ -841,6 +881,10 @@ public final class CanonicalBacktranslator {
             case EXACTLY:
                 return "one ";
             case SET:
+                // Bare unary declarations imply ONE. Higher arities already range over relations.
+                var type = binding.getExactAlloyType();
+                return relationArity(type) == 1 || type != null && type.kind() == ExactAlloyType.Kind.INT
+                        ? "set " : "";
             default:
                 return "";
         }
@@ -852,12 +896,27 @@ public final class CanonicalBacktranslator {
     }
 
     private static String carrierTypeName(QuantiVar qv) {
+        var exact = qv.getExactAlloyType();
+        if (qv.getCardinality() == Cardinality.SET && relationArity(exact) > 1
+                && exact.hasParserAuthenticatedAncestry() && !exact.alternatives().isEmpty()) {
+            // The primitive display name may be only the last column. Use all the
+            // columns both for grouping and printing. The original guard stays in the matrix.
+            List<String> products = new ArrayList<>();
+            for (List<String> columns : exact.alternatives()) {
+                products.add("(" + String.join(" -> ", columns) + ")");
+            }
+            return parenthesizedJoin(products, "+");
+        }
         String type = qv.getCarrierTypeName();
-        return type == null || type.isEmpty() ? typeName(qv) : type;
+        return alloyName(type == null || type.isEmpty() ? typeName(qv) : type);
     }
 
-    private static String alloyType(String type) {
-        return alloyName(type == null || type.isEmpty() ? "univ" : type);
+    private static int relationArity(ExactAlloyType type) {
+        if (type == null) return 0;
+        return switch (type.kind()) {
+            case RELATION, EMPTY_RELATION -> type.relationArity();
+            default -> 0;
+        };
     }
 
     private static String constantName(EGraphNode node) {
