@@ -26,6 +26,14 @@ Each note records the static review of callers, shared data, proof assumptions a
 
 Distance costs, native ledger formats, semantic bounds and certificate verification conditions are unchanged. The [source checker](SourceReplay.md) records changes to solver encoding on retries. The adapter can change raw AST fingerprints and pair selection. Existing published comparisons below retain their original IDs, oracle and eligible references. The branch guard is deliberately conservative for calls and does not inspect arithmetic hidden behind a temporal REF.
 
+The additional dataset also required checks on models whose direct translation exceeded the available heap or expanded a large product of assignments. The following laws support independent solver checks. They are outside the production rewrite engine and the normal checker retry path.
+
+| Obligation | Checked laws |
+|---|---|
+| Compare nested universal blocks, conjunctions of clauses with different arities, or a reordered disjunction by its branches | [Composition](ReplayComposition.lean) |
+| Validate a complete model witness, or transfer a negative result from weaker facts and arbitrary consistent call interpretations | [Context transfer](ContextTransfer.lean) |
+| Replace membership of a product with a singleton prefix by successive joins | [Singleton prefixes](SingletonPrefix.lean) |
+
 ## Run the focused checks
 
 From the repository root with the pinned libraries, Java 17 and the repository Lean toolchain available, run
@@ -34,7 +42,7 @@ From the repository root with the pinned libraries, Java 17 and the repository L
 ./scripts/check_replay_safety.sh
 ```
 
-This checks sixteen Lean files with warnings treated as errors, builds the Java sources in a temporary directory and runs fifteen regression programs. Bounded CI reuses its own compiled classes. The tests include negative controls with counterexamples. They do not prove Java refinement or establish unbounded equivalence of arbitrary Alloy models.
+This checks nineteen Lean files with warnings treated as errors, builds the Java sources in a temporary directory and runs fifteen regression programs. Bounded CI reuses its own compiled classes. The tests include negative controls with counterexamples. They do not prove Java refinement or establish unbounded equivalence of arbitrary Alloy models.
 
 ## Full v3.8 source replay after the call rendering repair
 
