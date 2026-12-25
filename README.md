@@ -4,12 +4,26 @@
 
 > **Start here:**
 > [Quick Start](#run-candis) ·
+> [Replay repairs in v3.8.1](#replay-repairs-in-v381) ·
 > [Whole-predicate rules in v3.8](#whats-new-in-v38) ·
 > [Measured results](#measured-results) ·
 > [Implementation Guide](documentation/README.md) ·
 > [v3.8 review](docs/predicate-rules/residual-review.md)
 
 ---
+
+## Replay repairs in v3.8.1
+
+The [repair guide](docs/replay-safety/README.md) separates changes to canonical forms from changes to printed Alloy and replay. Rebuild prepared forms from source when comparing versions. The study tables and default serial runner below remain pinned to v3.8. Use `ACGN_PIPELINE=workspace` with that runner to evaluate this checkout.
+
+To compare each local predicate with its independently prepared Alloy expression, run the [source checker](docs/replay-safety/SourceReplay.md) from the checkout with Java 17. It writes one JSON record per input file. Check the individual results for counterexamples, unsupported inputs and vacuous contexts.
+
+```sh
+./scripts/run_source_replay.sh model.als > replay.jsonl
+./scripts/check_replay_safety.sh
+```
+
+The second command also requires Lean. The fallback operates only in the checker and records the direct solver refusal alongside the retry.
 
 <a id="whats-new-in-v38"></a>
 

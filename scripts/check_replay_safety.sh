@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Run the local replay laws and adversarial source/print fixtures.
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+for law in Atoms Binders Branches Numeric Temporal LocalDomainSchedule JoinRendering EndpointRendering UnusedRelation; do
+    echo "Checking $law.lean"
+    "${LEAN_BIN:-lean}" -DwarningAsError=true "docs/replay-safety/$law.lean"
+done
+
+work="$(mktemp -d "${TMPDIR:-/tmp}/acgn-replay-safety.XXXXXXXX")"
+trap 'rm -rf "$work"' EXIT
+classes="${1:-}"
+if [[ -z "$classes" ]]; then
+    classes="$work/classes"
+    mkdir -p "$classes"
+    mapfile -t sources < <(find src -type f -name '*.java' | sort)
+    javac --release 17 -encoding UTF-8 -cp 'lib/*' -d "$classes" "${sources[@]}"
+fi
+for test in AtomicReplayRegressionTest BinderReplayRegressionTest BranchReplayRegressionTest \
+            NumericReplayRegressionTest TemporalReplayRegressionTest core.TemporalOccurrenceAccountingTest \
+            AmbientJoinReplayRegressionTest CallRenderingRegressionTest; do
+    echo "Running $test"
+    if ! java -ea -Xmx1g -Djava.io.tmpdir="$work" -Dorg.slf4j.simpleLogger.defaultLogLevel=error \
+            -cp "$classes:lib/*" "is.fivefivefive.CanDis.$test" >"$work/log" 2>&1; then
+        cat "$work/log" >&2
+        exit 1
+    fi
+    tail -n 1 "$work/log"
+done
+
+echo "Running SourceReplayTest"
+javac -proc:none --release 17 -encoding UTF-8 -cp "$classes:lib/*" -d "$work" scripts/source-replay/*.java
+java -ea -Xmx1g -Djava.io.tmpdir="$work" -Dorg.slf4j.simpleLogger.defaultLogLevel=error \
+    -cp "$work:$classes:lib/*" is.fivefivefive.CanDis.SourceReplayTest

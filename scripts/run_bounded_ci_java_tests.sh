@@ -14,6 +14,7 @@ javac --release 17 -encoding UTF-8 -cp "$ROOT/lib/*" \
 mapfile -t verifier_sources < <(find "$ROOT/certificate-verifier/src" -name '*.java' -type f | sort)
 javac --release 17 -encoding UTF-8 -d "$classes" "${verifier_sources[@]}"
 
+"$ROOT/scripts/check_replay_safety.sh" "$classes"
 python3 -B "$ROOT/scripts/proven-rules/tests/default_pipeline.py" "$classes"
 python3 -B "$ROOT/scripts/binder-multiplicity/test_dependent_graph_edits.py" \
   --classes "$classes" --output "$work/dependent-graph-oracle"
