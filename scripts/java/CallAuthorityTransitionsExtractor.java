@@ -14,6 +14,9 @@ import javax.tools.*;
  */
 public final class CallAuthorityTransitionsExtractor {
     private static final String A = "is.fivefivefive.ACGN.alloy.";
+    private static final String D = "is.fivefivefive.ACGN.visitor.CompiledImports";
+    private static final String M = "parser.ast.nodes.ModelUnit";
+    private static final String R = "parser.ast.nodes.ResolvedCallOrigins";
     private static final String V = "is.fivefivefive.ACGN.visitor.MASGVisitor";
     private static final String I = "is.fivefivefive.CanDis.ir.IRAgent";
     private static final String C = "is.fivefivefive.CanDis.core.";
@@ -24,6 +27,31 @@ public final class CallAuthorityTransitionsExtractor {
     }
     private static final List<Target> TARGETS = List.of(
         new Target("visitor-reset", V, "visit", 2, "parser.ast.nodes.ModelUnit", "resolve"),
+        t("parser-declarations", M, "declarations", -1, "resolve"),
+        t("parser-adapter", M, "<init>", 3, "resolve"),
+        t("parser-owner", M, "wasParsedFrom", 1, "resolve"),
+        t("parser-declaration", M, "resolvedDeclaration", 1, "resolve"),
+        t("origin-calls", R, "originals", -1, "resolve"),
+        t("origin-arguments", R, "arguments", -1, "resolve"),
+        t("origin-capture", R, "addToMap", 2, "resolve"),
+        t("origin-seal", R, "seal", 1, "resolve"),
+        t("origin-lookup", R, "original", 1, "resolve"),
+        t("origin-match", R, "matchesOccurrence", 2, "resolve"),
+        t("declaration-table", V, "declarations", -1, "resolve"),
+        t("declaration-refine", "is.fivefivefive.ACGN.visitor.CallableSignatures", "refinements", 1, "resolve"),
+        t("declaration-visit", V, "visitPredOrFun", 2, "resolve"),
+        new Target("declaration-forest", V, "getForestId", 1, "edu.mit.csail.sdg.ast.Func", "resolve"),
+        t("declaration-key", V + ".CallableDescriptor", "key", 0, "resolve"),
+        t("normalized-root", I, "<init>", 3, "resolve"),
+        t("import-checked", V, "requireResolvedImport", 4, "resolve"),
+        t("import-owner-cache", D, "catalogs", -1, "resolve"),
+        t("import-catalog", D + ".Catalog", "of", 1, "resolve"),
+        t("import-edge", D, "edge", 2, "resolve"),
+        t("import-component", D, "append", 2, "resolve"),
+        t("import-path", D, "resolve", 6, "resolve"),
+        t("import-prefix", V + ".ImportedModuleDescriptor", "identityPrefix", 0, "resolve"),
+        t("import-identity", V + ".ImportedCall", "identity", 0, "resolve"),
+        t("ledger-contains", A + "AlloyLibraryCallableLedger", "contains", 4, "resolve"),
         t("declaration-index", V, "indexCallableDeclarations", 1, "resolve"),
         t("declaration-register", V, "registerCallable", 2, "resolve"),
         t("declaration-alias", V, "putCallableAlias", 2, "resolve"),
@@ -69,14 +97,39 @@ public final class CallAuthorityTransitionsExtractor {
     );
     private static final Map<String, String> HASHES = Map.ofEntries(
         Map.entry("visitor-reset", "049dbc55e4af18a087e4a3de112b7c710dfb7e1ca7f494b0800391b461eff1e3 a233ad63433e292ea063dfed8dc8e07a82422b143853dac47acb92d58008f376"),
-        Map.entry("declaration-index", "1b4df432580f2c90db961cf0a7a9cba309a9b6eaef82694e4d1884ac319b69c3 692bdee7e6a5240a7ac6328281fd19e108fe6f982de03094b858ae30d880fa2b"),
-        Map.entry("declaration-register", "d6a6382bf5a7aadc1c7ddd88d14a0ed946ba0ba6560fee198c32d3668e428fc0 899e2be9854bcfc032ff399016e68d1e4fc1a78e3e386dad43cdd51cc71faa22"),
-        Map.entry("declaration-alias", "b7ac72cbccb6ff3d1181abc77fe99ef9a5f3104e3d3771b9bc71ca58b5633b09 b39f31703b09793e494a7bce10682db5314714a2801fd149cb90e38203826b11"),
+        Map.entry("parser-declarations", "2dca2971c18e3150653c5c2197dcb53107d0fcbb692bdefb04c2581a5e85b33c cd56e984205ab2a59394a351ef87775439a7f9410edab7b79f124d2b308946a2"),
+        Map.entry("parser-adapter", "f64ff633cbff6a01e36d53a6a4c43923d374eb2040b94ff9fb3c09b2cbe9dc18 502fd09bb64bf5184705b26c92669266db801208fc7807265d510868f81ddd08"),
+        Map.entry("parser-owner", "12e3d0d92ef385da65f7172c8cdcdb336a4d0e1145b30dd6393bd8687bd3f3a5 4b964eec48d1e05bde2df627e1b3386890ea16cdd862382d0459c20134e4f8e1"),
+        Map.entry("parser-declaration", "a459058b852e9e186b0da4b7bdccf885c13d494c7aa7fd6486604de536a88245 0a9ae79d3387a4728830d68f05a95c01f2895d5ed9354ffce528ee83105ccd4f"),
+        Map.entry("origin-calls", "ca59a3e324acf2319155ad9beb8e84b4a25b4ac3d6ff4642dac1f3fb973e2283 75b2af7ec1272dee50220215914c542415d5903b44832615f49f319b77480932"),
+        Map.entry("origin-arguments", "5f5ee11053c533c96df1d9a56abe6eae643322ad886a45e6b142b82fba044bde 802168b8c5e0abaf10f057f6a79d3bc82c59a7085d6fd7b687e35e20e9409df6"),
+        Map.entry("origin-capture", "310356e6b37cb67d155b3b0f085430ebe2986e2df353035a6fcdeb629cb9aff8 6d945c1b63af0822ca33cdc430f1e472284ef80b31073433367267d26ef6eff4"),
+        Map.entry("origin-seal", "cc24db2acc7813975130b6d85adb16f89b4278ed870caec4ed3b4a050900e3b2 c7638e5d31cf6ac9f87989e06ca582b872f74203231f79fa87ac6a906bcc9c99"),
+        Map.entry("origin-lookup", "cb0136976dc602561d60f619602aafcda235c057a7187ed9ec319907c7eb3fcf 97a5251d13937e0d703adbe5a41bfcae7bdca6eac9835b87e3c3c6bbf4c07d29"),
+        Map.entry("origin-match", "f19f8d0ff30c3df4778f8c9e0c306eb688b97eefdee57fe0674b5c58da6a4d8a fc687ee4a64706b00681fb62f9775aaf6780399db175bc179ae1db192ba08e0e"),
+        Map.entry("declaration-table", "d4c37bc9703acd758e5b43f9d31432e3924cd3df97c3a49929daaec441c3b904 895b9cf02962772ee6a51998892da3e45316a98684c39d19bff18d2f967988ca"),
+        Map.entry("declaration-refine", "759bb8c91e0012f30b1073e20652c073589ebfa5d5af5bb308424abb3b63f477 40bb3e6bfcf21c8b0fb458bcea184b7c367cab419d6493c6b8f84ed9f0bfe4df"),
+        Map.entry("declaration-visit", "30e9b843b589481535adb963c3e3f0cabdb273c496fb704967e93c67a6871a59 ec4132559ff4312e7920bd304616b08a7ccfcb5db014966ec1a490340c20202f"),
+        Map.entry("declaration-forest", "df2fd9b5c2733e15d8a55c0512a20ef18ca66cfce8df60834e8fe1d3b7da756c d78d861c736d21e236ec8f8de9d523775e68c3d0e8baca63db075af961df2166"),
+        Map.entry("declaration-key", "fffbea0d513b1dc33c8f9e17532279835bbd745c6c40332dca28a1e65d2ffc1c 445293193e66638ced3321361872df41aa196d1e4c0c0c4a829a396d674d86e5"),
+        Map.entry("normalized-root", "888bf00609fac3688d97126b263040c72f58a987ea335e145967bdde77e1264b 8c676e20ea2b4f375e08fe48ffd1475acbc805b1475c22c8b4cc1ca602ba4135"),
+        Map.entry("import-checked", "d7d47de2554c84c15426bf0e5294c9019c46caa037dcef86b27aec6076d5b411 a225ca1b037cf4a05378868210f2dc04788cf689667f0ceadcb53dc7e6aa98aa"),
+        Map.entry("import-owner-cache", "ca8faece49fe4982e8b90916b3f7e9e3736b57b9fdde59630595641ab955d655 255cce05501d91c3e4abec22c20ed0a72acbb838304491ba22e4508a32e04036"),
+        Map.entry("import-catalog", "e6d1b162c689baa3a99bf95cde6d23d818c3f8c302c81481307ebaf9becba4e4 f1d2d9207660e0a0869c8dbf74ed809a8173a8adaec17c8f8de92c52a43ef58e"),
+        Map.entry("import-edge", "cb8f7a4c824e8430faeb47b4e6bf269e12b2c1f9fca375b0f331b7552bcc737c 5c67e82cf9ed0f713366c24e476354148a90e243c3fbfb6b532c46f4a62e3229"),
+        Map.entry("import-component", "a6672b4499a474785d4632424706946c45ee486cf25c992255136ddc4c71576f 5284f26bd33e91012dc5927dd9204409749051aada3e689eb8dce3db2ffecff5"),
+        Map.entry("import-path", "fda1439a2cf69c506ed7ca5f26b74423787317b45c858770bc047ae83beeaf0e c2710d5bed261eee99c61733d0fab6b113fd7e3472f826f76e37952ec6110389"),
+        Map.entry("import-prefix", "19f98b8b038d4682d4e62c00235d27b0619dda6f5321acaf719c45b98761d6a5 64e6e0b4a74b3ba07dde28e7fbc4e6e2c063f8357180188e7d8cacce8b9a3acd"),
+        Map.entry("import-identity", "8fb04d823ec776899f0df94217e987812711e9838e5908a6db3cc171fbb76234 389ed28b6657fdc787da5b2e32315013ea00ee06669f485258c54fe62ee52b01"),
+        Map.entry("ledger-contains", "9010ff9517e69f0761352e6521705e93fd4cecac7e6f3a3051bfa8cd1eb954da 4b2d822c3d3df3a8dcdc052c9891e9788514c347dcc768b120361ebf7dcb74e0"),
+        Map.entry("declaration-index", "9d0156c758c2fd232398e516db9a8b5dc1e4590b6f6af22ba97dfe5f0eb7245c e12aebbf0f646ef33f6fcf4e9e13e69bd25fc2d3789f58d93666ba1ff6f4a786"),
+        Map.entry("declaration-register", "a646df670f161a305408097dbfda8f548cacef6532b5bfa4f1ce0a095d7be835 0a62ee93b8f53ab864c794b5f3bb3271bb2a0c6080fd450f17d11da7b16f62f5"),
+        Map.entry("declaration-alias", "2c6b814cc8c7f7e04dacf570d676328a9a13296b523a92c66a658d2f14fbcf20 33eac915ae27d304d81ff79d94a8a3f068be931f18cf4ccba49f4d1874650546"),
         Map.entry("declaration-arity", "cd052b0803af2564fc0d29aa6fed793c1756fbadb62449709b4ce62b6afd9752 3331299a9ac07de21b3e0342ec8833545d0232265c8e4c2f9a80324f2000eece"),
         Map.entry("declaration-find", "187102482436b85f9d4baa8189d1e331a15765ec14e4f6ceae52dfa436df71ec ce306c8158356cfa573fae8f00d5535fe6fc1662b84752919fb1fe22d45de03d"),
-        Map.entry("declaration-resolve", "3ae6831e931b38dd7f205dda28102014642496a8c30fb5cb6e77eeeaa42f167c 47d6448999a56126123c092f002f7b2e7b0a915c8eec4a78aa1ca5bef634409d"),
+        Map.entry("declaration-resolve", "10d4b229423c6fd70ca18d1b97059c3c40eb19990042b7aaf9f9fd002ecab0d1 515e18ff5d0a2dd350f4cd909a7a450c55d378542ff3efc5c3d9a55f694dd2c6"),
         Map.entry("declaration-descriptor", "14e084adcdc05c2cb0327ebe626487cb5ae7bcb1a37e0529650cbe3e2f59ac43 19704f05cad6deb2185f92fa5cdd384329546c6fb19106a3e3b825f6bfa91865"),
-        Map.entry("import-resolve", "36a5212061bbfe89e3aa0d463bbe86f8f82a89f8fbdec5f37e4ce03e6087b9c8 84c9502f51118aad90625b37998d967ad6c40839fa77fdcbd81e020e6412ab57"),
+        Map.entry("import-resolve", "94c793289172eff80fdef5b5e44b315ad77c23303e551416cca3b6f624bfaf5b 87bbadc3ee6c97725bc64f8d2e42075ffce95b7235ec91e6155ba5c7754d7716"),
         Map.entry("import-alias", "ab34dcd38724704434a44c91fb77dbdefaa903ea02eb84bcbb82d7512fe5c6af 3e224eae477c2bf18581842ee72c7eb9fb71d3e0a568e76242a4dd1a7ec43665"),
         Map.entry("ledger-state", "02f72e1a1375f8b40a32e5956e52a5deb042b63e863d37149a0ced5eb392b1b2 406d84bbb778dbabc490316e14e9de65c71f7b4e547623119443e7a75006db56"),
         Map.entry("ledger-table", "0cdb2e012692c77d55b05c320990cb7a90c438e32c037f2968dab670ca5fa45c 2248fc6421ef7be0c3dbfc85a6b90cebe0326796b4d1d3cdd36a473f0d01078f"),
@@ -223,9 +276,9 @@ public final class CallAuthorityTransitionsExtractor {
                         shape, bindings, target.model));
             }
             require(failures.isEmpty(), "UNMODELED_SOURCE:\n" + String.join("\n", failures));
-            require(TARGETS.size() == 43 && HASHES.size() == 43, "Incomplete source census");
+            require(TARGETS.size() == 68 && HASHES.size() == 68, "Incomplete source census");
             Files.writeString(output, String.join("\n", rows) + "\n", StandardCharsets.UTF_8);
-            System.out.println("CallAuthorityTransitionsExtractor: objects=43");
+            System.out.println("CallAuthorityTransitionsExtractor: objects=68");
         }
     }
 }

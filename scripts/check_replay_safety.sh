@@ -5,7 +5,9 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 for law in Atoms Binders Branches Numeric Temporal LocalDomainSchedule JoinRendering EndpointRendering UnusedRelation \
            UnarySet PrinterDomains NativeDomainGuards RelationReplay QuantifierFamilies OpenCalls SymbolicBounds \
-           ReplayComposition ContextTransfer SingletonPrefix; do
+           ReplayComposition ContextTransfer SingletonPrefix CallableResolution \
+           callables/ComponentReplay callables/GuardedUniversal callables/OpaqueAC \
+           callables/Prefix callables/Projection; do
     echo "Checking $law.lean"
     "${LEAN_BIN:-lean}" -DwarningAsError=true "docs/replay-safety/$law.lean"
 done
@@ -33,7 +35,7 @@ for test in AtomicReplayRegressionTest BinderReplayRegressionTest BranchReplayRe
 done
 
 javac -proc:none --release 17 -encoding UTF-8 -cp "$classes:lib/*" -d "$work" scripts/source-replay/*.java
-for test in SourceReplayTest RelationReplayTest OpenCallReplayTest SymbolicBoundsReplayTest; do
+for test in SourceReplayTest CallableResolutionTest RelationReplayTest OpenCallReplayTest SymbolicBoundsReplayTest; do
     echo "Running $test"
     java -ea -Xmx1g -Djava.io.tmpdir="$work" -Dorg.slf4j.simpleLogger.defaultLogLevel=error \
         -cp "$work:$classes:lib/*" "is.fivefivefive.CanDis.$test"

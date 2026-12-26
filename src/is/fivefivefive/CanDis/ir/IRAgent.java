@@ -436,7 +436,7 @@ public class IRAgent {
             var name = selected.source.label.replaceFirst("^this/", "");
             var visitor = new MASGVisitor(new GlobalVariables(),Set.of(name),selected.module);
             visitor.visit(ModelUnit.normalized(selected),null);
-            this.graph = java.util.Objects.requireNonNull(visitor.getForest().get(visitor.getForestId(name)));
+            this.graph = java.util.Objects.requireNonNull(visitor.getForest().get(visitor.getForestId(selected.source)));
             this.predicateRules = selected.steps;
         } else {
             this.graph = graph;

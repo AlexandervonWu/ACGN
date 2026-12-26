@@ -15,6 +15,7 @@ import java.util.Objects;
 
 import edu.mit.csail.sdg.ast.Sig.PrimSig;
 import edu.mit.csail.sdg.ast.Sig;
+import edu.mit.csail.sdg.ast.Func;
 import edu.mit.csail.sdg.ast.Expr;
 import edu.mit.csail.sdg.ast.ExprUnary;
 import edu.mit.csail.sdg.ast.Type;
@@ -137,6 +138,10 @@ public class MASGVisitor implements GenericVisitor<AugmentedNode, ScopeTreeNode>
     private final Map<String, ImportedModuleDescriptor> importedModules = new HashMap<>();
     private String moduleIdentity = "this";
     private CompModule parserModule;
+    private ModelUnit callableModel;
+    private CompiledImports compiledImports;
+    private final Map<Func, CallableDescriptor> declarations = new java.util.IdentityHashMap<>();
+    private Map<Func, String> refinements;
 
     private List<PredicateGraph> predicateRoots = new ArrayList<>();
 
@@ -242,6 +247,13 @@ public class MASGVisitor implements GenericVisitor<AugmentedNode, ScopeTreeNode>
     public DoubleMap<Integer, Multigraph> getForest() {
         return forest;
     }
+    /** Exact lookup for callers already holding an Alloy declaration in this module. */
+    public Integer getForestId(Func declaration) {
+        if (callableModel == null || !callableModel.wasParsedFrom(parserModule)) return null;
+        CallableDescriptor descriptor = declarations.get(declaration);
+        return descriptor == null ? null : forestIdsByDescriptor.get(descriptor.key());
+    }
+
     public Integer getForestId(String callableName) {
         List<CallableDescriptor> candidates = callableDescriptors.get(callableName);
         if (candidates == null) {
@@ -512,8 +524,10 @@ public class MASGVisitor implements GenericVisitor<AugmentedNode, ScopeTreeNode>
         int declaredArity = declaredArity(n);
         CallSymbol.Kind declaredKind = n instanceof Function
                 ? CallSymbol.Kind.EXPRESSION : CallSymbol.Kind.FORMULA;
-        CallableDescriptor callable = resolveDeclaredCallable(
-                predName, declaredKind, declaredArity);
+        CallableDescriptor callable = declarations.get(callableModel.resolvedDeclaration(n));
+        if (callable == null) {
+            callable = resolveDeclaredCallable(predName, declaredKind, declaredArity);
+        }
         forestIdsByCallable.putIfAbsent(predName, numPredicates);
         forestIdsByDescriptor.put(callable.key(), numPredicates);
         Symbol predSymbol = new PredRootSymbol(
@@ -1468,6 +1482,10 @@ public class MASGVisitor implements GenericVisitor<AugmentedNode, ScopeTreeNode>
 
     private void indexCallableDeclarations(ModelUnit model) {
         callableDescriptors.clear();
+        callableModel = model;
+        compiledImports = new CompiledImports();
+        declarations.clear();
+        refinements = CallableSignatures.refinements(parserModule);
         forestIdsByDescriptor.clear();
         callableTargets.clear();
         importedModules.clear();
@@ -1526,12 +1544,26 @@ public class MASGVisitor implements GenericVisitor<AugmentedNode, ScopeTreeNode>
                 ? sourceName
                 : moduleIdentity + "/" + localName;
         int arity = declaredArity(callable);
+        Func origin = callableModel.resolvedDeclaration(callable);
+        if (origin == null || (!stripThisQualifier(origin.label).equals(localName)
+                || origin.count() != arity || origin.isPred != (kind == CallSymbol.Kind.FORMULA))) {
+            throw new IllegalStateException("Ambiguous callable alias: " + sourceName);
+        }
+        String refinement = refinements.get(origin);
+        if (refinement != null) {
+            identity = moduleIdentity + "/" + refinement + localName;
+        }
         CallableDescriptor descriptor = new CallableDescriptor(
                 sourceName,
                 identity,
                 arity,
                 kind,
                 CallSymbol.ArityAuthority.DECLARATION);
+        // Index the visited tree even during inspection under a foreign module.
+        // Source-backed graph and rewrite evidence require the exact module.
+        if (declarations.put(origin, descriptor) != null) {
+            throw new IllegalStateException("Ambiguous callable alias: " + sourceName);
+        }
         putCallableAlias(sourceName, descriptor);
         putCallableAlias(localName, descriptor);
         putCallableAlias("this/" + localName, descriptor);
@@ -1543,7 +1575,8 @@ public class MASGVisitor implements GenericVisitor<AugmentedNode, ScopeTreeNode>
                 alias, ignored -> new java.util.ArrayList<>());
         if (descriptors.stream().anyMatch(existing -> existing != descriptor
                 && existing.kind == descriptor.kind
-                && existing.arity == descriptor.arity)) {
+                && existing.arity == descriptor.arity
+                && existing.identity.equals(descriptor.identity))) {
             throw new IllegalStateException("Ambiguous callable alias: " + alias);
         }
         if (!descriptors.contains(descriptor)) {
@@ -1571,6 +1604,17 @@ public class MASGVisitor implements GenericVisitor<AugmentedNode, ScopeTreeNode>
             CallSymbol.Kind kind,
             int observedArity) {
         String sourceName = call.getName();
+        var resolved = ResolvedCallOrigins.original(call);
+        CallableDescriptor selected = resolved == null ? null : declarations.get(resolved.fun);
+        if (selected != null && selected.sourceName.equals(sourceName)) {
+            if (selected.arity != observedArity || resolved.args.size() != observedArity) {
+                throw new IllegalStateException("Call arity disagrees with declaration for " + sourceName);
+            }
+            if (selected.kind != kind || !ResolvedCallOrigins.matchesOccurrence(callableModel, call)) {
+                throw new IllegalStateException("Call disagrees with its resolved declaration: " + sourceName);
+            }
+            return selected;
+        }
         CallableDescriptor descriptor = findDeclaredCallable(
                 sourceName, kind, observedArity);
         if (descriptor == null) {
@@ -1599,45 +1643,42 @@ public class MASGVisitor implements GenericVisitor<AugmentedNode, ScopeTreeNode>
                 throw new IllegalStateException(
                         "Unresolved call declaration: " + sourceName);
             }
-            AlloyLibraryCallableLedger.Signature signature =
-                    AlloyLibraryCallableLedger.require(
-                            importedCall.module.fileName,
-                            importedCall.member,
-                            kind,
-                            observedArity);
-            requireResolvedImport(call, importedCall, kind, signature.arity());
-            return new CallableDescriptor(
-                    sourceName,
-                    importedCall.identity(),
-                    signature.arity(),
-                    kind,
-                    CallSymbol.ArityAuthority.TYPECHECKED_IMPORT);
+            return requireResolvedImport(call, importedCall, kind, observedArity);
         }
-        // A mutable adapter spelling must not turn a compiler-selected import into a local.
-        var original = ResolvedCallOrigins.original(call);
-        if (original != null && !original.fun.label.startsWith("this/")
-                && !parserModule.getAllFunc().makeCopy().contains(original.fun)) {
-            throw new IllegalStateException("Imported call disagrees with its resolved declaration");
-        }
-        return descriptor;
+        // A spelling alone cannot replace the sealed parser selection.
+        throw new IllegalStateException("Call disagrees with its resolved declaration: " + sourceName);
     }
 
-    private void requireResolvedImport(Call call, ImportedCall imported, CallSymbol.Kind kind, int arity) {
+    private CallableDescriptor requireResolvedImport(
+            Call call, ImportedCall imported, CallSymbol.Kind kind, int observedArity) {
+        String sourceName = call.getName();
         var original = ResolvedCallOrigins.original(call);
-        if (original == null || !call.getName().equals(stripThisQualifier(original.fun.label))
+        if (original == null || !sourceName.equals(stripThisQualifier(original.fun.label))
                 || original.fun.isPred != (kind == CallSymbol.Kind.FORMULA)) {
-            throw new IllegalStateException("Imported call disagrees with its resolved declaration");
+            throw new IllegalStateException("Imported call disagrees with its resolved declaration"
+                    + " or lacks an independently pinned declaration: " + sourceName);
         }
-        if (original.fun.count() != arity || original.args.size() != arity) {
-            throw new IllegalStateException("Call arity disagrees with imported declaration for " + call.getName());
+        int declared = original.fun.count();
+        if (observedArity != declared || original.args.size() != declared) {
+            throw new IllegalStateException("Call arity disagrees with imported declaration for " + sourceName);
         }
-        for (var open : parserModule.getOpens()) {
-            if (open.filename.equals(imported.module.fileName) && open.args.equals(imported.module.arguments)
-                    && open.getRealModule() != null && open.getRealModule().getAllFunc().makeCopy().contains(original.fun)) {
-                return;
-            }
+        if (!callableModel.wasParsedFrom(parserModule)
+                || !ResolvedCallOrigins.matchesOccurrence(callableModel, call)) {
+            throw new IllegalStateException("Imported call disagrees with its resolved module or arguments");
         }
-        throw new IllegalStateException("Imported call disagrees with its resolved module");
+        String file = imported.module.fileName;
+        boolean pinned = !imported.member.contains("/")
+                && AlloyLibraryCallableLedger.contains(file, imported.member, kind, declared);
+        String identity = compiledImports.resolve(parserModule, sourceName, file,
+                imported.module.arguments, original.fun, pinned ? imported.identity() : null);
+        if (pinned) {
+            AlloyLibraryCallableLedger.Signature signature =
+                    AlloyLibraryCallableLedger.require(file, imported.member, kind, observedArity);
+            return new CallableDescriptor(sourceName, identity, signature.arity(),
+                    kind, CallSymbol.ArityAuthority.TYPECHECKED_IMPORT);
+        }
+        return new CallableDescriptor(sourceName, identity, declared,
+                kind, CallSymbol.ArityAuthority.TYPECHECKED_IMPORT);
     }
 
     private CallableDescriptor resolveDeclaredCallable(
@@ -1700,7 +1741,7 @@ public class MASGVisitor implements GenericVisitor<AugmentedNode, ScopeTreeNode>
         }
         ImportedModuleDescriptor module = importedModules.get(matchedPrefix);
         String member = sourceName.substring(matchedPrefix.length() + 1);
-        if (member.isEmpty() || member.indexOf('/') >= 0) {
+        if (member.isEmpty()) {
             return null;
         }
         return new ImportedCall(module, member);

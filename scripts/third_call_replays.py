@@ -16,7 +16,7 @@ from run_submission_container_closure import Blocked
 CALL_ARITIES = (0, 1, 2, 3, 5, 8, 16)
 CALL_CENSUS = {**{f"arity-{n}": 8 for n in CALL_ARITIES}, "nested": 30, "imported": 5}
 CALL_OCCURRENCES = 91
-CALL_SOURCE_COUNT = 43
+CALL_SOURCE_COUNT = 68
 CALL_FIELDS = ("schema fixture occurrence owner visit signature_table declaration_groups declared_signature "
                "parser_tree masg_tree ir_tree cert_tree before first_visit first_after first_accept "
                "second_visit second_after second_accept max_visit ir_arity ir_policy cert_path observation_sha256").split()
@@ -30,20 +30,45 @@ AUTHORITIES = {"DECLARATION": 0, "TYPECHECKED_IMPORT": 1}
 TREE_FIELDS = ("parser_tree", "masg_tree", "ir_tree", "cert_tree")
 NAT_FIELDS = ("occurrence owner visit before first_visit first_after second_visit second_after max_visit ir_arity").split()
 # Frozen source object records, not a learn-current-source mode. Field arity -1
-# identifies the checked SIGNATURES initializer; all other arities count parameters.
+# identifies a checked field initializer; all other arities count parameters.
 # visitCall and attachSourceMetadata now carry the branch-safety evidence for
 # local calls alongside endpoint evidence. The visitor-reset record includes the per-model
 # predicate root list introduced in the v3.8 producer fa0511cb.
 CALL_SOURCE_OBJECTS = {
     "visitor-reset": ("is.fivefivefive.ACGN.visitor.MASGVisitor", "visit", "2", "049dbc55e4af18a087e4a3de112b7c710dfb7e1ca7f494b0800391b461eff1e3", "a233ad63433e292ea063dfed8dc8e07a82422b143853dac47acb92d58008f376", "resolve"),
-    "declaration-index": ("is.fivefivefive.ACGN.visitor.MASGVisitor", "indexCallableDeclarations", "1", "1b4df432580f2c90db961cf0a7a9cba309a9b6eaef82694e4d1884ac319b69c3", "692bdee7e6a5240a7ac6328281fd19e108fe6f982de03094b858ae30d880fa2b", "resolve"),
-    "declaration-register": ("is.fivefivefive.ACGN.visitor.MASGVisitor", "registerCallable", "2", "d6a6382bf5a7aadc1c7ddd88d14a0ed946ba0ba6560fee198c32d3668e428fc0", "899e2be9854bcfc032ff399016e68d1e4fc1a78e3e386dad43cdd51cc71faa22", "resolve"),
-    "declaration-alias": ("is.fivefivefive.ACGN.visitor.MASGVisitor", "putCallableAlias", "2", "b7ac72cbccb6ff3d1181abc77fe99ef9a5f3104e3d3771b9bc71ca58b5633b09", "b39f31703b09793e494a7bce10682db5314714a2801fd149cb90e38203826b11", "resolve"),
+    "parser-declarations": ("parser.ast.nodes.ModelUnit", "declarations", "-1", "2dca2971c18e3150653c5c2197dcb53107d0fcbb692bdefb04c2581a5e85b33c", "cd56e984205ab2a59394a351ef87775439a7f9410edab7b79f124d2b308946a2", "resolve"),
+    "parser-adapter": ("parser.ast.nodes.ModelUnit", "<init>", "3", "f64ff633cbff6a01e36d53a6a4c43923d374eb2040b94ff9fb3c09b2cbe9dc18", "502fd09bb64bf5184705b26c92669266db801208fc7807265d510868f81ddd08", "resolve"),
+    "parser-owner": ("parser.ast.nodes.ModelUnit", "wasParsedFrom", "1", "12e3d0d92ef385da65f7172c8cdcdb336a4d0e1145b30dd6393bd8687bd3f3a5", "4b964eec48d1e05bde2df627e1b3386890ea16cdd862382d0459c20134e4f8e1", "resolve"),
+    "parser-declaration": ("parser.ast.nodes.ModelUnit", "resolvedDeclaration", "1", "a459058b852e9e186b0da4b7bdccf885c13d494c7aa7fd6486604de536a88245", "0a9ae79d3387a4728830d68f05a95c01f2895d5ed9354ffce528ee83105ccd4f", "resolve"),
+    "origin-calls": ("parser.ast.nodes.ResolvedCallOrigins", "originals", "-1", "ca59a3e324acf2319155ad9beb8e84b4a25b4ac3d6ff4642dac1f3fb973e2283", "75b2af7ec1272dee50220215914c542415d5903b44832615f49f319b77480932", "resolve"),
+    "origin-arguments": ("parser.ast.nodes.ResolvedCallOrigins", "arguments", "-1", "5f5ee11053c533c96df1d9a56abe6eae643322ad886a45e6b142b82fba044bde", "802168b8c5e0abaf10f057f6a79d3bc82c59a7085d6fd7b687e35e20e9409df6", "resolve"),
+    "origin-capture": ("parser.ast.nodes.ResolvedCallOrigins", "addToMap", "2", "310356e6b37cb67d155b3b0f085430ebe2986e2df353035a6fcdeb629cb9aff8", "6d945c1b63af0822ca33cdc430f1e472284ef80b31073433367267d26ef6eff4", "resolve"),
+    "origin-seal": ("parser.ast.nodes.ResolvedCallOrigins", "seal", "1", "cc24db2acc7813975130b6d85adb16f89b4278ed870caec4ed3b4a050900e3b2", "c7638e5d31cf6ac9f87989e06ca582b872f74203231f79fa87ac6a906bcc9c99", "resolve"),
+    "origin-lookup": ("parser.ast.nodes.ResolvedCallOrigins", "original", "1", "cb0136976dc602561d60f619602aafcda235c057a7187ed9ec319907c7eb3fcf", "97a5251d13937e0d703adbe5a41bfcae7bdca6eac9835b87e3c3c6bbf4c07d29", "resolve"),
+    "origin-match": ("parser.ast.nodes.ResolvedCallOrigins", "matchesOccurrence", "2", "f19f8d0ff30c3df4778f8c9e0c306eb688b97eefdee57fe0674b5c58da6a4d8a", "fc687ee4a64706b00681fb62f9775aaf6780399db175bc179ae1db192ba08e0e", "resolve"),
+    "declaration-table": ("is.fivefivefive.ACGN.visitor.MASGVisitor", "declarations", "-1", "d4c37bc9703acd758e5b43f9d31432e3924cd3df97c3a49929daaec441c3b904", "895b9cf02962772ee6a51998892da3e45316a98684c39d19bff18d2f967988ca", "resolve"),
+    "declaration-refine": ("is.fivefivefive.ACGN.visitor.CallableSignatures", "refinements", "1", "759bb8c91e0012f30b1073e20652c073589ebfa5d5af5bb308424abb3b63f477", "40bb3e6bfcf21c8b0fb458bcea184b7c367cab419d6493c6b8f84ed9f0bfe4df", "resolve"),
+    "declaration-visit": ("is.fivefivefive.ACGN.visitor.MASGVisitor", "visitPredOrFun", "2", "30e9b843b589481535adb963c3e3f0cabdb273c496fb704967e93c67a6871a59", "ec4132559ff4312e7920bd304616b08a7ccfcb5db014966ec1a490340c20202f", "resolve"),
+    "declaration-forest": ("is.fivefivefive.ACGN.visitor.MASGVisitor", "getForestId", "1", "df2fd9b5c2733e15d8a55c0512a20ef18ca66cfce8df60834e8fe1d3b7da756c", "d78d861c736d21e236ec8f8de9d523775e68c3d0e8baca63db075af961df2166", "resolve"),
+    "declaration-key": ("is.fivefivefive.ACGN.visitor.MASGVisitor.CallableDescriptor", "key", "0", "fffbea0d513b1dc33c8f9e17532279835bbd745c6c40332dca28a1e65d2ffc1c", "445293193e66638ced3321361872df41aa196d1e4c0c0c4a829a396d674d86e5", "resolve"),
+    "normalized-root": ("is.fivefivefive.CanDis.ir.IRAgent", "<init>", "3", "888bf00609fac3688d97126b263040c72f58a987ea335e145967bdde77e1264b", "8c676e20ea2b4f375e08fe48ffd1475acbc805b1475c22c8b4cc1ca602ba4135", "resolve"),
+    "import-checked": ("is.fivefivefive.ACGN.visitor.MASGVisitor", "requireResolvedImport", "4", "d7d47de2554c84c15426bf0e5294c9019c46caa037dcef86b27aec6076d5b411", "a225ca1b037cf4a05378868210f2dc04788cf689667f0ceadcb53dc7e6aa98aa", "resolve"),
+    "import-owner-cache": ("is.fivefivefive.ACGN.visitor.CompiledImports", "catalogs", "-1", "ca8faece49fe4982e8b90916b3f7e9e3736b57b9fdde59630595641ab955d655", "255cce05501d91c3e4abec22c20ed0a72acbb838304491ba22e4508a32e04036", "resolve"),
+    "import-catalog": ("is.fivefivefive.ACGN.visitor.CompiledImports.Catalog", "of", "1", "e6d1b162c689baa3a99bf95cde6d23d818c3f8c302c81481307ebaf9becba4e4", "f1d2d9207660e0a0869c8dbf74ed809a8173a8adaec17c8f8de92c52a43ef58e", "resolve"),
+    "import-edge": ("is.fivefivefive.ACGN.visitor.CompiledImports", "edge", "2", "cb8f7a4c824e8430faeb47b4e6bf269e12b2c1f9fca375b0f331b7552bcc737c", "5c67e82cf9ed0f713366c24e476354148a90e243c3fbfb6b532c46f4a62e3229", "resolve"),
+    "import-component": ("is.fivefivefive.ACGN.visitor.CompiledImports", "append", "2", "a6672b4499a474785d4632424706946c45ee486cf25c992255136ddc4c71576f", "5284f26bd33e91012dc5927dd9204409749051aada3e689eb8dce3db2ffecff5", "resolve"),
+    "import-path": ("is.fivefivefive.ACGN.visitor.CompiledImports", "resolve", "6", "fda1439a2cf69c506ed7ca5f26b74423787317b45c858770bc047ae83beeaf0e", "c2710d5bed261eee99c61733d0fab6b113fd7e3472f826f76e37952ec6110389", "resolve"),
+    "import-prefix": ("is.fivefivefive.ACGN.visitor.MASGVisitor.ImportedModuleDescriptor", "identityPrefix", "0", "19f98b8b038d4682d4e62c00235d27b0619dda6f5321acaf719c45b98761d6a5", "64e6e0b4a74b3ba07dde28e7fbc4e6e2c063f8357180188e7d8cacce8b9a3acd", "resolve"),
+    "import-identity": ("is.fivefivefive.ACGN.visitor.MASGVisitor.ImportedCall", "identity", "0", "8fb04d823ec776899f0df94217e987812711e9838e5908a6db3cc171fbb76234", "389ed28b6657fdc787da5b2e32315013ea00ee06669f485258c54fe62ee52b01", "resolve"),
+    "ledger-contains": ("is.fivefivefive.ACGN.alloy.AlloyLibraryCallableLedger", "contains", "4", "9010ff9517e69f0761352e6521705e93fd4cecac7e6f3a3051bfa8cd1eb954da", "4b2d822c3d3df3a8dcdc052c9891e9788514c347dcc768b120361ebf7dcb74e0", "resolve"),
+    "declaration-index": ("is.fivefivefive.ACGN.visitor.MASGVisitor", "indexCallableDeclarations", "1", "9d0156c758c2fd232398e516db9a8b5dc1e4590b6f6af22ba97dfe5f0eb7245c", "e12aebbf0f646ef33f6fcf4e9e13e69bd25fc2d3789f58d93666ba1ff6f4a786", "resolve"),
+    "declaration-register": ("is.fivefivefive.ACGN.visitor.MASGVisitor", "registerCallable", "2", "a646df670f161a305408097dbfda8f548cacef6532b5bfa4f1ce0a095d7be835", "0a62ee93b8f53ab864c794b5f3bb3271bb2a0c6080fd450f17d11da7b16f62f5", "resolve"),
+    "declaration-alias": ("is.fivefivefive.ACGN.visitor.MASGVisitor", "putCallableAlias", "2", "2c6b814cc8c7f7e04dacf570d676328a9a13296b523a92c66a658d2f14fbcf20", "33eac915ae27d304d81ff79d94a8a3f068be931f18cf4ccba49f4d1874650546", "resolve"),
     "declaration-arity": ("is.fivefivefive.ACGN.visitor.MASGVisitor", "declaredArity", "1", "cd052b0803af2564fc0d29aa6fed793c1756fbadb62449709b4ce62b6afd9752", "3331299a9ac07de21b3e0342ec8833545d0232265c8e4c2f9a80324f2000eece", "declaredArity"),
     "declaration-find": ("is.fivefivefive.ACGN.visitor.MASGVisitor", "findDeclaredCallable", "3", "187102482436b85f9d4baa8189d1e331a15765ec14e4f6ceae52dfa436df71ec", "ce306c8158356cfa573fae8f00d5535fe6fc1662b84752919fb1fe22d45de03d", "resolve"),
-    "declaration-resolve": ("is.fivefivefive.ACGN.visitor.MASGVisitor", "resolveCallable", "3", "3ae6831e931b38dd7f205dda28102014642496a8c30fb5cb6e77eeeaa42f167c", "47d6448999a56126123c092f002f7b2e7b0a915c8eec4a78aa1ca5bef634409d", "resolve"),
+    "declaration-resolve": ("is.fivefivefive.ACGN.visitor.MASGVisitor", "resolveCallable", "3", "10d4b229423c6fd70ca18d1b97059c3c40eb19990042b7aaf9f9fd002ecab0d1", "515e18ff5d0a2dd350f4cd909a7a450c55d378542ff3efc5c3d9a55f694dd2c6", "resolve"),
     "declaration-descriptor": ("is.fivefivefive.ACGN.visitor.MASGVisitor.CallableDescriptor", "<init>", "5", "14e084adcdc05c2cb0327ebe626487cb5ae7bcb1a37e0529650cbe3e2f59ac43", "19704f05cad6deb2185f92fa5cdd384329546c6fb19106a3e3b825f6bfa91865", "resolve"),
-    "import-resolve": ("is.fivefivefive.ACGN.visitor.MASGVisitor", "importedCallable", "1", "36a5212061bbfe89e3aa0d463bbe86f8f82a89f8fbdec5f37e4ce03e6087b9c8", "84c9502f51118aad90625b37998d967ad6c40839fa77fdcbd81e020e6412ab57", "resolve"),
+    "import-resolve": ("is.fivefivefive.ACGN.visitor.MASGVisitor", "importedCallable", "1", "94c793289172eff80fdef5b5e44b315ad77c23303e551416cca3b6f624bfaf5b", "87bbadc3ee6c97725bc64f8d2e42075ffce95b7235ec91e6155ba5c7754d7716", "resolve"),
     "import-alias": ("is.fivefivefive.ACGN.visitor.MASGVisitor", "registerImportedAlias", "2", "ab34dcd38724704434a44c91fb77dbdefaa903ea02eb84bcbb82d7512fe5c6af", "3e224eae477c2bf18581842ee72c7eb9fb71d3e0a568e76242a4dd1a7ec43665", "resolve"),
     "ledger-state": ("is.fivefivefive.ACGN.alloy.AlloyLibraryCallableLedger", "SIGNATURES", "-1", "02f72e1a1375f8b40a32e5956e52a5deb042b63e863d37149a0ced5eb392b1b2", "406d84bbb778dbabc490316e14e9de65c71f7b4e547623119443e7a75006db56", "resolve"),
     "ledger-table": ("is.fivefivefive.ACGN.alloy.AlloyLibraryCallableLedger", "signatures", "0", "0cdb2e012692c77d55b05c320990cb7a90c438e32c037f2968dab670ca5fa45c", "2248fc6421ef7be0c3dbfc85a6b90cebe0326796b4d1d3cdd36a473f0d01078f", "resolve"),

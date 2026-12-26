@@ -10,6 +10,7 @@ Each note records the static review of callers, shared data, proof assumptions a
 
 | Concern | Coupling review | Checked laws | Earliest affected stage |
 |---|---|---|---|
+| Callable overloads and module paths | [Callable resolution](CallableResolution.md) | [Lean](CallableResolution.lean) | Declaration and occurrence binding in the graph visitor |
 | Boolean literals, arrow multiplicities, field selection | [Atoms](Atoms.md) | [Lean](Atoms.lean) | Boolean decoding affects raw labels and graphs. Products and fields change emitted Alloy only. |
 | Grouped counts and empty quantifier domains | [Binders](Binders.md) | [Lean](Binders.lean) | Prenex conversion, plus preservation of declaration and count boundaries in the printer |
 | Overflow-sensitive branches | [Branches](Branches.md) | [Lean](Branches.lean) | Branch expansion, negation normal form, prenex conversion and live saturation |

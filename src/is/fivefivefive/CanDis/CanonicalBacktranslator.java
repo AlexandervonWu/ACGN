@@ -552,13 +552,23 @@ public final class CanonicalBacktranslator {
     }
 
     private static String callFormula(EGraphNode node, Map<String, String> aliases) {
+        String name;
         if (node.getOpcode() == Opcode.CALL) {
             var call = CallMetadata.require(node);
             if (call.identity().startsWith("@endpoint/")) {
                 return endpointFormula(call, node, aliases);
             }
+            name = alloyName(call.sourceName());
+            // The implicit sequence module can acquire a compiler path such
+            // as outer/seq/elems. Alloy cannot lex seq after a slash.
+            if (call.authority() == CallSymbol.ArityAuthority.TYPECHECKED_IMPORT
+                    && name.contains("/seq/")) {
+                name = name.substring(name.lastIndexOf('/') + 1);
+            }
+        } else {
+            name = alloyName(firstNonEmpty(node.getSourceName(), node.getAlphaName(),
+                    node.getOpcode().name().toLowerCase(Locale.ROOT)));
         }
-        String name = alloyName(firstNonEmpty(node.getSourceName(), node.getAlphaName(), node.getOpcode().name().toLowerCase(Locale.ROOT)));
         List<String> parts = childFormulaParts(node, aliases);
         if (parts.isEmpty()) {
             return name;

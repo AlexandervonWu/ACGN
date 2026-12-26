@@ -7961,7 +7961,7 @@ public final class EGraphNode {
             }
             EGraphNode b = inner.getChildren().get(0);
             EGraphNode c = inner.getChildren().get(1);
-            if (a.exactAlloyType == null || b.exactAlloyType == null
+            if (a.exactAlloyType == null || !isExactRelation(b.exactAlloyType)
                     || c.exactAlloyType == null || b.exactAlloyType.relationArity() < 2) {
                 return outer;
             }

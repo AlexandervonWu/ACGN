@@ -13,6 +13,7 @@ import parser.etc.NodeMap;
  */
 public final class ResolvedCallOrigins extends NodeMap {
   private final Map<Call, ExprCall> originals = new IdentityHashMap<>();
+  private final Map<Call, ExprOrFormula[]> arguments = new IdentityHashMap<>();
   // ConstExpr.findValue erases both Boolean constants to the same empty string.
   private final Map<ConstExpr, Boolean> booleans = new IdentityHashMap<>();
   private final ResolvedNumericCasts numericCasts = new ResolvedNumericCasts();
@@ -67,6 +68,10 @@ public final class ResolvedCallOrigins extends NodeMap {
   void seal(edu.mit.csail.sdg.parser.CompModule module) {
     numericCasts.restore();
     bindings.seal(module);
+    // Call registers itself before constructing its arguments.
+    for (Call call : originals.keySet()) {
+      arguments.put(call, call.getArguments().toArray(ExprOrFormula[]::new));
+    }
     sealed = true;
   }
 
@@ -75,6 +80,16 @@ public final class ResolvedCallOrigins extends NodeMap {
         ? origins.booleans.get(leaf) : null;
     if (value == null) throw new IllegalStateException("Missing resolved Boolean constant");
     return value;
+  }
+
+  public static boolean matchesOccurrence(ModelUnit model, Call call) {
+    if (!(call.getNodeMap() instanceof ResolvedCallOrigins origins) || !origins.sealed
+        || origins != model.getNodeMap()) return false;
+    ExprOrFormula[] issued = origins.arguments.get(call);
+    var actual = call.getArguments();
+    if (issued == null || actual == null || actual.size() != issued.length) return false;
+    for (int i = 0; i < issued.length; i++) if (issued[i] != actual.get(i)) return false;
+    return true;
   }
 
   public static ExprCall original(Call call) {

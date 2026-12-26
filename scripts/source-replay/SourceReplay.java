@@ -12,7 +12,6 @@ import edu.mit.csail.sdg.alloy4.A4Reporter;
 import edu.mit.csail.sdg.ast.*;
 import edu.mit.csail.sdg.parser.CompModule;
 import edu.mit.csail.sdg.parser.CompUtil;
-import is.fivefivefive.ACGN.alloy.CallSymbol;
 import is.fivefivefive.ACGN.util.GlobalVariables;
 import is.fivefivefive.ACGN.visitor.MASGVisitor;
 import is.fivefivefive.CanDis.augmentation.rules.PredicateNormalizer;
@@ -51,7 +50,7 @@ public final class SourceReplay {
 
     private static void prepare(CompModule m, MASGVisitor visitor, Func f, JSONObject p,
             JSONObject row, SourceReplayChecker checker, boolean witnesses) {
-        var id = visitor.getForestId(name(f), CallSymbol.Kind.FORMULA, f.count());
+        var id = visitor.getForestId(f);
         if (id == null) throw new IllegalArgumentException("No unique predicate");
         var g = visitor.getForest().get(id);
         if (f.count()==0 && (!(g instanceof MASGVisitor.PredicateGraph pg) || pg.source!=f))
