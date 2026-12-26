@@ -23,6 +23,18 @@ def observations():
 
 
 class SourceBindingsReplayTest(unittest.TestCase):
+    def test_pre_domain_guard_normal_form_pins_are_rejected(self):
+        old = {
+            "shapeSha256": "d09c027a750b6b3d166bfc0934f98c412acc4afda07bb0ddfb9c30ad924182e0",
+            "bindingsSha256": "96c3da3595dd9e4d53d30187c198a634bceca195cbe686d765da2269899ec856",
+        }
+        for stale in (old, *({field: value} for field, value in old.items())):
+            changed = sources()
+            next(row for row in changed if row["object"] == "NormalForm").update(stale)
+            with self.subTest(fields=tuple(stale)), self.assertRaisesRegex(
+                    Blocked, "source-bindings: source pin/census"):
+                r.validate_sources(changed)
+
     def test_pre_v37_normalization_pins_are_rejected(self):
         previous = {
             "EGraphNode": {"shapeSha256": "24ad238ef89dce28dce6b2d2740d94b6dbe357d3c0cc0725a2028726db4f785d",
