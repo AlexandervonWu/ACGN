@@ -16,6 +16,8 @@
 
 The [repair guide](docs/replay-safety/README.md) separates changes to canonical forms from changes to printed Alloy and replay. Rebuild prepared forms from source when comparing versions. The study tables and default serial runner below remain pinned to v3.8. Use `ACGN_PIPELINE=workspace` with that runner to evaluate this checkout.
 
+The [additional-data audit](docs/replay-safety/Additional.md) retained all prior passes and recovered all three failed native replays. It reports the solver bounds, assisted verdicts and exclusions separately.
+
 To compare each local predicate with its independently prepared Alloy expression, run the [source checker](docs/replay-safety/SourceReplay.md) from the checkout with Java 17. It writes one JSON record per input file. Check the individual results for counterexamples, unsupported inputs and vacuous contexts.
 
 ```sh

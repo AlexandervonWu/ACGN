@@ -2,6 +2,8 @@
 
 These are source changes based on tag `v3.8` at `9e7c51c8`. Rebuild prepared forms from source when testing them. The original v3.8 JAR, study ledgers, input models and command bounds remain unchanged. The source replay below covers the frozen full v3.8 cohort. See the [matched study comparison](Comparison.md) for changes to scores and rankings. The focused comparisons identify their own smaller selections.
 
+The [full additional-data audit](Additional.md) reports all 74,319 paths, including invalid inputs, vacuous checks, declarations with no candidate and all 94,385 eligible native pair occurrences.
+
 ## Where the changes belong
 
 Each note records the static review of callers, shared data, proof assumptions and downstream consumers performed before the corresponding changes. The Lean files establish local laws and counterexamples. The Java tests exercise their implementation separately.
