@@ -783,6 +783,13 @@ public final class TheoryAlloyAdapter {
         private final CertificateProvenance provenance;
         private final SemanticProfile semanticProfile;
         private final Map<InvocationKey, TypedInvocation> memo = new HashMap<>();
+        // A failed chain admission can revisit a completed leaf. Descriptors
+        // and coordinates belong to the source occurrence, not its e-class.
+        private record LocalScope(Map<String, String> names, TypedSlotContext context,
+                Map<String, TypedSlot> bindings, Map<String, TemporalReferencePlan> temporal,
+                List<NormalForm> phases, List<LocalBinderFrame> frames) {}
+        private record CompletedLocal(LocalScope scope, TypedInvocation invocation) {}
+        private final Map<EGraphNode, CompletedLocal> completedLocals = new IdentityHashMap<>();
         private final Map<OnePort, FlatOperandExposure> flatExposures = new HashMap<>();
         private final Map<RelationalCoercionKey, TypedInvocation> relationalCoercions =
                 new HashMap<>();
@@ -1674,9 +1681,21 @@ public final class TheoryAlloyAdapter {
                 return OnePort.slot(context, slot);
             }
             if (isLocalBinder(node)) {
-                return OnePort.invocation(
-                        context,
-                        buildLocalBinder(node, slotNames, context, bindings, temporalReferences));
+                LocalScope scope = new LocalScope(Map.copyOf(slotNames), context,
+                        Map.copyOf(bindings), Map.copyOf(temporalReferences),
+                        List.copyOf(activePhases), List.copyOf(activeLocalBinders));
+                CompletedLocal prior = completedLocals.get(node);
+                if (prior != null) {
+                    if (!prior.scope().equals(scope)) {
+                        throw new IllegalStateException(
+                                "One local binder was invoked under different scopes");
+                    }
+                    return OnePort.invocation(context, prior.invocation());
+                }
+                TypedInvocation invocation = buildLocalBinder(
+                        node, slotNames, context, bindings, temporalReferences);
+                completedLocals.put(node, new CompletedLocal(scope, invocation));
+                return OnePort.invocation(context, invocation);
             }
 
             InvocationKey key = new InvocationKey(

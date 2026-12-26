@@ -109,9 +109,9 @@ forms were unchanged on re-preparation, and 106 previous outcomes from
 seven large modules outside this rerun. In this accounting, 1,497 passed
 directly, 31 with assisted checks and ten by structural evidence. The
 344 unsatisfiable contexts and four recursive source calls remain separate.
-Of the 1,158 occurrences with witness checks, all verified. Witnesses were
-not requested for the other 728. This includes additional checks on modules
-previously prepared in fast-only mode.
+That run verified all 1,158 occurrences for which witnesses were requested.
+The [witness follow-up](WitnessRepairs.md) checked the other 728 and
+reverified those 1,158 after two producer repairs.
 
 Outside those 1,886, three sibling diagnostics persisted on the same input
 and ordinal as the baseline. Two `SimpleProg` predicates (70470 and 70474,

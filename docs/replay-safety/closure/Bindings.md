@@ -30,12 +30,16 @@ no nested calls. Narrow the check to the two mechanisms below.
 ## Static coupling before narrowing the guard check
 
 Use the existing formula residual counter and a read-only descendant test
-in `localRelDecl`. A comprehension or sum contributes no residual by itself.
-Keep its guard unless the domain has a formula quantifier or a call occurs
-below a domain binder. This includes single-slot declarations. An ambient
-call outside a nested binder remains eligible. A call inside a binder may
-still use only ambient slots. The conservative test avoids reimplementing
-scope resolution to distinguish these.
+in `localRelDecl`. A comprehension or sum inside a domain contributes no residual
+by itself. For formula and comprehension bodies, keep the guard unless
+the domain has a formula quantifier or a call occurs below a domain binder.
+This includes single-slot declarations. An ambient call outside a nested
+binder remains eligible. A call inside a binder may still use only ambient
+slots. The conservative test avoids reimplementing scope resolution to
+distinguish these.
+
+For a [SUM body](WitnessRepairs.md), the retained declaration enforces the
+restriction and the body must stay scalar.
 
 The second condition protects occurrence ownership. A cloned call retains
 its occurrence ID but a fresh slot in the clone can alter its typed support.

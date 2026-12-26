@@ -23,9 +23,9 @@ public final class SourceOccurrenceBindingsExtractor {
     private static final Map<String, String> EXPECTED = Map.of(
             "CertificateVerificationScope", "96cbb043b0b01bba17d547f3048e1fb93b4c4cf53553a4840c4c783b763deea4 40e9edc6e7d3909ffa2a28b08367c3c0850a8d5bc50aacb0df43e6d69674af32",
             "CertificateVerifier", "3d6c3503df22ddfb41c12c61916d90ef9c40efaa31ef4079510e99c5fc949d04 bffa5b50b8e99dca4b4dd59288a0d4d0fd0253d3145cad4816913efa22e5f8b8",
-            "TheoryAlloyAdapter", "c0ef22032b1e05c25834f5f17087435578c8f2afe27309df0b32add45cdc6bfb 0c92cabc5d98f21d7b5142e45e27e7860c99c66c459f593173399e0534ef94ee",
+            "TheoryAlloyAdapter", "37bbc6cadb29b86f6482448d3bafea98f211cb34982e2af55b4772e266f1053f 28e852a58cc4939cc49869ffcd5b9d3ee47b688608ace00cd880e8f35b619953",
             "EGraphNode", "fc041a2a564f135c76dc9c0a1c33250ea5fccd3cbb3f7acfc051ab74b030f067 d3a7c9c407995dddc69ef9c6240cff559464bfdc4596e0d0ed3e1376c8443dfb",
-            "NormalForm", "38d56e709d3d4025834490b717b5d8e04d0c41a0f67ba7c6bb5bbf397562b6cd 6fb735d1345b16394caa6397bfcbda23067b917cbe735a721865280ff38f58c4",
+            "NormalForm", "57e7b0660460bd04de6bf3172633cf3c8523c1e00c6c50c5b022215ce151dc53 9428e09ffaca3dcb6dc7ad379d0da9f9a6c1894eeb804a1bc6e16a10d3007ca2",
             "StructuralKey", "62183e7e02a6c3cb416290405dea37ea44a00d9cfe662b74e1c04ccc7e91ba96 63f1e1524ff3c28e48a3991dccdbeeee7e9319f5b5bf47dc03523bfd8392386f",
             "DependentChainCertificate", "800b128e0f225b68f242d201009689bb5eeded3391250ef4259378dce034c35f 123b6c433070bf4455f1a888010e09bd51b45b584833ff884c6d71d48f0978e4");
 

@@ -8,7 +8,8 @@ for law in Atoms Binders Branches Numeric Temporal LocalDomainSchedule JoinRende
            ReplayComposition ContextTransfer SingletonPrefix CallableResolution \
            callables/ComponentReplay callables/GuardedUniversal callables/OpaqueAC \
            callables/Prefix callables/Projection \
-           closure/Signature closure/Orbit closure/Bindings closure/Origins closure/Chains closure/Frontier; do
+           closure/Signature closure/Orbit closure/Bindings closure/Origins closure/Chains closure/Frontier \
+           closure/Summands closure/LocalReuse; do
     echo "Checking $law.lean"
     "${LEAN_BIN:-lean}" -DwarningAsError=true "docs/replay-safety/$law.lean"
 done
@@ -37,7 +38,7 @@ done
 
 javac -proc:none --release 17 -encoding UTF-8 -cp "$classes:lib/*" -d "$work" scripts/source-replay/*.java
 for test in SourceReplayTest CallableResolutionTest RelationReplayTest OpenCallReplayTest SymbolicBoundsReplayTest \
-            SignatureOrbitTest LocalBindingReplayTest TemporalParameterProjectionTest DependentChainSourceTest \
+            SignatureOrbitTest LocalBindingReplayTest LocalWitnessReplayTest TemporalParameterProjectionTest DependentChainSourceTest \
             PrimitiveFrontierTest; do
     echo "Running $test"
     java -ea -Xmx1g -Djava.io.tmpdir="$work" -Dorg.slf4j.simpleLogger.defaultLogLevel=error \

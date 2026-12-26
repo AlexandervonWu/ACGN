@@ -160,7 +160,7 @@ public final class CallAuthorityTransitionsExtractor {
         Map.entry("ir-append", "43962bcefd2a59b51a27b437c8a4f700f7c9b7edba7e49b5d61888052f518405 a808a670f2f3dfed8b083b2f3061acb9bf7a4f6be4a57cdefb79b598ff98de4a"),
         Map.entry("ir-sort-key", "2c3e8cf84f2c659112c951642a3f4d39a207e30c2f53c2bf4a2c63536ac3ebca eb1d69a7414586430ee8f687002b9fcb599ef76c1d807dda08930884c31289aa"),
         Map.entry("ir-semantic-head", "7722aba5ffd35631ef67b057f90e05fc3ba65eb436d660110bf48126de099ab2 aff92b0f97fa6e3a341443fa948562a93ce60ce3ec6ebb50e43d2bd0fe9cd2f8"),
-        Map.entry("adapter-operands", "ef797f2df65b535d8c16c813edf7a6cfa10be15d43a63ae854286f25f7d63eeb b58add826ea5961bfdff8eec4f7b4b632d56a35146d3759573ab5f1abda8fcec"),
+        Map.entry("adapter-operands", "f2e9c94fa3e02cbccdc355acb7ad3d67d6b7d31207ba84af042d8794756e8729 8aa061ec1c72f9986ae64b9e8b88577e09905dafc60edfb332d4ddd0723bda43"),
         Map.entry("adapter-node", "5f695bebc5f200fc17a889b47ce5b0aad05cbc80753e6f2e9c8004922b42ee58 1c1f9354ef01980ea0c097063310fc5084143f2a981e45967b1b6054b6e99396"),
         Map.entry("adapter-head", "21694899b06e2b1c236a5675edd0468b3b209497ef8129124aa3f29234bd8372 1b7e8b8231ae3661093cf163a7bca9f7e8856f5ee9d83de7633a8ab53af2a2b6"),
         Map.entry("certificate-binding", "296e271c33884c7268fa43bed75a4666e42bbde703c74cedf8534a2e8b0545ec 942f842d37e2ff848fe42f7d9efd734de65edbe7c3402cde020ed03d186316aa")

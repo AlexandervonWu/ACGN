@@ -4776,7 +4776,10 @@ public class NormalForm {
         DomainDescriptor domain = domainDescriptor(normalizedTypeEGraph);
         // The retained declaration already constrains every slot. Avoid cloning
         // formula residuals or calls whose support may acquire fresh local slots.
-        boolean copyDomain = domain.domain != null && countFormulaQuantifierNodes(domain.domain) == 0
+        // SUM retains its exact enumeration and needs a scalar body. A
+        // repeated Boolean membership test cannot be conjoined with it.
+        boolean copyDomain = quantifierOpcode != Opcode.SUM && domain.domain != null
+                && countFormulaQuantifierNodes(domain.domain) == 0
                 && !hasCallUnderBinder(domain.domain);
         boolean disj = isDisj(relDecl.getOpcode());
         int disjointnessClass = disj ? nextDisjointnessClass++ : 0;
