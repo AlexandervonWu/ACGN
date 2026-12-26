@@ -923,7 +923,13 @@ public class IRAgent {
     public static final class EndpointOccurrence {
         private final EGraphNode node;
         private final CallSymbol source;
-        private EndpointOccurrence(EGraphNode node, CallSymbol source) { this.node = node; this.source = source; }
+        private final boolean branchSafe;
+        private EndpointOccurrence(EGraphNode node, CallSymbol source, boolean branchSafe) {
+            this.node = node;
+            this.source = source;
+            this.branchSafe = branchSafe;
+        }
+        public boolean branchSafe() { return branchSafe; }
         public EGraphNode node() { return node; }
         public CallSymbol source() { return source; }
     }
@@ -970,8 +976,11 @@ public class IRAgent {
         eGraphNode.setSourceType(symbol.getType());
         eGraphNode.setExactAlloyType(exactType);
         if (symbol instanceof FieldRelation field) eGraphNode.attachFieldOccurrence(new FieldOccurrence(eGraphNode, field));
-        if (symbol instanceof CallSymbol call && call.endpointPredicate() != null)
-            eGraphNode.attachEndpointCall(new EndpointOccurrence(eGraphNode, call));
+        if (symbol instanceof CallSymbol call) {
+            boolean safe = sourceNode.isBranchSafeCall(graph, call);
+            if (safe || call.endpointPredicate() != null)
+                eGraphNode.attachEndpointCall(new EndpointOccurrence(eGraphNode, call, safe));
+        }
         if (eGraphNode.getOpcode() == Opcode.VARIABLE) {
             if (symbol instanceof VarSymbol) {
                 String lexicalIdentity = ((VarSymbol) symbol).getHashName();

@@ -106,6 +106,26 @@ class CallEncoderTests(unittest.TestCase):
             with self.subTest(field=field), self.assertRaises(Blocked):
                 call_program(self.observed, changed)
 
+    def test_pre_branch_safety_pins_rejected(self):
+        previous = {
+            "visitor-call": (
+                "bf773ba770c2d6f6b901f7ed0d14dae4480dcbf669a1f3990691769b5017e5ce",
+                "b8aead16a9df56084d3c202b0cdd55b780d9a502daedac1c60932d0cc6b8027b",
+            ),
+            "ir-metadata": (
+                "10a8903b3012d80f3cfe54d14991a61ea53ca90491c14c55775fd8c87213e3d8",
+                "c650f710fb2aa12769617eac9cce7e59c62a12a82f1442abdd28aad10625051c",
+            ),
+        }
+        for name, (shape, binding) in previous.items():
+            for edits in ({"shapeSha256": shape}, {"bindingsSha256": binding},
+                          {"shapeSha256": shape, "bindingsSha256": binding}):
+                changed = copy.deepcopy(self.extracted)
+                row = next(entry for entry in changed if entry["object"] == name)
+                row.update(edits)
+                with self.subTest(name=name, fields=tuple(edits)), self.assertRaises(Blocked):
+                    call_program(self.observed, changed)
+
     def test_prior_import_admission_pins_rejected(self):
         # The preceding release accepted a delimited tuple collision and mutable overload swaps.
         previous = {

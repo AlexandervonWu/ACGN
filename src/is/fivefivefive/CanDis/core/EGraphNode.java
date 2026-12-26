@@ -1085,27 +1085,40 @@ public final class EGraphNode {
                 ? origin.field : null;
     }
 
-    private record EndpointCallOccurrence(CallSymbol source) { }
+    private record PredicateCallOccurrence(CallSymbol source, boolean branchSafe) { }
 
     /** Each call occurrence retains its own anchor, also when the predicate has an authenticated body. */
     public void attachEndpointCall(is.fivefivefive.CanDis.ir.IRAgent.EndpointOccurrence occurrence) {
         var source = occurrence.source();
-        if (occurrence.node() != this || source.endpointPredicate() == null) return;
+        if (occurrence.node() != this || (source.endpointPredicate() == null && !occurrence.branchSafe())) return;
         arena.mutate(this, () -> {
             if (opcode == Opcode.CALL && source.getCallee().equals(semanticIdentity)
                     && source.getSourceName().equals(sourceName) && source.getOccurrenceId() == callOccurrenceId
-                    && hasBooleanFormulaType(this)) callSourceAnchor = new EndpointCallOccurrence(source);
+                    && hasBooleanFormulaType(this))
+                callSourceAnchor = new PredicateCallOccurrence(source, occurrence.branchSafe());
         });
     }
 
-    RelationEndpointPredicate endpointPredicate() {
-        if (!(callSourceAnchor instanceof EndpointCallOccurrence occurrence) || opcode != Opcode.CALL)
+    private PredicateCallOccurrence authenticatedPredicate() {
+        if (!(callSourceAnchor instanceof PredicateCallOccurrence occurrence) || opcode != Opcode.CALL)
             return null;
         var source = occurrence.source();
         return source.getCallee().equals(semanticIdentity) && source.getSourceName().equals(sourceName)
                 && source.getOccurrenceId() == callOccurrenceId && "call/formula".equals(sourceType)
                 && hasBooleanFormulaType(this)
-                ? source.endpointPredicate() : null;
+                ? occurrence : null;
+    }
+
+    RelationEndpointPredicate endpointPredicate() {
+        var occurrence = authenticatedPredicate();
+        return occurrence == null ? null : occurrence.source().endpointPredicate();
+    }
+
+    boolean isBranchSafeCall() {
+        var occurrence = authenticatedPredicate();
+        return occurrence != null && occurrence.branchSafe() && occurrence.source().isDeclarationBound()
+                && declaredArity == 0 && getChildren().isEmpty()
+                && occurrence.source().getArityAuthority().name().equals(callArityAuthority);
     }
 
     public void setSourceName(String sourceName) {

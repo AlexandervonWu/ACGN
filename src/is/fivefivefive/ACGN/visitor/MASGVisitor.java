@@ -1247,6 +1247,9 @@ public class MASGVisitor implements GenericVisitor<AugmentedNode, ScopeTreeNode>
                             + " has " + arguments.size() + " arguments");
         }
         Multigraph localGraph = arg.getAffliation();
+        if (BranchCallSafety.isSafe(parserModule, callSymbol, n)) {
+            callNode.retainBranchVisit(new BranchVisit(localGraph, callNode, callSymbol));
+        }
         localGraph.addVertex(callNode);
         updateTimeOfVisit(callNode, arg);
         int callTov = localGraph.getTimeOfVisitMap().getOrDefault(callNode, 1);
@@ -1372,6 +1375,23 @@ public class MASGVisitor implements GenericVisitor<AugmentedNode, ScopeTreeNode>
                 || !source.isDeclarationBound()) return;
         var predicate = is.fivefivefive.ACGN.alloy.RelationEndpointPredicate.resolve(parserModule, source.getSourceName(), call);
         if (predicate != null) source.attachEndpointDefinition(new EndpointDefinition(source, predicate));
+    }
+
+    /** A symbol with the same public metadata in another module cannot supply this evidence. */
+    public static final class BranchVisit {
+        private final Multigraph graph;
+        private final AugmentedNode node;
+        private final CallSymbol symbol;
+
+        private BranchVisit(Multigraph graph, AugmentedNode node, CallSymbol symbol) {
+            this.graph = graph;
+            this.node = node;
+            this.symbol = symbol;
+        }
+
+        public boolean matches(Multigraph graph, AugmentedNode node, Symbol symbol) {
+            return this.graph == graph && this.node == node && this.symbol == symbol;
+        }
     }
 
     /** A CALL node and its parser-owned identity captured in one construction step. */

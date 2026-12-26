@@ -31,8 +31,8 @@ TREE_FIELDS = ("parser_tree", "masg_tree", "ir_tree", "cert_tree")
 NAT_FIELDS = ("occurrence owner visit before first_visit first_after second_visit second_after max_visit ir_arity").split()
 # Frozen source object records, not a learn-current-source mode. Field arity -1
 # identifies the checked SIGNATURES initializer; all other arities count parameters.
-# visitCall, attachSourceMetadata and appendChild use the endpoint-aware v3.4
-# methods from 9fadcfbc. The visitor-reset record includes the per-model
+# visitCall and attachSourceMetadata now carry the branch-safety evidence for
+# local calls alongside endpoint evidence. The visitor-reset record includes the per-model
 # predicate root list introduced in the v3.8 producer fa0511cb.
 CALL_SOURCE_OBJECTS = {
     "visitor-reset": ("is.fivefivefive.ACGN.visitor.MASGVisitor", "visit", "2", "049dbc55e4af18a087e4a3de112b7c710dfb7e1ca7f494b0800391b461eff1e3", "a233ad63433e292ea063dfed8dc8e07a82422b143853dac47acb92d58008f376", "resolve"),
@@ -59,14 +59,14 @@ CALL_SOURCE_OBJECTS = {
     "call-arity": ("is.fivefivefive.ACGN.alloy.CallSymbol", "getDeclaredArity", "0", "98749e545b911638540cd3b407b3b4b7d666f5df126cc8c42bbe6d8ec1e9320b", "72b0e4717c7c3998d7f675e38c1bf019041089ad85218a42377e7cf339bac79c", "resolve"),
     "call-authority": ("is.fivefivefive.ACGN.alloy.CallSymbol", "getArityAuthority", "0", "00638cd2844378ebc68f60b6951bd93bea8b5d5131f9e0f5cee4e7f058a27452", "3c5193e40de49d3df9e79133c1b2199ff643b62a1925b1ef1d949a5e27a9ccc3", "resolve"),
     "call-occurrence": ("is.fivefivefive.ACGN.alloy.CallSymbol", "getOccurrenceId", "0", "8051debd4c00af859bb3859cae336cd2d21aaed4b9c9fb8e4d79e586b52c525f", "14f7a4ec7fd3b9fdd0bccb4839ed0f840f0952edba3306acd0a268e0587912a4", "consume"),
-    "visitor-call": ("is.fivefivefive.ACGN.visitor.MASGVisitor", "visitCall", "4", "bf773ba770c2d6f6b901f7ed0d14dae4480dcbf669a1f3990691769b5017e5ce", "b8aead16a9df56084d3c202b0cdd55b780d9a502daedac1c60932d0cc6b8027b", "lower"),
+    "visitor-call": ("is.fivefivefive.ACGN.visitor.MASGVisitor", "visitCall", "4", "98f9074229a9f7ae2b8f5739e5d66e8e92d053037847885ad3397bb93d6cedff", "f951312b7ab987ac99e7cb3725c924b893efc304a74928c7ff116a2b7979f419", "lower"),
     "visitor-capture": ("is.fivefivefive.ACGN.visitor.MASGVisitor.CallVisitCapture", "<init>", "3", "c74ace5d90a939855bab500f6a37275a3b2edeced7993b942174e1a804749926", "282cf5ac3e9c0b14db21d75e32943441ef9be42ad8dab60c87c0dfef5721e1a7", "consume"),
     "visitor-time": ("is.fivefivefive.ACGN.visitor.MASGVisitor", "updateTimeOfVisit", "2", "900df7caf5565593a73f3bb20efe1cdbcfdae4d23d20a83b8041c6d397d3d3bb", "471597317b0132b2bc8c9adcc6107c34676ae74770aa0d5ccfb1935bba1f6b1d", "consume"),
     "counter-step": ("is.fivefivefive.CanDis.ir.IRAgent", "nextTov", "2", "12aa5e443728d10bb0a6943e331848d47e2f162bbb42c3a0be1050c7bb9b44f5", "3bc21ce8b86aaa8b387bbcf4faff31bf9a2a5f96fc4974d2917ab8b6dc0c1b6f", "advance"),
     "visit-select": ("is.fivefivefive.CanDis.ir.IRAgent", "downlinksFor", "3", "2ef01c475fafe71a8ef3147e060a39994fb7be4c6fcd5eb7bbd820c6fc1fb749", "abb9cbe0df10caeee4054872582cbdb7192462e84e16e9d291f86a9274afda03", "consume"),
     "visit-validate": ("is.fivefivefive.CanDis.ir.IRAgent", "validateCallDownlinks", "3", "e31285d22293db48dc79371b9a1356921f396fc45d8bdc675331daacdce52c1b", "f3f9239e2a1cde4517a8b6c7cc752c4cfa4f957441faabcef9241b3df811abde", "consume"),
     "ir-build": ("is.fivefivefive.CanDis.ir.IRAgent", "buildEGraph", "7", "02e32d6cc7853fdfb14703c466ae76202a310756c3fbde5fd52b8fbf40a20543", "941894311536e635e3cccf20692fa6866f363035ee9ba407a09764ad0c264c3b", "lower"),
-    "ir-metadata": ("is.fivefivefive.CanDis.ir.IRAgent", "attachSourceMetadata", "3", "10a8903b3012d80f3cfe54d14991a61ea53ca90491c14c55775fd8c87213e3d8", "c650f710fb2aa12769617eac9cce7e59c62a12a82f1442abdd28aad10625051c", "resolve"),
+    "ir-metadata": ("is.fivefivefive.CanDis.ir.IRAgent", "attachSourceMetadata", "3", "cb251c42513d29e24c1a5c5f45d1fb5923f943abe9a698e17b92166258aef424", "dd7908024b38539163c5b5d3217cf671f0f832d15c1ff01ba74b6b0134b98045", "resolve"),
     "metadata-require": ("is.fivefivefive.CanDis.core.CallMetadata", "require", "1", "69401097cfad53a7ec8c5b70ca96194e670b61fcb6202223ecf8f93451c538ec", "d446b5a1a33b8b09c53c5cb9c736eba858e4984fff54a55a0ce245a63ffbaef3", "resolve"),
     "call-policy": ("is.fivefivefive.CanDis.core.AlloyOperatorPolicy", "forShape", "4", "6c40534b36a68b02d76f2bfb4fe81a34da3476f8bbe5c5a180c2f18e8cd1b908", "fe86e671b326be1e6bdac868a85a4bfedc5ac8c3a891081426b7ae4c699b9326", "lower"),
     "policy-nonflat": ("is.fivefivefive.CanDis.core.AlloyOperatorPolicy", "nonflat", "2", "bf8585a75accaa2103553160a214a177bf978ae5e561514d830b47bcfa930908", "298778f57cdb1570636cc6b70aebff3111f0c540743e7dc0cb7087913aa20e03", "lower"),

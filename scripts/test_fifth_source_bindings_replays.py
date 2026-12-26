@@ -23,6 +23,18 @@ def observations():
 
 
 class SourceBindingsReplayTest(unittest.TestCase):
+    def test_pre_branch_safety_pins_rejected(self):
+        old = {
+            "shapeSha256": "1898b4aa6717f8ae92608f1eba1a878a8bc1e0e5155cb6a09dbe0f0c50c60acf",
+            "bindingsSha256": "a9db6aaf0303c1617723111a669eabdf6f24ed614161009f0a291acf7d1418e1",
+        }
+        for stale in (old, *({field: value} for field, value in old.items())):
+            changed = sources()
+            next(row for row in changed if row["object"] == "EGraphNode").update(stale)
+            with self.subTest(fields=tuple(stale)), self.assertRaisesRegex(
+                    Blocked, "source-bindings: source pin/census"):
+                r.validate_sources(changed)
+
     def test_pre_domain_guard_normal_form_pins_are_rejected(self):
         old = {
             "shapeSha256": "d09c027a750b6b3d166bfc0934f98c412acc4afda07bb0ddfb9c30ad924182e0",

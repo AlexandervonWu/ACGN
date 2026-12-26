@@ -26,7 +26,7 @@ Each note records the static review of callers, shared data, proof assumptions a
 | Calls to higher-order predicates | [Call abstraction](OpenCalls.md) | [Lean](OpenCalls.lean) | Sufficient comparison after a direct refusal |
 | Defined fields in symbolic bounds | [Isolated solver retry](SymbolicBounds.md) | [Lean](SymbolicBounds.lean) | Retry of a failed static context in a child JVM |
 
-Distance costs, native ledger formats, semantic bounds and certificate verification conditions are unchanged. The [source checker](SourceReplay.md) records changes to solver encoding on retries. The adapter can change raw AST fingerprints and pair selection. Existing published comparisons below retain their original IDs, oracle and eligible references. The branch guard is deliberately conservative for calls and does not inspect arithmetic hidden behind a temporal REF.
+Distance costs, native ledger formats, semantic bounds and certificate verification conditions are unchanged. The [source checker](SourceReplay.md) records changes to solver encoding on retries. The adapter can change raw AST fingerprints and pair selection. Existing published comparisons below retain their original IDs, oracle and eligible references. The [call expansion guard](CallExpansion.md) accepts a local nullary predicate only after checking its resolved dependencies. A separate temporal REF in the surrounding branch prevents this permission because it can hide arithmetic.
 
 The additional dataset also required checks on models whose direct translation exceeded the available heap or expanded a large product of assignments. The following laws support independent solver checks. They are outside the production rewrite engine and the normal checker retry path.
 
