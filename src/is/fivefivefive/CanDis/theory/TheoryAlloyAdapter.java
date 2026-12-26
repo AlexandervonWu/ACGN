@@ -1787,6 +1787,11 @@ public final class TheoryAlloyAdapter {
                 return null;
             }
             requireDependentResultProof(source, application);
+            // A primitive column view justifies typing, not a wider edit frontier.
+            // Use ordinary typed construction at this node and certify each child.
+            if (application.leaves().size() > 2 && hasPrimitiveCoordinate(source, source.getOpcode())) {
+                return null;
+            }
             String occurrencePath = sourceOccurrencePaths.get(source);
             if (occurrencePath == null) {
                 throw new IllegalStateException(
@@ -1820,6 +1825,21 @@ public final class TheoryAlloyAdapter {
                     context, finishInsertion(context, insertion));
         }
 
+        private static boolean hasPrimitiveCoordinate(EGraphNode node, Opcode operator) {
+            ExactAlloyType type = node.getExactAlloyType();
+            if (type != null && type.kind() == ExactAlloyType.Kind.INT) return true;
+            if (node.getOpcode() != operator) return false;
+            for (EGraphNode child : node.getChildren()) {
+                if (hasPrimitiveCoordinate(child, operator)) return true;
+            }
+            return false;
+        }
+
+        private static boolean binaryPresentation(GuardedJoinTree tree) {
+            return tree.isLeaf() || (tree.presentationOperands().size() == 2
+                    && binaryPresentation(tree.left()) && binaryPresentation(tree.right()));
+        }
+
         private OnePort constructGuardedJoin(EGraphNode source, Map<String, String> names,
                 TypedSlotContext context, Map<String, TypedSlot> bindings,
                 Map<String, TemporalReferencePlan> temporalReferences) {
@@ -1828,6 +1848,9 @@ public final class TheoryAlloyAdapter {
                 tree = guardedJoinTree(source, names, context, bindings,
                         temporalReferences, new int[]{127}, 0);
                 normalized = GuardedJoinCertificate.normalized(tree);
+                if (hasPrimitiveCoordinate(source, Opcode.JOIN)
+                        && (!tree.structuralKey().equals(normalized.structuralKey())
+                            || !binaryPresentation(tree))) return null;
             } catch (IllegalArgumentException unsupported) {
                 // This optional, single-product slice cannot authorize any
                 // change when a local type, boundary, or finite budget fails.
@@ -2013,7 +2036,8 @@ public final class TheoryAlloyAdapter {
                         || child.getOpcode() == Opcode.INTERSECT;
                 boolean relationFamily = exactType != null
                         && (exactType.kind() == ExactAlloyType.Kind.RELATION
-                                || exactType.kind() == ExactAlloyType.Kind.EMPTY_RELATION);
+                                || exactType.kind() == ExactAlloyType.Kind.EMPTY_RELATION
+                                || exactType.kind() == ExactAlloyType.Kind.INT);
                 DependentTypeDag typeDag = sourceSetOperation || relationFamily
                         ? dependentTypeDagForSource(child, new HashSet<>())
                         : DependentTypeDag.fromRelationFamilyType(relationType);
@@ -2035,12 +2059,17 @@ public final class TheoryAlloyAdapter {
                 throw new DependentChainTheory.UnsupportedFlattening(
                         "A dependent DAG leaf lacks an exact relation family");
             }
-            // Alloy represents a unary Int set as INT. Reuse the declared primitive
-            // relation lift when checking the source operator and each of its children.
-            DependentTypeDag parserDag = exactType.kind() == ExactAlloyType.Kind.INT
-                    ? DependentTypeDag.fromRelationFamilyType(
-                            DependentChainTheory.relationViewFromStoredType(GraphType.INT))
-                    : AlloyTypeBridge.dependentTypeDag(exactType);
+            // The primitive port stays INT. Its unary column needs the same
+            // parser ancestry as an Int column inside a relation product.
+            DependentTypeDag parserDag;
+            if (exactType.kind() == ExactAlloyType.Kind.INT) {
+                parserDag = exactType.hasParserAuthenticatedAncestry()
+                        ? AlloyTypeBridge.dependentTypeDag(exactType.parserIntegerRelationView())
+                        : DependentTypeDag.fromRelationFamilyType(
+                                DependentChainTheory.relationViewFromStoredType(GraphType.INT));
+            } else {
+                parserDag = AlloyTypeBridge.dependentTypeDag(exactType);
+            }
             if (source.getOpcode() != Opcode.PLUS
                     && source.getOpcode() != Opcode.INTERSECT) {
                 return parserDag;
@@ -2059,7 +2088,7 @@ public final class TheoryAlloyAdapter {
                     if (operandType != null
                             && (exactType.kind() == ExactAlloyType.Kind.INT)
                                     != (operandType.kind() == ExactAlloyType.Kind.INT)) {
-                        // The primitive lift supplies no nominal ancestry for a mixed proof.
+                        // Mixed set operations still require a separate typing proof.
                         throw new DependentChainTheory.UnsupportedFlattening(
                                 "A mixed primitive Int set operand lacks a common source evidence representation");
                     }

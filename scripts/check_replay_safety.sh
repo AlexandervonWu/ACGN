@@ -7,7 +7,8 @@ for law in Atoms Binders Branches Numeric Temporal LocalDomainSchedule JoinRende
            UnarySet PrinterDomains NativeDomainGuards RelationReplay QuantifierFamilies OpenCalls SymbolicBounds \
            ReplayComposition ContextTransfer SingletonPrefix CallableResolution \
            callables/ComponentReplay callables/GuardedUniversal callables/OpaqueAC \
-           callables/Prefix callables/Projection; do
+           callables/Prefix callables/Projection \
+           closure/Signature closure/Orbit closure/Bindings closure/Origins closure/Chains closure/Frontier; do
     echo "Checking $law.lean"
     "${LEAN_BIN:-lean}" -DwarningAsError=true "docs/replay-safety/$law.lean"
 done
@@ -35,7 +36,9 @@ for test in AtomicReplayRegressionTest BinderReplayRegressionTest BranchReplayRe
 done
 
 javac -proc:none --release 17 -encoding UTF-8 -cp "$classes:lib/*" -d "$work" scripts/source-replay/*.java
-for test in SourceReplayTest CallableResolutionTest RelationReplayTest OpenCallReplayTest SymbolicBoundsReplayTest; do
+for test in SourceReplayTest CallableResolutionTest RelationReplayTest OpenCallReplayTest SymbolicBoundsReplayTest \
+            SignatureOrbitTest LocalBindingReplayTest TemporalParameterProjectionTest DependentChainSourceTest \
+            PrimitiveFrontierTest; do
     echo "Running $test"
     java -ea -Xmx1g -Djava.io.tmpdir="$work" -Dorg.slf4j.simpleLogger.defaultLogLevel=error \
         -cp "$work:$classes:lib/*" "is.fivefivefive.CanDis.$test"

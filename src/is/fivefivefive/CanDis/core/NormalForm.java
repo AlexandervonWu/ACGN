@@ -4774,6 +4774,10 @@ public class NormalForm {
         EGraphNode normalizedTypeEGraph = typeEGraph == null
                 ? null : toNNF(typeEGraph, false);
         DomainDescriptor domain = domainDescriptor(normalizedTypeEGraph);
+        // The retained declaration already constrains every slot. Avoid cloning
+        // formula residuals or calls whose support may acquire fresh local slots.
+        boolean copyDomain = domain.domain != null && countFormulaQuantifierNodes(domain.domain) == 0
+                && !hasCallUnderBinder(domain.domain);
         boolean disj = isDisj(relDecl.getOpcode());
         int disjointnessClass = disj ? nextDisjointnessClass++ : 0;
         List<EGraphNode> children = relDecl.getChildren();
@@ -4809,7 +4813,7 @@ public class NormalForm {
                     throw new IllegalStateException(
                             "A local alpha identity was issued twice");
                 }
-                if (needsDomainConstraint(domain, varType)) {
+                if (copyDomain && needsDomainConstraint(domain, varType)) {
                     var guard = domainConstraint(qv, candidateCopy, domain.domain);
                     orderLocalGuardDomain(guard.getChildren().get(1));
                     constraints.add(guard);
@@ -4822,6 +4826,12 @@ public class NormalForm {
             copy.addNormalizedChild(candidateCopy);
         }
         return copy;
+    }
+
+    private static boolean hasCallUnderBinder(EGraphNode node) {
+        if (isQuantifierNode(node)) return containsOpcode(node, Opcode.CALL);
+        for (var child : node.getChildren()) if (hasCallUnderBinder(child)) return true;
+        return false;
     }
 
     private static int localBinderDepth(Map<String, QuantiVar> env) {
@@ -6629,7 +6639,8 @@ public class NormalForm {
                 && binding.getOriginalNames().contains(source.getSemanticIdentity())
                 && binding.getOriginalNames().contains(source.getSourceName())
                 && exact != null
-                && ((exact.kind() == ExactAlloyType.Kind.RELATION && exact.relationArity() >= 1)
+                && (exact.kind() == ExactAlloyType.Kind.INT
+                        || (exact.kind() == ExactAlloyType.Kind.RELATION && exact.relationArity() >= 1)
                         || authenticatedEmptyBindingType(exact))
                 && exact.hasParserAuthenticatedAncestry()
                 && exact.sameOccurrenceEvidenceAs(source.getExactAlloyType());

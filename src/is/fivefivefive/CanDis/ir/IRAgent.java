@@ -990,9 +990,14 @@ public class IRAgent {
                 eGraphNode.setAlphaName(symbol.getName());
             }
         }
-        if (symbol instanceof SigSymbol
-                && ((SigSymbol) symbol).hasParserSignatureAuthority()) {
-            eGraphNode.attachParserSignatureEvidence((SigSymbol) symbol);
+        if (symbol instanceof SigSymbol signature && signature.hasParserSignatureAuthority()) {
+            // A subset of Int retains its own identity, but INT is not a full unary carrier.
+            if (exactType != null && exactType.kind() == ExactAlloyType.Kind.INT
+                    && eGraphNode.getOpcode() == Opcode.GLOBALBINDING
+                    && signature.parserExactType().sameOccurrenceEvidenceAs(exactType)) {
+                return;
+            }
+            eGraphNode.attachParserSignatureEvidence(signature);
         }
     }
 

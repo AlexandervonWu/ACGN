@@ -213,8 +213,9 @@ Standalone witness checking verified 1,091 of 1,127 attempted occurrences.
 The 36 diagnostics include 26 dependent JOIN equations, 8 inherited
 binding owners, 1 duplicated CALL payload and 1 dependent ARROW type.
 Another 748 emitted forms used the existing fast-only preparation path.
-All 36 diagnostics have successful source comparisons. Do not count them
-as passing certificates.
+All 36 diagnostics had successful source comparisons. These cases were
+excluded from the earlier certificate count. See the [follow-up replay](closure/README.md)
+for the repairs and the new results.
 
 Among 24,645 sibling occurrences on the smaller modules, 24,635
 preparations were unchanged and 10 formerly missing forms were recovered
