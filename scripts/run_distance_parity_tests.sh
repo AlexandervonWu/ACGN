@@ -160,6 +160,13 @@ if [[ $mode == --measured-v34 ]]; then
         name=${entry%% *}
         source_path="src/is/fivefivefive/CanDis/${name//.//}.java"
         case "$name" in
+            # The v42 driver from 45041541 checks the measured temporal projection.
+            # The current test requires the later shared-reference polarity repair.
+            core.TemporalOccurrenceAccountingTest)
+                driver="$ROOT/scripts/testdata/v42/TemporalOccurrenceAccountingTest.java"
+                [[ $(git hash-object --no-filters "$driver") == 258acff040405a22062894c5c40ed1a9fd65e8b5 ]] ||
+                    { echo "Unexpected v42 temporal test source" >&2; exit 1; }
+                sources+=("$driver") ;;
             # These assertions describe the producer's projection, universe
             # membership, typed owner partitions and grouped permutation API.
             CanonicalAlloyPipelineTest|EGraphSaturationTest|metric.QuotientRepairDistanceTest|GroupedPaidOrbitReplayTest|SeparatePrefixOrbitReplayTest|core.RetainedPaidCompletionTest|core.FastLocalPaidScopeTest|ScopeBlockTieReplayTest|RetainedPaidCandidateReplayTest)
