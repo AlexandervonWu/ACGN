@@ -17,7 +17,9 @@ RESIDUAL = "RESIDUAL:4e3c2b21fbd0faa6c170bc073a55e5eb84f69c922bfad482fbc6bd05ff9
 # Each value gives the command witness and the independent structural distance.
 CASES = {
     "classroom_rl/correct/6SaKTDtHbkfiD6pbh_inv8.als": ("fiber", 11),
-    "trainStationNew/correct/2j59AQ2mBXJ3HFHRu_inv5.als": ("classifier", 10),
+    # The cardinality comparison can overflow. Its IFF stays intact in the
+    # structural input, while the fixed-command classifier still proves zero.
+    "trainStationNew/correct/2j59AQ2mBXJ3HFHRu_inv5.als": ("classifier", 16),
     "coursesNew/correct/YrQBtYjxRadc3HhJi_inv1.als": ("role", 11),
     "socialMedia/correct/8PX5zdXt3Q226DThH_inv4.als": ("mixedRole", 17),
     "graphs/correct/Xj8o4rH8bNcE7oZ5A_inv2.als": ("difference", 8),
@@ -64,6 +66,9 @@ def check(classes, tmp):
         assert (row["statusFolder"] == "CORRECT") == (distance == 0)
         assert (row["leftStructuralKey"] == row["rightStructuralKey"]) == (distance == 0)
         assert row["jointRootRules"] == ([RESIDUAL] if rule == RESIDUAL else [])
+        if rule == "classifier":
+            assert any("CARDINALITY" in phase and "<=>" in phase for phase in row["leftIRTemporalFOL"])
+            assert all("<=>" not in phase for phase in row["rightIRTemporalFOL"])
         if rule == RESIDUAL:
             assert RESIDUAL in row["leftRootRules"]
         assert decision["comparisonVersion"] == "fixed-command-source-v2-predicate-rules"
