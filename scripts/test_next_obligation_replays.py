@@ -79,6 +79,8 @@ class ReplayEncodingTest(unittest.TestCase):
 
     def test_stale_chain_replay_sources(self):
         previous = [
+            ("adapter-barrier", "c90cc7354bb910cafe1298406bb1061b9530115c733a0b0b73de57baacf58830",
+             "3bf71ec4f6e4ec545f68daa851d156d8421bfaabe66f46025f6e666d5c89d2d5"),
             ("adapter-barrier", "e85148fc525fbd3f0976e00ae778add3109d3435f9c13e5f08a9eb7e6a9fa650",
              "2a28bdf9a25d77fa01eba72bf7a70c4874dd0b0afdf0c98299064284b7dbc8a2"),
             ("replay-source", "4cc45f14bf4ad74089ba62eae9a9f1daa4f612b9179dee4e7fe372bca2f7af74",

@@ -99,8 +99,8 @@ CHAIN_MODELS = {
 _CHAIN_VERIFIER = "org.acgn.cert.SemanticEvidenceVerifier.SemanticReplay"
 CHAIN_REPLAY_OBJECTS = {
     "adapter-barrier": ("is.fivefivefive.CanDis.theory.TheoryAlloyAdapter.Builder", "dependentChainInput", "7",
-                        "c90cc7354bb910cafe1298406bb1061b9530115c733a0b0b73de57baacf58830",
-                        "3bf71ec4f6e4ec545f68daa851d156d8421bfaabe66f46025f6e666d5c89d2d5"),
+                        "ba7e38db9ac143b31de3a5de671e72df23971ebd5ff2a71214f45daef729bd04",
+                        "af0b286c0f584d07c7c52655e8ca23bb1fd1cc0d1a499fdd29ea65bc006b90b4"),
     "replay-source": (_CHAIN_VERIFIER, "dependentChainInput", "3",
                       "e1686f501e5c82e70ce08f08c43e92aa710c403596ba7c15c9895482a6b4ea5a",
                       "a85bc662b6151a52491ae727ba84fc6bca7082d00d8273435e7e1b80927aca2c"),
@@ -337,6 +337,8 @@ def source_mutations():
         ("call-omitted-early-return", "src/is/fivefivefive/CanDis/ir/IRAgent.java",
          "return validateCallDownlinks(node, tov, downlinks);", "validateCallDownlinks(node, tov, downlinks);",
          "CallValidationExtractor"),
+        ("chain-omitted-integer-ancestry", base + "TheoryAlloyAdapter.java",
+         "|| exactType.kind() == ExactAlloyType.Kind.INT);", ");", "ChainSequenceExtractor"),
         ("chain-exact-proof-tag", semantic,
          'if (typeProof.tag().equals("dependent-chain-leaf-type-proof-v2")',
          'if (typeProof.tag().equals("dependent-chain-leaf-type-proof-v2-stale")', "ChainSequenceExtractor"),

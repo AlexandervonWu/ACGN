@@ -84,7 +84,7 @@ public final class ChainSequenceExtractor {
             Map.entry("wire-container", "46c8e7cd2d935874693d4667ef24e42c6f3b5a088b807fdc6f1f0f500423785e 89354291322ed1331af87e11fd8a658085cea29df377dab098382b7194ec81dc"),
             Map.entry("wire-normalization", "8eea28698577028eb46f608ab8d15193f4ab45346d5952167b7cb31e8e044aa4 a4a72e41a72e15cdfdab6970e4b6044b32cd162b8927fc7797c2154c90bd2a00"),
             Map.entry("adapter-application", "0ec3ad4a558d9ce596ff9d724082f4c690c89ff84dae5524c843db5e88d296f9 f533f6eae851c20b482b6dbb79cc6fc12c9fa72a5e56625fc14344359dd9b076"),
-            Map.entry("adapter-barrier", "c90cc7354bb910cafe1298406bb1061b9530115c733a0b0b73de57baacf58830 3bf71ec4f6e4ec545f68daa851d156d8421bfaabe66f46025f6e666d5c89d2d5"),
+            Map.entry("adapter-barrier", "ba7e38db9ac143b31de3a5de671e72df23971ebd5ff2a71214f45daef729bd04 af0b286c0f584d07c7c52655e8ca23bb1fd1cc0d1a499fdd29ea65bc006b90b4"),
             Map.entry("replay-source", "e1686f501e5c82e70ce08f08c43e92aa710c403596ba7c15c9895482a6b4ea5a a85bc662b6151a52491ae727ba84fc6bca7082d00d8273435e7e1b80927aca2c"),
             Map.entry("replay-certificate", "92b8dc6a2f9e2d3f704a83495510e0342d5750e689e559ad5a25448884b013d0 4627e6b16efd5f9aaf08590f733d36c337d06b191edcc423b27db6bddf8959d0"),
             Map.entry("replay-schema", "15d9e16b453a19b3838939ba283e4ac80f3eab69977a35cb50771c8409c37653 6ca14aa251c7a500fbcbcf9b806a3ef869b46939b0369b0892b469eafdb7d01d")
