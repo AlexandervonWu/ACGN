@@ -1121,6 +1121,9 @@ public final class RepairProjection {
                         : node.getSemanticIdentity();
                 break;
             case CONSTANT:
+                identity = node.stringLiteralIdentity() == null
+                        ? normalizeAtom(node.getSourceName()) : node.getSourceName();
+                break;
             case REF:
             case SHADOW:
                 identity = normalizeAtom(node.getSourceName());
@@ -1807,6 +1810,9 @@ public final class RepairProjection {
         StringBuilder result = new StringBuilder("ALLOY/").append(node.getOpcode());
         switch (node.getOpcode()) {
             case CONSTANT:
+                String literal = node.stringLiteralIdentity();
+                result.append('/').append(literal == null ? normalizeAtom(node.getSourceName()) : literal);
+                break;
             case GLOBALBINDING:
                 result.append('/').append(normalizeAtom(node.getSourceName()));
                 break;

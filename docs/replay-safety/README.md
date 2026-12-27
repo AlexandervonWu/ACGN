@@ -4,6 +4,8 @@ These are source changes based on tag `v3.8` at `9e7c51c8`. Rebuild prepared for
 
 The [full additional-data audit](Additional.md) reports all 74,319 paths, including invalid inputs, vacuous checks, declarations with no candidate and all 94,385 eligible native pair occurrences.
 
+The [field and String follow-up](literals/README.md) describes the 63 newly supported declarations, their typed certificates and the separate treatment of unsatisfiable contexts.
+
 ## Where the changes belong
 
 Each note records the static review of callers, shared data, proof assumptions and downstream consumers performed before the corresponding changes. The Lean files establish local laws and counterexamples. The Java tests exercise their implementation separately.
@@ -46,7 +48,7 @@ From the repository root with the pinned libraries, Java 17 and the repository L
 ./scripts/check_replay_safety.sh
 ```
 
-This checks nineteen Lean files with warnings treated as errors, builds the Java sources in a temporary directory and runs fifteen regression programs. Bounded CI reuses its own compiled classes. The tests include negative controls with counterexamples. They do not prove Java refinement or establish unbounded equivalence of arbitrary Alloy models.
+This checks 36 Lean files with warnings treated as errors, builds the Java sources in a temporary directory and runs 24 regression programs. Bounded CI reuses its own compiled classes. The tests include negative controls with counterexamples. They do not prove Java refinement or establish unbounded equivalence of arbitrary Alloy models.
 
 ## Full v3.8 source replay after the call rendering repair
 

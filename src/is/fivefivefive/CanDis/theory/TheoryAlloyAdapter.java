@@ -3209,7 +3209,8 @@ public final class TheoryAlloyAdapter {
         StringBuilder head = new StringBuilder("ALLOY/").append(node.getOpcode());
         switch (node.getOpcode()) {
             case CONSTANT:
-                head.append('/').append(normalizeAtom(node.getSourceName()));
+                String literal = node.stringLiteralIdentity();
+                head.append('/').append(literal == null ? normalizeAtom(node.getSourceName()) : literal);
                 break;
             case GLOBALBINDING:
                 head.append('/').append(node.getSemanticIdentity() == null

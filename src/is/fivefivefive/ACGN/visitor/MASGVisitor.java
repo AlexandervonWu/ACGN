@@ -612,8 +612,6 @@ public class MASGVisitor implements GenericVisitor<AugmentedNode, ScopeTreeNode>
         // globalVariables.addEdge(declRoot, exprNode, 1);
         visitAndConnectAt(
                 declRoot, exprNode, 1, arg, declarationTimeOfVisit);
-        // Pair<SigSymbol, Set<FieldConfiner>> sigPair = getSigSymbolByExpr(expr);
-        // SigSymbol sigSymbol = sigPair.a;
         // TODO: not actually sigs; need to capture complex type expressions. 
         SigSymbol sigSymbol = typeCheckExpr(expr);
         if (sigSymbol == null) {
@@ -876,86 +874,6 @@ public class MASGVisitor implements GenericVisitor<AugmentedNode, ScopeTreeNode>
         }
     }
 
-    private Pair<SigSymbol, Set<FieldConfiner>> getSigSymbolByExpr(ExprOrFormula n) {
-        // Question: what is the ** signature ** type of the paramater? The expr of the ParamDecl is an arbitrary Expr. 
-        try {
-            Set<FieldConfiner> confiners = new HashSet<>();
-            Node iter = n;
-            while (iter instanceof UnaryExpr) {
-                UnaryExpr unIter = (UnaryExpr) iter;
-                switch (unIter.getOp()) {
-                    case SET:
-                        confiners.add(FieldConfiner.SET);
-                        break;
-                    case LONE:
-                        confiners.add(FieldConfiner.LONE);
-                        break;
-                    case ONE:
-                        confiners.add(FieldConfiner.ONE);
-                        break;
-                    case SOME:
-                        confiners.add(FieldConfiner.SOME);
-                        break;
-                    case EXACTLYOF:
-                        confiners.add(FieldConfiner.EXACTLY);
-                        break;
-                    case NOOP:
-                        break;
-                    default:
-                        throw new Exception("Unknown unary operator: " + unIter.getOp());
-                }
-                iter = unIter.getChildren().get(0);
-            }
-            if (iter instanceof SigExpr) {
-                SigExpr sigExpr = (SigExpr) iter;
-                String sigName = sigExpr.getName();
-                SigSymbol concSigSymbol = signatureSymbolOrPlaceholder(sigName);
-                return Pair.of(concSigSymbol, confiners);
-            } else {
-                if (iter instanceof BinaryExpr) {
-                    BinaryExpr binExpr = (BinaryExpr) iter;
-                    if (binExpr.getOp() == BinaryOp.JOIN) {
-                        Node fieldExprRaw = binExpr.getChildren().get(1);
-
-                        if (fieldExprRaw instanceof UnaryExpr) {
-                            if (((UnaryExpr)fieldExprRaw).getOp() == UnaryExpr.UnaryOp.NOOP) {
-                                fieldExprRaw = ((UnaryExpr)fieldExprRaw).getChildren().get(0);
-                            }
-                        } 
-                        if (!(fieldExprRaw instanceof FieldExpr)) {
-                            fieldExprRaw = binExpr.getChildren().get(0);
-                            if (((UnaryExpr)fieldExprRaw).getOp() == UnaryExpr.UnaryOp.NOOP) {
-                                fieldExprRaw = ((UnaryExpr)fieldExprRaw).getChildren().get(0);
-                            }
-                        }
-                        FieldExpr fieldExpr = (FieldExpr) fieldExprRaw;
-                        FieldRelation fieldRel = fieldSymbol(fieldExpr);
-                        SetSymbol iterSym = fieldRel;
-                        while (iterSym instanceof FieldRelation) {
-                            iterSym = ((FieldRelation) iterSym).getTarget();
-                        }
-                        SigSymbol sigSym = (SigSymbol) iterSym;
-                        return Pair.of(sigSym, confiners);
-                    } else {
-                        // The parser type fixes the rightmost result column of
-                        // products such as seq/Int -> A. Treating the left
-                        // branch as a user signature leaves Alloy built-ins in
-                        // the unresolved-signature ledger.
-                        SigSymbol annotated = typeCheckAnnotatedExpr(binExpr);
-                        if (annotated != null) {
-                            return Pair.of(annotated, confiners);
-                        }
-                        return getSigSymbolByExpr(binExpr.getLeft());
-                    }
-                }
-                throw new Exception("Unknown expression type: " + iter.getClass());
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
-        }
-    }
-
     @Override 
     public AugmentedNode visit(ParamDecl n, ScopeTreeNode arg) {
         return visitRelDecl(n, arg);
@@ -1010,6 +928,18 @@ public class MASGVisitor implements GenericVisitor<AugmentedNode, ScopeTreeNode>
 
     @Override
     public AugmentedNode visit(ConstExpr n, ScopeTreeNode arg) {
+        ConstSymbol literal = ConstSymbol.parserString(n, parserModule);
+        if (literal != null) {
+            // Tag 120 is disjoint from numeric leaves. Intern by full spelling, never hash.
+            AugmentedNode node = uniqueNode.get(literal);
+            if (node == null) {
+                node = new AugmentedNode(120, uniqueNode.size(), literal);
+                node.setMaxDownlinks(0);
+                uniqueNode.put(literal, node);
+            }
+            recordLeafExactType(node, n, arg);
+            return node;
+        }
         String val = n.getValue();
         if (n.isBoolean()) {
             if (val.isEmpty() ? ResolvedCallOrigins.originalBoolean(n) : val.equalsIgnoreCase("true")) {
@@ -2470,9 +2400,9 @@ public class MASGVisitor implements GenericVisitor<AugmentedNode, ScopeTreeNode>
         return fieldSymbols.get(new FieldKey(expression.getName(), exactType));
     }
 
-    private ExactAlloyType declaredFieldType(String ownerName, String fieldName) {
+    private FieldRelation declaredField(String ownerName, String fieldName) {
         String normalizedOwner = new SigSymbol(ownerName).getName();
-        ExactAlloyType result = null;
+        Sig.Field declaration = null;
         for (Sig signature : parserModule.getAllReachableSigs()) {
             if (!normalizedOwner.equals(new SigSymbol(signature.label).getName())) {
                 continue;
@@ -2482,20 +2412,29 @@ public class MASGVisitor implements GenericVisitor<AugmentedNode, ScopeTreeNode>
                 if (!fieldName.equals(simpleName)) {
                     continue;
                 }
-                if (result != null) {
+                if (declaration != null) {
                     throw new IllegalStateException(
                             "One signature declares duplicate field identity: "
                                     + ownerName + "." + fieldName);
                 }
-                result = ExactAlloyType.fromParser(field.type(), parserModule);
+                declaration = field;
             }
         }
-        if (result == null) {
+        if (declaration == null) {
             throw new IllegalStateException(
                     "Cannot recover parser-certified field type for "
                             + ownerName + "." + fieldName);
         }
-        return result;
+        // The parser index already retains the complete bound, including
+        // comprehensions and defined fields. Its carrier alone cannot replace it.
+        FieldKey key = new FieldKey(fieldName,
+                ExactAlloyType.fromParser(declaration.type(), parserModule));
+        FieldRelation indexed = fieldSymbols.get(key);
+        if (indexed == null || !indexed.resolvesTo(declaration)) {
+            throw new IllegalStateException(
+                    "Missing or conflicting parser field for " + ownerName + "." + fieldName);
+        }
+        return indexed;
     }
 
     private AugmentedNode visitAbsorbing(
@@ -2576,20 +2515,9 @@ public class MASGVisitor implements GenericVisitor<AugmentedNode, ScopeTreeNode>
         if (sourceSymbol == null) {
             throw new RuntimeException("No signature found in AAME for signature " + sigName + " of field " + n.getNames().toString());
         }
-        ExprOrFormula fieldRelType = n.getExpr();
-        Pair<SigSymbol, Set<FieldConfiner>> targetPair = getSigSymbolByExpr(fieldRelType);
-        SigSymbol targetSymbol = targetPair.a;
-        Set<FieldConfiner> confiners = targetPair.b;
         int iter = 2;
         for (String fieldName : n.getNames()) {
-            FieldKey fieldKey = new FieldKey(
-                    fieldName, declaredFieldType(sigName, fieldName));
-            FieldRelation fieldSymbol = fieldSymbols.get(fieldKey);
-            if (fieldSymbol == null) {
-                fieldSymbol = new FieldRelation(
-                        fieldName, sourceSymbol, targetSymbol, confiners);
-                fieldSymbols.put(fieldKey, fieldSymbol);
-            }
+            FieldRelation fieldSymbol = declaredField(sigName, fieldName);
             coarseToFineBin.get(DummySymbol.DUMMY_FIELD).add(fieldSymbol);
             AugmentedNode fieldNode = uniqueNode.get(fieldSymbol);
             if (fieldNode == null) {

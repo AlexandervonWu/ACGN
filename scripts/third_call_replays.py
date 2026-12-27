@@ -91,7 +91,7 @@ CALL_SOURCE_OBJECTS = {
     "visit-select": ("is.fivefivefive.CanDis.ir.IRAgent", "downlinksFor", "3", "2ef01c475fafe71a8ef3147e060a39994fb7be4c6fcd5eb7bbd820c6fc1fb749", "abb9cbe0df10caeee4054872582cbdb7192462e84e16e9d291f86a9274afda03", "consume"),
     "visit-validate": ("is.fivefivefive.CanDis.ir.IRAgent", "validateCallDownlinks", "3", "e31285d22293db48dc79371b9a1356921f396fc45d8bdc675331daacdce52c1b", "f3f9239e2a1cde4517a8b6c7cc752c4cfa4f957441faabcef9241b3df811abde", "consume"),
     "ir-build": ("is.fivefivefive.CanDis.ir.IRAgent", "buildEGraph", "7", "02e32d6cc7853fdfb14703c466ae76202a310756c3fbde5fd52b8fbf40a20543", "941894311536e635e3cccf20692fa6866f363035ee9ba407a09764ad0c264c3b", "lower"),
-    "ir-metadata": ("is.fivefivefive.CanDis.ir.IRAgent", "attachSourceMetadata", "3", "e064c2221b0c5453c1867efd7325a634a5bc3b3732d8f9caa41c8e7a5657a29d", "cea7dd31cf2afa7074d9a983f20996a6958f5d837b3140dee40318467533e63c", "resolve"),
+    "ir-metadata": ("is.fivefivefive.CanDis.ir.IRAgent", "attachSourceMetadata", "3", "04df5b6dd6cf57d7f91cc3aaf3a4cfff609d629c86d721378596cf8ef6bc2c9b", "c878d23276563806509ceb90cc7cfb40da3d4d833c26d883581a785b93821e4a", "resolve"),
     "metadata-require": ("is.fivefivefive.CanDis.core.CallMetadata", "require", "1", "69401097cfad53a7ec8c5b70ca96194e670b61fcb6202223ecf8f93451c538ec", "d446b5a1a33b8b09c53c5cb9c736eba858e4984fff54a55a0ce245a63ffbaef3", "resolve"),
     "call-policy": ("is.fivefivefive.CanDis.core.AlloyOperatorPolicy", "forShape", "4", "6c40534b36a68b02d76f2bfb4fe81a34da3476f8bbe5c5a180c2f18e8cd1b908", "fe86e671b326be1e6bdac868a85a4bfedc5ac8c3a891081426b7ae4c699b9326", "lower"),
     "policy-nonflat": ("is.fivefivefive.CanDis.core.AlloyOperatorPolicy", "nonflat", "2", "bf8585a75accaa2103553160a214a177bf978ae5e561514d830b47bcfa930908", "298778f57cdb1570636cc6b70aebff3111f0c540743e7dc0cb7087913aa20e03", "lower"),
@@ -101,7 +101,7 @@ CALL_SOURCE_OBJECTS = {
     "ir-semantic-head": ("is.fivefivefive.CanDis.core.EGraphNode", "appendSemanticHead", "2", "7722aba5ffd35631ef67b057f90e05fc3ba65eb436d660110bf48126de099ab2", "aff92b0f97fa6e3a341443fa948562a93ce60ce3ec6ebb50e43d2bd0fe9cd2f8", "lower"),
     "adapter-operands": ("is.fivefivefive.CanDis.theory.TheoryAlloyAdapter.Builder", "buildOperand", "5", "f2e9c94fa3e02cbccdc355acb7ad3d67d6b7d31207ba84af042d8794756e8729", "8aa061ec1c72f9986ae64b9e8b88577e09905dafc60edfb332d4ddd0723bda43", "lowerArgs"),
     "adapter-node": ("is.fivefivefive.CanDis.theory.TheoryAlloyAdapter.Builder", "constructNode", "3", "5f695bebc5f200fc17a889b47ce5b0aad05cbc80753e6f2e9c8004922b42ee58", "1c1f9354ef01980ea0c097063310fc5084143f2a981e45967b1b6054b6e99396", "lower"),
-    "adapter-head": ("is.fivefivefive.CanDis.theory.TheoryAlloyAdapter", "semanticHead", "1", "21694899b06e2b1c236a5675edd0468b3b209497ef8129124aa3f29234bd8372", "1b7e8b8231ae3661093cf163a7bca9f7e8856f5ee9d83de7633a8ab53af2a2b6", "lower"),
+    "adapter-head": ("is.fivefivefive.CanDis.theory.TheoryAlloyAdapter", "semanticHead", "1", "07766968459f14b3df4e397bff6f101aa36c5c9328293de776fe1cc4a387445e", "a3a5d2989fd2bc2a35ae4e8dcf84c118a347fd783fcb9a86eab0a10f45c44882", "lower"),
     "certificate-binding": ("is.fivefivefive.CanDis.theory.CallOccurrenceCertificate", "requireExactBinding", "0", "296e271c33884c7268fa43bed75a4666e42bbde703c74cedf8534a2e8b0545ec", "942f842d37e2ff848fe42f7d9efd734de65edbe7c3402cde020ed03d186316aa", "checkRepresentation"),
 }
 

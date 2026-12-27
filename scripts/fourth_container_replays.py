@@ -22,7 +22,7 @@ SOURCE_PINS = {
     "FlatConstructionCertificate": "fddb9145978709c2881df347a902401fb1cc51ced2ac375aeb8e5d1413a97c9a 1de9f3d0ef542c59dc12a3bc379a5dd527330e103312940db1eca53e5a883aa2",
     "SemanticEvidenceVerifier": "85f06b745f3974245747abc0cb30b749864c54d716212132e53d0a4cf0502d95 800f352adbfef4646c7bd58e37f2a8b7b239653ef1ebd87358df0154c38decc4",
     "StructuralKey": "62183e7e02a6c3cb416290405dea37ea44a00d9cfe662b74e1c04ccc7e91ba96 63f1e1524ff3c28e48a3991dccdbeeee7e9319f5b5bf47dc03523bfd8392386f",
-    "TheoryAlloyAdapter": "8f513193b9224cba03869100e790296e5590e27feb0529a7cf24c43bc7dc2aec b189c7479dd250340d3df6f8ec816811edbb29d23653e764f329292a9f1fa901",
+    "TheoryAlloyAdapter": "c7ea6c4daa5d3c98f60087a00914c7da998df9dfede989894599aa4ac5bbbc56 3daa4fc2d22f0cb5a3be1ac9b6bad03a9750f2b8a93fd99d849cff769256b832",
     "TypedENode": "b70e73eaabd850acf69575e9e134f165dbc8a60dc1790e816b7aaa6d65e18cc1 ef393be4a64e937af202fa7ca18d9858f6aa0afe0faa6c113b8155223a767a2b",
 }
 BOUNDARIES = ("missingA", "wrongAHead", "wrongAType", "wrongAPath", "wrongASchema", "wrongAProfile",

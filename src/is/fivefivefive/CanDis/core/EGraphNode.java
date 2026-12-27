@@ -1062,8 +1062,55 @@ public final class EGraphNode {
         requireLiveNode();
         return metatype;
     }
+    private static final String STRING_PREFIX = "alloy/literal/string/";
+
+    // The operator alphabet forbids whitespace. Use four visible digits per UTF-16 unit.
+    private static String stringKey(String text) {
+        var result = new StringBuilder(STRING_PREFIX);
+        var hex = java.util.HexFormat.of();
+        for (int i = 0; i < text.length(); i++) result.append(hex.toHexDigits(text.charAt(i)));
+        return result.toString();
+    }
+
+    private boolean unaryStringType() {
+        return exactAlloyType != null && exactAlloyType.kind() == ExactAlloyType.Kind.RELATION
+                && exactAlloyType.alternatives().equals(List.of(List.of("String")));
+    }
+
+    private boolean stringLeaf() {
+        return opcode == Opcode.CONSTANT && childClasses.isEmpty() && metatype == Metatype.ATOMIC
+                && "String".equals(sourceType) && sourceName != null && sourceName.startsWith("\"")
+                && unaryStringType() && exactAlloyType.hasParserAuthenticatedAncestry();
+    }
+
+    public void attachStringLiteral(ConstSymbol literal) {
+        arena.mutate(this, () -> {
+            if (!stringLeaf() || literal == null || literal.getClass() != ConstSymbol.class
+                    || !literal.authorizesString(exactAlloyType) || !literal.getName().equals(sourceName)
+                    || semanticIdentity != null) {
+                throw new IllegalArgumentException("Expected an original unary Alloy String literal");
+            }
+            semanticIdentity = stringKey(sourceName);
+        });
+    }
+
+    /** Reject quote-shaped substitutes and altered copies before printing or scoring. */
+    public String stringLiteralIdentity() {
+        requireLiveNode();
+        if (semanticIdentity != null && semanticIdentity.startsWith(STRING_PREFIX)) {
+            if (!stringLeaf() || !semanticIdentity.equals(stringKey(sourceName)))
+                throw new IllegalStateException("Altered string literal evidence");
+            return semanticIdentity;
+        }
+        if (opcode == Opcode.CONSTANT && (unaryStringType() || "String".equals(sourceType)
+                || sourceName != null && sourceName.contains("\"")))
+            throw new IllegalStateException("Missing string literal evidence");
+        return null;
+    }
+
     public String getSourceName() {
         requireLiveNode();
+        if (opcode == Opcode.CONSTANT) stringLiteralIdentity();
         return sourceName;
     }
     private record ParserFieldOrigin(FieldRelation field, long lineage, ExactAlloyType type) { }
@@ -1155,6 +1202,10 @@ public final class EGraphNode {
     }
     public void setExactAlloyType(ExactAlloyType exactAlloyType) {
         arena.mutate(this, () -> {
+            if (semanticIdentity != null && semanticIdentity.startsWith(STRING_PREFIX)
+                    && (this.exactAlloyType == null || !this.exactAlloyType.sameOccurrenceEvidenceAs(exactAlloyType))) {
+                throw new IllegalArgumentException("Cannot rebind a literal to another type or parser");
+            }
             derivedBooleanRewriteOpcode = null;
             dualSourceMembership = false;
             temporalReferenceAuthorityId = -1L;
@@ -1262,6 +1313,7 @@ public final class EGraphNode {
     }
     public String getSemanticIdentity() {
         requireLiveNode();
+        if (opcode == Opcode.CONSTANT) stringLiteralIdentity();
         return semanticIdentity;
     }
 
@@ -1308,7 +1360,8 @@ public final class EGraphNode {
         arena.mutate(this, () -> {
             if (SigSymbol.BUILTIN_NONE_IDENTITY.equals(semanticIdentity)
                     || SigSymbol.BUILTIN_UNIV_IDENTITY.equals(semanticIdentity)
-                    || ConstSymbol.BUILTIN_IDEN_IDENTITY.equals(semanticIdentity)) {
+                    || ConstSymbol.BUILTIN_IDEN_IDENTITY.equals(semanticIdentity)
+                    || semanticIdentity != null && semanticIdentity.startsWith(STRING_PREFIX)) {
                 throw new IllegalArgumentException(
                         "Reserved Alloy constant identities require factory or derivation authority");
             }

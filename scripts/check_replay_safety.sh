@@ -9,7 +9,8 @@ for law in Atoms Binders Branches Numeric Temporal LocalDomainSchedule JoinRende
            callables/ComponentReplay callables/GuardedUniversal callables/OpaqueAC \
            callables/Prefix callables/Projection \
            closure/Signature closure/Orbit closure/Bindings closure/Origins closure/Chains closure/Frontier \
-           closure/Summands closure/LocalReuse; do
+           closure/Summands closure/LocalReuse \
+           literals/FieldBounds literals/StringLiterals literals/SourceAgreement; do
     echo "Checking $law.lean"
     "${LEAN_BIN:-lean}" -DwarningAsError=true "docs/replay-safety/$law.lean"
 done
@@ -26,7 +27,8 @@ fi
 for test in AtomicReplayRegressionTest BinderReplayRegressionTest BranchReplayRegressionTest \
             NumericReplayRegressionTest TemporalReplayRegressionTest core.TemporalOccurrenceAccountingTest \
             AmbientJoinReplayRegressionTest CallRenderingRegressionTest \
-            UnarySetReplayRegressionTest PrinterDomainsRegressionTest NativeDomainGuardReplayTest; do
+            UnarySetReplayRegressionTest PrinterDomainsRegressionTest NativeDomainGuardReplayTest \
+            FieldBoundsTest; do
     echo "Running $test"
     if ! java -ea -Xmx1g -Djava.io.tmpdir="$work" -Dorg.slf4j.simpleLogger.defaultLogLevel=error \
             -cp "$classes:lib/*" "is.fivefivefive.CanDis.$test" >"$work/log" 2>&1; then
@@ -39,7 +41,7 @@ done
 javac -proc:none --release 17 -encoding UTF-8 -cp "$classes:lib/*" -d "$work" scripts/source-replay/*.java
 for test in SourceReplayTest CallableResolutionTest RelationReplayTest OpenCallReplayTest SymbolicBoundsReplayTest \
             SignatureOrbitTest LocalBindingReplayTest LocalWitnessReplayTest TemporalParameterProjectionTest DependentChainSourceTest \
-            PrimitiveFrontierTest; do
+            PrimitiveFrontierTest StringLiteralSourceTest; do
     echo "Running $test"
     java -ea -Xmx1g -Djava.io.tmpdir="$work" -Dorg.slf4j.simpleLogger.defaultLogLevel=error \
         -cp "$work:$classes:lib/*" "is.fivefivefive.CanDis.$test"

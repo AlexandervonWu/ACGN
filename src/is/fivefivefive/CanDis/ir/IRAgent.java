@@ -975,6 +975,9 @@ public class IRAgent {
         }
         eGraphNode.setSourceType(symbol.getType());
         eGraphNode.setExactAlloyType(exactType);
+        if (symbol instanceof ConstSymbol literal && literal.getKind() == ConstSymbol.Kind.STRING) {
+            eGraphNode.attachStringLiteral(literal);
+        }
         if (symbol instanceof FieldRelation field) eGraphNode.attachFieldOccurrence(new FieldOccurrence(eGraphNode, field));
         if (symbol instanceof CallSymbol call) {
             boolean safe = sourceNode.isBranchSafeCall(graph, call);
