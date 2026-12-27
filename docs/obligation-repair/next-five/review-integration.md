@@ -24,7 +24,7 @@ and no parent repository is created. Earlier failures while the Git mocks were
 still being updated were transient and are not current findings.
 
 **[P1] Remaining metadata integration:**
-[check_snapshot](/home/augustus/ACGN/scripts/run_next_obligation_repairs.py:300)
+[check_snapshot](scripts/run_next_obligation_repairs.py:300)
 still includes every file under the snapshot, including newly generated `.git`
 files, in its equality comparison with the pre-Git source manifest. A focused
 real-Git witness copied the existing pinned `lean-toolchain` into a fresh source
@@ -103,10 +103,10 @@ runner reached these controls or completed either closure build.
 
 ### [P1] Clean-snapshot execution cannot capture certificate provenance
 
-[run_next_obligation_repairs.py:583](/home/augustus/ACGN/scripts/run_next_obligation_repairs.py:583)
+[run_next_obligation_repairs.py:583](scripts/run_next_obligation_repairs.py:583)
 runs Java tests from the frozen source snapshot without a provenance-root option.
 The snapshot contains no `.git`, and the chain test now calls
-[CertificateProvenance.capture](/home/augustus/ACGN/src/is/fivefivefive/CanDis/theory/DependentChainSequenceRegressionTest.java:282)
+[CertificateProvenance.capture](src/is/fivefivefive/CanDis/theory/DependentChainSequenceRegressionTest.java:282)
 for each supported public certificate. `testOverride=true` allows TEST_ONLY
 provenance but does not bypass Git-root discovery.
 
@@ -122,7 +122,7 @@ DependentChainSequenceRegressionTest.certificateCase(...:282)
 
 This blocks NF-A2-01/NF-A2-02 and consequently the five-phase closure. The same
 freshly compiled classes pass with the existing explicit
-`-Dacgn.repo.root=/home/augustus/ACGN` option. That diagnostic is not a closure
+`-Dacgn.repo.root=.` option. That diagnostic is not a closure
 repair: integration must explicitly account for provenance inputs and Git trust
 while preserving the same-source hash-to-build boundary. Merely pointing at an
 unrelated mutable checkout must not establish that boundary.
@@ -132,7 +132,7 @@ unrelated mutable checkout must not establish that boundary.
 The following describes the preserved initial snapshot only. The latest
 1,900-row change and added tests resolve this finding, as rechecked above.
 
-[next_obligation_replays.py:105](/home/augustus/ACGN/scripts/next_obligation_replays.py:105)
+[next_obligation_replays.py:105](scripts/next_obligation_replays.py:105)
 enumerates only 1,872 `typed` and 12 `pipeline` rows, requires 1,884 total rows,
 and requires `FULL_VERIFIED` on pipeline rows. The actual regression and current
 chain handoff specify **1,900** rows:
@@ -156,7 +156,7 @@ without relabeling LOCAL pipeline observations as FULL. The supported
 public certificate witnesses are valid for the stated bounded scope; exports
 of the parsed repeated-field cases are explicitly excluded in chain-notes.md.
 The initial test gap was missing focused chain encoder tests:
-[test_next_obligation_replays.py](/home/augustus/ACGN/scripts/test_next_obligation_replays.py:8)
+[test_next_obligation_replays.py](scripts/test_next_obligation_replays.py:8)
 then exercised only flat encoding and shared primitives, so all four tests
 passed despite the incompatible producer/consumer contract. The latest suite
 adds chain and CALL coverage; additional direct boundary controls passed above.
@@ -266,7 +266,7 @@ checks, changed-source rejection and unexpected-file rejection. That targeted
 test and the complete **33-test runner suite** both pass.
 
 **[P1] One post-init call site still omits the option:**
-[run_next_obligation_repairs.py:783](/home/augustus/ACGN/scripts/run_next_obligation_repairs.py:783)
+[run_next_obligation_repairs.py:783](scripts/run_next_obligation_repairs.py:783)
 performs the final post-build audit as
 `check_snapshot(directory / "source", manifest)`. In contrast, the per-build
 call at line 680 correctly passes `fixture_git=True`. The pre-init call in

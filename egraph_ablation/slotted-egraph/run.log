@@ -1,4 +1,4 @@
-Picked up JAVA_TOOL_OPTIONS: -Xmx8g -XX:+ExitOnOutOfMemoryError -XX:ErrorFile=/home/augustus/acgn-v215-full-20260908T190500Z/control/logs/hs_err_pid%p.log -Djava.io.tmpdir=/home/augustus/acgn-v215-full-20260908T190500Z/control/tmp
+Picked up JAVA_TOOL_OPTIONS: -Xmx8g -XX:+ExitOnOutOfMemoryError -XX:ErrorFile=acgn-v215-full-20260908T190500Z/control/logs/hs_err_pid%p.log -Djava.io.tmpdir=acgn-v215-full-20260908T190500Z/control/tmp
 EGraphAblationStudy/slotted-egraph: processing 66,080 files with 16 workers.
 EGraphAblationStudy/slotted-egraph: 1,000/66,080 complete (1.5%), 1478.45 files/s, ETA 0m 44s.
 EGraphAblationStudy/slotted-egraph: 2,000/66,080 complete (3.0%), 2002.42 files/s, ETA 0m 32s.

@@ -10,8 +10,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 GITHUB = "https://github.com/AlexandervonWu/ACGN"
 REPORT = f"{GITHUB}/blob/9551f35d0f011ef1ac2c6382eaf32574d1322ff8/docs/experimental-results/v3.4"
-# From SHA256SUMS in the original v3.4 publication.
-PUBLISHED_SHA256 = "a910595268bf22589cc55e8dbceb36a066fb8e831534dcdab1c4038be656155f"
+# Original digest at the published revision
+# a910595268bf22589cc55e8dbceb36a066fb8e831534dcdab1c4038be656155f
+# This checkout uses the relative-path copy.
+PORTABLE_SHA256 = "03fe83bee5018f45f810dcfc58cbd37b9cf50fa1c096a7d4d46a07433e8292e1"
 ANCHOR = b'<a id="measured-results"></a>'
 TITLE = "## Measured results · v3.4"
 
@@ -57,8 +59,8 @@ def main():
     parser.add_argument("--write", action="store_true", help="update the measured-results section")
     args = parser.parse_args()
     ledger = (ROOT / "docs/experimental-results/v3.4/headlines.json").read_bytes()
-    if hashlib.sha256(ledger).hexdigest() != PUBLISHED_SHA256:
-        raise SystemExit("headlines.json differs from the published v3.4 SHA-256")
+    if hashlib.sha256(ledger).hexdigest() != PORTABLE_SHA256:
+        raise SystemExit("headlines.json differs from the portable v3.4 SHA-256")
     readme = ROOT / "docs/experimental-results/v3.4/README.md"
     contents = readme.read_bytes()
     newline = b"\r\n" if b"\r\n" in contents else b"\n"

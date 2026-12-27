@@ -43,15 +43,15 @@ overwritten, and the AIx portal's default model is not changed.
 Required local installations:
 
 - Lean 4.33.0, JDK 17, and this repository's `lib` directory.
-- `/home/augustus/.venvs/acgn-rl-cu130/bin/python` for the search/orchestration code.
-- `/home/augustus/AIx/.venv-finetune/bin/python` and its existing streamed-prefix
+- `.venvs/acgn-rl-cu130/bin/python` for the search/orchestration code.
+- `AIx/.venv-finetune/bin/python` and its existing streamed-prefix
   training and adapter-export tooling.
 - The retained unadapted Ollama tag `aix-qwen3.8:27b-ud-q3_k_xl`.
 - The local NF4 training snapshot under `AIx/.local/hf-training` referenced by
   `scripts/train_repair_lora.py`. Its recorded architecture is
   `Qwen3_5ForConditionalGeneration`; model labels are not a substitute for the
   actual configuration and checkpoint provenance.
-- `/home/augustus/lp_baselines/TAR/beafix_benchmarks/arepair/atr.jar`.
+- `lp_baselines/TAR/beafix_benchmarks/arepair/atr.jar`.
 
 No model download is requested. LoRA training is bounded to the last four MLP
 layers, rank 8, one epoch, and a 13-GiB PyTorch allocation cap. Frozen prefix

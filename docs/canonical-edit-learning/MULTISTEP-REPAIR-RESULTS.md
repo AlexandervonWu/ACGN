@@ -136,7 +136,7 @@ source archive. Historical corpus, result directories and Java implementation
 were not changed in this task.
 
 ```bash
-/home/augustus/.venvs/acgn-rl-cu130/bin/python -m experiments.feedback_repair.train_multistep /tmp/multistep-fresh
+python3 -m experiments.feedback_repair.train_multistep /tmp/multistep-fresh
 python3 docs/canonical-edit-learning/multistep_report.py /tmp/multistep-fresh /tmp/multistep-evidence-fresh
 ```
 

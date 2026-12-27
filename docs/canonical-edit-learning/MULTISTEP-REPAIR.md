@@ -114,7 +114,7 @@ as a model; the production Java acceptance path is unchanged.
 ## Reproduction
 
 ```bash
-/home/augustus/.venvs/acgn-rl-cu130/bin/python -m experiments.feedback_repair.train_multistep /tmp/acgn-multistep-new
+python3 -m experiments.feedback_repair.train_multistep /tmp/acgn-multistep-new
 ```
 
 Fresh external output only. CPU is sufficient; all evidence and small checkpoints

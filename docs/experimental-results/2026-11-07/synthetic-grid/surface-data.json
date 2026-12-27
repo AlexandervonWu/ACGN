@@ -1,5 +1,5 @@
 {
-  "runRoot": "/media/augustus/8618-0ED0/ACGN/final-results/slot-typing-grid-20261107/combined-run",
+  "runRoot": "storage/ACGN/final-results/slot-typing-grid-20261107/combined-run",
   "runId": "232dea4d-0814-4c6e-8a1d-7e00eed953fd",
   "sourceHashes": {
     "trials.jsonl": "d860fa3e1f58fdb72ba2dc8a5f3462ba64b7625ed2875035b40e5a4c303a44aa",
@@ -1362,10 +1362,10 @@
   ],
   "continuation": {
     "continuationManifestSha256": "16b40e600b35f5843ad4846b63c2faeaf5aa1e3abfd48658e80a006e5f70ab41",
-    "continuationRun": "/media/augustus/8618-0ED0/ACGN/final-results/slot-typing-grid-20261107/resume-01",
+    "continuationRun": "storage/ACGN/final-results/slot-typing-grid-20261107/resume-01",
     "continuationTrialsSha256": "1be6590476171d0fdba79eee914a893bbfb75fa00208b9910f7496136f329571",
     "parentManifestSha256": "acc9bb6834d39526b3fc8c8d8ef1726fd2e827b637d7f46ff45d7e3d62f56cb9",
-    "parentRun": "/media/augustus/8618-0ED0/ACGN/final-results/slot-typing-grid-20261107/run",
+    "parentRun": "storage/ACGN/final-results/slot-typing-grid-20261107/run",
     "parentRunId": "e7b98ff5-6f11-4f0e-bd71-6a9e9f44dbd3",
     "parentTrialsSha256": "4659c2f3bdfc832b77294be208a37d9975c4536302bccac5439d86dcfb797132",
     "preservedCompleted": 866,

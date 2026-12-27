@@ -49,8 +49,8 @@ Run from the repository root with the existing local PyTorch environment:
 
 ```bash
 lean -o /tmp/HybridRepair.olean docs/canonical-edit-learning/formal/HybridRepair.lean
-/home/augustus/.venvs/acgn-rl-cu130/bin/python -m unittest discover -s experiments/hybrid_edit -p 'test_*.py' -v
-/home/augustus/.venvs/acgn-rl-cu130/bin/python -m experiments.hybrid_edit.probe --device cuda --output /tmp/hybrid-edit-smoke.json
+python3 -m unittest discover -s experiments/hybrid_edit -p 'test_*.py' -v
+python3 -m experiments.hybrid_edit.probe --device cuda --output /tmp/hybrid-edit-smoke.json
 ```
 
 The meta-device tests count the nine pilot and eight later scale candidates
@@ -59,7 +59,7 @@ without allocating their weights. By default the probe trains only
 candidate enables a short full-parameter **synthetic** memory/functionality test:
 
 ```bash
-/home/augustus/.venvs/acgn-rl-cu130/bin/python -m experiments.hybrid_edit.probe \
+python3 -m experiments.hybrid_edit.probe \
   --device cuda --candidate 508m-w16a16 --steps 2 --tokens 64 --learning-rate 0.001 \
   --output /tmp/hybrid-pilot-508m.json
 ```
@@ -84,11 +84,11 @@ The requested pilot batches are 508M/128 (8 examples x 16 chunks) and 710M/96
 processes sequentially, with fresh output filenames:
 
 ```bash
-/home/augustus/.venvs/acgn-rl-cu130/bin/python -m experiments.hybrid_edit.batch_probe \
+python3 -m experiments.hybrid_edit.batch_probe \
   --candidate 508m-w16a16 --effective-batch 128 --microbatch 8 \
   --tokens 512 --updates 2 --learning-rate 0.0001 \
   --output /tmp/hybrid-batch-508m.json
-/home/augustus/.venvs/acgn-rl-cu130/bin/python -m experiments.hybrid_edit.batch_probe \
+python3 -m experiments.hybrid_edit.batch_probe \
   --candidate 710m-w16a16 --effective-batch 96 --microbatch 8 \
   --tokens 512 --updates 2 --learning-rate 0.0001 \
   --output /tmp/hybrid-batch-710m.json

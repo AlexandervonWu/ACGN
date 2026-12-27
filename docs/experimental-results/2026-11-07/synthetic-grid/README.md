@@ -12,4 +12,4 @@ The schedule was continued after a host-memory reserve stop. The first 866 compl
 
 ![Completion grid](completion-grid.png)
 
-Raw evidence: `/media/augustus/8618-0ED0/ACGN/final-results/slot-typing-grid-20261107/combined-run`. Source hashes are in surface-data.json.
+Raw evidence: `storage/ACGN/final-results/slot-typing-grid-20261107/combined-run`. Source hashes are in surface-data.json.

@@ -15,7 +15,7 @@
 Phase F was implemented on 2026-08-16 against:
 
 - mission specification
-  `/home/augustus/.codex/attachments/700dd038-fc5b-455b-9e11-c2aaa9aea2eb/pasted-text.txt`,
+  `attachments/700dd038-fc5b-455b-9e11-c2aaa9aea2eb/pasted-text.txt`,
   SHA-256 `53f7fec4db8ff7aefb0192120739a2c1fc47e2d71153571be6c8e5b56ba33fbd`;
 - normative draft `E_Graphs_Draft_LNCS-3.pdf`, SHA-256
   `6b128156008abe8065fe2cf3871950ff0206a47dcc263e3486e475053e4a0d33`;

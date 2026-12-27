@@ -42,7 +42,7 @@ The precise remaining prerequisite is an exact parent-contract/atom specificatio
 Executed, exit 1:
 
 ```text
-timeout 30s java -Xmx256m src/is/fivefivefive/CanDis/Section3AssuranceTraceability.java --only=A-01 --gate /home/augustus/ACGN
+timeout 30s java -Xmx256m src/is/fivefivefive/CanDis/Section3AssuranceTraceability.java --only=A-01 --gate .
 requirements=191
 matrixRows=191
 ready=87

@@ -3,5 +3,5 @@
   "checkpointing": "last four resident decoder layers; use_reentrant=False; frozen prefix disabled",
   "detachedInputCheckpointGradientTest": "exact equality on the recorded CUDA toy test",
   "cudaAllocationCapGiB": 13,
-  "upstreamRunner": "/home/augustus/AIx/scripts/train_distillation_offload.py"
+  "upstreamRunner": "AIx/scripts/train_distillation_offload.py"
 }

@@ -139,10 +139,10 @@ source-versus-normalized SAT checks find no counterexample through scope 3.
 ## Reproduction
 
 ```bash
-/home/augustus/.elan/bin/lean \
+.elan/bin/lean \
   docs/section3-repair-audit/formal/PrenexAciScheduling.lean
 
-/home/augustus/.elan/bin/lean \
+.elan/bin/lean \
   docs/section3-repair-audit/formal/TemporalAciPhasePresentation.lean
 ```
 

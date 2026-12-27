@@ -4,7 +4,7 @@
 - Run ID: `23c379c2-c4f2-4110-ab37-030317ab0b73`
 - Git SHA: `fa0511cb21a2d136e43d2ee8468a21a1fdbe0e38` (dirty: false)
 - Dataset SHA-256: `12443944f3545e4dc1fa49d5ad27017541a40a13a713d7a21b32088a72446af3`
-- Input root: `/home/augustus/.codex/worktrees/v38-normalization/ACGN/classified-data`
+- Input root: `worktrees/v38-normalization/ACGN/classified-data`
 - Predicate-pair limit: full corpus
 - Deterministic seed: `55520260811`
 - Worker threads per arm: 16
@@ -154,7 +154,7 @@ The structural byte count is an implementation-level estimate for graph objects;
 ## Reproduce
 
 ```bash
-./scripts/run_egraph_ablation.sh --input /home/augustus/.codex/worktrees/v38-normalization/ACGN/classified-data --output /media/augustus/Shitgames/slopcache/v3.8-resume/headline/artifacts/egraph_ablation --threads 16 --max-heap 6g
+./scripts/run_egraph_ablation.sh --input worktrees/v38-normalization/ACGN/classified-data --output storage/experiments/v3.8-resume/headline/artifacts/egraph_ablation --threads 16 --max-heap 6g
 ```
 
 Use `--limit N` for a smoke run. Use `--report-only` to regenerate the combined JSON, disagreement CSV, and Markdown from retained per-arm files without rerunning the engines.

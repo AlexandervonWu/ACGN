@@ -28,7 +28,7 @@ in the two scoped formal modules or their generated replay obligations.
 The [evidence archive](evidence/evidence.tar.gz) contains the input manifest,
 raw trace payloads, generated Lean proof source, proof-assumption logs, command
 logs, reports, and deterministic output manifests. Its SHA-256 is
-`c7fb63fab4dae0cf3723b63dc00d08e7d9eaf6ae2896bfe5dfea247fe7d81f22`;
+`a6e1740d01f87f68c0dc814c8aa10c41d0342267c0def69839a265f68249fc77`;
 the value is also in [archive-hash.json](evidence/archive-hash.json).
 All 31 entries in its output hash manifest were independently rehashed after
 packaging. The original full build directories are at
@@ -90,7 +90,7 @@ The existing bounded Java suite completed successfully. Selected results:
 | Existing rewrite Lean gate | Passed, five catalog-mapped formal files |
 
 The full [bounded Java log](evidence/acgn-submission-bounded-java-20260907.log)
-has SHA-256 `2cef4e1224dd279a159abf6e025006614f498c8a15b4d4ec264c0617291f611b`.
+has SHA-256 `a3b31d8a370c1661e61396994f18f1be5ec331e5ecd8a73d7ab91006ffb6ccc4`.
 The [rewrite Lean log](evidence/acgn-submission-rewrite-lean-20260907.log) has
 SHA-256 `729501687191f8096f402d0aae7762f2debcbc12d2c8060671b11519e7926c3a`.
 These are additional regression evidence, outside the frozen eight-claim

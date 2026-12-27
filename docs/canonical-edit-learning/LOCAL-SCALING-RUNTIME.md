@@ -67,7 +67,7 @@ The first data attempt prepared a valid source but received a JVM instrumentatio
 warning before its JSON metadata:
 
 ```text
-Cannot use file /tmp/hsperfdata_augustus/2084413 because it is locked by another process
+Cannot use file tmp/hsperfdata/2084413 because it is locked by another process
 ```
 
 The affected source was

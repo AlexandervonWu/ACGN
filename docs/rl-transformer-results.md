@@ -168,7 +168,7 @@ contract mismatches fail closed; old checkpoints are not silently migrated.
 Use fresh output directories and the pinned CUDA environment:
 
 ```bash
-/home/augustus/.venvs/acgn-rl-cu130/bin/python \
+.venvs/acgn-rl-cu130/bin/python \
   scripts/verify_rl_learning.py /tmp/acgn-rl-transformer-verification-rerun
 
 bash scripts/run_rl_depth_tuning.sh \

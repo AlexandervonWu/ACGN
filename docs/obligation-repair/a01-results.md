@@ -71,7 +71,7 @@ These are bounded prerequisite results; the current report remains
 `INCOMPLETE`, not a whole-artifact mechanical closure.
 
 The full `run_bounded_ci_java_tests.sh` suite also passed. Its archived log has
-SHA-256 `3ff0ceca06d64006fac537c230004c7a1c0b6a2c4b0dad255bfb59f179b60e0e`.
+SHA-256 `d3fb09194c4811b22d555fb9a7dcdc8fce4dc0e6a7e75692c515779423753e2e`.
 The previous seven-claim constructor refinement was rerun after the source
 changes and remains **VERIFIED within its original scope**:
 

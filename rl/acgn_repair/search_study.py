@@ -222,7 +222,8 @@ def policy_study(classes, output):
 
 def tar_study(classes, output):
     output.mkdir()
-    jar = Path('/home/augustus/lp_baselines/TAR/beafix_benchmarks/arepair/atr.jar')
+    tar_root = Path(os.environ.get('ACGN_TAR_ROOT') or ROOT.parent / 'lp_baselines/TAR').resolve()
+    jar = tar_root / 'beafix_benchmarks/arepair/atr.jar'
     rows = []
     for i,task in enumerate(t for t in tasks() if t['split']=='evaluation'):
         source = Path(task['path']).read_text() + f"\npred __repair {{ {task['target']} }}\ncheck __repair {{ {task['target']} iff {task['oracle']} }} for 3\n"
@@ -264,7 +265,7 @@ def tar_study(classes, output):
         write_json(output/'runs.json',rows)
         print('TAR', i+1, '/8', verified, flush=True)
     write_json(output/'provenance.json',dict(jar=str(jar),jarHash=sha(jar),
-        gitSha=subprocess.check_output(['git','-C','/home/augustus/lp_baselines/TAR','rev-parse','HEAD'],text=True).strip(),
+        gitSha=subprocess.check_output(['git','-C',tar_root,'rev-parse','HEAD'],text=True).strip(),
         sourceToJarCorrespondence='Upstream bundled binary; not rebuilt or claimed source-identical'))
     return rows
 

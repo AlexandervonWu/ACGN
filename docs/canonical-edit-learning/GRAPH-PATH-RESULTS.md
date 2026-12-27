@@ -78,13 +78,13 @@ old codec snapshot and both preparation ledgers are retained.
 ## Reproduce And Inspect
 
 ```bash
-bash scripts/run_graph_path_training.sh /home/augustus/acgn-graph-next 4096 8
+bash scripts/run_graph_path_training.sh acgn-graph-next 4096 8
 ```
 
 - [Generated measurements](results/graph_path_504m_20261003/RESULTS.md)
 - [Protocol and proof boundary](GRAPH-PATH-STUDY.md)
 - [Implementation](../../experiments/graph_repair/README.md)
-- Full run: `/home/augustus/acgn-graph-path-20261003`.
+- Full run: `acgn-graph-path-20261003`.
 - Checkpoint: `model/best.pt` within that run.
 - Checkpoint SHA-256: `e55c72b2be7211867cc40c53efd77bc612ef4184558c365c5e9cc40bacb474f1`.
 

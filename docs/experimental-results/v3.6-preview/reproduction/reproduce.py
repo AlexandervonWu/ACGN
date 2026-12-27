@@ -4,6 +4,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -54,9 +55,11 @@ def prepare(args):
         return
     h=output/"headline"
     script=h/"supervisor.py"
-    target=b"'/home/augustus/anaconda3/bin/python3'"
     original=script.read_bytes()
-    check(original.count(target)==1,"Unexpected plotting invocation in the historical supervisor")
+    # The driver is read from the original Git object, with its original interpreter.
+    matches=re.findall(rb"\('synthetic-figures', \[('[^'\r\n]+'),'-B',", original)
+    check(len(matches)==1 and original.count(matches[0])==1,"Unexpected plotting invocation in the historical supervisor")
+    target=matches[0]
     measured=sha(script)
     script.write_bytes(original.replace(target,repr(plot).encode("utf-8")))
     hashes=read(h/"preflight/driver-hashes.json")

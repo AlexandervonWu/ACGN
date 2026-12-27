@@ -5,7 +5,7 @@
 `REPAIRED / FULL PUBLICATION REPLAY PASSED`.
 
 The clean run rooted at
-`/home/augustus/acgn-publication-20260827T163127Z` completed every scheduled
+`acgn-publication-20260827T163127Z` completed every scheduled
 stage, but it is rejected as a publication snapshot. Its paired-file check had
 no incorrect zero, while the augmented correct-pool ranking exposed 19
 incorrect predicates whose nearest Certificate-Integrated IR distance was
@@ -13,7 +13,7 @@ zero. A release decision must inspect both populations.
 
 The replacement clean publication run
 `6000d695-8b5e-4972-b0ea-3d9e55111245`, rooted at
-`/home/augustus/acgn-publication-20260827T194941Z`, completed on source commit
+`acgn-publication-20260827T194941Z`, completed on source commit
 `ebce874382c87108a32874149008842a7b0fa528`. It evaluated 61,598 paired
 predicates and ranked all 42,386 incorrect predicates against their complete
 AST-distinct truth pools with zero failures. The certificate-integrated path

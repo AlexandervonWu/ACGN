@@ -2,7 +2,7 @@
 
 DIAGNOSTIC ONLY: bounded native operation replay; unchecked pairs are not matches. Public certification and publication remain BLOCKED.
 
-- Input root: `/home/augustus/.local/state/acgn-experiments/v3.5-publication-hnGoLAQq/source/classified-data`
+- Input root: `runs/v3.5-publication-hnGoLAQq/source/classified-data`
 - Thread count: 16
 - Memory-intensive worker limit: 16
 - Maximum JVM heap bytes: 8589934592

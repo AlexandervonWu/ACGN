@@ -1,5 +1,5 @@
 {
-  "runRoot": "/home/augustus/.local/state/acgn-v31-studies-d71cd1c2/run-v4/synthetic-stage/grid",
+  "runRoot": ".local/state/acgn-v31-studies-d71cd1c2/run-v4/synthetic-stage/grid",
   "runId": "be876171-dabb-4f9f-aff5-9fbea07780fb",
   "sourceHashes": {
     "trials.jsonl": "73b70ffd6c5b2e44f13f46d60355b7c76340e7d3d95cbfaf839aeddbe3b6cf2d",

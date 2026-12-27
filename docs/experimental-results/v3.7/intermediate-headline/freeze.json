@@ -1,8 +1,8 @@
 {
-  "approvedJar": "/home/augustus/.local/state/acgn-experiments/v3.7-full-guards-20261208T013302Z/acgn-experiments.jar",
+  "approvedJar": "runs/v3.7-full-guards-20261208T013302Z/acgn-experiments.jar",
   "approvedJarSha256": "6890804aa626bfe77123ddd914a8f3ff7a368272f63fad1c570b51d97994f7f6",
-  "bulk": "/media/augustus/Shitgames/slopcache/v3.7-full-guards-20261208T013302Z/headline",
-  "classpath": "/home/augustus/.local/state/acgn-experiments/v3.7-full-guards-20261208T013302Z/headline/runtime/lib/AlloyASG-Release.jar:/home/augustus/.local/state/acgn-experiments/v3.7-full-guards-20261208T013302Z/headline/runtime/lib/slf4j-simple-2.0.20.jar:/home/augustus/.local/state/acgn-experiments/v3.7-full-guards-20261208T013302Z/headline/runtime/lib/commons-cli-1.11.0.jar:/home/augustus/.local/state/acgn-experiments/v3.7-full-guards-20261208T013302Z/headline/runtime/lib/json-java.jar:/home/augustus/.local/state/acgn-experiments/v3.7-full-guards-20261208T013302Z/headline/runtime/lib/slf4j-api-2.0.20.jar:/home/augustus/.local/state/acgn-experiments/v3.7-full-guards-20261208T013302Z/headline/runtime/lib/AlloyParser.jar:/home/augustus/.local/state/acgn-experiments/v3.7-full-guards-20261208T013302Z/headline/runtime/lib/AlloyASG.jar:/home/augustus/.local/state/acgn-experiments/v3.7-full-guards-20261208T013302Z/headline/runtime/lib/alloy.jar",
+  "bulk": "storage/experiments/v3.7-full-guards-20261208T013302Z/headline",
+  "classpath": "runs/v3.7-full-guards-20261208T013302Z/headline/runtime/lib/AlloyASG-Release.jar:runs/v3.7-full-guards-20261208T013302Z/headline/runtime/lib/slf4j-simple-2.0.20.jar:runs/v3.7-full-guards-20261208T013302Z/headline/runtime/lib/commons-cli-1.11.0.jar:runs/v3.7-full-guards-20261208T013302Z/headline/runtime/lib/json-java.jar:runs/v3.7-full-guards-20261208T013302Z/headline/runtime/lib/slf4j-api-2.0.20.jar:runs/v3.7-full-guards-20261208T013302Z/headline/runtime/lib/AlloyParser.jar:runs/v3.7-full-guards-20261208T013302Z/headline/runtime/lib/AlloyASG.jar:runs/v3.7-full-guards-20261208T013302Z/headline/runtime/lib/alloy.jar",
   "commit": "28621cc2863742a7bb260411f938510a2987a97f",
   "controlHashes": {
     "check-ranking-scores.py": "79c22d10697b65adf4607ba1299c919a80576286c895f5894929aad0fbdee265",
@@ -94,7 +94,7 @@
   "gitTree": "d3463449ebac876037b171001e5c485a0243b5c3",
   "historyCommit": "9551f35d0f011ef1ac2c6382eaf32574d1322ff8",
   "mountUUID": "0DFB11BC0DFB11BC",
-  "source": "/home/augustus/.codex/worktrees/v37-guard-repair/ACGN",
+  "source": "worktrees/v37-guard-repair/ACGN",
   "startedAt": "2026-12-08T02:14:41.110493+00:00",
   "syntheticTree": "2627b069f2e48599dff1d941dfdd771b8027cc37",
   "systemdInvocation": "94331bc692104df688aaaa15c9f7bc81"

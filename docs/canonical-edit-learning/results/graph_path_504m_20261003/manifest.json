@@ -14,8 +14,8 @@
   "parameters": 503576064,
   "startedAt": "2026-10-03T18:55:47.469487+00:00",
   "arguments": {
-    "data": "/home/augustus/acgn-graph-path-20261003/paired-data",
-    "output": "/home/augustus/acgn-graph-path-20261003/model",
+    "data": "acgn-graph-path-20261003/paired-data",
+    "output": "acgn-graph-path-20261003/model",
     "epochs": 8,
     "effective_batch": 128,
     "microbatch": 8,

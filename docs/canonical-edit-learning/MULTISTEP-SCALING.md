@@ -111,7 +111,7 @@ trusted, not theorem conclusions. No Java semantics or rewrite rules change.
 ## Reproduction
 
 ```bash
-/home/augustus/.venvs/acgn-rl-cu130/bin/python -m experiments.feedback_repair.train_multistep_scaled /tmp/multistep-scale-fresh
+python3 -m experiments.feedback_repair.train_multistep_scaled /tmp/multistep-scale-fresh
 ```
 
 Use a fresh external directory. CPU is sufficient, Java work is bounded to two

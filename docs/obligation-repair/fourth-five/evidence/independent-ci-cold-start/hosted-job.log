@@ -50,16 +50,16 @@
 2026-09-09T00:56:33.0258804Z ##[endgroup]
 2026-09-09T00:56:33.1376600Z Syncing repository: AlexandervonWu/ACGN
 2026-09-09T00:56:33.1380764Z ##[group]Getting Git version info
-2026-09-09T00:56:33.1382034Z Working directory is '/home/runner/work/ACGN/ACGN'
+2026-09-09T00:56:33.1382034Z Working directory is 'runner/work/ACGN/ACGN'
 2026-09-09T00:56:33.1383901Z [command]/usr/bin/git version
 2026-09-09T00:56:33.1495085Z git version 2.55.0
 2026-09-09T00:56:33.1558464Z ##[endgroup]
-2026-09-09T00:56:33.1576364Z Temporarily overriding HOME='/home/runner/work/_temp/8ecd87ed-a59a-43bb-a61d-72056300021e' before making global git config changes
+2026-09-09T00:56:33.1576364Z Temporarily overriding HOME='runner/work/_temp/8ecd87ed-a59a-43bb-a61d-72056300021e' before making global git config changes
 2026-09-09T00:56:33.1580131Z Adding repository directory to the temporary git global config as a safe directory
-2026-09-09T00:56:33.1585504Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ACGN/ACGN
-2026-09-09T00:56:33.1613494Z Deleting the contents of '/home/runner/work/ACGN/ACGN'
+2026-09-09T00:56:33.1585504Z [command]/usr/bin/git config --global --add safe.directory runner/work/ACGN/ACGN
+2026-09-09T00:56:33.1613494Z Deleting the contents of 'runner/work/ACGN/ACGN'
 2026-09-09T00:56:33.1618694Z ##[group]Initializing the repository
-2026-09-09T00:56:33.1623636Z [command]/usr/bin/git init /home/runner/work/ACGN/ACGN
+2026-09-09T00:56:33.1623636Z [command]/usr/bin/git init runner/work/ACGN/ACGN
 2026-09-09T00:56:33.1827974Z hint: Using 'master' as the name for the initial branch. This default branch name
 2026-09-09T00:56:33.1830058Z hint: will change to "main" in Git 3.0. To configure the initial branch name
 2026-09-09T00:56:33.1832068Z hint: to use in all of your new repositories, which will suppress this warning,
@@ -73,7 +73,7 @@
 2026-09-09T00:56:33.1843072Z hint: 	git branch -m <name>
 2026-09-09T00:56:33.1843919Z hint:
 2026-09-09T00:56:33.1845122Z hint: Disable this message with "git config set advice.defaultBranchName false"
-2026-09-09T00:56:33.1846524Z Initialized empty Git repository in /home/runner/work/ACGN/ACGN/.git/
+2026-09-09T00:56:33.1846524Z Initialized empty Git repository in runner/work/ACGN/ACGN/.git/
 2026-09-09T00:56:33.1848721Z [command]/usr/bin/git remote add origin https://github.com/AlexandervonWu/ACGN
 2026-09-09T00:56:33.1879363Z ##[endgroup]
 2026-09-09T00:56:33.1880775Z ##[group]Disabling automatic garbage collection
@@ -204,7 +204,7 @@
 2026-09-09T00:56:43.9256822Z (node:2028) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
 2026-09-09T00:56:43.9257938Z (Use `node --trace-deprecation ...` to show where the warning was created)
 2026-09-09T00:56:43.9260491Z Creating toolchains.xml for JDK version 17 from temurin
-2026-09-09T00:56:43.9337689Z Writing to /home/runner/.m2/toolchains.xml
+2026-09-09T00:56:43.9337689Z Writing to runner/.m2/toolchains.xml
 2026-09-09T00:56:43.9338212Z 
 2026-09-09T00:56:43.9338486Z Java configuration:
 2026-09-09T00:56:43.9338912Z   Distribution: temurin
@@ -213,7 +213,7 @@
 2026-09-09T00:56:43.9340427Z 
 2026-09-09T00:56:43.9340906Z ##[endgroup]
 2026-09-09T00:56:43.9357789Z Creating settings.xml with server-id: github
-2026-09-09T00:56:43.9385120Z Writing to /home/runner/.m2/settings.xml
+2026-09-09T00:56:43.9385120Z Writing to runner/.m2/settings.xml
 2026-09-09T00:56:43.9561626Z ##[group]Run set -euo pipefail
 2026-09-09T00:56:43.9561995Z [36;1mset -euo pipefail[0m
 2026-09-09T00:56:43.9562415Z [36;1mbootstrap_dir="$(mktemp -d "${RUNNER_TEMP}/acgn-elan-bootstrap.XXXXXX")"[0m
@@ -230,18 +230,18 @@
 2026-09-09T00:56:43.9962690Z env:
 2026-09-09T00:56:43.9963031Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
 2026-09-09T00:56:43.9963567Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
-2026-09-09T00:56:43.9964007Z   ELAN_HOME: /home/runner/work/_temp/acgn-elan
+2026-09-09T00:56:43.9964007Z   ELAN_HOME: runner/work/_temp/acgn-elan
 2026-09-09T00:56:43.9964301Z   ELAN_VERSION: v4.2.4
 2026-09-09T00:56:43.9964680Z   ELAN_X86_64_LINUX_SHA256: 42b94d4244e8353142c456ec0e4ca6528fd898a6c604d4059f494e706e431f63
 2026-09-09T00:56:43.9965110Z ##[endgroup]
-2026-09-09T00:56:44.2344567Z /home/runner/work/_temp/acgn-elan-bootstrap.Do0ip7/elan.tar.gz: OK
+2026-09-09T00:56:44.2344567Z runner/work/_temp/acgn-elan-bootstrap.Do0ip7/elan.tar.gz: OK
 2026-09-09T00:56:44.3468599Z ##[group]Run python3 -B scripts/run_fourth_obligation_repairs.py /tmp/acgn-fourth-five
 2026-09-09T00:56:44.3469259Z [36;1mpython3 -B scripts/run_fourth_obligation_repairs.py /tmp/acgn-fourth-five[0m
 2026-09-09T00:56:44.3541643Z shell: /usr/bin/bash -e {0}
 2026-09-09T00:56:44.3541895Z env:
 2026-09-09T00:56:44.3542201Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
 2026-09-09T00:56:44.3542702Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
-2026-09-09T00:56:44.3543134Z   ELAN_HOME: /home/runner/work/_temp/acgn-elan
+2026-09-09T00:56:44.3543134Z   ELAN_HOME: runner/work/_temp/acgn-elan
 2026-09-09T00:56:44.3543414Z ##[endgroup]
 2026-09-09T00:56:44.7075531Z [fourth-five] lean-version
 2026-09-09T00:56:57.8058690Z {"closureId": "fourth-five-v1-96ad79ffdb675c46", "status": "BLOCKED", "errors": ["UNDECLARED_DEPENDENCY: Lean differs from frozen version"]}
@@ -263,7 +263,7 @@
 2026-09-09T00:56:57.8206472Z env:
 2026-09-09T00:56:57.8206762Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
 2026-09-09T00:56:57.8207469Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
-2026-09-09T00:56:57.8207872Z   ELAN_HOME: /home/runner/work/_temp/acgn-elan
+2026-09-09T00:56:57.8207872Z   ELAN_HOME: runner/work/_temp/acgn-elan
 2026-09-09T00:56:57.8208149Z ##[endgroup]
 2026-09-09T00:56:58.0052974Z (node:2063) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
 2026-09-09T00:56:58.0053698Z (Use `node --trace-deprecation ...` to show where the warning was created)
@@ -287,9 +287,9 @@
 2026-09-09T00:56:58.7326564Z Post job cleanup.
 2026-09-09T00:56:58.8311372Z [command]/usr/bin/git version
 2026-09-09T00:56:58.8387800Z git version 2.55.0
-2026-09-09T00:56:58.8418740Z Temporarily overriding HOME='/home/runner/work/_temp/12384dad-7bbe-4a97-985c-8466ff0bb22a' before making global git config changes
+2026-09-09T00:56:58.8418740Z Temporarily overriding HOME='runner/work/_temp/12384dad-7bbe-4a97-985c-8466ff0bb22a' before making global git config changes
 2026-09-09T00:56:58.8438318Z Adding repository directory to the temporary git global config as a safe directory
-2026-09-09T00:56:58.8448096Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ACGN/ACGN
+2026-09-09T00:56:58.8448096Z [command]/usr/bin/git config --global --add safe.directory runner/work/ACGN/ACGN
 2026-09-09T00:56:58.8463363Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
 2026-09-09T00:56:58.8509826Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
 2026-09-09T00:56:58.9020428Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader

@@ -20,7 +20,7 @@ Use JDK 17, Lean 4.35.0, Python and Git. Run the qualifier from this checkout wi
 python3 -B scripts/verify_sixth_obligation_repair.py "$FRESH_OUTPUT"
 ```
 
-On the development workstation, add `--external-volume /media/augustus/8618-0ED0 8618-0ED0` to enforce the storage identity and reserve. The qualifier writes the input manifest, a command record for each clean build and the comparison of the two builds' evidence. The scopes and fixture expectations are recorded in [qualification.json](qualification.json).
+Set `VOLUME_UUID` to the UUID of the external drive mounted at `./storage`. Add `--external-volume ./storage "$VOLUME_UUID"` to enforce the storage identity and reserve. The qualifier writes the input manifest, a command record for each clean build and the comparison of the two builds' evidence. The scopes and fixture expectations are recorded in [qualification.json](qualification.json).
 
 ## Frozen phase ownership
 

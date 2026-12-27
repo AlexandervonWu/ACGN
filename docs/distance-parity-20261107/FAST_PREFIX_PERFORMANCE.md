@@ -74,7 +74,7 @@ unrelated AlloyStudio worktree edits and recheck the intended file set. Do not
 resume corpus work implicitly from this performance result.
 
 Workstation evidence root:
-`/media/augustus/8618-0ED0/ACGN/supervision/fast-prefix-admission-maWouv`.
+`storage/ACGN/supervision/fast-prefix-admission-maWouv`.
 Useful receipts are `attempt10/complete.json`, `review-attempt10.json`,
 `integration2/complete.json`, `integration2/results.json`, and
 `review-integration2.json`. Earlier failed controls/setup attempts are retained

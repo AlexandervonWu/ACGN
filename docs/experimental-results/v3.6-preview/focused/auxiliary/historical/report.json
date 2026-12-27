@@ -1,6 +1,6 @@
 {
   "source": {
-    "classSnapshot": "/home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/frozen/classes",
+    "classSnapshot": "runs/dependent-n-replay.4GQ8iGQN/preview/frozen/classes",
     "classFiles": 1627,
     "classTreeSha256": "0af25f5df6499f63d363e2fe52f88813ce9e4be1a603341b2b1139c8b6df3152",
     "classTreeShaAlgorithm": "SHA256 of sorted SHA256, two spaces, relative .class path, newline; order by relative path",

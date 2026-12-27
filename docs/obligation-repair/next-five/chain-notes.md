@@ -243,16 +243,16 @@ checks; pipeline rows never claim FULL export.
 
 ## Local Commands And Results
 
-Run from `/home/augustus/ACGN`. All build outputs are under `/tmp`:
+Run from `.`. All build outputs are under `/tmp`:
 
 ```sh
 mkdir -p /tmp/acgn-v213-chain/formal /tmp/acgn-v213-chain/classes /tmp/acgn-v213-chain/verifier /tmp/acgn-v213-chain/extractor
-/home/augustus/.elan/bin/elan run leanprover/lean4:v4.33.0 lean -o /tmp/acgn-v213-chain/formal/DependentChainSequence.olean docs/section3-repair-audit/formal/DependentChainSequence.lean
+.elan/bin/elan run leanprover/lean4:v4.33.0 lean -o /tmp/acgn-v213-chain/formal/DependentChainSequence.olean docs/section3-repair-audit/formal/DependentChainSequence.lean
 javac -J-Xmx1g --release 17 -encoding UTF-8 -cp 'lib/*' -d /tmp/acgn-v213-chain/classes $(rg --files src -g '*.java' | sort)
 javac -J-Xmx1g --release 17 -encoding UTF-8 -d /tmp/acgn-v213-chain/verifier $(rg --files certificate-verifier/src -g '*.java' | sort)
 javac --release 17 -encoding UTF-8 -d /tmp/acgn-v213-chain/extractor scripts/java/JoinGuardExtractor.java scripts/java/ChainSequenceExtractor.java
 java -Xmx1g -cp '/tmp/acgn-v213-chain/classes:/tmp/acgn-v213-chain/verifier:lib/*' is.fivefivefive.CanDis.theory.DependentChainSequenceRegressionTest /tmp/acgn-v213-chain/observations.tsv
-java -Xmx1g -cp /tmp/acgn-v213-chain/extractor ChainSequenceExtractor /home/augustus/ACGN /tmp/acgn-v213-chain/extraction.tsv
+java -Xmx1g -cp /tmp/acgn-v213-chain/extractor ChainSequenceExtractor . /tmp/acgn-v213-chain/extraction.tsv
 ```
 
 Lean: exit 0, 18 axiom inventories, no warnings. Java regression: exit 0,

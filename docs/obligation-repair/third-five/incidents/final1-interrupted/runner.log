@@ -93,28 +93,28 @@
 [third-five] build2-lean-version
 [third-five] build2-compile
 Traceback (most recent call last):
-  File "/home/augustus/ACGN/scripts/run_third_obligation_repairs.py", line 238, in <module>
+  File "scripts/run_third_obligation_repairs.py", line 238, in <module>
     sys.exit(load_runner().main())
-  File "/home/augustus/ACGN/scripts/run_next_obligation_repairs.py", line 851, in main
+  File "scripts/run_next_obligation_repairs.py", line 851, in main
     return execute(args.root, args.output, args.config)
-  File "/home/augustus/ACGN/scripts/run_next_obligation_repairs.py", line 775, in execute
+  File "scripts/run_next_obligation_repairs.py", line 775, in execute
     record = run_build(root, output, config, manifest, report, commands, lean, version, number)
-  File "/home/augustus/ACGN/scripts/run_next_obligation_repairs.py", line 564, in run_build
+  File "scripts/run_next_obligation_repairs.py", line 564, in run_build
     run("compile", [*javac, "-cp", str(snapshot / "lib/*"), "-d", classes, *sources])
-  File "/home/augustus/ACGN/scripts/run_next_obligation_repairs.py", line 554, in run
+  File "scripts/run_next_obligation_repairs.py", line 554, in run
     return commands.run(prefix + label, argv, cwd, **kwargs)
-  File "/home/augustus/ACGN/scripts/run_third_obligation_repairs.py", line 144, in run
+  File "scripts/run_third_obligation_repairs.py", line 144, in run
     log = super().run(label, argv, cwd, extra, reject)
-  File "/home/augustus/ACGN/scripts/run_next_obligation_repairs.py", line 444, in run
+  File "scripts/run_next_obligation_repairs.py", line 444, in run
     result = subprocess.run(record["argv"], cwd=cwd,
-  File "/home/augustus/anaconda3/lib/python3.10/subprocess.py", line 505, in run
+  File "anaconda3/lib/python3.10/subprocess.py", line 505, in run
     stdout, stderr = process.communicate(input, timeout=timeout)
-  File "/home/augustus/anaconda3/lib/python3.10/subprocess.py", line 1154, in communicate
+  File "anaconda3/lib/python3.10/subprocess.py", line 1154, in communicate
     stdout, stderr = self._communicate(input, endtime, timeout)
-  File "/home/augustus/anaconda3/lib/python3.10/subprocess.py", line 2047, in _communicate
+  File "anaconda3/lib/python3.10/subprocess.py", line 2047, in _communicate
     self.wait(timeout=self._remaining_time(endtime))
-  File "/home/augustus/anaconda3/lib/python3.10/subprocess.py", line 1209, in wait
+  File "anaconda3/lib/python3.10/subprocess.py", line 1209, in wait
     return self._wait(timeout=timeout)
-  File "/home/augustus/anaconda3/lib/python3.10/subprocess.py", line 1953, in _wait
+  File "anaconda3/lib/python3.10/subprocess.py", line 1953, in _wait
     time.sleep(delay)
 KeyboardInterrupt

@@ -28,5 +28,5 @@
     "size": 13150721797
   },
   "tag": "acgn-repair-search-01-sft:pilot",
-  "trainingBase": "/home/augustus/AIx/.local/hf-training/models--unsloth--Qwen3.8-27B-unsloth-bnb-4bit/snapshots/8aa5f05d26b7205477066e1449e0af13f762a299"
+  "trainingBase": "AIx/.local/hf-training/models--unsloth--Qwen3.8-27B-unsloth-bnb-4bit/snapshots/8aa5f05d26b7205477066e1449e0af13f762a299"
 }

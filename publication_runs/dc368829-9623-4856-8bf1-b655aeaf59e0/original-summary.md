@@ -2,7 +2,7 @@
 
 - Run manifest: `/absolute/path/to/acgn-publication-run/run-manifest.json`
 - Commit: `f1bb1607911a4e5a7a0b8527be65148f66cf72d8`
-- Dataset: `/home/augustus/ACGN/classified-data`
+- Dataset: `classified-data`
 - Workers: 32
 - Heap: `4g`
 

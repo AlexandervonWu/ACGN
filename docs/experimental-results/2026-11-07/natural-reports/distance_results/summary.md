@@ -1,6 +1,6 @@
 # Canonical Rewrite Distance Summary
 
-- Input root: `/home/augustus/ACGN/classified-data`
+- Input root: `classified-data`
 - Thread count: 16
 - Memory-intensive worker limit: 16
 - Maximum JVM heap bytes: 8589934592

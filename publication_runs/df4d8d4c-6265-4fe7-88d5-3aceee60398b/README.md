@@ -31,10 +31,9 @@ ownership and cross-temporal alpha alignment. Fast Rewrite has zero
 incorrect-to-any-truth zeroes, while the Certificate-Integrated path adds 14
 `CORRECT` paired-oracle zeroes and loses none of the 4,074 Fast Rewrite zeroes.
 
-The manifest records the originating absolute run root
-`/home/augustus/acgn-codex-supervised-20260829T205326Z/run`. Portable snapshot
-identity comes from relative artifact paths, sizes, and SHA-256 hashes, not
-from that host path.
+The portable manifest records the relative run directory
+`acgn-codex-supervised-20260829T205326Z/run`. Its identity and checksums reflect
+the relative paths in this copy.
 
 Materialize the two Git LFS payloads and verify the imported stage artifacts
 from the repository root:

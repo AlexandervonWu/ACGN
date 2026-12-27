@@ -38,13 +38,13 @@
         },
         "lean": {
           "executableHash": "840179e70803ef373c2ec53342d6a45ea7d022533e4145489fc1278b4f716385",
-          "path": "/home/augustus/.elan/bin/lean",
+          "path": ".elan/bin/lean",
           "version": "Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)"
         },
         "os": "Linux-7.0.0-34-generic-x86_64-with-glibc2.39",
         "python": {
           "executableHash": "3f209e14ae320d5025eb988dd5ed7fbabd7e45d518a3e19c39bc3887341d8420",
-          "path": "/home/augustus/.venvs/acgn-rl-cu130/bin/python",
+          "path": ".venvs/acgn-rl-cu130/bin/python",
           "version": "3.10.11 (main, Apr 20 2023, 19:02:41) [GCC 11.2.0]"
         }
       }

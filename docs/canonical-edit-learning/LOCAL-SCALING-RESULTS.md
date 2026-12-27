@@ -139,9 +139,9 @@ alone, identify the dirty-tree implementation. Original data and historical
 experiment outputs were not changed.
 
 ```bash
-/home/augustus/.venvs/acgn-rl-cu130/bin/python -m experiments.feedback_repair.local_preflight /tmp/local-scale-preflight-new
-/home/augustus/.venvs/acgn-rl-cu130/bin/python -m experiments.feedback_repair.local_scale_data /tmp/local-scale-preflight-new /tmp/local-scale-data-new --workers 4
-/home/augustus/.venvs/acgn-rl-cu130/bin/python -m experiments.feedback_repair.train_local_scaled /tmp/local-scale-data-new /tmp/local-scale-study-new --workers 4
+python3 -m experiments.feedback_repair.local_preflight /tmp/local-scale-preflight-new
+python3 -m experiments.feedback_repair.local_scale_data /tmp/local-scale-preflight-new /tmp/local-scale-data-new --workers 4
+python3 -m experiments.feedback_repair.train_local_scaled /tmp/local-scale-data-new /tmp/local-scale-study-new --workers 4
 ```
 
 Run each command only after the preceding command exits successfully.

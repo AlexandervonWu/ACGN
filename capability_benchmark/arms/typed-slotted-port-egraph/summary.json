@@ -7,7 +7,7 @@
   "threadCount": 16,
   "invariantCheckMode": "strict-every-transition",
   "measurementProjectionVersion": "faithful-fast-rewrite-repair-projection-v13",
-  "inputRoot": "/home/augustus/acgn-v215-full-20260908T190500Z/run/capability_benchmark/models",
+  "inputRoot": "acgn-v215-full-20260908T190500Z/run/capability_benchmark/models",
   "certificateMode": "required",
   "logicalProcessors": 32,
   "engineIdentifier": "TypedSlottedPortEGraph",

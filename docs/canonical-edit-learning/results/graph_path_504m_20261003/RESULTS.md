@@ -40,6 +40,6 @@ A single eight-epoch seed does not establish convergence, stable superiority ove
 
 - Eight model-level Lean theorems precede the implementation; they are not a whole-program refinement proof.
 - Codec replay, source-only inputs, alpha renaming, temporal targets, loss masking, gradient accumulation, cached decoding and synthetic complete-program learning have bounded regression tests.
-- Run: `/home/augustus/acgn-graph-path-20261003`.
+- Run: `acgn-graph-path-20261003`.
 - Checkpoint SHA-256: `e55c72b2be7211867cc40c53efd77bc612ef4184558c365c5e9cc40bacb474f1`.
 - Small summaries and per-question results are alongside this report; full predictions, packets and raw exports remain in the run directory.

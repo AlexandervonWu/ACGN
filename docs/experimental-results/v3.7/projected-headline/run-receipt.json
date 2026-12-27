@@ -11,7 +11,7 @@
   "dataset": {
     "byteCount": 30141317,
     "fileCount": 66080,
-    "root": "/home/augustus/.codex/worktrees/v37-projected-support/ACGN/classified-data",
+    "root": "worktrees/v37-projected-support/ACGN/classified-data",
     "sha256": "d6741fbf4c4a9b3714d012d068f84cc918052f1f55211bf4d0443b990736a689"
   },
   "dependencies": [
@@ -57,7 +57,7 @@
     }
   ],
   "experimentJar": {
-    "path": "/media/augustus/Shitgames/slopcache/v3.7-full-projected-20261208T025839Z/headline/artifacts/build/acgn-experiments.jar",
+    "path": "storage/experiments/v3.7-full-projected-20261208T025839Z/headline/artifacts/build/acgn-experiments.jar",
     "sha256": "7ba80c7e05dd831b4ebaed0b6c57d0e3821bbe7f5da273499c996bafd3d04da8",
     "sizeBytes": 5329202
   },
@@ -71,8 +71,8 @@
   "runId": "07ffdf65-df5f-44d5-bba0-9811cf0e309b",
   "runtime": {
     "cpu": "x86_64",
-    "host": "augustus-x870e",
-    "java": "Picked up JAVA_TOOL_OPTIONS: -Xmx1g -XX:ActiveProcessorCount=16 -Djava.io.tmpdir=/home/augustus/.local/state/acgn-experiments/v3.7-full-projected-20261208T025839Z/headline/work/tmp\nopenjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment (build 17.0.21.1+2-1-24.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.21.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)",
+    "host": "workstation",
+    "java": "Picked up JAVA_TOOL_OPTIONS: -Xmx1g -XX:ActiveProcessorCount=16 -Djava.io.tmpdir=runs/v3.7-full-projected-20261208T025839Z/headline/work/tmp\nopenjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment (build 17.0.21.1+2-1-24.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.21.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)",
     "logicalProcessors": 32,
     "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
     "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]"

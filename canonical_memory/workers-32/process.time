@@ -1,4 +1,4 @@
-	Command being timed: "java -Xms32m -Xmx3g -cp /tmp/acgn-canonical-memory.gmdp8T:/home/augustus/ACGN/lib/* is.fivefivefive.CanDis.CanonicalMemoryAttribution --run --input classified-data --output canonical_memory/workers-32 --workers 32 --limit 2000 --seed 55520260811 --post-run-gc"
+	Command being timed: "java -Xms32m -Xmx3g -cp /tmp/acgn-canonical-memory.gmdp8T:lib/* is.fivefivefive.CanDis.CanonicalMemoryAttribution --run --input classified-data --output canonical_memory/workers-32 --workers 32 --limit 2000 --seed 55520260811 --post-run-gc"
 	User time (seconds): 24.74
 	System time (seconds): 0.75
 	Percent of CPU this job got: 1457%

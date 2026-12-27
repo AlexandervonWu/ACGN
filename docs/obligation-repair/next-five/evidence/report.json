@@ -8239,11 +8239,11 @@
   "commands": [
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "--version"
       ],
       "closureId": "next-five-v2.13-c627da30a64e6650",
-      "cwd": "/home/augustus/ACGN",
+      "cwd": ".",
       "environment": {
         "ELAN_TOOLCHAIN": "leanprover/lean4:v4.33.0",
         "java": "openjdk version \"17.0.20\" 2026-07-21\nOpenJDK Runtime Environment (build 17.0.20+8-1-24.04-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.20+8-1-24.04-Ubuntu, mixed mode, sharing)",
@@ -8267,7 +8267,7 @@
         "-version"
       ],
       "closureId": "next-five-v2.13-c627da30a64e6650",
-      "cwd": "/home/augustus/ACGN",
+      "cwd": ".",
       "environment": {
         "ELAN_TOOLCHAIN": "leanprover/lean4:v4.33.0",
         "java": "openjdk version \"17.0.20\" 2026-07-21\nOpenJDK Runtime Environment (build 17.0.20+8-1-24.04-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.20+8-1-24.04-Ubuntu, mixed mode, sharing)",
@@ -8291,7 +8291,7 @@
         "-version"
       ],
       "closureId": "next-five-v2.13-c627da30a64e6650",
-      "cwd": "/home/augustus/ACGN",
+      "cwd": ".",
       "environment": {
         "ELAN_TOOLCHAIN": "leanprover/lean4:v4.33.0",
         "java": "openjdk version \"17.0.20\" 2026-07-21\nOpenJDK Runtime Environment (build 17.0.20+8-1-24.04-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.20+8-1-24.04-Ubuntu, mixed mode, sharing)",
@@ -8311,11 +8311,11 @@
     },
     {
       "argv": [
-        "/home/augustus/anaconda3/bin/python3",
-        "/home/augustus/ACGN/scripts/test_next_obligation_repairs.py"
+        "anaconda3/bin/python3",
+        "scripts/test_next_obligation_repairs.py"
       ],
       "closureId": "next-five-v2.13-c627da30a64e6650",
-      "cwd": "/home/augustus/ACGN",
+      "cwd": ".",
       "environment": {
         "ELAN_TOOLCHAIN": "leanprover/lean4:v4.33.0",
         "java": "openjdk version \"17.0.20\" 2026-07-21\nOpenJDK Runtime Environment (build 17.0.20+8-1-24.04-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.20+8-1-24.04-Ubuntu, mixed mode, sharing)",
@@ -8335,11 +8335,11 @@
     },
     {
       "argv": [
-        "/home/augustus/anaconda3/bin/python3",
-        "/home/augustus/ACGN/scripts/test_next_obligation_replays.py"
+        "anaconda3/bin/python3",
+        "scripts/test_next_obligation_replays.py"
       ],
       "closureId": "next-five-v2.13-c627da30a64e6650",
-      "cwd": "/home/augustus/ACGN",
+      "cwd": ".",
       "environment": {
         "ELAN_TOOLCHAIN": "leanprover/lean4:v4.33.0",
         "java": "openjdk version \"17.0.20\" 2026-07-21\nOpenJDK Runtime Environment (build 17.0.20+8-1-24.04-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.20+8-1-24.04-Ubuntu, mixed mode, sharing)",
@@ -8516,7 +8516,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "--version"
       ],
       "closureId": "next-five-v2.13-c627da30a64e6650",
@@ -9055,7 +9055,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "FlatTypeSubstitution.olean",
         "FlatTypeSubstitution.lean"
@@ -9083,7 +9083,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "DependentChainSequence.olean",
         "DependentChainSequence.lean"
@@ -9111,7 +9111,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "OrderedCallValidation.olean",
         "OrderedCallValidation.lean"
@@ -9300,7 +9300,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "FlatTypeReplay.olean",
         "FlatTypeReplay.lean"
@@ -9328,7 +9328,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "ChainSequenceReplay.olean",
         "ChainSequenceReplay.lean"
@@ -9356,7 +9356,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "CallValidationReplay.olean",
         "CallValidationReplay.lean"
@@ -9402,7 +9402,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectFlat.lean"
       ],
       "closureId": "next-five-v2.13-c627da30a64e6650",
@@ -9428,7 +9428,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectFlat.lean"
       ],
       "closureId": "next-five-v2.13-c627da30a64e6650",
@@ -9454,7 +9454,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectFlat.lean"
       ],
       "closureId": "next-five-v2.13-c627da30a64e6650",
@@ -9480,7 +9480,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectChain.lean"
       ],
       "closureId": "next-five-v2.13-c627da30a64e6650",
@@ -9506,7 +9506,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectChain.lean"
       ],
       "closureId": "next-five-v2.13-c627da30a64e6650",
@@ -9532,7 +9532,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectChain.lean"
       ],
       "closureId": "next-five-v2.13-c627da30a64e6650",
@@ -9558,7 +9558,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectChain.lean"
       ],
       "closureId": "next-five-v2.13-c627da30a64e6650",
@@ -9584,7 +9584,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectCall.lean"
       ],
       "closureId": "next-five-v2.13-c627da30a64e6650",
@@ -9610,7 +9610,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectCall.lean"
       ],
       "closureId": "next-five-v2.13-c627da30a64e6650",
@@ -9636,7 +9636,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectCall.lean"
       ],
       "closureId": "next-five-v2.13-c627da30a64e6650",
@@ -9662,7 +9662,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectCall.lean"
       ],
       "closureId": "next-five-v2.13-c627da30a64e6650",
@@ -9688,7 +9688,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectCall.lean"
       ],
       "closureId": "next-five-v2.13-c627da30a64e6650",
@@ -10201,7 +10201,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "--version"
       ],
       "closureId": "next-five-v2.13-c627da30a64e6650",
@@ -10740,7 +10740,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "FlatTypeSubstitution.olean",
         "FlatTypeSubstitution.lean"
@@ -10768,7 +10768,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "DependentChainSequence.olean",
         "DependentChainSequence.lean"
@@ -10796,7 +10796,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "OrderedCallValidation.olean",
         "OrderedCallValidation.lean"
@@ -10985,7 +10985,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "FlatTypeReplay.olean",
         "FlatTypeReplay.lean"
@@ -11013,7 +11013,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "ChainSequenceReplay.olean",
         "ChainSequenceReplay.lean"
@@ -11041,7 +11041,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "CallValidationReplay.olean",
         "CallValidationReplay.lean"
@@ -11087,7 +11087,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectFlat.lean"
       ],
       "closureId": "next-five-v2.13-c627da30a64e6650",
@@ -11113,7 +11113,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectFlat.lean"
       ],
       "closureId": "next-five-v2.13-c627da30a64e6650",
@@ -11139,7 +11139,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectFlat.lean"
       ],
       "closureId": "next-five-v2.13-c627da30a64e6650",
@@ -11165,7 +11165,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectChain.lean"
       ],
       "closureId": "next-five-v2.13-c627da30a64e6650",
@@ -11191,7 +11191,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectChain.lean"
       ],
       "closureId": "next-five-v2.13-c627da30a64e6650",
@@ -11217,7 +11217,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectChain.lean"
       ],
       "closureId": "next-five-v2.13-c627da30a64e6650",
@@ -11243,7 +11243,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectChain.lean"
       ],
       "closureId": "next-five-v2.13-c627da30a64e6650",
@@ -11269,7 +11269,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectCall.lean"
       ],
       "closureId": "next-five-v2.13-c627da30a64e6650",
@@ -11295,7 +11295,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectCall.lean"
       ],
       "closureId": "next-five-v2.13-c627da30a64e6650",
@@ -11321,7 +11321,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectCall.lean"
       ],
       "closureId": "next-five-v2.13-c627da30a64e6650",
@@ -11347,7 +11347,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectCall.lean"
       ],
       "closureId": "next-five-v2.13-c627da30a64e6650",
@@ -11373,7 +11373,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectCall.lean"
       ],
       "closureId": "next-five-v2.13-c627da30a64e6650",

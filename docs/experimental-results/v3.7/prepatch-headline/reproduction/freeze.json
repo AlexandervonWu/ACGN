@@ -1,8 +1,8 @@
 {
-  "approvedJar": "/home/augustus/.local/state/acgn-experiments/v3.7-full-6g-20261207T234700Z/acgn-experiments.jar",
+  "approvedJar": "runs/v3.7-full-6g-20261207T234700Z/acgn-experiments.jar",
   "approvedJarSha256": "fee6e6754ff4853a3773d9a7d79d68aa5ffe3573abd24176174c86a3eb7111b7",
-  "bulk": "/media/augustus/Shitgames/slopcache/v3.7-full-6g-20261207T234700Z/headline",
-  "classpath": "/home/augustus/.local/state/acgn-experiments/v3.7-full-6g-20261207T234700Z/headline/runtime/lib/AlloyASG-Release.jar:/home/augustus/.local/state/acgn-experiments/v3.7-full-6g-20261207T234700Z/headline/runtime/lib/slf4j-simple-2.0.20.jar:/home/augustus/.local/state/acgn-experiments/v3.7-full-6g-20261207T234700Z/headline/runtime/lib/commons-cli-1.11.0.jar:/home/augustus/.local/state/acgn-experiments/v3.7-full-6g-20261207T234700Z/headline/runtime/lib/json-java.jar:/home/augustus/.local/state/acgn-experiments/v3.7-full-6g-20261207T234700Z/headline/runtime/lib/slf4j-api-2.0.20.jar:/home/augustus/.local/state/acgn-experiments/v3.7-full-6g-20261207T234700Z/headline/runtime/lib/AlloyParser.jar:/home/augustus/.local/state/acgn-experiments/v3.7-full-6g-20261207T234700Z/headline/runtime/lib/AlloyASG.jar:/home/augustus/.local/state/acgn-experiments/v3.7-full-6g-20261207T234700Z/headline/runtime/lib/alloy.jar",
+  "bulk": "storage/experiments/v3.7-full-6g-20261207T234700Z/headline",
+  "classpath": "runs/v3.7-full-6g-20261207T234700Z/headline/runtime/lib/AlloyASG-Release.jar:runs/v3.7-full-6g-20261207T234700Z/headline/runtime/lib/slf4j-simple-2.0.20.jar:runs/v3.7-full-6g-20261207T234700Z/headline/runtime/lib/commons-cli-1.11.0.jar:runs/v3.7-full-6g-20261207T234700Z/headline/runtime/lib/json-java.jar:runs/v3.7-full-6g-20261207T234700Z/headline/runtime/lib/slf4j-api-2.0.20.jar:runs/v3.7-full-6g-20261207T234700Z/headline/runtime/lib/AlloyParser.jar:runs/v3.7-full-6g-20261207T234700Z/headline/runtime/lib/AlloyASG.jar:runs/v3.7-full-6g-20261207T234700Z/headline/runtime/lib/alloy.jar",
   "commit": "68d6a5150883fdabf05f294a6e50e5caa96c6800",
   "controlHashes": {
     "check-ranking-scores.py": "79c22d10697b65adf4607ba1299c919a80576286c895f5894929aad0fbdee265",
@@ -94,7 +94,7 @@
   "gitTree": "a27bb6cb86756fefd09dcf953321d56b30f7ced1",
   "historyCommit": "9551f35d0f011ef1ac2c6382eaf32574d1322ff8",
   "mountUUID": "0DFB11BC0DFB11BC",
-  "source": "/home/augustus/.codex/worktrees/v37-rexgen/ACGN",
+  "source": "worktrees/v37-rexgen/ACGN",
   "startedAt": "2026-12-07T23:47:15.926393+00:00",
   "syntheticTree": "2627b069f2e48599dff1d941dfdd771b8027cc37",
   "systemdInvocation": "02e943a17a72484283bf894500c645f5"

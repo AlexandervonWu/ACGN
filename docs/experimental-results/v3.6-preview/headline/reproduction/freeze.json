@@ -1,5 +1,5 @@
 {
-  "approvedJar": "/home/augustus/.local/state/acgn-experiments/v3.6-preview-headline-8361da8fe97a/acgn-experiments.jar",
+  "approvedJar": "runs/v3.6-preview-headline-8361da8fe97a/acgn-experiments.jar",
   "approvedJarSha256": "4e02133f91e5ad398a3f4f2a411e5f514f3faaa8512325a39fc82492855c0fea",
   "commit": "8361da8fe97a4efcc0d932bf553b43f8466f7a26",
   "controlHashes": {
@@ -49,7 +49,7 @@
   "datasetTree": "7c70211db739ab913d78b030d11d90b58c57df6c",
   "gitTree": "4e2a39a0bbcc3a289a8a3f17d1e47649baa55848",
   "historyCommit": "9551f35d0f011ef1ac2c6382eaf32574d1322ff8",
-  "source": "/home/augustus/.local/state/acgn-experiments/v3.6-preview-headline-8361da8fe97a/source",
+  "source": "runs/v3.6-preview-headline-8361da8fe97a/source",
   "startedAt": "2026-12-01T08:36:33.345784+00:00",
   "syntheticTree": "2627b069f2e48599dff1d941dfdd771b8027cc37",
   "systemdInvocation": "00cdb9993cd048768073e0712f10cf6e"

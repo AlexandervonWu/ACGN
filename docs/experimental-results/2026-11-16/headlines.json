@@ -9,7 +9,7 @@
     "nativeMatched": 61598
   },
   "canonicalAudit": {
-    "file": "/media/augustus/8618-0ED0/ACGN/intermediate/publication-capability-repair-20261115-v4/canonical-audit.json",
+    "file": "storage/ACGN/intermediate/publication-capability-repair-20261115-v4/canonical-audit.json",
     "sha256": "d6b132759a6393d5031c7dfbec54b7d920fbbca962c77d30b14e1fd3f020ac36"
   },
   "augmenter": {
@@ -107,7 +107,7 @@
       },
       "publicCertification": "BLOCKED",
       "audit": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/publication-studies-20261115-v3/natural-ablation/raw-egraph/audit.json",
+        "file": "storage/ACGN/intermediate/publication-studies-20261115-v3/natural-ablation/raw-egraph/audit.json",
         "sha256": "dd1e669ce23f467564284c827069e80b03b8582e88654baff6ff1e4d62e0d5b8"
       }
     },
@@ -130,7 +130,7 @@
       },
       "publicCertification": "BLOCKED",
       "audit": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/publication-studies-20261115-v3/natural-ablation/raw-egraph-debruijn/audit.json",
+        "file": "storage/ACGN/intermediate/publication-studies-20261115-v3/natural-ablation/raw-egraph-debruijn/audit.json",
         "sha256": "fdd4a2b917851cd0c86ae0e2bb92679b904e2671c2004d7e35ef6294a887a454"
       }
     },
@@ -153,7 +153,7 @@
       },
       "publicCertification": "BLOCKED",
       "audit": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/publication-studies-20261115-v3/natural-ablation/java-egglog/audit.json",
+        "file": "storage/ACGN/intermediate/publication-studies-20261115-v3/natural-ablation/java-egglog/audit.json",
         "sha256": "3a1ba0a7ed2110525979d09cf07e071525edd75c199d1abe89a5112164a0ab14"
       }
     },
@@ -176,7 +176,7 @@
       },
       "publicCertification": "BLOCKED",
       "audit": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/publication-studies-20261115-v3/natural-ablation/java-egglog-debruijn/audit.json",
+        "file": "storage/ACGN/intermediate/publication-studies-20261115-v3/natural-ablation/java-egglog-debruijn/audit.json",
         "sha256": "c6a33564a4532a4235d235c0a79f851e28c6d29cbb55ffb0e11ed91886049cc4"
       }
     },
@@ -199,7 +199,7 @@
       },
       "publicCertification": "BLOCKED",
       "audit": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/publication-studies-20261115-v3/natural-ablation/slotted-egraph/audit.json",
+        "file": "storage/ACGN/intermediate/publication-studies-20261115-v3/natural-ablation/slotted-egraph/audit.json",
         "sha256": "45a33b43c80856066ca33536efaf9723c7f702eda97fa6d59af56f6142fcba90"
       }
     },
@@ -222,7 +222,7 @@
       },
       "publicCertification": "BLOCKED",
       "audit": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/publication-studies-20261115-v3/natural-ablation/canonical/audit.json",
+        "file": "storage/ACGN/intermediate/publication-studies-20261115-v3/natural-ablation/canonical/audit.json",
         "sha256": "1b15b6399c9db30224d746c3f264e78b66bccc6162132085562bb1c6383ac0cb"
       }
     },
@@ -245,7 +245,7 @@
       },
       "publicCertification": "BLOCKED",
       "audit": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/publication-studies-20261115-v3/natural-ablation/typed-slotted-port-egraph/audit.json",
+        "file": "storage/ACGN/intermediate/publication-studies-20261115-v3/natural-ablation/typed-slotted-port-egraph/audit.json",
         "sha256": "a7281e1be53b09ac9ee9042ca7bad21fa54a293512ee2d0f2aed3cb845f759b9"
       }
     }
@@ -270,7 +270,7 @@
       },
       "publicCertification": "BLOCKED",
       "audit": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/publication-studies-20261115-v3/capability/arms/raw-egraph/audit.json",
+        "file": "storage/ACGN/intermediate/publication-studies-20261115-v3/capability/arms/raw-egraph/audit.json",
         "sha256": "83180d2af1ce5578212e27490e37404c6c696db6e4809697f9e298aeaeb7e187"
       }
     },
@@ -293,7 +293,7 @@
       },
       "publicCertification": "BLOCKED",
       "audit": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/publication-studies-20261115-v3/capability/arms/raw-egraph-debruijn/audit.json",
+        "file": "storage/ACGN/intermediate/publication-studies-20261115-v3/capability/arms/raw-egraph-debruijn/audit.json",
         "sha256": "d7eabe50d8b8a2faae00a2d2dd2fa4f928975651889bb7b47a50741c7a07847b"
       }
     },
@@ -316,7 +316,7 @@
       },
       "publicCertification": "BLOCKED",
       "audit": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/publication-studies-20261115-v3/capability/arms/java-egglog/audit.json",
+        "file": "storage/ACGN/intermediate/publication-studies-20261115-v3/capability/arms/java-egglog/audit.json",
         "sha256": "d56e16e2b4f4513233811761935556b86bf2bd4c2937ce14422fbd1fcc8de24b"
       }
     },
@@ -339,7 +339,7 @@
       },
       "publicCertification": "BLOCKED",
       "audit": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/publication-studies-20261115-v3/capability/arms/java-egglog-debruijn/audit.json",
+        "file": "storage/ACGN/intermediate/publication-studies-20261115-v3/capability/arms/java-egglog-debruijn/audit.json",
         "sha256": "b93b3475f855ae2b1d6a980fb48abbecf876895a74d0948a1104086e98ffe28f"
       }
     },
@@ -362,7 +362,7 @@
       },
       "publicCertification": "BLOCKED",
       "audit": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/publication-studies-20261115-v3/capability/arms/slotted-egraph/audit.json",
+        "file": "storage/ACGN/intermediate/publication-studies-20261115-v3/capability/arms/slotted-egraph/audit.json",
         "sha256": "da8adffa7532d7b0e416ecb94530e2480912ba9e44b9222438fa5f5083739eb6"
       }
     },
@@ -385,7 +385,7 @@
       },
       "publicCertification": "BLOCKED",
       "audit": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/publication-studies-20261115-v3/capability/arms/canonical/audit.json",
+        "file": "storage/ACGN/intermediate/publication-studies-20261115-v3/capability/arms/canonical/audit.json",
         "sha256": "77a7374f6b56f6f70768715b9fddfb06bf7178d91ae111e26416eebdb3fecf53"
       }
     },
@@ -408,7 +408,7 @@
       },
       "publicCertification": "BLOCKED",
       "audit": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/publication-studies-20261115-v3/capability/arms/typed-slotted-port-egraph/audit.json",
+        "file": "storage/ACGN/intermediate/publication-studies-20261115-v3/capability/arms/typed-slotted-port-egraph/audit.json",
         "sha256": "20563f6fbbed70d315793d8db926de3d1fddeb1238740cce8d27cb81eaab0cc3"
       }
     }
@@ -433,7 +433,7 @@
       },
       "publicCertification": "BLOCKED",
       "audit": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/publication-studies-20261115-v3/natural-slot-typing/slotted-egraph/audit.json",
+        "file": "storage/ACGN/intermediate/publication-studies-20261115-v3/natural-slot-typing/slotted-egraph/audit.json",
         "sha256": "b0b34b5a77efe3ce87f95008a81250da82ecec0481e4cf0b8d814f1938463786"
       }
     },
@@ -456,7 +456,7 @@
       },
       "publicCertification": "BLOCKED",
       "audit": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/publication-studies-20261115-v3/natural-slot-typing/slotted-egraph-typed/audit.json",
+        "file": "storage/ACGN/intermediate/publication-studies-20261115-v3/natural-slot-typing/slotted-egraph-typed/audit.json",
         "sha256": "fef86e66570ffdab1840ac6a27473b52309e3f3e26d96b9d17ac5ad491ecc87e"
       }
     }

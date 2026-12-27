@@ -133,5 +133,5 @@ Source census runs outside engine timing; comparison CPU includes graph construc
 Single runs are not stable performance estimates. Zero distance here is an engine result, not an independently checked semantic certificate. Fresh JVM process time/RSS include parsing; engine CPU excludes parsing. Exact type equality does not implement subtype exchange.
 
 ```sh
-./scripts/run_egraph_ablation.sh --slot-typing --input /home/augustus/ACGN/classified-data --output /media/augustus/8618-0ED0/ACGN/intermediate/full-corpus-8g-20261107T062202Z/artifacts/slot-typing-natural --threads 16 --max-heap 8g --limit 0
+./scripts/run_egraph_ablation.sh --slot-typing --input classified-data --output storage/ACGN/intermediate/full-corpus-8g-20261107T062202Z/artifacts/slot-typing-natural --threads 16 --max-heap 8g --limit 0
 ```

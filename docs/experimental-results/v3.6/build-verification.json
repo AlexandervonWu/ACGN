@@ -9,7 +9,7 @@
   "jarTool": "jar 17.0.21.1",
   "bytes": 5251799,
   "rebuiltSha256": "4e02133f91e5ad398a3f4f2a411e5f514f3faaa8512325a39fc82492855c0fea",
-  "officialCandidate": "/home/augustus/.local/state/acgn-experiments/v3.6-native-d9996a71-0f68-4af0-96e2-810795b67692/acgn-experiments.jar",
+  "officialCandidate": "runs/v3.6-native-d9996a71-0f68-4af0-96e2-810795b67692/acgn-experiments.jar",
   "officialCandidateSha256": "4e02133f91e5ad398a3f4f2a411e5f514f3faaa8512325a39fc82492855c0fea",
   "cmp": true,
   "changedJavaAndDependencyFiles": [

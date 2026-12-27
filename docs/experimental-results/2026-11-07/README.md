@@ -11,8 +11,8 @@ not a claim that the original combined schedule completed or a new release.
 - Run: `03817f3e-1542-4ce1-98b2-753bd2b320d1`.
 - Natural dataset SHA-256: `d6741fbf4c4a9b3714d012d068f84cc918052f1f55211bf4d0443b990736a689`.
 - Settings: 16 workers, 8 GiB heap, reward pool 100.
-- Complete raw evidence remains at `/media/augustus/8618-0ED0/ACGN/intermediate/full-corpus-8g-20261107T062202Z`.
-- Final retention registration: `/media/augustus/8618-0ED0/ACGN/final-results/natural-corpus-20261107`.
+- Complete raw evidence remains at `storage/ACGN/intermediate/full-corpus-8g-20261107T062202Z`.
+- Final retention registration: `storage/ACGN/final-results/natural-corpus-20261107`.
 
 `evidence-index.json` records the final designation, hashes, and locations.
 `natural-reports/` contains byte-identical compact copies of the original reports.

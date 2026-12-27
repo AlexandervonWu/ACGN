@@ -98,7 +98,7 @@
     },
     {
       "file": "canonical-batch/diagnostic-operations-summary.md",
-      "sha256": "f53cc81d17f6abc6c6ed18cb962d15f76de2e004da3c85f578df47fb62ace91f"
+      "sha256": "64666d13cd560fb236e25f5ddc70582aedc800d33ee39c5b32c9385ecd49d8e0"
     },
     {
       "file": "ast_identical_cross_file_comparisons.csv",
@@ -878,7 +878,7 @@
     },
     {
       "file": "summary.md",
-      "sha256": "d054c561157a0e2020d7608009e1f86f09c72adc297b405e3016df13e6a54cfa"
+      "sha256": "7c87f054626a7016e3f5c0611fc4ab4634a84378616c0f96e26325f62c67a58d"
     }
   ],
   "limits": [

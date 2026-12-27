@@ -9,7 +9,7 @@
         "state": "MATCHED"
       },
       "before": {
-        "error": "is.fivefivefive.CanDis.BatchParityGate$Violation: TRACE_EXTRACTION_FAILED: /home/augustus/.codex/worktrees/v37-rexgen/ACGN/classified-data/trash_ltl/correct/4f48GoHsnP2knffog_inv17.als (inv17, inv17c)",
+        "error": "is.fivefivefive.CanDis.BatchParityGate$Violation: TRACE_EXTRACTION_FAILED: worktrees/v37-rexgen/ACGN/classified-data/trash_ltl/correct/4f48GoHsnP2knffog_inv17.als (inv17, inv17c)",
         "source": "trash_ltl/correct/4f48GoHsnP2knffog_inv17.als",
         "sourceSha256": "465374d3be8c33feee3cda6d456eed9c3bc039421fbf42859ccab08cd182794e",
         "state": "GATE_FAILURE"

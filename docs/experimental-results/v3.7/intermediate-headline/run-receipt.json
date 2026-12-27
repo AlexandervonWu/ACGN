@@ -10,7 +10,7 @@
   "dataset": {
     "byteCount": 30141317,
     "fileCount": 66080,
-    "root": "/home/augustus/.codex/worktrees/v37-guard-repair/ACGN/classified-data",
+    "root": "worktrees/v37-guard-repair/ACGN/classified-data",
     "sha256": "d6741fbf4c4a9b3714d012d068f84cc918052f1f55211bf4d0443b990736a689"
   },
   "dependencies": [
@@ -56,7 +56,7 @@
     }
   ],
   "experimentJar": {
-    "path": "/media/augustus/Shitgames/slopcache/v3.7-full-guards-20261208T013302Z/headline/artifacts/build/acgn-experiments.jar",
+    "path": "storage/experiments/v3.7-full-guards-20261208T013302Z/headline/artifacts/build/acgn-experiments.jar",
     "sha256": "6890804aa626bfe77123ddd914a8f3ff7a368272f63fad1c570b51d97994f7f6",
     "sizeBytes": 5321653
   },

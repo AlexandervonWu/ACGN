@@ -25,10 +25,9 @@ incorrect-to-truth zero-distance rankings. The Fast Rewrite IR retained ten
 such zeroes as explicitly non-certifying diagnostics; their witnesses are in
 `alloy4fun-augmented/incorrect_nearest_zero_distances.csv`.
 
-The manifest records the originating absolute run root
-`/home/augustus/acgn-publication-20260827T194941Z`. Portable snapshot identity
-comes from relative artifact paths, sizes, and SHA-256 hashes, not from that
-host path.
+The portable manifest records the relative run directory
+`acgn-publication-20260827T194941Z`. Its identity and checksums reflect
+the relative paths in this copy.
 
 Materialize the two Git LFS payloads and verify the imported stage artifacts
 from the repository root:

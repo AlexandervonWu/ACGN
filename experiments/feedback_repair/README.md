@@ -12,7 +12,7 @@ counterexample filtering excludes previously refuted candidates; the learned
 scorer ranks survivors, and the existing Java evaluator alone accepts repairs.
 
 ```bash
-/home/augustus/.venvs/acgn-rl-cu130/bin/python -m experiments.feedback_repair.train_multistep_scaled /tmp/multistep-scale-new
+python3 -m experiments.feedback_repair.train_multistep_scaled /tmp/multistep-scale-new
 ```
 
 The [fixed protocol](../../docs/canonical-edit-learning/MULTISTEP-SCALING.md)
@@ -38,7 +38,7 @@ Targets and correct code are never model inputs. The public search teacher uses
 only actual counterexamples, and every training episode requires fresh replay.
 
 ```bash
-/home/augustus/.venvs/acgn-rl-cu130/bin/python -m experiments.feedback_repair.train_multistep /tmp/multistep-new
+python3 -m experiments.feedback_repair.train_multistep /tmp/multistep-new
 ```
 
 The fixed CPU study rebuilds Lean/Java checks, trains matched persistent-memory,
@@ -59,7 +59,7 @@ or the old trainers. The bootstrap proposer uses only public observations; its
 small cardinality enumeration is not a general repair planner.
 
 ```bash
-/home/augustus/.venvs/acgn-rl-cu130/bin/python -m experiments.feedback_repair.contextual_preflight /tmp/contextual-new --updates 120
+python3 -m experiments.feedback_repair.contextual_preflight /tmp/contextual-new --updates 120
 ```
 
 The runner compiles the new Lean model twice, runs the base preflight and ten
@@ -89,9 +89,9 @@ question-disjoint benchmark used by the earlier scaling study, not a new blind
 test. Run these commands consecutively, requiring exit 0 from each stage:
 
 ```bash
-/home/augustus/.venvs/acgn-rl-cu130/bin/python -m experiments.feedback_repair.local_preflight /tmp/local-scale-preflight-new
-/home/augustus/.venvs/acgn-rl-cu130/bin/python -m experiments.feedback_repair.local_scale_data /tmp/local-scale-preflight-new /tmp/local-scale-data-new --workers 4
-/home/augustus/.venvs/acgn-rl-cu130/bin/python -m experiments.feedback_repair.train_local_scaled /tmp/local-scale-data-new /tmp/local-scale-study-new --workers 4
+python3 -m experiments.feedback_repair.local_preflight /tmp/local-scale-preflight-new
+python3 -m experiments.feedback_repair.local_scale_data /tmp/local-scale-preflight-new /tmp/local-scale-data-new --workers 4
+python3 -m experiments.feedback_repair.train_local_scaled /tmp/local-scale-data-new /tmp/local-scale-study-new --workers 4
 ```
 
 Use fresh external directories and do not edit frozen inputs during a run.
@@ -115,8 +115,8 @@ on the fixed first eight training tasks with two on-policy aggregation rounds.
 Run these consecutively, using fresh external directories:
 
 ```bash
-/home/augustus/.venvs/acgn-rl-cu130/bin/python -m experiments.feedback_repair.local_preflight /tmp/local-preflight-new
-/home/augustus/.venvs/acgn-rl-cu130/bin/python -m experiments.feedback_repair.train_local /tmp/local-preflight-new /tmp/local-study-new
+python3 -m experiments.feedback_repair.local_preflight /tmp/local-preflight-new
+python3 -m experiments.feedback_repair.train_local /tmp/local-preflight-new /tmp/local-study-new
 ```
 
 `local_preflight` must exit 0 before training. It compiles the Lean model checks,
@@ -140,7 +140,7 @@ This is imitation with on-policy data aggregation, not policy-gradient RL.
 ```bash
 python3 -m experiments.feedback_repair.run_gates /tmp/acgn-feedback-preflight-new
 # The coverage runner deliberately exits 2; inspect its report, then:
-/home/augustus/.venvs/acgn-rl-cu130/bin/python -m experiments.feedback_repair.train_gates \
+python3 -m experiments.feedback_repair.train_gates \
   /tmp/acgn-feedback-preflight-new /tmp/acgn-feedback-learning-new
 ```
 
@@ -187,7 +187,7 @@ It does not silently override a failed gate to start a large-model run.
 ```bash
 python3 -m experiments.feedback_repair.run_gates /tmp/acgn-gnn-preflight-new
 # Inspect the expected exit-2 preflight report; actual failed checks exit 1.
-/home/augustus/.venvs/acgn-rl-cu130/bin/python -m experiments.feedback_repair.gnn_study \
+python3 -m experiments.feedback_repair.gnn_study \
   /tmp/acgn-gnn-preflight-new /tmp/acgn-gnn-study-new
 ```
 
@@ -213,9 +213,9 @@ question-level split, and never constructs held-out teacher paths.
 ```bash
 python3 -m experiments.feedback_repair.run_gates /tmp/acgn-scale-preflight-new
 # Inspect the expected exit-2 report, including all proof/runtime checks.
-/home/augustus/.venvs/acgn-rl-cu130/bin/python -m experiments.feedback_repair.scaling_data \
+python3 -m experiments.feedback_repair.scaling_data \
   /tmp/acgn-scale-preflight-new /tmp/acgn-scale-data-new
-/home/augustus/.venvs/acgn-rl-cu130/bin/python -m experiments.feedback_repair.train_scaled \
+python3 -m experiments.feedback_repair.train_scaled \
   /tmp/acgn-scale-data-new /tmp/acgn-scale-study-new
 ```
 

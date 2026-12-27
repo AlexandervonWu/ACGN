@@ -27,7 +27,7 @@ The source-to-model boundary trusts the pinned Alloy parser and its live module 
 After compiling the two witness classes with the candidate producer and its frozen dependencies, run the commands below. The result path must be in a fresh writable evidence directory. The integrated ninth driver supplies those paths and the frozen classpath.
 
 ```sh
-export ACGN_NINTH_LEAN=/home/augustus/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean
+export ACGN_NINTH_LEAN=.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean
 export ACGN_NINTH_PROOF="$source_root/docs/section3-repair-audit/formal/A221Normalization.lean"
 "$ACGN_NINTH_LEAN" -j1 -M512 "$ACGN_NINTH_PROOF"
 java -XX:ActiveProcessorCount=1 -Xmx384m -cp "$witness_classpath" \

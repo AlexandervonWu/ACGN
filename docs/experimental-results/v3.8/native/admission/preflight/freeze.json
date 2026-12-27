@@ -1,8 +1,8 @@
 {
-  "approvedJar": "/home/augustus/.local/state/acgn-experiments/v3.8-resume/acgn-experiments.jar",
+  "approvedJar": "runs/v3.8-resume/acgn-experiments.jar",
   "approvedJarSha256": "c778e589a6a52d4afb44ac472c15ca24a5768542abfab2d557384a010351f0ce",
-  "bulk": "/media/augustus/Shitgames/slopcache/v3.8-resume/headline",
-  "classpath": "/home/augustus/.local/state/acgn-experiments/v3.8-resume/headline/runtime/lib/AlloyASG-Release.jar:/home/augustus/.local/state/acgn-experiments/v3.8-resume/headline/runtime/lib/slf4j-simple-2.0.20.jar:/home/augustus/.local/state/acgn-experiments/v3.8-resume/headline/runtime/lib/commons-cli-1.11.0.jar:/home/augustus/.local/state/acgn-experiments/v3.8-resume/headline/runtime/lib/json-java.jar:/home/augustus/.local/state/acgn-experiments/v3.8-resume/headline/runtime/lib/slf4j-api-2.0.20.jar:/home/augustus/.local/state/acgn-experiments/v3.8-resume/headline/runtime/lib/AlloyParser.jar:/home/augustus/.local/state/acgn-experiments/v3.8-resume/headline/runtime/lib/AlloyASG.jar:/home/augustus/.local/state/acgn-experiments/v3.8-resume/headline/runtime/lib/alloy.jar",
+  "bulk": "storage/experiments/v3.8-resume/headline",
+  "classpath": "runs/v3.8-resume/headline/runtime/lib/AlloyASG-Release.jar:runs/v3.8-resume/headline/runtime/lib/slf4j-simple-2.0.20.jar:runs/v3.8-resume/headline/runtime/lib/commons-cli-1.11.0.jar:runs/v3.8-resume/headline/runtime/lib/json-java.jar:runs/v3.8-resume/headline/runtime/lib/slf4j-api-2.0.20.jar:runs/v3.8-resume/headline/runtime/lib/AlloyParser.jar:runs/v3.8-resume/headline/runtime/lib/AlloyASG.jar:runs/v3.8-resume/headline/runtime/lib/alloy.jar",
   "commit": "fa0511cb21a2d136e43d2ee8468a21a1fdbe0e38",
   "controlHashes": {
     "check-ranking-scores.py": "83afca3f98d708bd2bc59fac69e81b16b341e479430df8a19ff19d034e63cead",
@@ -95,7 +95,7 @@
   "gitTree": "248e6fddcb02b0a27efa1ac3416495d290925146",
   "historyCommit": "9551f35d0f011ef1ac2c6382eaf32574d1322ff8",
   "mountUUID": "0DFB11BC0DFB11BC",
-  "source": "/home/augustus/.codex/worktrees/v38-normalization/ACGN",
+  "source": "worktrees/v38-normalization/ACGN",
   "startedAt": "2026-12-15T04:03:40.828032+00:00",
   "syntheticTree": "2627b069f2e48599dff1d941dfdd771b8027cc37",
   "systemdInvocation": "0df1e33e2ac04f61a0a2820d231d8588"

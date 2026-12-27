@@ -5,7 +5,7 @@ set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd -P)
 release=253b5042b4d2cc4f494fa6cbacaf1c13e8f24f36
 evidence=docs/experimental-results/v3.8
-git -C "$root" diff --exit-code --stat "$release" -- "$evidence"
+bash "$root/scripts/verify_portable_evidence.sh" v3.8 "$release"
 temp=$(mktemp -d)
 trap 'rm -rf -- "$temp"' EXIT
 

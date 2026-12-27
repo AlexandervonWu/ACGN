@@ -7,23 +7,23 @@
     },
     {
       "path": "summary.json",
-      "sha256": "41e302c4f594ce355723965bcdff9f4be6f70ced24652096546a0d31f293a709",
-      "sizeBytes": 81216
+      "sha256": "d2c54c2aa19fd0664bfb2c64cefc20e01691398487f12121d7cc7c8170cc51df",
+      "sizeBytes": 81196
     },
     {
       "path": "metrics.properties",
-      "sha256": "9b4dba390979da56f1e6d7d2b5aa60f385980881ee4833df7c3f387f2b7f876a",
-      "sizeBytes": 1492
+      "sha256": "114ca492a9814cf0496a43147fbe796778b8b07864391ff5087e98cfe40e37e4",
+      "sizeBytes": 1472
     },
     {
       "path": "run.log",
-      "sha256": "d658a260e4a6610d189b5a72311f4a1508e97e60eab974daaa8f668fbb318c6f",
-      "sizeBytes": 6837
+      "sha256": "d327d33ef12a8b84589301df2df3b74d7cff794ffdb3b47d196fbe92648fac33",
+      "sizeBytes": 6807
     },
     {
       "path": "process.time",
-      "sha256": "2233c9d241ac5077eacdd1dbb97579fca0e7db0c325e2a6de82e5662232ee266",
-      "sizeBytes": 1371
+      "sha256": "88661aaed2039ad0f40fc19630d87fa955c51542a1bee52a45609ed08b5e516e",
+      "sizeBytes": 1181
     }
   ],
   "seed": 55520260811,
@@ -61,7 +61,7 @@
     "alloyAdapterVersion": "not-applicable",
     "ruleSetId": "canonical-equivalences-v3-explicit-laws"
   },
-  "host": "augustus-x870e",
+  "host": "workstation",
   "limit": 0,
   "datasetFileCount": 66080,
   "datasetSha256": "d6741fbf4c4a9b3714d012d068f84cc918052f1f55211bf4d0443b990736a689",
@@ -75,7 +75,7 @@
   "osName": "Linux",
   "dirtyTree": false,
   "manifestSchemaVersion": "candis-ablation-manifest-v3",
-  "datasetRoot": "/home/augustus/ACGN/classified-data",
+  "datasetRoot": "classified-data",
   "gitSha": "8ad5fead39b687d2cadc79b01ac27743c1ece990",
   "datasetByteCount": 30141317,
   "ruleNames": [

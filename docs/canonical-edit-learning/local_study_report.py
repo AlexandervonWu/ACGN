@@ -251,8 +251,8 @@ def main():
               'the input hashes identify the implementation. Historical experiments and the',
               'original corpus were not changed. The archive excludes binary checkpoints/classes.', '',
               '```bash',
-              '/home/augustus/.venvs/acgn-rl-cu130/bin/python -m experiments.feedback_repair.local_preflight /tmp/local-preflight-new',
-              '/home/augustus/.venvs/acgn-rl-cu130/bin/python -m experiments.feedback_repair.train_local /tmp/local-preflight-new /tmp/local-study-new',
+              'python3 -m experiments.feedback_repair.local_preflight /tmp/local-preflight-new',
+              'python3 -m experiments.feedback_repair.train_local /tmp/local-preflight-new /tmp/local-study-new',
               '```', '',
               'Qwen, roughly 500M scratch training and held-out evaluation have not been run',
               'under this refinement. They remain behind the full 1/8/64 learnability gates.', '']

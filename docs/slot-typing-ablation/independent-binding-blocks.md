@@ -63,7 +63,7 @@ combination, both arms missed all six positive synthetic pairs. A source audit
 confirmed independent scalar signature domains; its initial NOOP-wrapper
 inspection bug was corrected in a separately retained audit-v2, without altering
 timed observations. On this workstation that pre-change run is
-`/media/augustus/8618-0ED0/ACGN/intermediate/mixed-block-reselection-20261106/`.
+`storage/ACGN/intermediate/mixed-block-reselection-20261106/`.
 
 The implementation is versioned `slotted-independent-binding-blocks-v3`.
 Post-change gates checked five Lean files and six Java test mains. The new
@@ -94,9 +94,9 @@ versus 0.211956 seconds typed. The small natural controls still show little
 pruning benefit (median comparison 15.628 ms untyped, 16.490 ms typed).
 
 Post-change evidence and hashes are under
-`/media/augustus/8618-0ED0/ACGN/intermediate/combined-block-corpus-smoke-20261106/`;
+`storage/ACGN/intermediate/combined-block-corpus-smoke-20261106/`;
 the initial gate and additional domain check are under
-`/media/augustus/8618-0ED0/ACGN/intermediate/bind-block-proof-smoke-20261106/`.
+`storage/ACGN/intermediate/bind-block-proof-smoke-20261106/`.
 These paths are workstation-local; repository runners remain portable.
 The corpus snapshot contains the initial 42-assertion block test; the expanded
 45-assertion test does not change the production classes used for measurements.

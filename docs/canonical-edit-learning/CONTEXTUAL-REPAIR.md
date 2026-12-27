@@ -115,7 +115,7 @@ reset memory and counterexample-blinded inputs under the same query schedule.
 ## Reproduction
 
 ```bash
-/home/augustus/.venvs/acgn-rl-cu130/bin/python -m experiments.feedback_repair.contextual_preflight /tmp/contextual-repair-new --updates 120
+python3 -m experiments.feedback_repair.contextual_preflight /tmp/contextual-repair-new --updates 120
 ```
 
 Use a fresh external output directory. The runner compiles the 16 model lemmas

@@ -7,9 +7,9 @@ import shutil
 import subprocess
 
 HERE = Path(__file__).resolve().parent
-REPO = Path('/home/augustus/.codex/worktrees/v37-projected-support/ACGN')
-BULK = Path('/media/augustus/Shitgames/slopcache') / HERE.parent.name / 'headline'
-MOUNT = Path('/media/augustus/Shitgames')
+REPO = Path(os.environ.get('ACGN_HISTORY_REPO', HERE.parents[4])).resolve()
+MOUNT = Path(os.environ.get('ACGN_HISTORY_MOUNT', REPO.parent / 'storage')).resolve()
+BULK = MOUNT / 'experiments' / HERE.parent.name / 'headline'
 JAR = HERE.parent / 'acgn-experiments.jar'
 LOCK = HERE.parent.parent / 'execution.lock'
 DEPS = json.loads((HERE/'preflight/dependencies.json').read_text())

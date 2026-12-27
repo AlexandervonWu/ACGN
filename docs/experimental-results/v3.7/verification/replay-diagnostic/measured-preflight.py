@@ -4,7 +4,7 @@ from pathlib import Path
 BASE=Path(__file__).resolve().parent
 H=BASE.parent/'v3.7-full-projected-20261208T025839Z'
 N=H/'native';WORK=N/'run';PLAN=BASE/'selection'
-SOURCE=Path.home()/'.codex/worktrees/v37-native-replay/ACGN'
+SOURCE=Path(os.environ.get('ACGN_HISTORY_REPO', BASE.parents[4])).resolve()
 sys.path.insert(0,str(N/'checks'))
 from registry import inspect,select
 from verify_results import check_native,SerializedNumber,check_programs

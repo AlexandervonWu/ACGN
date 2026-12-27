@@ -9,7 +9,8 @@ import subprocess
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_PIPELINE = "v3.8"
+DEFAULT_PIPELINE = "v3.8.2"
+ORDERED_RELEASES = (DEFAULT_PIPELINE, "v3.8")
 CANONICAL_VERSION = "canonical-alloy-pipeline-v46-predicate-rules"
 FAST_VERSION = "typed-fast-distance-v54-predicate-rules"
 CERTIFIED_VERSION = "certified-fast-rewrite-repair-distance-v37-predicate-rules"
@@ -81,13 +82,13 @@ def verify(run, pipeline, commit, release):
     replay = batch["summary"]["nativeOperationReplay"]
     assert replay["matched"] == replay["attempted"] == 2, replay
 
-    if pipeline in (DEFAULT_PIPELINE, "workspace"):
+    if pipeline in (*ORDERED_RELEASES, "workspace"):
         if release:
             assert release["comparison_version"] == COMPARISON_VERSION
         verify_normalized_fixture(run, batch)
 
     index = json.loads((run / "alloy4fun-augmented/index.json").read_text())
-    if pipeline == DEFAULT_PIPELINE:
+    if pipeline in ORDERED_RELEASES:
         assert index["maximumHeapBytes"] == 896 * 1024**2, index["maximumHeapBytes"]
     assert index["canonicalPipelineVersion"] == expected_version, index["canonicalPipelineVersion"]
     assert index["quotientMetricVersion"] == expected_certified, index["quotientMetricVersion"]
@@ -98,14 +99,14 @@ def verify(run, pipeline, commit, release):
         scores = [row["distance"] for row in student[engine]
                   if row["referenceSource"] == REFERENCE and row["referenceKind"] == "correct-student"]
         assert scores == [14], (engine, scores)
-        if pipeline in (DEFAULT_PIPELINE, "workspace"):
+        if pipeline in (*ORDERED_RELEASES, "workspace"):
             assert len(student[engine]) == 2 and {r["referenceKind"] for r in student[engine]} == {"correct-student", "oracle"}
             assert all(r["referenceSource"] == REFERENCE and r["distance"] == 14 for r in student[engine]), student[engine]
 
     for suite in (run / "egraph_ablation", run / "capability_benchmark/arms"):
         arms = sorted(suite.glob("*/manifest.json"))
         assert len(arms) == 7, (suite, arms)
-        if pipeline == DEFAULT_PIPELINE:
+        if pipeline in ORDERED_RELEASES:
             for arm in arms:
                 command = arm.with_name("process.time").read_text().split(" -cp ", 1)[1]
                 cp = command.split(" is.fivefivefive.CanDis.EGraphAblationStudy ", 1)[0]
@@ -225,7 +226,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("work", type=Path)
     parser.add_argument("--prepublication", action="store_true",
-                        help="run the default v3.8, historical v3.7 and v3.4, and workspace pipelines (optionally seeding v3.8 from ACGN_PREPUBLICATION_JAR)")
+                        help="run the default v3.8.2, historical v3.8, v3.7 and v3.4, and workspace pipelines (optionally seeding v3.8.2 from ACGN_PREPUBLICATION_JAR)")
     args = parser.parse_args()
-    pipelines = (DEFAULT_PIPELINE, "v3.7", "v3.4", "workspace") if args.prepublication else (DEFAULT_PIPELINE,)
+    pipelines = (*ORDERED_RELEASES, "v3.7", "v3.4", "workspace") if args.prepublication else (DEFAULT_PIPELINE,)
     main(args.work.resolve(), pipelines, check_pins=True, prepublication=args.prepublication)

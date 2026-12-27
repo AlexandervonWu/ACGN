@@ -4,7 +4,7 @@ Use the following prompt verbatim for the supervised experimental run.
 
 ---
 
-Work in `/home/augustus/ACGN`. Supervise one complete full-corpus experiment
+Work in `.`. Supervise one complete full-corpus experiment
 run over `classified-data` using the current source tree. Do not consult the
 internet. Do not modify `classified-data` or any checked-in result snapshot.
 Write all generated artifacts and logs to one new directory outside the Git
@@ -43,9 +43,9 @@ logical-core count; the fixed run configuration is intentionally bounded at
 Create an external run root and launch the existing serial workflow:
 
 ```bash
-cd /home/augustus/ACGN
+cd .
 RUN_ID="acgn-luna-full-$(date -u +%Y%m%dT%H%M%SZ)"
-RUN_ROOT="/home/augustus/$RUN_ID"
+RUN_ROOT="$RUN_ID"
 mkdir -p "$RUN_ROOT"
 
 DATASET="$PWD/classified-data" \

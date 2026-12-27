@@ -310,7 +310,7 @@
   "commands": [
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "--version"
       ],
       "exitCode": 0,
@@ -372,7 +372,7 @@
     },
     {
       "argv": [
-        "/home/augustus/anaconda3/bin/python3",
+        "anaconda3/bin/python3",
         "-B",
         "scripts/test_java_lean_refinement.py"
       ],
@@ -759,7 +759,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "ContainerReplay.olean",
         "ContainerReplay.lean"
@@ -773,7 +773,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "Phase2VariadicLaws.olean",
         "Phase2VariadicLaws.lean"
@@ -787,7 +787,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "SmartConstructionRefinement.olean",
         "SmartConstructionRefinement.lean"
@@ -801,7 +801,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "ExtractedProgram.olean",
         "ExtractedProgram.lean"
@@ -815,7 +815,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "CertifiedReplay.olean",
         "CertifiedReplay.lean"
@@ -846,7 +846,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "WrongThreshold.lean"
       ],
       "exitCode": 1,
@@ -1265,7 +1265,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "ContainerReplay.olean",
         "ContainerReplay.lean"
@@ -1279,7 +1279,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "Phase2VariadicLaws.olean",
         "Phase2VariadicLaws.lean"
@@ -1293,7 +1293,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "SmartConstructionRefinement.olean",
         "SmartConstructionRefinement.lean"
@@ -1307,7 +1307,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "ExtractedProgram.olean",
         "ExtractedProgram.lean"
@@ -1321,7 +1321,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "CertifiedReplay.olean",
         "CertifiedReplay.lean"
@@ -1352,7 +1352,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "WrongThreshold.lean"
       ],
       "exitCode": 1,
@@ -1400,7 +1400,7 @@
     "dirtyTree": true,
     "gitHead": "b44c2e4707d98f9706792f938ea52498009aed2b",
     "heap": "1g",
-    "host": "augustus-x870e",
+    "host": "workstation",
     "java": "openjdk version \"17.0.20\" 2026-07-21\nOpenJDK Runtime Environment (build 17.0.20+8-1-24.04-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.20+8-1-24.04-Ubuntu, mixed mode, sharing)",
     "javac": "javac 17.0.20",
     "lean": "Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)",

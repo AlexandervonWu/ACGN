@@ -1,5 +1,5 @@
 {
-  "sourceArtifacts": "/media/augustus/8618-0ED0/ACGN/intermediate/full-corpus-8g-20261107T062202Z/artifacts",
+  "sourceArtifacts": "storage/ACGN/intermediate/full-corpus-8g-20261107T062202Z/artifacts",
   "paired": {
     "successful": 61598,
     "equal": 40870,

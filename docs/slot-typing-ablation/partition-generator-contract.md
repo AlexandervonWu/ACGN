@@ -52,7 +52,7 @@ within-type combinations.
 - Artifact checksum verification and `git diff --check` passed.
 
 Local evidence is under
-`/media/augustus/8618-0ED0/ACGN/intermediate/partition-generator-20261106/`.
+`storage/ACGN/intermediate/partition-generator-20261106/`.
 The new test is registered in the slot-specific test script and bounded Java
 CI. The full bounded CI script and the full corpus were not rerun in this pass.
 

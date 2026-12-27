@@ -3,11 +3,11 @@
   "accepted": [
     {
       "plan": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/natural-raw-egraph.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/natural-raw-egraph.json",
         "sha256": "7c484c86eed4c87bedf2b48d87ae472fea637608d531be7eaad1f847caa969dd"
       },
       "receipt": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/natural-raw-egraph/receipt.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/natural-raw-egraph/receipt.json",
         "sha256": "bc5bb6ffecc554f16eeff34d08b0e89f89594c6f88f15b53f8627d9e65b44e33"
       },
       "witness": {
@@ -19,11 +19,11 @@
     },
     {
       "plan": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/natural-raw-egraph-debruijn.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/natural-raw-egraph-debruijn.json",
         "sha256": "90d3059c68a64ce086783241121b7fb48ffd15b8d509211309592d16daf4d163"
       },
       "receipt": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/natural-raw-egraph-debruijn/receipt.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/natural-raw-egraph-debruijn/receipt.json",
         "sha256": "e87aacaaee5929c2342ce0521aad73e57fc649c50f566eb34aeca8c068bb881b"
       },
       "witness": {
@@ -35,11 +35,11 @@
     },
     {
       "plan": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/natural-java-egglog.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/natural-java-egglog.json",
         "sha256": "b2a09a6918517ab56d7da204d28c246002c3324e3ab5e8fc96a1386d3a4a198a"
       },
       "receipt": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/natural-java-egglog/receipt.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/natural-java-egglog/receipt.json",
         "sha256": "6731e7d2a9c62f7730ab28a1999316d25a656e2c19202fd5ae0f9ecb788f44d3"
       },
       "witness": {
@@ -51,11 +51,11 @@
     },
     {
       "plan": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/natural-java-egglog-debruijn.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/natural-java-egglog-debruijn.json",
         "sha256": "08a24f5b2e3c24f593efdc4ba9daf6b5caec6acd9e9ba36785744dc66e515778"
       },
       "receipt": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/natural-java-egglog-debruijn/receipt.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/natural-java-egglog-debruijn/receipt.json",
         "sha256": "bc1d98470ed2690ca10e21523747232811780bb1c06d66482a59f16afc5152ea"
       },
       "witness": {
@@ -67,11 +67,11 @@
     },
     {
       "plan": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/natural-slotted-egraph.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/natural-slotted-egraph.json",
         "sha256": "288661fbcfcab5ea501a93d4ed327873d0f5a5af7879edd818cc1cea2fae2d5b"
       },
       "receipt": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/natural-slotted-egraph/receipt.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/natural-slotted-egraph/receipt.json",
         "sha256": "3b519410f77fe51e2a8c19196f215e335124eba52e9e52da0aba1f132e3c22fd"
       },
       "witness": {
@@ -83,11 +83,11 @@
     },
     {
       "plan": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/natural-canonical.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/natural-canonical.json",
         "sha256": "5c035ed525d070a4392654d4b783f08703dde4356d06a819645e80d57122f0f1"
       },
       "receipt": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/natural-canonical/receipt.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/natural-canonical/receipt.json",
         "sha256": "4aba28248d4cd9684f9bf606d8963e7c3b9cdec63103f9b5777970f111c210f5"
       },
       "witness": {
@@ -99,11 +99,11 @@
     },
     {
       "plan": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/natural-typed-slotted-port-egraph.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/natural-typed-slotted-port-egraph.json",
         "sha256": "40d17b8dfc497d52596d243311e57bae0fab200dde88bbcba221349ed8284d22"
       },
       "receipt": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/natural-typed-slotted-port-egraph/receipt.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/natural-typed-slotted-port-egraph/receipt.json",
         "sha256": "d939a74cff368d86dbba99ef94244597f0ce92f83fb706a6a7f7fd16b408a650"
       },
       "witness": {
@@ -115,11 +115,11 @@
     },
     {
       "plan": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/natural-report-and-soundness.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/natural-report-and-soundness.json",
         "sha256": "3e99d495ae83c4927c66258e46e700e6965604d970f0da296e07363b241bbcf5"
       },
       "receipt": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/natural-report-and-soundness/receipt.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/natural-report-and-soundness/receipt.json",
         "sha256": "8039ada7c2c572e373e7b18b10bfb9e2def34088ac402776cc0746e52de4c5c0"
       },
       "witness": {
@@ -131,11 +131,11 @@
     },
     {
       "plan": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/capability-raw-egraph.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/capability-raw-egraph.json",
         "sha256": "96e46baceb386bd747e47e8822fe47283317a926a22275ffb816c76d3d2a17a2"
       },
       "receipt": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/capability-raw-egraph/receipt.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/capability-raw-egraph/receipt.json",
         "sha256": "ac48f2dee344263221067efccd7b3b3c0c969a57d077082289c2ad6ad19e6c3f"
       },
       "witness": {
@@ -147,11 +147,11 @@
     },
     {
       "plan": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/capability-raw-egraph-debruijn.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/capability-raw-egraph-debruijn.json",
         "sha256": "f402e2defe53c73d0ec1e5f79218903bb91f02274a2fccb827ccd46e7ad2e92e"
       },
       "receipt": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/capability-raw-egraph-debruijn/receipt.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/capability-raw-egraph-debruijn/receipt.json",
         "sha256": "5d8d4589c3279272a83448195389b85815fa4cfd8c7697459d025053da24dcde"
       },
       "witness": {
@@ -163,11 +163,11 @@
     },
     {
       "plan": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/capability-java-egglog.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/capability-java-egglog.json",
         "sha256": "2c768129eb0cf3332994eca0417836d53f47889ee849b09baec2b6f6138f3849"
       },
       "receipt": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/capability-java-egglog/receipt.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/capability-java-egglog/receipt.json",
         "sha256": "46a7824546f79e061ed02b778a833bbb07dc7ed9b78da8bc68f587b68fbe0b6f"
       },
       "witness": {
@@ -179,11 +179,11 @@
     },
     {
       "plan": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/capability-java-egglog-debruijn.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/capability-java-egglog-debruijn.json",
         "sha256": "44f1c1e8d4082200c91f3fb4d743a7dc13dd01e26117b100077750ee7740a686"
       },
       "receipt": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/capability-java-egglog-debruijn/receipt.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/capability-java-egglog-debruijn/receipt.json",
         "sha256": "ad3a5e69d7447ffeb3724502da3f036d70b792c7d76867e84bb057997e8fbc72"
       },
       "witness": {
@@ -195,11 +195,11 @@
     },
     {
       "plan": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/capability-slotted-egraph.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/capability-slotted-egraph.json",
         "sha256": "ba283af3bb24a46ba933b6fa8c9cbe6bdcd35f83e486b098a9b12c7c9b933c79"
       },
       "receipt": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/capability-slotted-egraph/receipt.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/capability-slotted-egraph/receipt.json",
         "sha256": "adb9820c498c6e79a87a18f5a08b09c552f8ae94b1d98fb640ed2e78faf5c9be"
       },
       "witness": {
@@ -211,11 +211,11 @@
     },
     {
       "plan": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/capability-canonical.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/capability-canonical.json",
         "sha256": "9102202218f00fffbbfac88143c6cb111662a38a9bda638c9ea02a4a430d94af"
       },
       "receipt": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/capability-canonical/receipt.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/capability-canonical/receipt.json",
         "sha256": "73aa27bb0c4e725c01c5111c06998f7449aafe606ea9fed8087d9d9567b894b6"
       },
       "witness": {
@@ -227,11 +227,11 @@
     },
     {
       "plan": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/capability-typed-slotted-port-egraph.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/capability-typed-slotted-port-egraph.json",
         "sha256": "8dd6bdfbae285d16bc745875c1871351ac5cfe39337da07244b49a44f0c8baca"
       },
       "receipt": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/capability-typed-slotted-port-egraph/receipt.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/capability-typed-slotted-port-egraph/receipt.json",
         "sha256": "3de7edca05b84117f20ac27e8435d76bef450fadf70d4e319d35f6bc732afe94"
       },
       "witness": {
@@ -243,11 +243,11 @@
     },
     {
       "plan": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/capability-report.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/capability-report.json",
         "sha256": "b1eebcb43df74deeb312ef463b42892e27cd27b9aeeea38a8212c8e466d8df21"
       },
       "receipt": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/capability-report/receipt.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/capability-report/receipt.json",
         "sha256": "b11338250f2c5166ac63b96ca2c221daa1f1f0f71b1169dd49402b758bde5977"
       },
       "witness": {
@@ -259,11 +259,11 @@
     },
     {
       "plan": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/slot-typing-slotted-egraph.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/slot-typing-slotted-egraph.json",
         "sha256": "90259e844835394c3ac5a2db0be07af9b57c77bce636e827f05c3ffde14d69ba"
       },
       "receipt": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/slot-typing-slotted-egraph/receipt.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/slot-typing-slotted-egraph/receipt.json",
         "sha256": "91f2bea732e9fc2b169215622dfae242e67e03ac3964eedbbc0a68e21e5b7a83"
       },
       "witness": {
@@ -275,11 +275,11 @@
     },
     {
       "plan": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/slot-typing-slotted-egraph-typed.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/slot-typing-slotted-egraph-typed.json",
         "sha256": "9a652fc13f92db10db446dc8ad54e382e9c4225478f38a5d5c0bd23423acf78a"
       },
       "receipt": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/slot-typing-slotted-egraph-typed/receipt.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/slot-typing-slotted-egraph-typed/receipt.json",
         "sha256": "61fc8971411fc33d7efee83df573a67ec6650f46b988ba39ada4a42bc1457cc7"
       },
       "witness": {
@@ -291,11 +291,11 @@
     },
     {
       "plan": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/slot-typing-report.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/slot-typing-report.json",
         "sha256": "4af7ea862b01e3a4b756e630930570822f781253cceb37589e3e28b6fcac623a"
       },
       "receipt": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/slot-typing-report/receipt.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/slot-typing-report/receipt.json",
         "sha256": "68ed19e5d0356fc7e2f575854d2ae6f8cf906456bea4e014c4a1169b4113cf50"
       },
       "witness": {
@@ -307,11 +307,11 @@
     },
     {
       "plan": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/synthetic-slot-runtime.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/plans-v4b/synthetic-slot-runtime.json",
         "sha256": "66712c59303806957b2f2bdd81a51dd8d37ccf92a7d5ea65015d8db3aa5652c1"
       },
       "receipt": {
-        "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/synthetic-slot-runtime/receipt.json",
+        "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/runs/synthetic-slot-runtime/receipt.json",
         "sha256": "b3a50d48d91d895a8afb7059469ab7cde967b13a3094cb178328edbb54d6424a"
       },
       "witness": {
@@ -323,7 +323,7 @@
     }
   ],
   "review": {
-    "file": "/media/augustus/8618-0ED0/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/approval.json",
+    "file": "storage/ACGN/intermediate/v31-publication-studies-20261121T1745Z/supervisor-v4/approval.json",
     "sha256": "af83b50364bd1482e7a3147c8bfb924588886abfff950c035b4a52a9f7e927f0"
   },
   "tag": "d71cd1c2343b9fdb61d311331feafbe14bea2925",

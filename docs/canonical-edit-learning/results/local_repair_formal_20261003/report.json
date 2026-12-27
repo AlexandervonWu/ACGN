@@ -3,7 +3,7 @@
   "status": "MODEL_CHECKS_PASSED",
   "scope": "Lean abstract model and concrete model fixtures; runtime refinement remains open",
   "compiler": "Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)",
-  "lean_command": "/home/augustus/.elan/bin/lean",
+  "lean_command": ".elan/bin/lean",
   "source_sha256": {
     "docs/canonical-edit-learning/formal/LocalRepair.lean": "63749cb52460969c71652c60074da70dd34bb9e4c43d96e16e614abb275ea487",
     "docs/canonical-edit-learning/formal/LocalRepairChecks.lean": "0d542b0ec4f27c216524e2ba1d2c99ca872c013ca16d3bbfa0884d9ae18c6817",

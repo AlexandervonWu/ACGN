@@ -63,12 +63,12 @@ Maven artifact URLs and upstream/installed SHA-256 values are recorded in
 
 ## Local runtime setup
 
-The new GPU environment is `/home/augustus/.venvs/acgn-rl-cu132-py312`.
+The new GPU environment is `.venvs/acgn-rl-cu132-py312`.
 The old Python 3.10/CUDA environment was preserved. Active learning scripts
 default to the new environment; their environment-variable overrides still work.
 
 Node 26.13.0 was installed under
-`/home/augustus/.local/opt/node-v26.13.0-linux-x64`, with `node`, `npm`, and `npx`
+`.local/opt/node-v26.13.0-linux-x64`, with `node`, `npm`, and `npx`
 links in `~/.local/bin`. The system installation was not removed. Other machines
 should select the pinned version before running `npm ci`.
 

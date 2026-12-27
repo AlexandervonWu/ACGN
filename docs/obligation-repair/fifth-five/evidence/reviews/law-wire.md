@@ -2,7 +2,7 @@
 
 **Verdict: PASS. No scoped semantic-correspondence defect found.**
 
-Date: 2026-09-09. Repository: `/home/augustus/ACGN`, starting HEAD
+Date: 2026-09-09. Repository: `.`, starting HEAD
 `c9475b6e5d5ef2508dc312b667d7bf33783cee9e`. This was a read-only repository
 review: all reviewer programs, snapshots, compiled files and logs are under
 `/tmp/acgn-v217-law-wire-review-checks`. No internet was consulted.

@@ -103,7 +103,7 @@ The [generated report](results/corpus_508m_20261003/summary.md),
 [diagnostics](results/corpus_508m_20261003/diagnostics.json) and
 [fresh replay receipt](results/corpus_508m_20261003/replay-receipt.json) are retained
 in the repository. The full dataset, logs, source snapshot and checkpoint are at
-`/home/augustus/acgn-hybrid508-20261003`.
+`acgn-hybrid508-20261003`.
 
 Checkpoint: `model508/best.pt`, SHA-256
 `0ce94a78c983df5810f9f79f8348d711c78dc841f1d329dcc3f79aa9bf68254d`.

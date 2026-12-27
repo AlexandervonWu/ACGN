@@ -9,7 +9,7 @@
     "javaSourceSha256": "c003a01d5730d1517d712a6c123a7a7f1f0f2ba2ca868814f25837dcab985748",
     "logicalProcessors": 16,
     "osVersion": "7.0.0-43-generic",
-    "host": "augustus-x870e",
+    "host": "workstation",
     "limit": 0,
     "datasetFileCount": 66080,
     "datasetSha256": "12443944f3545e4dc1fa49d5ad27017541a40a13a713d7a21b32088a72446af3",
@@ -22,7 +22,7 @@
     "osName": "Linux",
     "dirtyTree": false,
     "manifestSchemaVersion": "candis-ablation-manifest-v3",
-    "datasetRoot": "/home/augustus/.codex/worktrees/v38-normalization/ACGN/classified-data",
+    "datasetRoot": "worktrees/v38-normalization/ACGN/classified-data",
     "gitSha": "fa0511cb21a2d136e43d2ee8468a21a1fdbe0e38",
     "datasetByteCount": 30141317,
     "ruleNames": [
@@ -54,7 +54,7 @@
     "runId": "b9a72ac9-0479-4e65-bfd2-be0e77325120"
   },
   "threadCount": 16,
-  "inputRoot": "/home/augustus/.codex/worktrees/v38-normalization/ACGN/classified-data",
+  "inputRoot": "worktrees/v38-normalization/ACGN/classified-data",
   "logicalProcessors": 16,
   "equivalenceTransitions": [{
     "retained": 2228,

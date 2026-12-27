@@ -26,10 +26,9 @@ eligible pairs. The bounded semantic checker found no counterexample among the
 remained unmerged. The capability benchmark closed all 5,500 generated pairs
 in the slotted, Fast Rewrite IR, and Certificate-Integrated IR arms.
 
-The manifest records the originating absolute run root
-`/home/augustus/acgn-publication-v2.1-20260828T064537Z`. Portable snapshot
-identity comes from relative artifact paths, sizes, and SHA-256 hashes, not
-from that host path.
+The portable manifest records the relative run directory
+`acgn-publication-v2.1-20260828T064537Z`. Its identity and checksums reflect
+the relative paths in this copy.
 
 Materialize the two Git LFS payloads and verify the imported stage artifacts
 from the repository root:

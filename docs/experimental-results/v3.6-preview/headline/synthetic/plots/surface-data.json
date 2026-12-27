@@ -1,5 +1,5 @@
 {
-  "runRoot": "/home/augustus/.local/state/acgn-experiments/v3.6-preview-headline-8361da8fe97a/headline/run/artifacts/slot-typing-synthetic",
+  "runRoot": "runs/v3.6-preview-headline-8361da8fe97a/headline/run/artifacts/slot-typing-synthetic",
   "runId": "ee5c55b4-1974-4b8c-b0bc-a6d64567c019",
   "sourceHashes": {
     "trials.jsonl": "85420738e6e6d439d96b7814a052b36bc6ccad84d12ae0cf14069429a1c213fa",

@@ -796,7 +796,7 @@
   "commands": [
     {
       "argv": [
-        "/home/augustus/anaconda3/bin/python3",
+        "anaconda3/bin/python3",
         "-B",
         "scripts/test_obligation_repair_reporting.py"
       ],
@@ -843,7 +843,7 @@
         "-cp",
         "/tmp/acgn-obligations-a01-D/classes",
         "is.fivefivefive.CanDis.Section3AssuranceTraceability",
-        "/home/augustus/ACGN"
+        "."
       ],
       "exitCode": 0,
       "name": "assessment",
@@ -858,7 +858,7 @@
         "-cp",
         "/tmp/acgn-obligations-a01-D/classes",
         "is.fivefivefive.CanDis.Section3AssuranceTraceabilityTest",
-        "/home/augustus/ACGN"
+        "."
       ],
       "exitCode": 0,
       "name": "regressions",

@@ -6,7 +6,7 @@
     "synthetic-data/slot-typing-grid": "2627b069f2e48599dff1d941dfdd771b8027cc37"
   },
   "edition": "v3.6-preview",
-  "headSource": "/home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/producer-source",
+  "headSource": "runs/dependent-n-replay.4GQ8iGQN/producer-source",
   "inputCheck": "VERIFIED",
   "jarSha256": "4e02133f91e5ad398a3f4f2a411e5f514f3faaa8512325a39fc82492855c0fea",
   "preparedAt": "2026-12-01T08:21:06.334677+00:00",
@@ -18,7 +18,7 @@
     "runFreeGiB": 189.073,
     "sourceFreeGiB": 189.073
   },
-  "runDirectory": "/home/augustus/.local/state/acgn-experiments/v3.6-preview-headline-8361da8fe97a",
+  "runDirectory": "runs/v3.6-preview-headline-8361da8fe97a",
   "separateExhaustiveNativeRankingReplay": false,
   "v35ArchiveCommit": "e618529d7105c8bc0af148062a0972f0f46931e6",
   "v35Inputs": {

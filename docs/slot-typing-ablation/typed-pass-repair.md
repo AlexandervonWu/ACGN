@@ -111,7 +111,7 @@ The completed CanonicalBatchTest and Alloy4FunAugmenter outputs may be inherited
 with explicit original build/output hashes: their paths do not call this
 experimental slotted engine. New slot censuses accompany the new natural run.
 
-New rerun directory: `/home/augustus/acgn-slot-order-rerun-20261107T0105Z`.
+New rerun directory: `acgn-slot-order-rerun-20261107T0105Z`.
 The supervisor reruns both the synthetic preflight and mixed Lean/Java smoke
 gate before starting the serial experimental stages. Full-run completion is
 reported by its own `run-status.json`, not inferred from the smoke gates.

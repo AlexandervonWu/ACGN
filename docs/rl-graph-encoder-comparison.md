@@ -4,7 +4,7 @@ Bounded encoder experiment; not whole-application proof or a generalization benc
 
 Status: COMPLETE
 
-Matched settings: manifest=/home/augustus/ACGN/docs/rl-repair/fixtures/encoder_comparison.json, classes=/tmp/acgn-rl-learning-build.72jqmOLB/classes, device=cuda, episodes=10, eval_episodes=3, horizon=4, capacity=100, seeds_per_class=2, hidden=64, layers=2, heads=4, lr=0.003, timeout=30, heap=2g
+Matched settings: manifest=docs/rl-repair/fixtures/encoder_comparison.json, classes=/tmp/acgn-rl-learning-build.72jqmOLB/classes, device=cuda, episodes=10, eval_episodes=3, horizon=4, capacity=100, seeds_per_class=2, hidden=64, layers=2, heads=4, lr=0.003, timeout=30, heap=2g
 
 Seeds: 42, 43, 44
 

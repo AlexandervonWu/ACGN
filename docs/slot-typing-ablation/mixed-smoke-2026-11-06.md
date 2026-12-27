@@ -12,7 +12,7 @@ The external `manifest.json` identifies the actual source, library, proof, and
 compiled-class hashes; HEAD alone does not identify this experiment.
 
 On this workstation, evidence is stored at:
-`/media/augustus/8618-0ED0/ACGN/intermediate/mixed-smoke-20261106/`.
+`storage/ACGN/intermediate/mixed-smoke-20261106/`.
 The directory includes `summary.json`, `summary.md`, `preliminary.csv`,
 `observations.jsonl`, frozen inputs/source/libraries, the supervisor, and logs.
 Its `SHA256SUMS` check passed. Machine-local storage choices do not change the

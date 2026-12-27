@@ -161,7 +161,7 @@
     "gitHead": "67cb5f3dfe226b15e2647fe6d18534fa03995cbc",
     "dirtyTree": true,
     "python": "3.10.11",
-    "host": "augustus-x870e",
+    "host": "workstation",
     "torch": "2.14.1+cu130",
     "cuda": "13.0",
     "device": "NVIDIA GeForce RTX 5080",

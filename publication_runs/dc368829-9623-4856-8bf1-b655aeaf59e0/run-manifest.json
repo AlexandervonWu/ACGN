@@ -29027,18 +29027,18 @@
     },
     {
       "path": "planned-commands.txt",
-      "sha256": "246ebd3bff0c7dd0dd94a0801f0a76e277f13c74bba6bdde743691c0adb52a85",
-      "sizeBytes": 893
+      "sha256": "6458eeefb8b31390bf21a3ee02f7737cbdf8adca9fb6f41e4e48113c02dfa8e8",
+      "sizeBytes": 793
     },
     {
       "path": "summary.md",
-      "sha256": "1c3f24c06fb449cc930e3528a6d7082fb63a8010ca723485a85097ab6919ba87",
-      "sizeBytes": 1139
+      "sha256": "270d4aa8ff885ea17a8808170e8dd48293dc5e37f1b8379f7edb007b00679697",
+      "sizeBytes": 1119
     }
   ],
   "commands": {
     "path": "/absolute/path/to/acgn-publication-run/planned-commands.txt",
-    "sha256": "246ebd3bff0c7dd0dd94a0801f0a76e277f13c74bba6bdde743691c0adb52a85"
+    "sha256": "6458eeefb8b31390bf21a3ee02f7737cbdf8adca9fb6f41e4e48113c02dfa8e8"
   },
   "completedAt": "2026-08-19T18:15:52.676732Z",
   "configuration": {
@@ -29052,7 +29052,7 @@
   "dataset": {
     "byteCount": 30141317,
     "fileCount": 66080,
-    "root": "/home/augustus/ACGN/classified-data",
+    "root": "classified-data",
     "sha256": "d6741fbf4c4a9b3714d012d068f84cc918052f1f55211bf4d0443b990736a689"
   },
   "dependencies": [
@@ -29101,7 +29101,7 @@
     "commit": "f1bb1607911a4e5a7a0b8527be65148f66cf72d8",
     "dirty": false
   },
-  "identitySha256": "76595c761ba6cd23ae6859ced263294564f9c4ce17892da5647542160f5cfbdf",
+  "identitySha256": "b8ecf6d49ba5d5a9e97fb4478ae260f9f80c27a8de53584c6fd9ae45f60d9e61",
   "reportBindings": [
     {
       "report": "/absolute/path/to/acgn-publication-run/distance_results/summary.md",
@@ -29163,7 +29163,7 @@
     },
     {
       "report": "/absolute/path/to/acgn-publication-run/summary.md",
-      "reportSha256": "1c3f24c06fb449cc930e3528a6d7082fb63a8010ca723485a85097ab6919ba87",
+      "reportSha256": "270d4aa8ff885ea17a8808170e8dd48293dc5e37f1b8379f7edb007b00679697",
       "sources": [
         {
           "path": "/absolute/path/to/acgn-publication-run/distance_results/summary.md",
@@ -29188,11 +29188,11 @@
       ]
     }
   ],
-  "repositoryRoot": "/home/augustus/ACGN",
+  "repositoryRoot": ".",
   "runId": "dc368829-9623-4856-8bf1-b655aeaf59e0",
   "runtime": {
     "cpu": "x86_64",
-    "host": "augustus-x870e",
+    "host": "workstation",
     "java": "openjdk version \"17.0.19\" 2026-04-21\nOpenJDK Runtime Environment (build 17.0.19+10-1-24.04.2-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.19+10-1-24.04.2-Ubuntu, mixed mode, sharing)",
     "logicalProcessors": 32,
     "platform": "Linux-7.0.0-28-generic-x86_64-with-glibc2.39",
@@ -29205,7 +29205,7 @@
       "sha256": "2167064013b2c97de00dd08db9806daf06de2d0bbefe206939ffff38a1af101f"
     },
     "checkerSource": {
-      "path": "/home/augustus/ACGN/src/is/fivefivefive/CanDis/EGraphSemanticSoundnessCheck.java",
+      "path": "src/is/fivefivefive/CanDis/EGraphSemanticSoundnessCheck.java",
       "sha256": "eafe505affa270f92b2056d6b8f3976120dfb1006e0a4d902e8f4d105d207c66"
     },
     "datasetSha256": "d6741fbf4c4a9b3714d012d068f84cc918052f1f55211bf4d0443b990736a689",
@@ -29253,7 +29253,7 @@
         "sha256": "bcc87805ac2928b57d7f8a0e52c2721350e853cd4566183be0bab712139ebc23"
       }
     ],
-    "runIdentitySha256": "76595c761ba6cd23ae6859ced263294564f9c4ce17892da5647542160f5cfbdf"
+    "runIdentitySha256": "b8ecf6d49ba5d5a9e97fb4478ae260f9f80c27a8de53584c6fd9ae45f60d9e61"
   },
   "source": {
     "byteCount": 2843022,
@@ -29262,8 +29262,8 @@
   },
   "stages": [
     {
-      "command": "CanonicalBatchTest dataset=/home/augustus/ACGN/classified-data output=/absolute/path/to/acgn-publication-run/distance_results threads=32 heap=4g rewardPool=0 limit=0",
-      "commandSha256": "304fdb88dfc0828521760f30eea88e172b65f4e7ac463a8b65ca50e892525d43",
+      "command": "CanonicalBatchTest dataset=classified-data output=/absolute/path/to/acgn-publication-run/distance_results threads=32 heap=4g rewardPool=0 limit=0",
+      "commandSha256": "8cbd4c8a3b1bbaeb911e5217d484d112d98dc19b6beb292f503319999acee40f",
       "name": "canonical-batch",
       "outputs": [
         {
@@ -29281,8 +29281,8 @@
       "root": "/absolute/path/to/acgn-publication-run/distance_results"
     },
     {
-      "command": "Alloy4FunAugmenter dataset=/home/augustus/ACGN/classified-data output=/absolute/path/to/acgn-publication-run/alloy4fun-augmented threads=32 heap=4g rewardPool=0 limit=0",
-      "commandSha256": "87e78f140ba010323af6998e4072e307e116a797625564e3c3a99441b84dd36d",
+      "command": "Alloy4FunAugmenter dataset=classified-data output=/absolute/path/to/acgn-publication-run/alloy4fun-augmented threads=32 heap=4g rewardPool=0 limit=0",
+      "commandSha256": "cf9ff76284401cd0cd321211e93f281a44c5e70bd1edde5173e210e0538c0fb1",
       "name": "alloy4fun-augmenter",
       "outputs": [
         {
@@ -30245,8 +30245,8 @@
       "root": "/absolute/path/to/acgn-publication-run/alloy4fun-augmented"
     },
     {
-      "command": "EGraphAblationSuite dataset=/home/augustus/ACGN/classified-data output=/absolute/path/to/acgn-publication-run/egraph_ablation threads=32 heap=4g seed=55520260811 limit=0;EGraphSemanticSoundnessCheck dataset=/home/augustus/ACGN/classified-data results=/absolute/path/to/acgn-publication-run/egraph_ablation threads=32;",
-      "commandSha256": "c663f9b32188b709e26fbc2f5707bd09a89e95daabede90f6cfa35dd3123ba50",
+      "command": "EGraphAblationSuite dataset=classified-data output=/absolute/path/to/acgn-publication-run/egraph_ablation threads=32 heap=4g seed=55520260811 limit=0;EGraphSemanticSoundnessCheck dataset=classified-data results=/absolute/path/to/acgn-publication-run/egraph_ablation threads=32;",
+      "commandSha256": "ba04d0780f1ba715cf12778b8148ed99d25e9d637a7be65ee9012330b13a1dc9",
       "name": "ablation-and-semantic-check",
       "outputs": [
         {
@@ -30509,8 +30509,8 @@
       "root": "/absolute/path/to/acgn-publication-run/egraph_ablation"
     },
     {
-      "command": "CapabilityBenchmark dataset=/home/augustus/ACGN/classified-data output=/absolute/path/to/acgn-publication-run/capability_benchmark natural=/absolute/path/to/acgn-publication-run/egraph_ablation target=500 threads=32 heap=4g seed=55520260811",
-      "commandSha256": "daaed1fb3bfe34dada322c4e14cc096c688c00afa3f7f3ba666552799a94f698",
+      "command": "CapabilityBenchmark dataset=classified-data output=/absolute/path/to/acgn-publication-run/capability_benchmark natural=/absolute/path/to/acgn-publication-run/egraph_ablation target=500 threads=32 heap=4g seed=55520260811",
+      "commandSha256": "9fc2b1872e337e900403b12c4a53ed33f7ac98f13d89b4bf42a204c981505ac0",
       "name": "capability",
       "outputs": [
         {

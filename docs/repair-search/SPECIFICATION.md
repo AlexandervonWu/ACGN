@@ -98,6 +98,6 @@ and learning from generated experience. This pilot borrows that loop at small
 scale: [Hubert et al., Nature](https://www.nature.com/articles/s41586-025-09833-y).
 
 TAR uses typed mutation search with stored counterexamples to avoid redundant
-solver calls. Local references are `/home/augustus/lp_baselines/SEFM22.pdf` and
-`/home/augustus/lp_baselines/TAR`, especially `Repairer`, `MutationStepper`, and
+solver calls. Local references are `lp_baselines/SEFM22.pdf` and
+`lp_baselines/TAR`, especially `Repairer`, `MutationStepper`, and
 `RepairCLI`. Its published results are not measurements of this new pilot.

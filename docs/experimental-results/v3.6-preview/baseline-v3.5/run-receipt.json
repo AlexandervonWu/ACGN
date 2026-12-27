@@ -11,7 +11,7 @@
   "dataset": {
     "byteCount": 30141317,
     "fileCount": 66080,
-    "root": "/home/augustus/.local/state/acgn-experiments/v3.5-publication-hnGoLAQq/source/classified-data",
+    "root": "runs/v3.5-publication-hnGoLAQq/source/classified-data",
     "sha256": "d6741fbf4c4a9b3714d012d068f84cc918052f1f55211bf4d0443b990736a689"
   },
   "dependencies": [
@@ -57,7 +57,7 @@
     }
   ],
   "experimentJar": {
-    "path": "/home/augustus/.local/state/acgn-experiments/v3.5-publication-hnGoLAQq/headline/run/artifacts/build/acgn-experiments.jar",
+    "path": "runs/v3.5-publication-hnGoLAQq/headline/run/artifacts/build/acgn-experiments.jar",
     "sha256": "039197415999c9265a818c9311e72adf9b1bfd98881fe8f62c3588f4438341e8",
     "sizeBytes": 5193011
   },
@@ -71,8 +71,8 @@
   "runId": "c98d6d3d-b818-4aea-80b7-d2b2732d77ac",
   "runtime": {
     "cpu": "x86_64",
-    "host": "augustus-x870e",
-    "java": "Picked up JAVA_TOOL_OPTIONS: -Xmx1g -XX:ActiveProcessorCount=16 -Djava.io.tmpdir=/home/augustus/.local/state/acgn-experiments/v3.5-publication-hnGoLAQq/headline/run/tmp\nopenjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment (build 17.0.21.1+2-1-24.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.21.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)",
+    "host": "workstation",
+    "java": "Picked up JAVA_TOOL_OPTIONS: -Xmx1g -XX:ActiveProcessorCount=16 -Djava.io.tmpdir=runs/v3.5-publication-hnGoLAQq/headline/run/tmp\nopenjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment (build 17.0.21.1+2-1-24.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.21.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)",
     "logicalProcessors": 32,
     "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
     "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"

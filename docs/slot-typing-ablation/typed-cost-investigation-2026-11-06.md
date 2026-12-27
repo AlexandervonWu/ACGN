@@ -52,7 +52,7 @@ candidates across all passes, and they do not measure e-class symmetry closure.
 ## Bounded Warm Probe
 
 Evidence on this workstation:
-`/media/augustus/8618-0ED0/ACGN/intermediate/typed-cost-probe-20261106/`.
+`storage/ACGN/intermediate/typed-cost-probe-20261106/`.
 The diagnostic reuses the previous smoke's frozen classes, libraries, and
 inputs. It changes no production code. Each case runs in a fresh JVM with a
 1 GiB heap and one logical processor, within a 3 GiB no-swap systemd scope.

@@ -32,10 +32,10 @@ experimental evidence, not an unbounded semantic proof.
 The current result trees mirror exactly 5,808 manifest-bound stage artifacts:
 `distance_results/`, `alloy4fun-augmented/`, `egraph_ablation/` and
 `capability_benchmark/`. The manifest additionally binds stage gates and
-supervision receipts. Original absolute paths identify the producing host;
-portable identity comes from relative paths, byte sizes and SHA-256 hashes.
-The originating run remains at
-`/home/augustus/acgn-v215-full-20260908T190500Z/run`.
+supervision receipts. The portable manifest records the run directory as
+`acgn-v215-full-20260908T190500Z/run`. Its identity and checksums cover
+the copies with relative paths. The source commit, dataset digest and JAR
+digest identify the original experiment.
 
 ```bash
 git lfs pull
@@ -46,7 +46,7 @@ The frozen JAR is retained without rebuilding at
 `release-assets/acgn-experiments.jar`: 2,540,041 bytes, SHA-256
 `a053e40e64faa2ecffb0f4999b57aa661eae51933d6daf93a95d973144a71abf`.
 Use its sibling `SHA256SUMS` for verification. The preceding v2.11 manifest
-and JAR remain unchanged in their original publication-run directory.
+and JAR are recorded in their original publication-run directory.
 
 ## Supervision Record
 

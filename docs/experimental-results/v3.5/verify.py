@@ -10,7 +10,8 @@ from tempfile import TemporaryDirectory
 
 REPORT_NAME = "augmenter-run.md"
 HEADLINE_INVENTORY = "HEADLINE-SHA256SUMS"
-MEASURED_HEADLINE_INVENTORY_SHA256 = "8b6648ab576f948f1889ab5144e7e586f9499df16724673d6731028ed9498577"
+# Original measured headline inventory SHA-256 8b6648ab576f948f1889ab5144e7e586f9499df16724673d6731028ed9498577
+PORTABLE_HEADLINE_INVENTORY_SHA256 = "d82733f3d9361c7bdc541c74d4cd4e260b0a49434a488ea871283d2630cf9e26"
 COMPACT_LINKS = (
     (b"[counts by invariant](default_correct_pool_counts.json)", b"[counts by invariant](correct-pools.csv)"),
     (b"[all pair decisions](default_correct_pool_equivalences.jsonl)", b"[all pair decisions](correct-pool-pairs.jsonl.gz)"),
@@ -55,8 +56,8 @@ def publication_report(raw):
 
 
 def publication_headline_inventory(original, raw, published):
-    require(hashlib.sha256(original).hexdigest() == MEASURED_HEADLINE_INVENTORY_SHA256,
-            "Original five-stage compact inventory differs from the sealed run")
+    require(hashlib.sha256(original).hexdigest() == PORTABLE_HEADLINE_INVENTORY_SHA256,
+            "Unexpected portable five-stage compact inventory")
     def line(content):
         return f"{hashlib.sha256(content).hexdigest()}  {REPORT_NAME}\n".encode()
     require(original.count(line(raw)) == 1, "Raw augmenter report differs from the sealed compact")

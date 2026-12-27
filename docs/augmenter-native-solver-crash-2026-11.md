@@ -9,7 +9,7 @@ incorrect-predicate rankings, then crashed at parallel reward startup.
 
 The JVM exited with SIGBUS (exit -6), not a Java semantic exception or an
 OutOfMemoryError. The preserved report is
-`/home/augustus/acgn-full-20261106T204318Z/source/hs_err_pid2819296.log`.
+`acgn-full-20261106T204318Z/source/hs_err_pid2819296.log`.
 The supervisor stopped before ablation, capability, and typed/untyped stages.
 Partial augmenter outputs must not be treated as a completed evaluation.
 
@@ -87,7 +87,7 @@ and JAR hashes and the inherited canonical output hashes. Recompute the
 augmenter, then run the remaining stages serially. Inherited canonical results
 remain attributed to their original JAR, not to the continuation build.
 
-Continuation directory: `/home/augustus/acgn-full-20261106T204318Z-resume01`.
+Continuation directory: `acgn-full-20261106T204318Z-resume01`.
 It uses a separate source snapshot, result directory, supervisor, and manifest;
 unchanged source files are hard-linked to conserve disk space, while every
 patched file has its own inode. The original source files and failed-run

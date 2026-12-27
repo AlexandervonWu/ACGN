@@ -1,5 +1,5 @@
 
-[2026-12-01T02:34:46-06:00] Serial experiment output index: /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/experiment_results_summary.md
+[2026-12-01T02:34:46-06:00] Serial experiment output index: runs/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/experiment_results_summary.md
 Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=1 -XX:+UseSerialGC
 Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=1 -XX:+UseSerialGC
 Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=1 -XX:+UseSerialGC
@@ -11,8 +11,8 @@ Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=1 -XX:+UseSerialGC
 CanonicalBatchTest: processing 2 files with 2 workers and at most 8 tasks in flight; memory-intensive concurrency 2.
 CanonicalBatchTest: 1/2 complete (50.0%), 0.38 files/s, ETA 0m 03s.
 CanonicalBatchTest: 2/2 complete (100.0%), 0.57 files/s, ETA 0m 00s.
-Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/distance_results/diagnostic-operations-distances.json
-Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/distance_results/diagnostic-operations-summary.md
+Wrote runs/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/distance_results/diagnostic-operations-distances.json
+Wrote runs/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/distance_results/diagnostic-operations-summary.md
 
 [2026-12-01T02:34:51-06:00] 2/4 Alloy4FunAugmenter
 Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=1 -XX:+UseSerialGC
@@ -48,20 +48,20 @@ Alloy4FunAugmenter/rewards: 1/1 complete (100.0%), 1.69 predicates/s, ETA 0m 00s
 [Alloy4FunAugmenter] Computing rewards completed in 0.594 s
 [Alloy4FunAugmenter] Writing reports and plots...
 [Alloy4FunAugmenter] Writing reports and plots completed in 0.079 s
-Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented
-Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/parse_retries.csv
-Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/ast_identical_predicate_pairs.csv
-Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/incorrect_nearest_zero_distances.csv
-Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/index.json
-Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/correct_ast_diff_canonical_equiv.json
-Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/correct_ast_diff_fast_rewrite_equiv.json
-Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/summary.md
-Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/canonical_reward_points.csv
-Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/canonical_distance_vs_reward_error_raw.svg
-Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/canonical_distance_vs_reward_error_log.svg
-Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/relative_repair_coverage_comparison.svg
-Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/raw_edit_repair_coverage_ast_canonical.svg
-Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/plot_canonical_rewards.py
+Wrote runs/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented
+Wrote runs/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/parse_retries.csv
+Wrote runs/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/ast_identical_predicate_pairs.csv
+Wrote runs/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/incorrect_nearest_zero_distances.csv
+Wrote runs/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/index.json
+Wrote runs/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/correct_ast_diff_canonical_equiv.json
+Wrote runs/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/correct_ast_diff_fast_rewrite_equiv.json
+Wrote runs/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/summary.md
+Wrote runs/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/canonical_reward_points.csv
+Wrote runs/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/canonical_distance_vs_reward_error_raw.svg
+Wrote runs/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/canonical_distance_vs_reward_error_log.svg
+Wrote runs/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/relative_repair_coverage_comparison.svg
+Wrote runs/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/raw_edit_repair_coverage_ast_canonical.svg
+Wrote runs/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/alloy4fun-augmented/plot_canonical_rewards.py
 
 [2026-12-01T02:34:53-06:00] 3/4 Seven-arm ablation
 Verified 8 Java dependencies and build artifacts.
@@ -81,12 +81,12 @@ Running canonical...
 EGraphAblationSuite/arms: 6/7 complete (85.7%), 1.99 arms/s, ETA 0m 01s.
 Running typed-slotted-port-egraph...
 EGraphAblationSuite/arms: 7/7 complete (100.0%), 1.61 arms/s, ETA 0m 00s.
-Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/egraph_ablation/comparison.json
-Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/egraph_ablation/minimum_distances.csv
-Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/egraph_ablation/equivalence_disagreements.csv
-Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/egraph_ablation/canonical_only_vs_slotted.md
-Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/egraph_ablation/summary.md
-Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/egraph_ablation/run-manifest.json
+Wrote runs/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/egraph_ablation/comparison.json
+Wrote runs/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/egraph_ablation/minimum_distances.csv
+Wrote runs/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/egraph_ablation/equivalence_disagreements.csv
+Wrote runs/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/egraph_ablation/canonical_only_vs_slotted.md
+Wrote runs/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/egraph_ablation/summary.md
+Wrote runs/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/egraph_ablation/run-manifest.json
 
 [2026-12-01T02:34:58-06:00] 4/4 Capability study
 Verified 8 Java dependencies and build artifacts.
@@ -134,12 +134,12 @@ Running canonical...
 EGraphAblationSuite/arms: 6/7 complete (85.7%), 1.21 arms/s, ETA 0m 01s.
 Running typed-slotted-port-egraph...
 EGraphAblationSuite/arms: 7/7 complete (100.0%), 0.87 arms/s, ETA 0m 00s.
-Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/capability_benchmark/arms/comparison.json
-Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/capability_benchmark/arms/minimum_distances.csv
-Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/capability_benchmark/arms/equivalence_disagreements.csv
-Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/capability_benchmark/arms/canonical_only_vs_slotted.md
-Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/capability_benchmark/arms/summary.md
-Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/capability_benchmark/arms/run-manifest.json
+Wrote runs/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/capability_benchmark/arms/comparison.json
+Wrote runs/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/capability_benchmark/arms/minimum_distances.csv
+Wrote runs/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/capability_benchmark/arms/equivalence_disagreements.csv
+Wrote runs/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/capability_benchmark/arms/canonical_only_vs_slotted.md
+Wrote runs/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/capability_benchmark/arms/summary.md
+Wrote runs/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/capability_benchmark/arms/run-manifest.json
 Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=1 -XX:+UseSerialGC
 CapabilityBenchmark/report-arms: processing 7 arms.
 CapabilityBenchmark/report-arms: 1/7 complete (14.3%), 55.77 arms/s, ETA 0m 00s.
@@ -149,7 +149,7 @@ CapabilityBenchmark/report-arms: 4/7 complete (57.1%), 178.23 arms/s, ETA 0m 00s
 CapabilityBenchmark/report-arms: 5/7 complete (71.4%), 209.26 arms/s, ETA 0m 00s.
 CapabilityBenchmark/report-arms: 6/7 complete (85.7%), 243.55 arms/s, ETA 0m 00s.
 CapabilityBenchmark/report-arms: 7/7 complete (100.0%), 240.94 arms/s, ETA 0m 00s.
-Wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/capability_benchmark/REPORT.md
+Wrote runs/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/capability_benchmark/REPORT.md
 
-[2026-12-01T02:35:10-06:00] All four experiment stages completed; wrote /home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/experiment_results_summary.md
+[2026-12-01T02:35:10-06:00] All four experiment stages completed; wrote runs/dependent-n-replay.4GQ8iGQN/preview/runner-gate/smoke/v3.6-preview/experiment_results_summary.md
 Verified both scores of 14, native replay and both seven-arm studies for v3.6-preview

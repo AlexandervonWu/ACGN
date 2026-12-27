@@ -45,7 +45,7 @@ A single-seed, bounded one-step study; not a full-corpus or multi-step repair re
 
 ## Evidence
 
-- Run directory: `/home/augustus/acgn-hybrid508-20261003/model508`.
-- Data directory: `/home/augustus/acgn-hybrid508-20261003/corpus`.
+- Run directory: `acgn-hybrid508-20261003/model508`.
+- Data directory: `acgn-hybrid508-20261003/corpus`.
 - Checkpoint SHA-256: `0ce94a78c983df5810f9f79f8348d711c78dc841f1d329dcc3f79aa9bf68254d`.
 - See manifest.json, history.json, test-predictions.json, comparison.json, and the data ledger plus per-record source/solver sidecars.

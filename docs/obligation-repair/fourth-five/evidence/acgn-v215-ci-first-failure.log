@@ -4,7 +4,7 @@ java-and-certificates	Replay typed flattening, leaf and wire-index obligations	2
 java-and-certificates	Replay typed flattening, leaf and wire-index obligations	2026-09-08T19:38:34.1497466Z env:
 java-and-certificates	Replay typed flattening, leaf and wire-index obligations	2026-09-08T19:38:34.1497777Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
 java-and-certificates	Replay typed flattening, leaf and wire-index obligations	2026-09-08T19:38:34.1498287Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
-java-and-certificates	Replay typed flattening, leaf and wire-index obligations	2026-09-08T19:38:34.1498714Z   ELAN_HOME: /home/runner/work/_temp/acgn-elan
+java-and-certificates	Replay typed flattening, leaf and wire-index obligations	2026-09-08T19:38:34.1498714Z   ELAN_HOME: runner/work/_temp/acgn-elan
 java-and-certificates	Replay typed flattening, leaf and wire-index obligations	2026-09-08T19:38:34.1499006Z ##[endgroup]
 java-and-certificates	Replay typed flattening, leaf and wire-index obligations	2026-09-08T19:38:34.5045714Z [fourth-five] lean-version
 java-and-certificates	Replay typed flattening, leaf and wire-index obligations	2026-09-08T19:38:34.5691643Z [fourth-five] java-version
@@ -32,5 +32,5 @@ java-and-certificates	Replay typed flattening, leaf and wire-index obligations	2
 java-and-certificates	Replay typed flattening, leaf and wire-index obligations	2026-09-08T19:42:00.0338996Z [fourth-five] build1-test-02
 java-and-certificates	Replay typed flattening, leaf and wire-index obligations	2026-09-08T19:42:09.8838783Z [fourth-five] build1-proof-ContainerWitnessReplay
 java-and-certificates	Replay typed flattening, leaf and wire-index obligations	2026-09-08T19:43:25.6677686Z [fourth-five] build1-proof-DependentChainWitnessReplay
-java-and-certificates	Replay typed flattening, leaf and wire-index obligations	2026-09-08T19:48:25.7293551Z {"closureId": "fourth-five-v1-8414830e5b9a4770", "status": "INFRASTRUCTURE_FAILURE", "errors": ["Command '['/home/runner/work/_temp/acgn-elan/bin/lean', '-o', 'DependentChainWitnessReplay.olean', 'DependentChainWitnessReplay.lean']' timed out after 299.9999793520001 seconds"]}
+java-and-certificates	Replay typed flattening, leaf and wire-index obligations	2026-09-08T19:48:25.7293551Z {"closureId": "fourth-five-v1-8414830e5b9a4770", "status": "INFRASTRUCTURE_FAILURE", "errors": ["Command '['runner/work/_temp/acgn-elan/bin/lean', '-o', 'DependentChainWitnessReplay.olean', 'DependentChainWitnessReplay.lean']' timed out after 299.9999793520001 seconds"]}
 java-and-certificates	Replay typed flattening, leaf and wire-index obligations	2026-09-08T19:48:25.7450220Z ##[error]Process completed with exit code 2.

@@ -1,5 +1,5 @@
 {
-  "runRoot": "/media/augustus/Shitgames/slopcache/v3.8-resume/headline/artifacts/slot-typing-synthetic",
+  "runRoot": "storage/experiments/v3.8-resume/headline/artifacts/slot-typing-synthetic",
   "runId": "80c01116-219b-493c-a214-61bdbb10a535",
   "sourceHashes": {
     "trials.jsonl": "9782a727c7c04952839bdd27ede0a0c0f4b90013258da679f7074becfdeec631",

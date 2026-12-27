@@ -7,7 +7,7 @@
   "threadCount": 16,
   "invariantCheckMode": "legacy-arm-local-checks",
   "measurementProjectionVersion": "not-applicable",
-  "inputRoot": "/home/augustus/acgn-v215-full-20260908T190500Z/run/capability_benchmark/models",
+  "inputRoot": "acgn-v215-full-20260908T190500Z/run/capability_benchmark/models",
   "certificateMode": "not-applicable",
   "logicalProcessors": 32,
   "engineIdentifier": "legacy-bounded/java-egglog",

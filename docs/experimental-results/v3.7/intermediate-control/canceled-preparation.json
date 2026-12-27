@@ -1,8 +1,8 @@
 {
   "commit": "28621cc2863742a7bb260411f938510a2987a97f",
   "controlInventorySha256": "d817f6ea786d6c4731004fd3570f5bf38a73c18d700dc0da1239919a29b2170d",
-  "expectedCompactRanking": "/home/augustus/.local/state/acgn-experiments/v3.7-full-guards-20261208T013302Z/headline/compact/ranking-scores.jsonl.gz",
-  "expectedRawAugmenter": "/home/augustus/.local/state/acgn-experiments/v3.7-full-guards-20261208T013302Z/headline/run/artifacts/alloy4fun-augmented/index.json",
+  "expectedCompactRanking": "runs/v3.7-full-guards-20261208T013302Z/headline/compact/ranking-scores.jsonl.gz",
+  "expectedRawAugmenter": "runs/v3.7-full-guards-20261208T013302Z/headline/run/artifacts/alloy4fun-augmented/index.json",
   "freshBulkEmpty": true,
   "frozenHeadlineHeap": "6g",
   "headlineControlHashesSha256": "5deed97f483963e84a76b915e084fca679548f45c054cd27578ca3d99a615347",
@@ -10,7 +10,7 @@
   "hostReserveGiB": 6,
   "incompleteHeadlineRejected": true,
   "jarSha256": "6890804aa626bfe77123ddd914a8f3ff7a368272f63fad1c570b51d97994f7f6",
-  "nativeOutput": "/media/augustus/Shitgames/slopcache/v3.7-full-guards-20261208T013302Z/native",
+  "nativeOutput": "storage/experiments/v3.7-full-guards-20261208T013302Z/native",
   "nativeRunId": "598474f0-b382-443a-8519-a94d50eb480f",
   "noCandidatePairsExecuted": true,
   "orderedDependencies": [
@@ -58,6 +58,6 @@
   "originalNativeDriverSha256": "d6eaa295c5351d82fe2c159d20f61f523fec671b4f02443a5102c8c65afed711",
   "positiveAndWrongScoreControls": "Enforced against the registered repaired JAR and fresh score authority after headline completion.",
   "previousControlInventorySha256": "f8b22cecf6dd15c97d4cb1c1cfc6f4ceebc3549511c8240a1a1df7372a9c9b8f",
-  "source": "/home/augustus/.codex/worktrees/v37-guard-repair/ACGN",
+  "source": "worktrees/v37-guard-repair/ACGN",
   "status": "VERIFIED_PREPARATION_ONLY"
 }

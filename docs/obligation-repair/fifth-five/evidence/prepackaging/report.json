@@ -6324,7 +6324,7 @@
         "--version"
       ],
       "closureId": "fifth-five-v1-6b954bee861f2fa1",
-      "cwd": "/home/augustus/ACGN",
+      "cwd": ".",
       "environment": {
         "ELAN_TOOLCHAIN": "leanprover/lean4:v4.33.0",
         "java": "openjdk version \"17.0.20\" 2026-07-21\nOpenJDK Runtime Environment (build 17.0.20+8-1-24.04-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.20+8-1-24.04-Ubuntu, mixed mode, sharing)",
@@ -6348,7 +6348,7 @@
         "-version"
       ],
       "closureId": "fifth-five-v1-6b954bee861f2fa1",
-      "cwd": "/home/augustus/ACGN",
+      "cwd": ".",
       "environment": {
         "ELAN_TOOLCHAIN": "leanprover/lean4:v4.33.0",
         "java": "openjdk version \"17.0.20\" 2026-07-21\nOpenJDK Runtime Environment (build 17.0.20+8-1-24.04-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.20+8-1-24.04-Ubuntu, mixed mode, sharing)",
@@ -6372,7 +6372,7 @@
         "-version"
       ],
       "closureId": "fifth-five-v1-6b954bee861f2fa1",
-      "cwd": "/home/augustus/ACGN",
+      "cwd": ".",
       "environment": {
         "ELAN_TOOLCHAIN": "leanprover/lean4:v4.33.0",
         "java": "openjdk version \"17.0.20\" 2026-07-21\nOpenJDK Runtime Environment (build 17.0.20+8-1-24.04-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.20+8-1-24.04-Ubuntu, mixed mode, sharing)",
@@ -6392,11 +6392,11 @@
     },
     {
       "argv": [
-        "/home/augustus/anaconda3/bin/python3",
-        "/home/augustus/ACGN/scripts/test_fifth_obligation_repairs.py"
+        "anaconda3/bin/python3",
+        "scripts/test_fifth_obligation_repairs.py"
       ],
       "closureId": "fifth-five-v1-6b954bee861f2fa1",
-      "cwd": "/home/augustus/ACGN",
+      "cwd": ".",
       "environment": {
         "ELAN_TOOLCHAIN": "leanprover/lean4:v4.33.0",
         "java": "openjdk version \"17.0.20\" 2026-07-21\nOpenJDK Runtime Environment (build 17.0.20+8-1-24.04-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.20+8-1-24.04-Ubuntu, mixed mode, sharing)",
@@ -6416,11 +6416,11 @@
     },
     {
       "argv": [
-        "/home/augustus/anaconda3/bin/python3",
-        "/home/augustus/ACGN/scripts/test_next_obligation_replays.py"
+        "anaconda3/bin/python3",
+        "scripts/test_next_obligation_replays.py"
       ],
       "closureId": "fifth-five-v1-6b954bee861f2fa1",
-      "cwd": "/home/augustus/ACGN",
+      "cwd": ".",
       "environment": {
         "ELAN_TOOLCHAIN": "leanprover/lean4:v4.33.0",
         "java": "openjdk version \"17.0.20\" 2026-07-21\nOpenJDK Runtime Environment (build 17.0.20+8-1-24.04-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.20+8-1-24.04-Ubuntu, mixed mode, sharing)",
@@ -6440,11 +6440,11 @@
     },
     {
       "argv": [
-        "/home/augustus/anaconda3/bin/python3",
-        "/home/augustus/ACGN/scripts/test_fifth_law_record_replays.py"
+        "anaconda3/bin/python3",
+        "scripts/test_fifth_law_record_replays.py"
       ],
       "closureId": "fifth-five-v1-6b954bee861f2fa1",
-      "cwd": "/home/augustus/ACGN",
+      "cwd": ".",
       "environment": {
         "ELAN_TOOLCHAIN": "leanprover/lean4:v4.33.0",
         "java": "openjdk version \"17.0.20\" 2026-07-21\nOpenJDK Runtime Environment (build 17.0.20+8-1-24.04-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.20+8-1-24.04-Ubuntu, mixed mode, sharing)",
@@ -6464,11 +6464,11 @@
     },
     {
       "argv": [
-        "/home/augustus/anaconda3/bin/python3",
-        "/home/augustus/ACGN/scripts/test_fifth_flat_container_replays.py"
+        "anaconda3/bin/python3",
+        "scripts/test_fifth_flat_container_replays.py"
       ],
       "closureId": "fifth-five-v1-6b954bee861f2fa1",
-      "cwd": "/home/augustus/ACGN",
+      "cwd": ".",
       "environment": {
         "ELAN_TOOLCHAIN": "leanprover/lean4:v4.33.0",
         "java": "openjdk version \"17.0.20\" 2026-07-21\nOpenJDK Runtime Environment (build 17.0.20+8-1-24.04-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.20+8-1-24.04-Ubuntu, mixed mode, sharing)",
@@ -6488,11 +6488,11 @@
     },
     {
       "argv": [
-        "/home/augustus/anaconda3/bin/python3",
-        "/home/augustus/ACGN/scripts/test_fifth_wire_tables_replays.py"
+        "anaconda3/bin/python3",
+        "scripts/test_fifth_wire_tables_replays.py"
       ],
       "closureId": "fifth-five-v1-6b954bee861f2fa1",
-      "cwd": "/home/augustus/ACGN",
+      "cwd": ".",
       "environment": {
         "ELAN_TOOLCHAIN": "leanprover/lean4:v4.33.0",
         "java": "openjdk version \"17.0.20\" 2026-07-21\nOpenJDK Runtime Environment (build 17.0.20+8-1-24.04-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.20+8-1-24.04-Ubuntu, mixed mode, sharing)",
@@ -6512,11 +6512,11 @@
     },
     {
       "argv": [
-        "/home/augustus/anaconda3/bin/python3",
-        "/home/augustus/ACGN/scripts/test_fifth_source_bindings_replays.py"
+        "anaconda3/bin/python3",
+        "scripts/test_fifth_source_bindings_replays.py"
       ],
       "closureId": "fifth-five-v1-6b954bee861f2fa1",
-      "cwd": "/home/augustus/ACGN",
+      "cwd": ".",
       "environment": {
         "ELAN_TOOLCHAIN": "leanprover/lean4:v4.33.0",
         "java": "openjdk version \"17.0.20\" 2026-07-21\nOpenJDK Runtime Environment (build 17.0.20+8-1-24.04-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.20+8-1-24.04-Ubuntu, mixed mode, sharing)",

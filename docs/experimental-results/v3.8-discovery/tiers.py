@@ -11,7 +11,7 @@ HEAD = HERE.parent / "v3.8/headline"
 MIDDLE = HERE / "middle.tsv.gz"
 PINS = {
     "ablation-distances.csv.gz": "5ff0e42ad061e2dc280d84ac9af264b43e5df4814288d3e9a5b3afa4a1a967b3",
-    "natural-slot-typing.json": "15e612c63fdea7c0978e39b4556fb6b3d6513745ae89141f31189f9984aca9ad",
+    "natural-slot-typing.json": "60337ca45eb3bad71fa12882e9c7efb389416cefd865e86bbefc31b587e64715",
     "paired-comparisons.jsonl.gz": "1ff581d065b9fc9c1d82adc8cdbffbb4ca972ba852ada8151046f807074b8ca4",
 }
 

@@ -2,7 +2,7 @@
 
 <a id="current-experimental-snapshot"></a>
 
-This guide covers the **CanDis v3.8** runner, its output files and the Java
+This guide covers the **CanDis v3.8.2** runner, its output files and the Java
 interfaces for structural and command-scoped normalization.
 
 [Run the experiment](#run-the-pinned-v38-experiment) ·
@@ -20,7 +20,7 @@ recounts the published measurements from the sealed evidence.
 
 <a id="run-the-pinned-v38-experiment"></a>
 
-## 1. Run the Pinned v3.8 Experiment
+## 1. Run the Pinned v3.8.2 Experiment
 
 Run from the repository root on Linux with Bash, JDK 17, Git, `curl`,
 Python 3, `flock` and GNU `time`. The serial launcher runs four stages.
@@ -35,14 +35,15 @@ run_dir=$(mktemp -d)
 ACGN_RUN_ROOT="$run_dir" LIMIT=100 CAPABILITY_TARGET=2 ./scripts/run_experiments_serial.sh
 ```
 
-The [v3.8 manifest](../scripts/pipelines/v3.8.env) pins producer commit
-`fa0511cb21a2d136e43d2ee8468a21a1fdbe0e38` and JAR SHA-256
-`c778e589a6a52d4afb44ac472c15ca24a5768542abfab2d557384a010351f0ce`.
+The [v3.8.2 manifest](../scripts/pipelines/v3.8.2.env) pins producer commit
+`82fe2c726f0a64f093d392f534ff7ca4ef4d366e` and JAR SHA-256
+`02df8f0dd4ad18ed4398819a10e4d5f6c4d963337a21ea76a84ec94093bc77c2`.
 The [runtime preparation script](../scripts/prepare_measured_runtime.sh)
 checks the archive, detached checkout and dependency hashes under
 `${XDG_CACHE_HOME:-$HOME/.cache}/acgn`. The
 [launcher](../scripts/run_experiments_serial.sh) uses the measured classpath
-order and verifies five runtime versions before starting.
+order and verifies five runtime versions before starting. To use the original
+v3.8 study runtime, set `ACGN_PIPELINE=v3.8`.
 
 | Component | Required version |
 | --- | --- |
@@ -57,14 +58,14 @@ order and verifies five runtime versions before starting.
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `ACGN_RUN_ROOT` | fresh directory under `${XDG_STATE_HOME:-$HOME/.local/state}/acgn-experiments` | Output files and run index |
-| `ACGN_PIPELINE` | `v3.8` | Select a supported measured release or `workspace` to compile local edits |
+| `ACGN_PIPELINE` | `v3.8.2` | Select a supported measured release or `workspace` to compile local edits |
 | `ACGN_EXPERIMENT_JAR` | unset | Use a custom JAR and this checkout's libraries. Leave `ACGN_PIPELINE` unset for this mode |
 | `LIMIT` | unset | Maximum number of natural files to process |
 | `CAPABILITY_TARGET` | `500` | Generated pairs per capability family |
 | `REWARD_POOL` | `100` | Instance-pool size for the first two stages. Set to `0` for a reward-free smoke run |
 | `THREADS` | logical CPUs, capped at 16 | Worker count |
 | `MAX_HEAP` | `8g` | Default JVM heap cap. The study used `6g` outside ranking. An explicit value also caps ranking unless overridden |
-| `AUGMENTER_HEAP` | `12g` for v3.8 when `MAX_HEAP` is unset | Separate Stage 2 heap. Other pipelines inherit `MAX_HEAP` |
+| `AUGMENTER_HEAP` | `12g` for v3.8 and v3.8.2 when `MAX_HEAP` is unset | Separate Stage 2 heap. Other pipelines inherit `MAX_HEAP` |
 | `DATASET` | producer's `classified-data` | Classified Alloy corpus |
 | `SEED` | `55520260811` | Seed for benchmark generation |
 
@@ -271,8 +272,8 @@ To emit readable Alloy predicate text from normalized phases, call `CanonicalBac
 ## 5. Building and Testing Workspace Changes
 
 Build with JDK 17 and the producer's dependency order. Several JARs contain
-overlapping packages. For the measured archive and its checksum, follow
-[Build the measured producer](../docs/experimental-results/v3.8/reproduction.md#build-the-measured-producer).
+overlapping packages. Download the [v3.8.2 JAR](https://github.com/AlexandervonWu/ACGN/releases/download/v3.8.2/acgn-experiments.jar)
+and check it against the [runtime manifest](../scripts/pipelines/v3.8.2.env).
 
 ```bash
 python3 scripts/restore_java_artifacts.py
@@ -299,7 +300,7 @@ java -cp "$build_dir:$deps" is.fivefivefive.CanDis.CanonicalBatchTest \
 ### Verification & CI Regression Commands
 
 ```bash
-# Cold-cache serial runner check against the live v3.8 release JAR
+# Cold-cache serial runner check against the live v3.8.2 release JAR
 test_dir=$(mktemp -d)
 XDG_CACHE_HOME="$test_dir/cache" python3 -B scripts/test_serial_runner.py "$test_dir/run"
 

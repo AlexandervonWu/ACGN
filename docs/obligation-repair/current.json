@@ -843,7 +843,7 @@
         "-cp",
         "/dev/shm/acgn-eleventh-status-o4gh3yrl/status/classes",
         "is.fivefivefive.CanDis.Section3AssuranceTraceability",
-        "/home/augustus/Documents/Codex/2026-11-21/task/acgn-public-certification-eleventh"
+        "Documents/Codex/2026-11-21/task/acgn-public-certification-eleventh"
       ],
       "exitCode": 0,
       "name": "assessment",
@@ -858,7 +858,7 @@
         "-cp",
         "/dev/shm/acgn-eleventh-status-o4gh3yrl/status/classes",
         "is.fivefivefive.CanDis.Section3AssuranceTraceabilityTest",
-        "/home/augustus/Documents/Codex/2026-11-21/task/acgn-public-certification-eleventh"
+        "Documents/Codex/2026-11-21/task/acgn-public-certification-eleventh"
       ],
       "exitCode": 0,
       "name": "regressions",

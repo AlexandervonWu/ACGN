@@ -1,8 +1,8 @@
 # Alloy4Fun Augmented Dataset Summary
 
 - Generated at: `2026-11-07T08:07:01.949921736Z`
-- Input root: `/home/augustus/ACGN/classified-data`
-- Output root: `/media/augustus/8618-0ED0/ACGN/intermediate/full-corpus-8g-20261107T062202Z/artifacts/alloy4fun-augmented`
+- Input root: `classified-data`
+- Output root: `storage/ACGN/intermediate/full-corpus-8g-20261107T062202Z/artifacts/alloy4fun-augmented`
 - Source Alloy files: 66080
 - AST-identical student/oracle files excluded before pools: 4482
 - Alloy files considered and used: 61598

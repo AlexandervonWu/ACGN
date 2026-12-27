@@ -19,7 +19,7 @@ Reproduce from any directory, without writing inputs or rerunning builds:
 python3 -B - <<'PY'
 import json, sys
 from pathlib import Path
-repo = Path('/home/augustus/ACGN')
+repo = Path('.')
 sys.path.insert(0, str(repo / 'scripts'))
 import run_java_lean_refinement as r
 run = Path('/tmp/acgn-java-lean-refinement-20260907-a')

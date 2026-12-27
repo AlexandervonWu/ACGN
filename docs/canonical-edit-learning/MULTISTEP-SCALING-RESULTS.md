@@ -184,7 +184,7 @@ Java/Alloy/SAT, PyTorch, hashes/filesystem and hardware remain trusted component
 learning effectiveness is measured, not proven.
 
 ```bash
-/home/augustus/.venvs/acgn-rl-cu130/bin/python -m experiments.feedback_repair.train_multistep_scaled /tmp/multistep-scale-new
+python3 -m experiments.feedback_repair.train_multistep_scaled /tmp/multistep-scale-new
 python3 docs/canonical-edit-learning/multistep_scaling_report.py /tmp/multistep-scale-new /tmp/multistep-scale-evidence-new
 ```
 

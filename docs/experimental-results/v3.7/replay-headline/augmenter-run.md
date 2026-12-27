@@ -3,8 +3,8 @@
 Default correct-reference comparison: [counts by invariant](default_correct_pool_counts.json) and [all pair decisions](default_correct_pool_equivalences.jsonl). Counts are components within each pool, not global normal forms. The structural distance and repair rankings below remain command-independent.
 
 - Generated at: `2026-12-08T07:32:17.161786710Z`
-- Input root: `/home/augustus/.codex/worktrees/v37-native-replay/ACGN/classified-data`
-- Output root: `/media/augustus/Shitgames/slopcache/v3.7-full-replay-20261208T063126Z/headline/artifacts/alloy4fun-augmented`
+- Input root: `worktrees/v37-native-replay/ACGN/classified-data`
+- Output root: `storage/experiments/v3.7-full-replay-20261208T063126Z/headline/artifacts/alloy4fun-augmented`
 - Source Alloy files: 66080
 - AST-identical student/oracle files excluded before pools: 4482
 - Alloy files considered and used: 61598

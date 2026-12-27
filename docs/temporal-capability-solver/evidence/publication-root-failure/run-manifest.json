@@ -1,6 +1,6 @@
 {
   "commands": {
-    "path": "/home/augustus/acgn-v216-validation-20260909T045208Z/planned-commands.txt",
+    "path": "acgn-v216-validation-20260909T045208Z/planned-commands.txt",
     "sha256": "85b4905c878a06e9a5d9f0942c66d8e7aee53d10379ceaa8d18cfb2360132dc3"
   },
   "configuration": {
@@ -14,7 +14,7 @@
   "dataset": {
     "byteCount": 5315709,
     "fileCount": 5500,
-    "root": "/home/augustus/ACGN/capability_benchmark/models",
+    "root": "capability_benchmark/models",
     "sha256": "898d8123ce12ee9a28cb106b801c4d3cb9e1c8aaa2644e0389aedd41e6fb49c3"
   },
   "dependencies": [
@@ -55,7 +55,7 @@
     }
   ],
   "experimentJar": {
-    "path": "/home/augustus/acgn-v216-validation-20260909T045208Z/build/acgn-experiments.jar",
+    "path": "acgn-v216-validation-20260909T045208Z/build/acgn-experiments.jar",
     "sha256": "9399f486ff725a936d21c8fcb7dc4fbc7638848887b78ed043882915138b0e43",
     "sizeBytes": 2549918
   },
@@ -65,11 +65,11 @@
   },
   "identitySha256": "d472f4ad56567118008f10da74ea7cfb5331c25095e57ce007b003b5fcb1b332",
   "reportBindings": [],
-  "repositoryRoot": "/home/augustus/ACGN",
+  "repositoryRoot": ".",
   "runId": "349371c0-3130-4573-b3af-5e5ca3cd4ee9",
   "runtime": {
     "cpu": "x86_64",
-    "host": "augustus-x870e",
+    "host": "workstation",
     "java": "openjdk version \"17.0.20\" 2026-07-21\nOpenJDK Runtime Environment (build 17.0.20+8-1-24.04-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.20+8-1-24.04-Ubuntu, mixed mode, sharing)",
     "logicalProcessors": 32,
     "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",

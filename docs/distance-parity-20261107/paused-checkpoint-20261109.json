@@ -14,39 +14,39 @@
   "owner": "01a1b6f9-4f81-7571-9191-e45c72efe56f",
   "reviewer": "01a1b7ca-e043-7ad0-8162-0de59a5feda6",
   "candidate": {
-    "file": "/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/candidate-sources.json",
+    "file": "storage/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/candidate-sources.json",
     "sha256": "14f1d3c91f21bc0b3b39a063a4ee14a92c706a342024de188d2fe7523d1c531a"
   },
   "manifest": {
-    "file": "/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/written-4072-manifest.json",
+    "file": "storage/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/written-4072-manifest.json",
     "sha256": "67518b225e8490a928c5bf9b67fa66df67d91be796dfc53fa7ff126b9d1a0db2"
   },
   "proofInputs": {
-    "file": "/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/clean-lean-manifest.json",
+    "file": "storage/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/clean-lean-manifest.json",
     "sha256": "962f6ecd27d625bec37ed108de93dadffe24eee07004fe42fd7e17890f3d0a46"
   },
   "proofValidation": {
-    "file": "/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/clean-build-result.json",
+    "file": "storage/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/clean-build-result.json",
     "sha256": "1bdeb70046191d9ad53dfe9907fef287f03002384e500b9c23ad0d95bc2e61d6"
   },
   "axiomAudit": {
-    "file": "/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/axiom-audit.json",
+    "file": "storage/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/axiom-audit.json",
     "sha256": "e31d8cf1f046d55fa69690686fbf8a182c2265355c009c5b148cb85ea0a0c6e5"
   },
   "pathCorrespondence": {
-    "file": "/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/current-path-correspondence.json",
+    "file": "storage/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/current-path-correspondence.json",
     "sha256": "eabe2d5a74dac4fbd4f7d18d72a7b317b9fc9550a5cba2f349842f781df525ae"
   },
   "reviewHandoff": {
-    "file": "/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/handoff.json",
+    "file": "storage/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/handoff.json",
     "sha256": "2d56bf17b18ccccd326b549ef39decc20b70acc0d0c1ddf56c8564c254c1d7b5"
   },
   "reviewRequest": {
-    "file": "/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/review-request.json",
+    "file": "storage/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/review-request.json",
     "sha256": "58fdf7d89bc593334c367a2de6cde5ec88d764c00e3e9aa5e5c03b9c1c30e7e6"
   },
   "reviewReceipt": {
-    "file": "/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/terra-review.json",
+    "file": "storage/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/terra-review.json",
     "sha256": "c8ac4acd9ee01ececc44c9114b8098cbc9f927798e2880a88a2b1d76ff9baa3c"
   },
   "reviewFindings": "No actionable finding at finite reviewed scope. Same-candidate continuation consistent with transient-anomaly policy subject to fresh safe environment and exact bindings; not executed.",
@@ -66,22 +66,22 @@
     "publicCertification": "BLOCKED"
   },
   "ledger": {
-    "file": "/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/success-turns.jsonl",
+    "file": "storage/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/success-turns.jsonl",
     "sha256": "b2912a2fa2f095cc21e565e06fd9aa4f189dc1b757af0f7e508312c99e15d2a3"
   },
   "transitions": {
-    "file": "/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/candidate-transitions.json",
+    "file": "storage/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/candidate-transitions.json",
     "sha256": "f19340d2dd99b3b3225c7d4eb14ce4815b70575f0c963adddb2e777a1ba8bc52"
   },
   "operationalIncident": {
-    "file": "/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/regression-terminal.json",
+    "file": "storage/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/regression-terminal.json",
     "sha256": "4566e61ae83b3c0bb3c435f6c927b5e37239afc22f6e4a3d910788ca4e6ca9d1"
   },
   "next": {
     "queueIndex": 1181,
     "identity": {
       "id": "DRFsS73sQ7EpetR9R_inv11",
-      "source": "/home/augustus/ACGN/classified-data/classroom_fol/over/DRFsS73sQ7EpetR9R_inv11.als",
+      "source": "classified-data/classroom_fol/over/DRFsS73sQ7EpetR9R_inv11.als",
       "sha256": "4c06c6fe1a294988fac66d1f954d01ea6b8031935d5c8d08727cc304ab158816",
       "left": "inv11",
       "right": "inv11c"
@@ -104,15 +104,15 @@
     ],
     "safeGuardedRecoveryCommand": [
       "node",
-      "/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/run-command.mjs",
+      "storage/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/run-command.mjs",
       "resume-1181",
       "java",
       "-Xmx1g",
       "-cp",
-      "/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/candidate:/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/local-formula-call-l0Rpjf/r2/candidate:/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/formula-call-link-Hl72TN/final/candidate:/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/heterogeneous-prefix-link-T4EQHH/candidate:/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/selected-object-provenance-Ou2loB/r4/candidate:/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/triage-stop-6kChHO5o/classes:/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/selected-local-permutation-4qOfad/candidate-r2:/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/distinct-local-owners-lgHjtnE1/candidate:/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/retained-cursor34-HUFEP2GC/candidate:/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/retained-cursor15-fIGJEwG0/candidate-r2:/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/queue-reconciliation-xxfp8rnW/candidate:/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/captured-selection-WvZ7lD1q/candidate:/home/augustus/ACGN/lib/*",
+      "storage/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/candidate:storage/ACGN/supervision/v3-20261107/stopped-investigation/local-formula-call-l0Rpjf/r2/candidate:storage/ACGN/supervision/v3-20261107/stopped-investigation/formula-call-link-Hl72TN/final/candidate:storage/ACGN/supervision/v3-20261107/stopped-investigation/heterogeneous-prefix-link-T4EQHH/candidate:storage/ACGN/supervision/v3-20261107/stopped-investigation/selected-object-provenance-Ou2loB/r4/candidate:storage/ACGN/supervision/v3-20261107/stopped-investigation/triage-stop-6kChHO5o/classes:storage/ACGN/supervision/v3-20261107/stopped-investigation/selected-local-permutation-4qOfad/candidate-r2:storage/ACGN/supervision/v3-20261107/stopped-investigation/distinct-local-owners-lgHjtnE1/candidate:storage/ACGN/supervision/v3-20261107/stopped-investigation/retained-cursor34-HUFEP2GC/candidate:storage/ACGN/supervision/v3-20261107/stopped-investigation/retained-cursor15-fIGJEwG0/candidate-r2:storage/ACGN/supervision/v3-20261107/stopped-investigation/queue-reconciliation-xxfp8rnW/candidate:storage/ACGN/supervision/v3-20261107/stopped-investigation/captured-selection-WvZ7lD1q/candidate:lib/*",
       "is.fivefivefive.CanDis.QueueProbe",
-      "/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/regression-65/attempt-1181/identities.json",
-      "/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/resume-after-pause-1181/native"
+      "storage/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/regression-65/attempt-1181/identities.json",
+      "storage/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/resume-after-pause-1181/native"
     ],
     "commandStatus": "RECORDED_NOT_EXECUTED; requires explicit resume and fresh manifest binding",
     "remainingFullTarget": "After attempt1181 checked, continue1182..4071 under same firstincident/resource rules and reconcile all4072 identities. A continuation orchestrator/reconciliation manifest has NOT been prepared or executed. Do not rerun the existing regress-4072.mjs in its nonempty directory or treat recovery probe as target completion."
@@ -127,7 +127,7 @@
   "publicCertification": "BLOCKED",
   "scope": "Finite reviewed repair and compiled proof surfaces only; baseline61598construction/full66080/4482paired accounting preserved. No original file is unsupported/excluded.",
   "fullRestartHandoff": {
-    "file": "/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/paused-checkpoint/restart-handoff.json",
+    "file": "storage/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/paused-checkpoint/restart-handoff.json",
     "sha256": "516b13242fc7e71ad3bbac5ce47bb3ee8d00aacccc7c00b5ee8aaa05215e71dd"
   },
   "sourceFiles": [
@@ -394,35 +394,35 @@
   ],
   "externalPrerequisites": [
     {
-      "file": "/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/ActualPhasePaths.lean",
+      "file": "storage/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/ActualPhasePaths.lean",
       "sha256": "6201a8bfa428c2785f87e3d894ff0dd141dd2e960c3c2ad5cd91eccd4ff57f7b"
     },
     {
-      "file": "/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/EnvironmentAudit.lean",
+      "file": "storage/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/EnvironmentAudit.lean",
       "sha256": "f35109a7742238aac427f7a452835a76a0d5f55ba075fa2c2df1c2168b1dc3dc"
     },
     {
-      "file": "/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/actual-path-binding.json",
+      "file": "storage/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/actual-path-binding.json",
       "sha256": "39102357b6bc017daa7019655c09dfbd5ac460d963834acad0cd3294807c97ba"
     },
     {
-      "file": "/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/current-path-correspondence.json",
+      "file": "storage/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/current-path-correspondence.json",
       "sha256": "eabe2d5a74dac4fbd4f7d18d72a7b317b9fc9550a5cba2f349842f781df525ae"
     },
     {
-      "file": "/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/clean-build-result.json",
+      "file": "storage/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/clean-build-result.json",
       "sha256": "1bdeb70046191d9ad53dfe9907fef287f03002384e500b9c23ad0d95bc2e61d6"
     },
     {
-      "file": "/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/axiom-audit.json",
+      "file": "storage/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/axiom-audit.json",
       "sha256": "e31d8cf1f046d55fa69690686fbf8a182c2265355c009c5b148cb85ea0a0c6e5"
     },
     {
-      "file": "/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/handoff.json",
+      "file": "storage/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/handoff.json",
       "sha256": "2d56bf17b18ccccd326b549ef39decc20b70acc0d0c1ddf56c8564c254c1d7b5"
     },
     {
-      "file": "/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/terra-review.json",
+      "file": "storage/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3/terra-review.json",
       "sha256": "c8ac4acd9ee01ececc44c9114b8098cbc9f927798e2880a88a2b1d76ff9baa3c"
     }
   ]

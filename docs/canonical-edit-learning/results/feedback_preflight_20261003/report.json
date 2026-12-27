@@ -5,7 +5,7 @@
         "lean",
         "-o",
         "/tmp/acgn-feedback-gates-20261003-v3/IntentRepair.olean",
-        "/home/augustus/ACGN/docs/canonical-edit-learning/formal/IntentRepair.lean"
+        "docs/canonical-edit-learning/formal/IntentRepair.lean"
       ],
       "exitCode": 0,
       "log": "IntentRepair.log"
@@ -15,7 +15,7 @@
         "lean",
         "-o",
         "/tmp/acgn-feedback-gates-20261003-v3/FeedbackSession.olean",
-        "/home/augustus/ACGN/docs/canonical-edit-learning/formal/FeedbackSession.lean"
+        "docs/canonical-edit-learning/formal/FeedbackSession.lean"
       ],
       "exitCode": 0,
       "log": "FeedbackSession.log"
@@ -28,7 +28,7 @@
         "-encoding",
         "UTF-8",
         "-cp",
-        "/home/augustus/ACGN/lib/*",
+        "lib/*",
         "-d",
         "/tmp/acgn-feedback-gates-20261003-v3/classes",
         "@/tmp/acgn-feedback-gates-20261003-v3/sources.args"
@@ -42,7 +42,7 @@
         "-ea",
         "-Xmx2g",
         "-cp",
-        "/tmp/acgn-feedback-gates-20261003-v3/classes:/home/augustus/ACGN/lib/*",
+        "/tmp/acgn-feedback-gates-20261003-v3/classes:lib/*",
         "is.fivefivefive.ACGN.repair.FeedbackRepairTest"
       ],
       "exitCode": 0,
@@ -54,7 +54,7 @@
         "-ea",
         "-Xmx2g",
         "-cp",
-        "/tmp/acgn-feedback-gates-20261003-v3/classes:/home/augustus/ACGN/lib/*",
+        "/tmp/acgn-feedback-gates-20261003-v3/classes:lib/*",
         "is.fivefivefive.ACGN.repair.RepairEnvironmentTest"
       ],
       "exitCode": 0,
@@ -66,7 +66,7 @@
         "-ea",
         "-Xmx2g",
         "-cp",
-        "/tmp/acgn-feedback-gates-20261003-v3/classes:/home/augustus/ACGN/lib/*",
+        "/tmp/acgn-feedback-gates-20261003-v3/classes:lib/*",
         "is.fivefivefive.ACGN.repair.RepairLearningTest"
       ],
       "exitCode": 0,
@@ -74,7 +74,7 @@
     },
     {
       "command": [
-        "/home/augustus/anaconda3/bin/python3",
+        "anaconda3/bin/python3",
         "-m",
         "unittest",
         "experiments.feedback_repair.test_replay",

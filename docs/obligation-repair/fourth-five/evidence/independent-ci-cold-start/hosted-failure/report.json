@@ -316,11 +316,11 @@
   "commands": [
     {
       "argv": [
-        "/home/runner/work/_temp/acgn-elan/bin/lean",
+        "runner/work/_temp/acgn-elan/bin/lean",
         "--version"
       ],
       "closureId": "fourth-five-v1-96ad79ffdb675c46",
-      "cwd": "/home/runner/work/ACGN/ACGN",
+      "cwd": "runner/work/ACGN/ACGN",
       "environment": {
         "ELAN_TOOLCHAIN": "leanprover/lean4:v4.33.0",
         "platform": "Linux-6.8.0-1064-azure-x86_64-with-glibc2.35",

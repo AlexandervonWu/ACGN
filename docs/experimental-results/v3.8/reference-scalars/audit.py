@@ -13,8 +13,9 @@ import sys
 import time
 from verify import ROOT,DATASET,read,check,sha,digest,pack,cohort,recount
 OFFICIAL=ROOT.parent/'v3.8-resume'
-BULK=Path('/media/augustus/Shitgames/slopcache')/ROOT.name
-REPO=Path('/home/augustus/.codex/worktrees/v38-normalization/ACGN')
+REPO=Path(os.environ.get('ACGN_HISTORY_REPO', ROOT.parents[3])).resolve()
+MOUNT=Path(os.environ.get('ACGN_HISTORY_MOUNT', REPO.parent/'storage')).resolve()
+BULK=MOUNT/'experiments'/ROOT.name
 NEW_HEAD=OFFICIAL/'headline/compact'
 MAX_WORKERS=10
 BUDGETS=((650,16),(1200,4),(2100,2))
@@ -44,7 +45,7 @@ def available():
 
 def mount():
     dev=subprocess.check_output(['findmnt','-n','-o','UUID,FSTYPE,TARGET','--target',BULK],text=True).split()
-    check(dev==['0DFB11BC0DFB11BC','ntfs3','/media/augustus/Shitgames'] and BULK.resolve()==BULK,
+    check(dev==['0DFB11BC0DFB11BC','ntfs3',str(MOUNT)] and BULK.resolve()==BULK,
           'External storage identity changed')
     check(shutil.disk_usage(BULK).free>=32*GIB and shutil.disk_usage(ROOT).free>=10*GIB,'Insufficient disk reserve')
 

@@ -3,7 +3,7 @@
 ## Disposition
 
 The completed run rooted at
-`/home/augustus/acgn-luna-full-20260827T095404Z` is not publication evidence.
+`acgn-luna-full-20260827T095404Z` is not publication evidence.
 Its corpus stages completed without a reported failure, but the required
 postflight semantic-soundness probe found a false equality. A replacement run
 must start from the repaired source commit and regenerate every result.

@@ -1,4 +1,4 @@
-Picked up JAVA_TOOL_OPTIONS: -Xmx8g -XX:+ExitOnOutOfMemoryError -XX:ErrorFile=/home/augustus/acgn-v215-full-20260908T190500Z/control/logs/hs_err_pid%p.log -Djava.io.tmpdir=/home/augustus/acgn-v215-full-20260908T190500Z/control/tmp
+Picked up JAVA_TOOL_OPTIONS: -Xmx8g -XX:+ExitOnOutOfMemoryError -XX:ErrorFile=acgn-v215-full-20260908T190500Z/control/logs/hs_err_pid%p.log -Djava.io.tmpdir=acgn-v215-full-20260908T190500Z/control/tmp
 EGraphAblationStudy/raw-egraph-debruijn: processing 5,500 files with 16 workers.
 EGraphAblationStudy/raw-egraph-debruijn: 275/5,500 complete (5.0%), 818.22 files/s, ETA 0m 06s.
 EGraphAblationStudy/raw-egraph-debruijn: 550/5,500 complete (10.0%), 1144.44 files/s, ETA 0m 04s.

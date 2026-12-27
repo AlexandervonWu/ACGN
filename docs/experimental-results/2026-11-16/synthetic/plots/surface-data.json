@@ -1,5 +1,5 @@
 {
-  "runRoot": "/media/augustus/8618-0ED0/ACGN/intermediate/publication-studies-20261115-v3/synthetic-run",
+  "runRoot": "storage/ACGN/intermediate/publication-studies-20261115-v3/synthetic-run",
   "runId": "e3d9bc4e-a514-471b-9e01-162562663f2e",
   "sourceHashes": {
     "trials.jsonl": "f1ee772dcf0668059bed2b4ebccc877603d0b53fb8507a2f5ade536e51861256",

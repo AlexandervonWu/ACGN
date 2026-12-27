@@ -14,11 +14,11 @@ The G-08 change repairs the reconstruction of the producer’s exact-column pars
 
 ## Reproducing the qualification
 
-Use JDK 17, Lean 4.35.0 and a fresh output directory. The workstation reserve and volume identity are enforced by the qualifier when supplied as below.
+Use JDK 17, Lean 4.35.0 and a fresh output directory. For an external drive mounted at `./storage`, set `VOLUME_UUID` to its UUID. The qualifier checks the volume identity and free space.
 
 ```sh
 python3 -B docs/obligation-repair/seventh-five/verify_seventh.py "$FRESH_OUTPUT" \
-  --external-volume /media/augustus/8618-0ED0 8618-0ED0
+  --external-volume ./storage "$VOLUME_UUID"
 ```
 
 The two snapshots independently compile the producer, standalone verifier, companion classes and Lean proofs. The qualification compares their deterministic evidence. Repository resource gates also apply when exercising the shared fourth, fifth and sixth checks.

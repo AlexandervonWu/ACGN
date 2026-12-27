@@ -29,7 +29,7 @@ the frozen selection, split membership and rollout budgets, then regenerates
 
 ```bash
 python3 docs/canonical-edit-learning/results/feedback_scaling_20261003/audit.py \
-  /home/augustus/ACGN /tmp/acgn-feedback-scale-preflight-20261003-v2 \
+  . /tmp/acgn-feedback-scale-preflight-20261003-v2 \
   /tmp/acgn-feedback-scale-data-20261003-v2 /tmp/acgn-feedback-scale-study-20261003-v2
 ```
 

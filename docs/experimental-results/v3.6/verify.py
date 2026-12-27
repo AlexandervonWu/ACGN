@@ -15,8 +15,9 @@ sys.path.insert(0, str(PREVIEW / "reproduction"))
 from common import check, inventory, read, sha
 
 
-# These inventories were already public before the official native run was registered.
-PREVIEW_INVENTORY = "931a6f470e9a59fd4a8b932ff9cf2e7ab325eb33a10cc1fa506c0c3369336ca8"
+# The original inventories predate the official native run.
+# Original preview inventory SHA-256 931a6f470e9a59fd4a8b932ff9cf2e7ab325eb33a10cc1fa506c0c3369336ca8
+PORTABLE_PREVIEW_INVENTORY = "9c080acb0116ec16f4ce35e37b4ef64ac0875347548642852f5c612148252c7a"
 V35_NATIVE_INVENTORY = "ffe7973a44620d7cc0527168fd67f7e7de363c7d44609beb9d36fbe5d4fe3655"
 NATIVE_RUN = "d9996a71-0f68-4af0-96e2-810795b67692"
 
@@ -90,7 +91,7 @@ def release_summary(repo):
         "producer": {"commit": native["measuredCommit"], "jarSha256": native["measuredJarSha256"],
                      "sourceSha256": pins["source_sha256"]},
         "headline": {"runId": receipt["runId"], "manifestSha256": receipt["manifestSha256"],
-                     "previewInventorySha256": PREVIEW_INVENTORY},
+                     "previewInventorySha256": PORTABLE_PREVIEW_INVENTORY},
         "native": {"runId": native["nativeRunId"], "verificationSha256": sha(RELEASE / "native/verification.json"),
                    "logicalPairs": native["logicalPairs"], "astIdenticalExclusions": native["astIdenticalExclusions"],
                    "submissions": native["submissions"], "compared": total, "checked": native["checked"],
@@ -162,7 +163,7 @@ def main():
         parser.error("--temporal-witnesses requires the ledger recount")
     repo = args.repo.resolve()
     baseline = repo / "docs/experimental-results/v3.5/native"
-    check(sha(PREVIEW / "SHA256SUMS") == PREVIEW_INVENTORY, "Unexpected frozen preview inventory")
+    check(sha(PREVIEW / "SHA256SUMS") == PORTABLE_PREVIEW_INVENTORY, "Unexpected portable preview inventory")
     check(sha(baseline / "SHA256SUMS") == V35_NATIVE_INVENTORY, "Unexpected v3.5 native inventory")
     inventory(RELEASE, "SHA256SUMS")
     inventory(PREVIEW, "SHA256SUMS")

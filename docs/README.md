@@ -1,12 +1,12 @@
 # CanDis Documentation Index
 
-CanDis v3.8 uses [producer `fa0511cb`](../scripts/pipelines/v3.8.env). The [whole-predicate normalizer](predicate-rules/README.md) checks declarations and the required model facts. The [targeted review](predicate-rules/residual-review.md) records the structural equalities and counterexamples found after stopping the study.
+The default runner uses [v3.8.2 producer `82fe2c72`](../scripts/pipelines/v3.8.2.env). The v3.8 study used [producer `fa0511cb`](../scripts/pipelines/v3.8.env). The [whole-predicate normalizer](predicate-rules/README.md) checks declarations and the required model facts. The [targeted review](predicate-rules/residual-review.md) records the structural equalities and counterexamples found after stopping the study.
 
 ## Quick Navigation by Goal
 
 | If you want to… | Start here |
 | --- | --- |
-| **Run the pinned v3.8 experiments or use the Java APIs** | [CanDis Implementation & Runner Guide](../documentation/README.md) |
+| **Run the pinned v3.8.2 experiments or use the Java APIs** | [CanDis Implementation & Runner Guide](../documentation/README.md) |
 | **Understand what changed from v3.6 → v3.7 (ABZ '18 RexGen rules)** | [RexGen Relational Algebra Equivalences](rexgen-relational-rewrites.md) |
 | **Inspect or verify the v3.8 corpus & native-replay results** | [v3.8 Release Report & Verifier](experimental-results/v3.8/README.md) · [Reproduction Guide](experimental-results/v3.8/reproduction.md) |
 | **Read the full canonicalization specification** | [Rewrite-System Specification](../documentation/REWRITE_SYSTEM.md) · [Catalog Beyond Alpha & ACI](experimental-results/v3.7/canonicalization-rewrites.md) |

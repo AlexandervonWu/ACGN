@@ -9,7 +9,7 @@
 
 Phase H was implemented on 2026-08-16 against the controlling mission
 specification in
-`/home/augustus/.codex/attachments/700dd038-fc5b-455b-9e11-c2aaa9aea2eb/pasted-text.txt`
+`attachments/700dd038-fc5b-455b-9e11-c2aaa9aea2eb/pasted-text.txt`
 and the repaired Figure 4 contract in `appendixC_v5.tex`. The implementation
 is confined to `is.fivefivefive.CanDis.theory`, its deterministic tests, and
 `docs`. It does not modify or import the Alloy adapters, datasets, experiment

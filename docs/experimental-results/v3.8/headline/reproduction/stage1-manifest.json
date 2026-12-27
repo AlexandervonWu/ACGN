@@ -1,6 +1,6 @@
 {
   "commands": {
-    "path": "/media/augustus/Shitgames/slopcache/v3.8-final/headline/artifacts/planned-commands.txt",
+    "path": "storage/experiments/v3.8-final/headline/artifacts/planned-commands.txt",
     "sha256": "4974b78462ade12d9b5e1ed3ad91eb6e1ade0bc184341298d942b9d294f3361e"
   },
   "configuration": {
@@ -14,7 +14,7 @@
   "dataset": {
     "byteCount": 30141317,
     "fileCount": 66080,
-    "root": "/home/augustus/.codex/worktrees/v38-normalization/ACGN/classified-data",
+    "root": "worktrees/v38-normalization/ACGN/classified-data",
     "sha256": "12443944f3545e4dc1fa49d5ad27017541a40a13a713d7a21b32088a72446af3"
   },
   "dependencies": [
@@ -60,7 +60,7 @@
     }
   ],
   "experimentJar": {
-    "path": "/media/augustus/Shitgames/slopcache/v3.8-final/headline/artifacts/build/acgn-experiments.jar",
+    "path": "storage/experiments/v3.8-final/headline/artifacts/build/acgn-experiments.jar",
     "sha256": "c778e589a6a52d4afb44ac472c15ca24a5768542abfab2d557384a010351f0ce",
     "sizeBytes": 5601022
   },
@@ -70,12 +70,12 @@
   },
   "identitySha256": "c6417dff84e72fa0c620812811182cbb4a92b05fa229353b9e85c9e3eec40e90",
   "reportBindings": [],
-  "repositoryRoot": "/home/augustus/.codex/worktrees/v38-normalization/ACGN",
+  "repositoryRoot": "worktrees/v38-normalization/ACGN",
   "runId": "2aa28e5b-6489-437d-89b9-7b9152d2201a",
   "runtime": {
     "cpu": "x86_64",
-    "host": "augustus-x870e",
-    "java": "Picked up JAVA_TOOL_OPTIONS: -Xmx1g -XX:ActiveProcessorCount=16 -Djava.io.tmpdir=/home/augustus/.local/state/acgn-experiments/v3.8-final/headline/work/tmp\nopenjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment (build 17.0.21.1+2-1-24.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.21.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)",
+    "host": "workstation",
+    "java": "Picked up JAVA_TOOL_OPTIONS: -Xmx1g -XX:ActiveProcessorCount=16 -Djava.io.tmpdir=runs/v3.8-final/headline/work/tmp\nopenjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment (build 17.0.21.1+2-1-24.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.21.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)",
     "logicalProcessors": 32,
     "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
     "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]"
@@ -88,7 +88,7 @@
   },
   "stages": [
     {
-      "command": "python3 /media/augustus/Shitgames/slopcache/v3.8-final/headline/artifacts/replay-controls.py /home/augustus/.local/state/acgn-experiments/v3.8-final/headline/archive-v3.4 /media/augustus/Shitgames/slopcache/v3.8-final/headline/artifacts/build/acgn-experiments.jar /media/augustus/Shitgames/slopcache/v3.8-final/headline/artifacts/historical-native-controls",
+      "command": "python3 storage/experiments/v3.8-final/headline/artifacts/replay-controls.py runs/v3.8-final/headline/archive-v3.4 storage/experiments/v3.8-final/headline/artifacts/build/acgn-experiments.jar storage/experiments/v3.8-final/headline/artifacts/historical-native-controls",
       "commandSha256": "b7d72451ee20b4b9b8bc39a12a8a096d84a343164cb79ef7fdded2f1991cf7b7",
       "name": "historical-native-controls",
       "outputs": [
@@ -104,10 +104,10 @@
         }
       ],
       "recordedAt": "2026-12-15T03:29:32.612570Z",
-      "root": "/media/augustus/Shitgames/slopcache/v3.8-final/headline/artifacts/historical-native-controls"
+      "root": "storage/experiments/v3.8-final/headline/artifacts/historical-native-controls"
     },
     {
-      "command": "java -Xmx6g -XX:+ExitOnOutOfMemoryError -cp /media/augustus/Shitgames/slopcache/v3.8-final/headline/artifacts/build/acgn-experiments.jar:/home/augustus/.local/state/acgn-experiments/v3.8-final/headline/runtime/lib/AlloyASG-Release.jar:/home/augustus/.local/state/acgn-experiments/v3.8-final/headline/runtime/lib/slf4j-simple-2.0.20.jar:/home/augustus/.local/state/acgn-experiments/v3.8-final/headline/runtime/lib/commons-cli-1.11.0.jar:/home/augustus/.local/state/acgn-experiments/v3.8-final/headline/runtime/lib/json-java.jar:/home/augustus/.local/state/acgn-experiments/v3.8-final/headline/runtime/lib/slf4j-api-2.0.20.jar:/home/augustus/.local/state/acgn-experiments/v3.8-final/headline/runtime/lib/AlloyParser.jar:/home/augustus/.local/state/acgn-experiments/v3.8-final/headline/runtime/lib/AlloyASG.jar:/home/augustus/.local/state/acgn-experiments/v3.8-final/headline/runtime/lib/alloy.jar is.fivefivefive.CanDis.CanonicalBatchTest /home/augustus/.codex/worktrees/v38-normalization/ACGN/classified-data /media/augustus/Shitgames/slopcache/v3.8-final/headline/artifacts/distance_results --threads 16 --reward-pool 100 --diagnostic-operations",
+      "command": "java -Xmx6g -XX:+ExitOnOutOfMemoryError -cp storage/experiments/v3.8-final/headline/artifacts/build/acgn-experiments.jar:runs/v3.8-final/headline/runtime/lib/AlloyASG-Release.jar:runs/v3.8-final/headline/runtime/lib/slf4j-simple-2.0.20.jar:runs/v3.8-final/headline/runtime/lib/commons-cli-1.11.0.jar:runs/v3.8-final/headline/runtime/lib/json-java.jar:runs/v3.8-final/headline/runtime/lib/slf4j-api-2.0.20.jar:runs/v3.8-final/headline/runtime/lib/AlloyParser.jar:runs/v3.8-final/headline/runtime/lib/AlloyASG.jar:runs/v3.8-final/headline/runtime/lib/alloy.jar is.fivefivefive.CanDis.CanonicalBatchTest worktrees/v38-normalization/ACGN/classified-data storage/experiments/v3.8-final/headline/artifacts/distance_results --threads 16 --reward-pool 100 --diagnostic-operations",
       "commandSha256": "39482abdb6425c701863def25f2ac2035d85fb7f6e27e16d8ab6da519cb82368",
       "name": "canonical-batch",
       "outputs": [
@@ -123,7 +123,7 @@
         }
       ],
       "recordedAt": "2026-12-15T03:50:03.819137Z",
-      "root": "/media/augustus/Shitgames/slopcache/v3.8-final/headline/artifacts/distance_results"
+      "root": "storage/experiments/v3.8-final/headline/artifacts/distance_results"
     }
   ],
   "startedAt": "2026-12-15T03:29:24.585440Z",

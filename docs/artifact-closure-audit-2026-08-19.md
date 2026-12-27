@@ -25,7 +25,7 @@ approved both ledger entries only for their declared test scopes; the remaining
 gate is the intentional immutable tag/release operation.
 
 The immutable manifest records `/absolute/path/to/acgn-publication-run`; the
-checked-in snapshot was copied from `/home/augustus/acgn-publication-run`.
+checked-in snapshot was copied from `acgn-publication-run`.
 Nothing establishes a filesystem relationship between those strings. The
 relative artifact paths and hashes are the portable identity.
 

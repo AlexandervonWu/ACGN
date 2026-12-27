@@ -5,7 +5,7 @@
         "lean",
         "-o",
         "/tmp/acgn-feedback-gnn-preflight-20261003/IntentRepair.olean",
-        "/home/augustus/ACGN/docs/canonical-edit-learning/formal/IntentRepair.lean"
+        "docs/canonical-edit-learning/formal/IntentRepair.lean"
       ],
       "exitCode": 0,
       "log": "IntentRepair.log"
@@ -15,7 +15,7 @@
         "lean",
         "-o",
         "/tmp/acgn-feedback-gnn-preflight-20261003/FeedbackSession.olean",
-        "/home/augustus/ACGN/docs/canonical-edit-learning/formal/FeedbackSession.lean"
+        "docs/canonical-edit-learning/formal/FeedbackSession.lean"
       ],
       "exitCode": 0,
       "log": "FeedbackSession.log"
@@ -25,7 +25,7 @@
         "lean",
         "-o",
         "/tmp/acgn-feedback-gnn-preflight-20261003/FeedbackLearning.olean",
-        "/home/augustus/ACGN/docs/canonical-edit-learning/formal/FeedbackLearning.lean"
+        "docs/canonical-edit-learning/formal/FeedbackLearning.lean"
       ],
       "exitCode": 0,
       "log": "FeedbackLearning.log"
@@ -35,7 +35,7 @@
         "lean",
         "-o",
         "/tmp/acgn-feedback-gnn-preflight-20261003/FeedbackGNN.olean",
-        "/home/augustus/ACGN/docs/canonical-edit-learning/formal/FeedbackGNN.lean"
+        "docs/canonical-edit-learning/formal/FeedbackGNN.lean"
       ],
       "exitCode": 0,
       "log": "FeedbackGNN.log"
@@ -48,7 +48,7 @@
         "-encoding",
         "UTF-8",
         "-cp",
-        "/home/augustus/ACGN/lib/*",
+        "lib/*",
         "-d",
         "/tmp/acgn-feedback-gnn-preflight-20261003/classes",
         "@/tmp/acgn-feedback-gnn-preflight-20261003/sources.args"
@@ -62,7 +62,7 @@
         "-ea",
         "-Xmx2g",
         "-cp",
-        "/tmp/acgn-feedback-gnn-preflight-20261003/classes:/home/augustus/ACGN/lib/*",
+        "/tmp/acgn-feedback-gnn-preflight-20261003/classes:lib/*",
         "is.fivefivefive.ACGN.repair.FeedbackRepairTest"
       ],
       "exitCode": 0,
@@ -74,7 +74,7 @@
         "-ea",
         "-Xmx2g",
         "-cp",
-        "/tmp/acgn-feedback-gnn-preflight-20261003/classes:/home/augustus/ACGN/lib/*",
+        "/tmp/acgn-feedback-gnn-preflight-20261003/classes:lib/*",
         "is.fivefivefive.ACGN.repair.RepairEnvironmentTest"
       ],
       "exitCode": 0,
@@ -86,7 +86,7 @@
         "-ea",
         "-Xmx2g",
         "-cp",
-        "/tmp/acgn-feedback-gnn-preflight-20261003/classes:/home/augustus/ACGN/lib/*",
+        "/tmp/acgn-feedback-gnn-preflight-20261003/classes:lib/*",
         "is.fivefivefive.ACGN.repair.RepairLearningTest"
       ],
       "exitCode": 0,
@@ -94,7 +94,7 @@
     },
     {
       "command": [
-        "/home/augustus/.venvs/acgn-rl-cu130/bin/python",
+        ".venvs/acgn-rl-cu130/bin/python",
         "-m",
         "unittest",
         "experiments.feedback_repair.test_replay",
@@ -105,7 +105,7 @@
     },
     {
       "command": [
-        "/home/augustus/.venvs/acgn-rl-cu130/bin/python",
+        ".venvs/acgn-rl-cu130/bin/python",
         "-m",
         "unittest",
         "experiments.feedback_repair.test_learning.LearningTest",
@@ -116,7 +116,7 @@
     },
     {
       "command": [
-        "/home/augustus/.venvs/acgn-rl-cu130/bin/python",
+        ".venvs/acgn-rl-cu130/bin/python",
         "-m",
         "unittest",
         "experiments.feedback_repair.test_gnn.GNNTest",

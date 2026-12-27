@@ -49,16 +49,16 @@ java-and-certificates	Run actions/checkout@v4	2026-09-08T22:17:33.3990437Z   all
 java-and-certificates	Run actions/checkout@v4	2026-09-08T22:17:33.3991232Z ##[endgroup]
 java-and-certificates	Run actions/checkout@v4	2026-09-08T22:17:33.5165291Z Syncing repository: AlexandervonWu/ACGN
 java-and-certificates	Run actions/checkout@v4	2026-09-08T22:17:33.5168696Z ##[group]Getting Git version info
-java-and-certificates	Run actions/checkout@v4	2026-09-08T22:17:33.5169991Z Working directory is '/home/runner/work/ACGN/ACGN'
+java-and-certificates	Run actions/checkout@v4	2026-09-08T22:17:33.5169991Z Working directory is 'runner/work/ACGN/ACGN'
 java-and-certificates	Run actions/checkout@v4	2026-09-08T22:17:33.5171860Z [command]/usr/bin/git version
 java-and-certificates	Run actions/checkout@v4	2026-09-08T22:17:33.5189847Z git version 2.55.0
 java-and-certificates	Run actions/checkout@v4	2026-09-08T22:17:33.5223101Z ##[endgroup]
-java-and-certificates	Run actions/checkout@v4	2026-09-08T22:17:33.5237141Z Temporarily overriding HOME='/home/runner/work/_temp/127ca95d-ba66-4adb-8cde-b5da15789f6d' before making global git config changes
+java-and-certificates	Run actions/checkout@v4	2026-09-08T22:17:33.5237141Z Temporarily overriding HOME='runner/work/_temp/127ca95d-ba66-4adb-8cde-b5da15789f6d' before making global git config changes
 java-and-certificates	Run actions/checkout@v4	2026-09-08T22:17:33.5243792Z Adding repository directory to the temporary git global config as a safe directory
-java-and-certificates	Run actions/checkout@v4	2026-09-08T22:17:33.5245813Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ACGN/ACGN
-java-and-certificates	Run actions/checkout@v4	2026-09-08T22:17:33.5294747Z Deleting the contents of '/home/runner/work/ACGN/ACGN'
+java-and-certificates	Run actions/checkout@v4	2026-09-08T22:17:33.5245813Z [command]/usr/bin/git config --global --add safe.directory runner/work/ACGN/ACGN
+java-and-certificates	Run actions/checkout@v4	2026-09-08T22:17:33.5294747Z Deleting the contents of 'runner/work/ACGN/ACGN'
 java-and-certificates	Run actions/checkout@v4	2026-09-08T22:17:33.5301588Z ##[group]Initializing the repository
-java-and-certificates	Run actions/checkout@v4	2026-09-08T22:17:33.5307070Z [command]/usr/bin/git init /home/runner/work/ACGN/ACGN
+java-and-certificates	Run actions/checkout@v4	2026-09-08T22:17:33.5307070Z [command]/usr/bin/git init runner/work/ACGN/ACGN
 java-and-certificates	Run actions/checkout@v4	2026-09-08T22:17:33.5407568Z hint: Using 'master' as the name for the initial branch. This default branch name
 java-and-certificates	Run actions/checkout@v4	2026-09-08T22:17:33.5410278Z hint: will change to "main" in Git 3.0. To configure the initial branch name
 java-and-certificates	Run actions/checkout@v4	2026-09-08T22:17:33.5412426Z hint: to use in all of your new repositories, which will suppress this warning,
@@ -72,7 +72,7 @@ java-and-certificates	Run actions/checkout@v4	2026-09-08T22:17:33.5422398Z hint:
 java-and-certificates	Run actions/checkout@v4	2026-09-08T22:17:33.5423171Z hint: 	git branch -m <name>
 java-and-certificates	Run actions/checkout@v4	2026-09-08T22:17:33.5423991Z hint:
 java-and-certificates	Run actions/checkout@v4	2026-09-08T22:17:33.5425126Z hint: Disable this message with "git config set advice.defaultBranchName false"
-java-and-certificates	Run actions/checkout@v4	2026-09-08T22:17:33.5426977Z Initialized empty Git repository in /home/runner/work/ACGN/ACGN/.git/
+java-and-certificates	Run actions/checkout@v4	2026-09-08T22:17:33.5426977Z Initialized empty Git repository in runner/work/ACGN/ACGN/.git/
 java-and-certificates	Run actions/checkout@v4	2026-09-08T22:17:33.5430095Z [command]/usr/bin/git remote add origin https://github.com/AlexandervonWu/ACGN
 java-and-certificates	Run actions/checkout@v4	2026-09-08T22:17:33.5478792Z ##[endgroup]
 java-and-certificates	Run actions/checkout@v4	2026-09-08T22:17:33.5480607Z ##[group]Disabling automatic garbage collection
@@ -203,7 +203,7 @@ java-and-certificates	Run actions/setup-java@v4	2026-09-08T22:17:41.1177834Z Set
 java-and-certificates	Run actions/setup-java@v4	2026-09-08T22:17:41.1188299Z (node:2022) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
 java-and-certificates	Run actions/setup-java@v4	2026-09-08T22:17:41.1189390Z (Use `node --trace-deprecation ...` to show where the warning was created)
 java-and-certificates	Run actions/setup-java@v4	2026-09-08T22:17:41.1192003Z Creating toolchains.xml for JDK version 17 from temurin
-java-and-certificates	Run actions/setup-java@v4	2026-09-08T22:17:41.1265314Z Writing to /home/runner/.m2/toolchains.xml
+java-and-certificates	Run actions/setup-java@v4	2026-09-08T22:17:41.1265314Z Writing to runner/.m2/toolchains.xml
 java-and-certificates	Run actions/setup-java@v4	2026-09-08T22:17:41.1265721Z 
 java-and-certificates	Run actions/setup-java@v4	2026-09-08T22:17:41.1265863Z Java configuration:
 java-and-certificates	Run actions/setup-java@v4	2026-09-08T22:17:41.1266200Z   Distribution: temurin
@@ -212,7 +212,7 @@ java-and-certificates	Run actions/setup-java@v4	2026-09-08T22:17:41.1267059Z   P
 java-and-certificates	Run actions/setup-java@v4	2026-09-08T22:17:41.1267521Z 
 java-and-certificates	Run actions/setup-java@v4	2026-09-08T22:17:41.1268183Z ##[endgroup]
 java-and-certificates	Run actions/setup-java@v4	2026-09-08T22:17:41.1291057Z Creating settings.xml with server-id: github
-java-and-certificates	Run actions/setup-java@v4	2026-09-08T22:17:41.1337689Z Writing to /home/runner/.m2/settings.xml
+java-and-certificates	Run actions/setup-java@v4	2026-09-08T22:17:41.1337689Z Writing to runner/.m2/settings.xml
 java-and-certificates	Install pinned Lean toolchain manager	﻿2026-09-08T22:17:41.1529708Z ##[group]Run set -euo pipefail
 java-and-certificates	Install pinned Lean toolchain manager	2026-09-08T22:17:41.1530158Z [36;1mset -euo pipefail[0m
 java-and-certificates	Install pinned Lean toolchain manager	2026-09-08T22:17:41.1530594Z [36;1mbootstrap_dir="$(mktemp -d "${RUNNER_TEMP}/acgn-elan-bootstrap.XXXXXX")"[0m
@@ -229,21 +229,21 @@ java-and-certificates	Install pinned Lean toolchain manager	2026-09-08T22:17:41.
 java-and-certificates	Install pinned Lean toolchain manager	2026-09-08T22:17:41.1887035Z env:
 java-and-certificates	Install pinned Lean toolchain manager	2026-09-08T22:17:41.1887374Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
 java-and-certificates	Install pinned Lean toolchain manager	2026-09-08T22:17:41.1887885Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
-java-and-certificates	Install pinned Lean toolchain manager	2026-09-08T22:17:41.1888313Z   ELAN_HOME: /home/runner/work/_temp/acgn-elan
+java-and-certificates	Install pinned Lean toolchain manager	2026-09-08T22:17:41.1888313Z   ELAN_HOME: runner/work/_temp/acgn-elan
 java-and-certificates	Install pinned Lean toolchain manager	2026-09-08T22:17:41.1888875Z   ELAN_VERSION: v4.2.4
 java-and-certificates	Install pinned Lean toolchain manager	2026-09-08T22:17:41.1889264Z   ELAN_X86_64_LINUX_SHA256: 42b94d4244e8353142c456ec0e4ca6528fd898a6c604d4059f494e706e431f63
 java-and-certificates	Install pinned Lean toolchain manager	2026-09-08T22:17:41.1889704Z ##[endgroup]
-java-and-certificates	Install pinned Lean toolchain manager	2026-09-08T22:17:41.7586895Z /home/runner/work/_temp/acgn-elan-bootstrap.psYsxo/elan.tar.gz: OK
+java-and-certificates	Install pinned Lean toolchain manager	2026-09-08T22:17:41.7586895Z runner/work/_temp/acgn-elan-bootstrap.psYsxo/elan.tar.gz: OK
 java-and-certificates	Compile and audit cataloged rewrite obligations	﻿2026-09-08T22:17:41.8850949Z ##[group]Run ./scripts/run_rewrite_rule_lean_checks.sh
 java-and-certificates	Compile and audit cataloged rewrite obligations	2026-09-08T22:17:41.8851373Z [36;1m./scripts/run_rewrite_rule_lean_checks.sh[0m
 java-and-certificates	Compile and audit cataloged rewrite obligations	2026-09-08T22:17:41.8931387Z shell: /usr/bin/bash -e {0}
 java-and-certificates	Compile and audit cataloged rewrite obligations	2026-09-08T22:17:41.8931699Z env:
 java-and-certificates	Compile and audit cataloged rewrite obligations	2026-09-08T22:17:41.8932050Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
 java-and-certificates	Compile and audit cataloged rewrite obligations	2026-09-08T22:17:41.8932584Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
-java-and-certificates	Compile and audit cataloged rewrite obligations	2026-09-08T22:17:41.8933015Z   ELAN_HOME: /home/runner/work/_temp/acgn-elan
+java-and-certificates	Compile and audit cataloged rewrite obligations	2026-09-08T22:17:41.8933015Z   ELAN_HOME: runner/work/_temp/acgn-elan
 java-and-certificates	Compile and audit cataloged rewrite obligations	2026-09-08T22:17:41.8933310Z ##[endgroup]
 java-and-certificates	Compile and audit cataloged rewrite obligations	2026-09-08T22:17:42.4250861Z info: downloading https://releases.lean-lang.org/lean4/v4.33.0/lean-4.33.0-linux.tar.zst
-java-and-certificates	Compile and audit cataloged rewrite obligations	2026-09-08T22:17:46.1047264Z info: installing /home/runner/work/_temp/acgn-elan/toolchains/leanprover--lean4---v4.33.0
+java-and-certificates	Compile and audit cataloged rewrite obligations	2026-09-08T22:17:46.1047264Z info: installing runner/work/_temp/acgn-elan/toolchains/leanprover--lean4---v4.33.0
 java-and-certificates	Compile and audit cataloged rewrite obligations	2026-09-08T22:17:54.7761638Z rewrite dispatch parity: PASS: 15 canonical aliases, the full 14-case atomic negation table, 4 NOT_* normalization mappings, and 4 ordinary EGraph complement mappings match Lean; EGraph NOT_* inputs are absent
 java-and-certificates	Compile and audit cataloged rewrite obligations	2026-09-08T22:17:54.7908416Z Compiling docs/section3-repair-audit/formal/FullCorpusNonTemporalP0.lean
 java-and-certificates	Compile and audit cataloged rewrite obligations	2026-09-08T22:17:55.3299597Z Compiling docs/section3-repair-audit/formal/Phase5SourceRules.lean
@@ -262,7 +262,7 @@ java-and-certificates	Replay finite Java container traces in Lean from two clean
 java-and-certificates	Replay finite Java container traces in Lean from two clean builds	2026-09-08T22:18:16.9832078Z env:
 java-and-certificates	Replay finite Java container traces in Lean from two clean builds	2026-09-08T22:18:16.9832425Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
 java-and-certificates	Replay finite Java container traces in Lean from two clean builds	2026-09-08T22:18:16.9832969Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
-java-and-certificates	Replay finite Java container traces in Lean from two clean builds	2026-09-08T22:18:16.9833394Z   ELAN_HOME: /home/runner/work/_temp/acgn-elan
+java-and-certificates	Replay finite Java container traces in Lean from two clean builds	2026-09-08T22:18:16.9833394Z   ELAN_HOME: runner/work/_temp/acgn-elan
 java-and-certificates	Replay finite Java container traces in Lean from two clean builds	2026-09-08T22:18:16.9833691Z ##[endgroup]
 java-and-certificates	Replay finite Java container traces in Lean from two clean builds	2026-09-08T22:18:17.0926345Z [submission-closure] lean-version
 java-and-certificates	Replay finite Java container traces in Lean from two clean builds	2026-09-08T22:18:17.1572799Z [submission-closure] java-version
@@ -297,7 +297,7 @@ java-and-certificates	Refine the compiler-extracted Java selector and replay cer
 java-and-certificates	Refine the compiler-extracted Java selector and replay certified constructions	2026-09-08T22:19:04.4930051Z env:
 java-and-certificates	Refine the compiler-extracted Java selector and replay certified constructions	2026-09-08T22:19:04.4930381Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
 java-and-certificates	Refine the compiler-extracted Java selector and replay certified constructions	2026-09-08T22:19:04.4930886Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
-java-and-certificates	Refine the compiler-extracted Java selector and replay certified constructions	2026-09-08T22:19:04.4931316Z   ELAN_HOME: /home/runner/work/_temp/acgn-elan
+java-and-certificates	Refine the compiler-extracted Java selector and replay certified constructions	2026-09-08T22:19:04.4931316Z   ELAN_HOME: runner/work/_temp/acgn-elan
 java-and-certificates	Refine the compiler-extracted Java selector and replay certified constructions	2026-09-08T22:19:04.4931627Z ##[endgroup]
 java-and-certificates	Refine the compiler-extracted Java selector and replay certified constructions	2026-09-08T22:19:04.6043170Z [java-lean-refinement] lean-version
 java-and-certificates	Refine the compiler-extracted Java selector and replay certified constructions	2026-09-08T22:19:04.6689318Z [java-lean-refinement] java-version
@@ -336,7 +336,7 @@ java-and-certificates	Check decomposition prerequisites and report remaining obl
 java-and-certificates	Check decomposition prerequisites and report remaining obligations	2026-09-08T22:22:03.5115187Z env:
 java-and-certificates	Check decomposition prerequisites and report remaining obligations	2026-09-08T22:22:03.5115649Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
 java-and-certificates	Check decomposition prerequisites and report remaining obligations	2026-09-08T22:22:03.5116191Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
-java-and-certificates	Check decomposition prerequisites and report remaining obligations	2026-09-08T22:22:03.5116802Z   ELAN_HOME: /home/runner/work/_temp/acgn-elan
+java-and-certificates	Check decomposition prerequisites and report remaining obligations	2026-09-08T22:22:03.5116802Z   ELAN_HOME: runner/work/_temp/acgn-elan
 java-and-certificates	Check decomposition prerequisites and report remaining obligations	2026-09-08T22:22:03.5117149Z ##[endgroup]
 java-and-certificates	Check decomposition prerequisites and report remaining obligations	2026-09-08T22:22:17.6395279Z {"status": "INCOMPLETE", "counts": {"requirements": 191, "matrixRows": 191, "ready": 107, "failures": 111}, "report": "/tmp/acgn-obligation-status/current.json"}
 java-and-certificates	Replay the five bounded obligation repairs in two clean builds	﻿2026-09-08T22:22:17.6494970Z ##[group]Run python3 scripts/run_bounded_obligation_repairs.py /tmp/acgn-bounded-five
@@ -345,7 +345,7 @@ java-and-certificates	Replay the five bounded obligation repairs in two clean bu
 java-and-certificates	Replay the five bounded obligation repairs in two clean builds	2026-09-08T22:22:17.6574672Z env:
 java-and-certificates	Replay the five bounded obligation repairs in two clean builds	2026-09-08T22:22:17.6574991Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
 java-and-certificates	Replay the five bounded obligation repairs in two clean builds	2026-09-08T22:22:17.6575495Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
-java-and-certificates	Replay the five bounded obligation repairs in two clean builds	2026-09-08T22:22:17.6575915Z   ELAN_HOME: /home/runner/work/_temp/acgn-elan
+java-and-certificates	Replay the five bounded obligation repairs in two clean builds	2026-09-08T22:22:17.6575915Z   ELAN_HOME: runner/work/_temp/acgn-elan
 java-and-certificates	Replay the five bounded obligation repairs in two clean builds	2026-09-08T22:22:17.6576211Z ##[endgroup]
 java-and-certificates	Replay the five bounded obligation repairs in two clean builds	2026-09-08T22:22:17.7792729Z [bounded-five] lean-version
 java-and-certificates	Replay the five bounded obligation repairs in two clean builds	2026-09-08T22:22:17.8464915Z [bounded-five] java-version
@@ -442,7 +442,7 @@ java-and-certificates	Replay the next five bounded obligation repairs in two cle
 java-and-certificates	Replay the next five bounded obligation repairs in two clean builds	2026-09-08T22:26:18.7379504Z env:
 java-and-certificates	Replay the next five bounded obligation repairs in two clean builds	2026-09-08T22:26:18.7379827Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
 java-and-certificates	Replay the next five bounded obligation repairs in two clean builds	2026-09-08T22:26:18.7380333Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
-java-and-certificates	Replay the next five bounded obligation repairs in two clean builds	2026-09-08T22:26:18.7380751Z   ELAN_HOME: /home/runner/work/_temp/acgn-elan
+java-and-certificates	Replay the next five bounded obligation repairs in two clean builds	2026-09-08T22:26:18.7380751Z   ELAN_HOME: runner/work/_temp/acgn-elan
 java-and-certificates	Replay the next five bounded obligation repairs in two clean builds	2026-09-08T22:26:18.7381043Z ##[endgroup]
 java-and-certificates	Replay the next five bounded obligation repairs in two clean builds	2026-09-08T22:26:19.0597981Z [next-five] lean-version
 java-and-certificates	Replay the next five bounded obligation repairs in two clean builds	2026-09-08T22:26:19.1243195Z [next-five] java-version
@@ -544,7 +544,7 @@ java-and-certificates	Replay CALL authority, registry admission and guarded JOIN
 java-and-certificates	Replay CALL authority, registry admission and guarded JOIN obligations	2026-09-08T22:35:11.2856123Z env:
 java-and-certificates	Replay CALL authority, registry admission and guarded JOIN obligations	2026-09-08T22:35:11.2856470Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
 java-and-certificates	Replay CALL authority, registry admission and guarded JOIN obligations	2026-09-08T22:35:11.2857038Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
-java-and-certificates	Replay CALL authority, registry admission and guarded JOIN obligations	2026-09-08T22:35:11.2857501Z   ELAN_HOME: /home/runner/work/_temp/acgn-elan
+java-and-certificates	Replay CALL authority, registry admission and guarded JOIN obligations	2026-09-08T22:35:11.2857501Z   ELAN_HOME: runner/work/_temp/acgn-elan
 java-and-certificates	Replay CALL authority, registry admission and guarded JOIN obligations	2026-09-08T22:35:11.2857806Z ##[endgroup]
 java-and-certificates	Replay CALL authority, registry admission and guarded JOIN obligations	2026-09-08T22:35:11.6390994Z [third-five] lean-version
 java-and-certificates	Replay CALL authority, registry admission and guarded JOIN obligations	2026-09-08T22:35:11.7035733Z [third-five] java-version
@@ -721,7 +721,7 @@ java-and-certificates	Replay typed flattening, leaf and wire-index obligations	2
 java-and-certificates	Replay typed flattening, leaf and wire-index obligations	2026-09-08T22:52:25.9490717Z env:
 java-and-certificates	Replay typed flattening, leaf and wire-index obligations	2026-09-08T22:52:25.9491042Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
 java-and-certificates	Replay typed flattening, leaf and wire-index obligations	2026-09-08T22:52:25.9491556Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
-java-and-certificates	Replay typed flattening, leaf and wire-index obligations	2026-09-08T22:52:25.9491977Z   ELAN_HOME: /home/runner/work/_temp/acgn-elan
+java-and-certificates	Replay typed flattening, leaf and wire-index obligations	2026-09-08T22:52:25.9491977Z   ELAN_HOME: runner/work/_temp/acgn-elan
 java-and-certificates	Replay typed flattening, leaf and wire-index obligations	2026-09-08T22:52:25.9492280Z ##[endgroup]
 java-and-certificates	Replay typed flattening, leaf and wire-index obligations	2026-09-08T22:52:26.2957281Z [fourth-five] lean-version
 java-and-certificates	Replay typed flattening, leaf and wire-index obligations	2026-09-08T22:52:26.3604820Z [fourth-five] java-version
@@ -914,9 +914,9 @@ java-and-certificates	Post Run actions/checkout@v4	﻿2026-09-09T00:17:44.369779
 java-and-certificates	Post Run actions/checkout@v4	2026-09-09T00:17:44.3700105Z Post job cleanup.
 java-and-certificates	Post Run actions/checkout@v4	2026-09-09T00:17:44.5198981Z [command]/usr/bin/git version
 java-and-certificates	Post Run actions/checkout@v4	2026-09-09T00:17:44.5301496Z git version 2.55.0
-java-and-certificates	Post Run actions/checkout@v4	2026-09-09T00:17:44.5354114Z Temporarily overriding HOME='/home/runner/work/_temp/a78991b3-903f-4ddd-b125-d128d77e3f62' before making global git config changes
+java-and-certificates	Post Run actions/checkout@v4	2026-09-09T00:17:44.5354114Z Temporarily overriding HOME='runner/work/_temp/a78991b3-903f-4ddd-b125-d128d77e3f62' before making global git config changes
 java-and-certificates	Post Run actions/checkout@v4	2026-09-09T00:17:44.5356049Z Adding repository directory to the temporary git global config as a safe directory
-java-and-certificates	Post Run actions/checkout@v4	2026-09-09T00:17:44.5357190Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ACGN/ACGN
+java-and-certificates	Post Run actions/checkout@v4	2026-09-09T00:17:44.5357190Z [command]/usr/bin/git config --global --add safe.directory runner/work/ACGN/ACGN
 java-and-certificates	Post Run actions/checkout@v4	2026-09-09T00:17:44.5379707Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
 java-and-certificates	Post Run actions/checkout@v4	2026-09-09T00:17:44.5461776Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
 java-and-certificates	Post Run actions/checkout@v4	2026-09-09T00:17:44.6909114Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader

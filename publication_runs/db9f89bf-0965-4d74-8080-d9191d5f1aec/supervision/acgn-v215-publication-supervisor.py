@@ -25,7 +25,7 @@ import time
 import traceback
 
 sys.dont_write_bytecode = True
-REPO = Path('/home/augustus/ACGN')
+REPO = Path(__file__).resolve().parents[3]
 TOTAL, ELIGIBLE, SKIP, CORRECT, INCORRECT = 66080, 61598, 4482, 19212, 42386
 SEED = 55520260811
 ARMS = ('raw-egraph', 'raw-egraph-debruijn', 'java-egglog', 'java-egglog-debruijn',

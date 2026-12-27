@@ -3,7 +3,7 @@
 ## Audit identity
 
 - Date: `2026-08-16`
-- Normative draft: `/home/augustus/下载/E_Graphs_Draft_LNCS-1.pdf`
+- Normative draft: `下载/E_Graphs_Draft_LNCS-1.pdf`
 - PDF SHA-256: `6e44bae88fcd82fd9cd26db54d52025affb9f7d21d5cc3a2165211ab52a9d42f`
 - Repository commit: `a9261da4c096f6ba5fcb1a34bcac93cb1b1df23d`
 - Worktree: dirty; this audit identifies content by the PDF hash and paths above

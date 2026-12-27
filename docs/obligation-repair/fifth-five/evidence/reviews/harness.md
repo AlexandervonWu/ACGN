@@ -52,7 +52,7 @@ complete reference manifest is retained in the machine-readable review result.
 Reproduction, from the unchanged reviewed revision:
 
 ```sh
-cd /home/augustus/ACGN
+cd .
 python3 -B scripts/test_fifth_obligation_repairs.py -v
 python3 -B /tmp/acgn-v217-harness-checks/probe.py
 ```

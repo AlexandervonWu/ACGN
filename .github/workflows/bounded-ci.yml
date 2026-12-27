@@ -283,7 +283,7 @@ jobs:
         run: |
           set -euo pipefail
           release=02184e95d7617013dcdc5fd1823f91715d44f8c6
-          git diff --exit-code --stat "$release" HEAD -- docs/experimental-results/v3.7
+          bash scripts/verify_portable_evidence.sh v3.7 "$release"
           # The verifier reconstructs several producer revisions and reads their shared corpus.
           git checkout --quiet --detach "$release"
           python -B docs/experimental-results/v3.7/verify.py --repo .

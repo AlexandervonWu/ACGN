@@ -9,10 +9,10 @@ build artifacts, and synthetic negative evidence remain in place.
 
 - Source commit: `3ef7d93bcab87ecd30ffba4c02e01c690981a137`.
 - Publication-run ID: `03817f3e-1542-4ce1-98b2-753bd2b320d1`.
-- Workstation run root: `/media/augustus/8618-0ED0/ACGN/intermediate/full-corpus-8g-20261107T062202Z`.
+- Workstation run root: `storage/ACGN/intermediate/full-corpus-8g-20261107T062202Z`.
 - Natural dataset digest: `d6741fbf4c4a9b3714d012d068f84cc918052f1f55211bf4d0443b990736a689`.
 - Natural settings: 16 workers, 8 GiB JVM heap, reward pool 100.
-- Retention inventory: `/media/augustus/8618-0ED0/ACGN/supervision/terra-monitor-20261106/preserved-run-20261107T062202Z.sha256`.
+- Retention inventory: `storage/ACGN/supervision/terra-monitor-20261106/preserved-run-20261107T062202Z.sha256`.
 
 The new inventory covers 7,164 regular files across the entire stopped run;
 `sha256sum -c --quiet` passed. Separately, all 5,826 output entries already

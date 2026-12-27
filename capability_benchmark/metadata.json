@@ -4,7 +4,7 @@
   "skips": [],
   "schemaVersion": "candis-capability-benchmark-v1",
   "targetPerFamily": 500,
-  "datasetRoot": "/home/augustus/ACGN/classified-data",
+  "datasetRoot": "classified-data",
   "generatedAt": "2026-09-08T21:32:46.783822229Z",
   "realSeedPredicates": 256,
   "generatedPairs": 5500,

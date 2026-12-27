@@ -7,28 +7,28 @@
     },
     {
       "path": "raw-egraph/summary.json",
-      "sha256": "131c9f9dd3fe2b2473c7763d84716e56d1dd721c3ae1fe2f5121d4f478fd640d",
-      "sizeBytes": 14234
+      "sha256": "b44d1978b2b4a9b6951a00baaaef8c77e0b445dbffb45308542030d9b042ced2",
+      "sizeBytes": 14219
     },
     {
       "path": "raw-egraph/metrics.properties",
-      "sha256": "ddf7612281888ece272bba26bc4928650ffe7b5de161d1309f86e7f5c8531ad4",
-      "sizeBytes": 1514
+      "sha256": "0981d96a356c992d655cc675592411d55b3ba800d175f890f0823c7359487e08",
+      "sizeBytes": 1499
     },
     {
       "path": "raw-egraph/run.log",
-      "sha256": "929ae4c3220a00621904315538c191299f08bef647b63b75d60327b48f8b7946",
-      "sizeBytes": 2355
+      "sha256": "8365b192e220fc1356ea957ef05b5fde000784f325743dfa7a79df6656874f19",
+      "sizeBytes": 2325
     },
     {
       "path": "raw-egraph/process.time",
-      "sha256": "be96baa26205bca33d5c2b0cb4879551ce4f761454d2f1d18440b1cab9a354a1",
-      "sizeBytes": 1419
+      "sha256": "ad0f421f497151c71bdbbe7a36ba1711bf94440f7a09e76747ab38aba587e1d4",
+      "sizeBytes": 1234
     },
     {
       "path": "raw-egraph/manifest.json",
-      "sha256": "0063fcbb01642d3595cac4e5a8c5c459ead533ddd4fed78a0dcf6c5ac04c50de",
-      "sizeBytes": 3602
+      "sha256": "3dfc5c6c883f60d373ff4aa9c2060bae642a251cea4132425ace72dbb06714ec",
+      "sizeBytes": 3584
     },
     {
       "path": "raw-egraph-debruijn/pairs.csv",
@@ -37,28 +37,28 @@
     },
     {
       "path": "raw-egraph-debruijn/summary.json",
-      "sha256": "9c4c37f21fa49a65203317c61e56f281ffd09706b2056841be2ddee8499f7781",
-      "sizeBytes": 14256
+      "sha256": "8a645cf825cb1717fca38d452ccd8840d067600e5eee8d3d9c1119f7ad8a3e6a",
+      "sizeBytes": 14241
     },
     {
       "path": "raw-egraph-debruijn/metrics.properties",
-      "sha256": "4bc0378bc9e0cb4e318d30f94af99bf0eed2cb040ffac6a14586ad461e75046f",
-      "sizeBytes": 1536
+      "sha256": "158fe3f76f3507e02663023e48aae789c5dd957c3993c441b592fae3d6bae8e2",
+      "sizeBytes": 1521
     },
     {
       "path": "raw-egraph-debruijn/run.log",
-      "sha256": "d9194a3c214d239959d876e12224e41961f2e49ddc5d3b77b29f54e4bf6442a7",
-      "sizeBytes": 2571
+      "sha256": "32bcf555fc65b1a223342a4460cbd1718cd3d162950e5e8c4e351e6a885bca0c",
+      "sizeBytes": 2541
     },
     {
       "path": "raw-egraph-debruijn/process.time",
-      "sha256": "5ed553744d6eb244f3f329feee5594951380c56ba41c286106f58b533e4398cf",
-      "sizeBytes": 1436
+      "sha256": "b36cbbb2e0ba17e06a715f7de9489940843e2bd1da05fd4b010f84d9d6a7a5ec",
+      "sizeBytes": 1251
     },
     {
       "path": "raw-egraph-debruijn/manifest.json",
-      "sha256": "4f1327a300c44f8d8ce571e022108540851faf13bfd0096441b638fe47e5cc9d",
-      "sizeBytes": 3629
+      "sha256": "c29c1bf592fa329c8782dc5e518c61e0b5d53457f3be52f1fbef29598be9c55d",
+      "sizeBytes": 3611
     },
     {
       "path": "java-egglog/pairs.csv",
@@ -67,28 +67,28 @@
     },
     {
       "path": "java-egglog/summary.json",
-      "sha256": "06af1d010d509cd48078e801605d225c388ae6e127bdd61181c995b1285e4ede",
-      "sizeBytes": 14205
+      "sha256": "74bff97df9ce1ab8df12d2d478efa67ec85a5c15104243b90dc8c21174078544",
+      "sizeBytes": 14190
     },
     {
       "path": "java-egglog/metrics.properties",
-      "sha256": "a97f436aaab73a8a17176a186504ed7ab2c64042bae8b5d604a8d7799603dee3",
-      "sizeBytes": 1522
+      "sha256": "98cc0e02227fd5987a961fdf675e9a6fd5ff7984d8eb53bd101003b9ee811394",
+      "sizeBytes": 1507
     },
     {
       "path": "java-egglog/run.log",
-      "sha256": "32731791b473876b6fdadad74819f5c8dea46ba9af54af6ed217531a9b4efadb",
-      "sizeBytes": 2379
+      "sha256": "bef9fdfb499c643b4ae920836bd1b09f3f8d3fc3a7fdb3cd7144d2fc9a560b8e",
+      "sizeBytes": 2349
     },
     {
       "path": "java-egglog/process.time",
-      "sha256": "c44ab4bbda660d0578c1f4739e9ab0404cce55885319a8ce92e4d1fe5996d658",
-      "sizeBytes": 1420
+      "sha256": "f3f76c4bbd76016e52fe00e9e2d2176585f7d2ab2130c7dbcc073afd036e996b",
+      "sizeBytes": 1235
     },
     {
       "path": "java-egglog/manifest.json",
-      "sha256": "16c8b112ff7cb4c109a6eb0494cd20a1f270e4be442bb24ad884fd767911a6e3",
-      "sizeBytes": 3605
+      "sha256": "bb9cad3cbd30ccbf9ba7cc7b138d6a8698a61575a8de5108fc14064c915a3e4e",
+      "sizeBytes": 3587
     },
     {
       "path": "java-egglog-debruijn/pairs.csv",
@@ -97,28 +97,28 @@
     },
     {
       "path": "java-egglog-debruijn/summary.json",
-      "sha256": "dec6e6d4b42ffaeff05ea6411f3b4431c0305eecdf5b57bc8cbd02279af66cc0",
-      "sizeBytes": 14219
+      "sha256": "7b2f460d3eee6c0e42894139570683a79986d1a2e481dcef66e6cd3c84563d2d",
+      "sizeBytes": 14204
     },
     {
       "path": "java-egglog-debruijn/metrics.properties",
-      "sha256": "9e0a45354dc916882ab84a30939d7e1cd1f7dbcacbde4f045ec668e30408337d",
-      "sizeBytes": 1533
+      "sha256": "83ab236262f347b5cbc568fdc934a1a161fe5a7ffc40cf2cb7e71ab163e503bf",
+      "sizeBytes": 1518
     },
     {
       "path": "java-egglog-debruijn/run.log",
-      "sha256": "66bf3fdf47701a303b3416833b353937f5b62ec9a8175f0c3631375829235166",
-      "sizeBytes": 2595
+      "sha256": "69b7993b83cd137bff8fd1cd194c1b80f9ff3263ae44ed206daeff5f3e586c68",
+      "sizeBytes": 2565
     },
     {
       "path": "java-egglog-debruijn/process.time",
-      "sha256": "5b357f2590766f18013a78f694dbb40ccdac77b9998a603aa4f64041510e633d",
-      "sizeBytes": 1439
+      "sha256": "02b489937885817e3357b94d2bdfd9a37df33071726738e916263eeabc9623b2",
+      "sizeBytes": 1254
     },
     {
       "path": "java-egglog-debruijn/manifest.json",
-      "sha256": "a247847c86451111baa5e37f7d0a35f3f04236bae7bc08bd2bcc3d315e5608af",
-      "sizeBytes": 3632
+      "sha256": "d0f58dfb8689101612299d08de5b835de1205403b53a057e80e070b552e5787f",
+      "sizeBytes": 3614
     },
     {
       "path": "slotted-egraph/pairs.csv",
@@ -127,28 +127,28 @@
     },
     {
       "path": "slotted-egraph/summary.json",
-      "sha256": "c1d7295779beef894c4906c178afa70e268962f3b83c2abcfcf3b41dfc50c5f0",
-      "sizeBytes": 14285
+      "sha256": "7847f7c981bcce66d277973cdf4c53687e38a8cf487446914a5b362c5d2b9d3f",
+      "sizeBytes": 14270
     },
     {
       "path": "slotted-egraph/metrics.properties",
-      "sha256": "a2edf8c0d24d81f89cdc961e255e222b2797294524a743200f6f02371099d799",
-      "sizeBytes": 1510
+      "sha256": "b041cfa42a52183970b18695d9d152de170bd3bf80d58e6ff0f24c91c2076846",
+      "sizeBytes": 1495
     },
     {
       "path": "slotted-egraph/run.log",
-      "sha256": "f9494b8136437c0745f31ced0e1913de665f741e61134f09cf6f01462a71ac14",
-      "sizeBytes": 2451
+      "sha256": "3b0719d32cb17b22c5e26bb59a8f0ad3c171dc3696eb0cc505ab943749ca460a",
+      "sizeBytes": 2421
     },
     {
       "path": "slotted-egraph/process.time",
-      "sha256": "770a8a91782708ab428082fa30c34070e8562c8a448760d0554626ccfa8f1171",
-      "sizeBytes": 1427
+      "sha256": "945f25e019ce74b779d8697e498099e5485e7045eea787803a06e969ec840aea",
+      "sizeBytes": 1242
     },
     {
       "path": "slotted-egraph/manifest.json",
-      "sha256": "6f57e471e107636c76595bb406adbd3dcba8d63b9a002b323f0c150d26777509",
-      "sizeBytes": 3614
+      "sha256": "6c8dc5bea52f6f31d50a5406f19e96837826330fb2d3746bafbcdcb947e046fa",
+      "sizeBytes": 3596
     },
     {
       "path": "canonical/pairs.csv",
@@ -157,28 +157,28 @@
     },
     {
       "path": "canonical/summary.json",
-      "sha256": "fe25d89dfd7f19270aeca66612cd9088944dbc63bfbb68106868b5331de2a291",
-      "sizeBytes": 14069
+      "sha256": "ae606dcfc31d8479f5eb36dafa53f1cba56db7c9042360c6043cbbced643be44",
+      "sizeBytes": 14054
     },
     {
       "path": "canonical/metrics.properties",
-      "sha256": "b22fa0f4838ee30acda0bdba4455c51821d180dc9f479d7d6c50601cf89ac292",
-      "sizeBytes": 1520
+      "sha256": "db6e5aa8ba23241d5abd1ea342c9a80c2c4925db0fab4ef68ceb87f6cd3aa57c",
+      "sizeBytes": 1505
     },
     {
       "path": "canonical/run.log",
-      "sha256": "bee33b9e4a860d6b70c363fec6a675db65b112a3d3d1aea61d349cf2b855c641",
-      "sizeBytes": 2327
+      "sha256": "08b35b0314e77f12f295050965088778e3a236adb692a552124287bb02a9def7",
+      "sizeBytes": 2297
     },
     {
       "path": "canonical/process.time",
-      "sha256": "9df895aaf9cc88c6fd68184be8b35cbd398fa6cb493ba5a1aca26f27c347a84a",
-      "sizeBytes": 1417
+      "sha256": "42176f94332af370b642ce083d6e54d3df9510cea1a9995ecde78e12bb1d08a4",
+      "sizeBytes": 1232
     },
     {
       "path": "canonical/manifest.json",
-      "sha256": "0e859e3a4847dd4a62c2ddd98dc1c0c57a961745877a850d990c94867a7c8dad",
-      "sizeBytes": 3599
+      "sha256": "bedb1e682321e977ae0daf374f83c3c05a53d64a6089b3ecd3d9364d01609b56",
+      "sizeBytes": 3581
     },
     {
       "path": "typed-slotted-port-egraph/pairs.csv",
@@ -187,33 +187,33 @@
     },
     {
       "path": "typed-slotted-port-egraph/summary.json",
-      "sha256": "3a5970dfe1b35060dac40f44ea58ab3c160b611474dd5bedeb8cfef5ceada60e",
-      "sizeBytes": 14492
+      "sha256": "fb2de96dc13634ee7fb6b3ac8e4d2dfe6941b2cb3f6a58481eba85dbbffd816e",
+      "sizeBytes": 14477
     },
     {
       "path": "typed-slotted-port-egraph/metrics.properties",
-      "sha256": "bc4d414b2907f39505a9e8c2ed37c0c628b60f5ba8635c0156045ebc5d038ed1",
-      "sizeBytes": 1700
+      "sha256": "8f20a68177a6b357538b768c3986fbd478d8ce26b84ff3b71aead3ddaecc8c2a",
+      "sizeBytes": 1685
     },
     {
       "path": "typed-slotted-port-egraph/run.log",
-      "sha256": "d5fc7d8595fc34bcdec20f4c1317f43adfda29ca4fa0828522cbeb9b0517617e",
-      "sizeBytes": 2782
+      "sha256": "90d9fb8bc3d6e45323b233b7d289451621b2009a4cd66d3ef07402715788cb52",
+      "sizeBytes": 2752
     },
     {
       "path": "typed-slotted-port-egraph/process.time",
-      "sha256": "dc7bb7cb0aa9690e51b9b9a732ce7d7e2a0d228f8a6b0cd321f2abbf4913c4f8",
-      "sizeBytes": 1454
+      "sha256": "1f7b0210328ff6cd79e3fed5880921f42e26edceaf2b11415581ba9aea8fc28f",
+      "sizeBytes": 1269
     },
     {
       "path": "typed-slotted-port-egraph/manifest.json",
-      "sha256": "f580c5daeb68cf038ae04e26a2ce95449926d0ccc1babf70fd61ea98fb0dff6c",
-      "sizeBytes": 3772
+      "sha256": "27e0844aa19935ca29f44cf23544aece2ce795d7a2770d748ee1bef6bab655a9",
+      "sizeBytes": 3754
     },
     {
       "path": "comparison.json",
-      "sha256": "06b723a8f5adedd98c473c5f6373b3c0b7d6a6d46ea012e078c0e376103d2b12",
-      "sizeBytes": 16215
+      "sha256": "945382353efab30e7a8cb682c21c6eee2bc627c8329ae2aa4e913837e0a48f49",
+      "sizeBytes": 16182
     },
     {
       "path": "minimum_distances.csv",
@@ -232,8 +232,8 @@
     },
     {
       "path": "summary.md",
-      "sha256": "c83a4b1161a240b8d8fd6c806b15d8dd2d77bbab062ebe3b6c6beb6bdaaf6db8",
-      "sizeBytes": 11672
+      "sha256": "33c2c19d652c52dc44d6ed770425affe9eb432b3f52b78c7215698a92b70e875",
+      "sizeBytes": 11627
     }
   ],
   "seed": 55520260811,
@@ -243,7 +243,7 @@
   "javaSourceSha256": "a8407cd83a0b2bd506d5765c7c22682de56c5c9a178a281275792bb4dfd20613",
   "logicalProcessors": 32,
   "osVersion": "7.0.0-31-generic",
-  "host": "augustus-x870e",
+  "host": "workstation",
   "limit": 0,
   "datasetFileCount": 5500,
   "datasetSha256": "898d8123ce12ee9a28cb106b801c4d3cb9e1c8aaa2644e0389aedd41e6fb49c3",
@@ -257,7 +257,7 @@
   "osName": "Linux",
   "dirtyTree": false,
   "manifestSchemaVersion": "candis-ablation-manifest-v3",
-  "datasetRoot": "/home/augustus/acgn-v215-full-20260908T190500Z/run/capability_benchmark/models",
+  "datasetRoot": "acgn-v215-full-20260908T190500Z/run/capability_benchmark/models",
   "gitSha": "8ad5fead39b687d2cadc79b01ac27743c1ece990",
   "datasetByteCount": 5315709,
   "ruleNames": [

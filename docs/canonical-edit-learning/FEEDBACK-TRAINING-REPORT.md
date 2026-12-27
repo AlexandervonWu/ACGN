@@ -127,7 +127,7 @@ Run sequentially with fresh external directories:
 ```bash
 python3 -m experiments.feedback_repair.run_gates /tmp/acgn-feedback-preflight-new
 # Coverage-only exit code 2 is expected; inspect its report before continuing.
-/home/augustus/.venvs/acgn-rl-cu130/bin/python -m experiments.feedback_repair.train_gates \
+python3 -m experiments.feedback_repair.train_gates \
   /tmp/acgn-feedback-preflight-new /tmp/acgn-feedback-learning-new
 ```
 
@@ -244,7 +244,7 @@ contains the replayed training-only observations, semantic labels and outcomes.
 Its SHA-256 is:
 
 ```text
-553575a49cba69d54cb60d91de1fad3b7ff8b9d4a00108eb6d2e9a8338ff9d7a
+79d2c891f3553263b9030752963652022f1fc2910073baffe740814a9518509b
 ```
 
 The run used HEAD `67cb5f3dfe226b15e2647fe6d18534fa03995cbc` with a dirty worktree.

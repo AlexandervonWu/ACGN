@@ -350,9 +350,9 @@
       "eval_episodes": 3,
       "heap": "2g",
       "horizon": 4,
-      "manifest": "/home/augustus/ACGN/docs/rl-repair/fixtures/depth_tuning.json",
+      "manifest": "docs/rl-repair/fixtures/depth_tuning.json",
       "output": "/tmp/acgn-rl-wide-tuning-01",
-      "plan": "/home/augustus/ACGN/docs/rl-repair/wide-tuning-grid.json",
+      "plan": "docs/rl-repair/wide-tuning-grid.json",
       "seeds": [
         242,
         243
@@ -402,10 +402,10 @@
       "gin"
     ],
     "inputHashes": {
-      "/home/augustus/ACGN/docs/rl-repair/fixtures/depth_tuning.json": "8bc82fc58dd9b056499126bf1a7a91ab24537f5c244b1bf6a4ab6749110d2750",
-      "/home/augustus/ACGN/docs/rl-repair/formal/ResourceBudget.lean": "9b2e157815534054aa0fa0b9a8d2c8e52d8fc975e77a6d700d33c896edc96049",
-      "/home/augustus/ACGN/docs/rl-repair/formal/TuningProtocol.lean": "c4258197e4c7cf1a10475616644a2018c98c94afb398fa5e66a801034ac58b36",
-      "/home/augustus/ACGN/docs/rl-repair/wide-tuning-grid.json": "fa66bdbed7ab30006d95ecab77fa7576ddc76ace98a328e65943b48e7de66b0d"
+      "docs/rl-repair/fixtures/depth_tuning.json": "8bc82fc58dd9b056499126bf1a7a91ab24537f5c244b1bf6a4ab6749110d2750",
+      "docs/rl-repair/formal/ResourceBudget.lean": "9b2e157815534054aa0fa0b9a8d2c8e52d8fc975e77a6d700d33c896edc96049",
+      "docs/rl-repair/formal/TuningProtocol.lean": "c4258197e4c7cf1a10475616644a2018c98c94afb398fa5e66a801034ac58b36",
+      "docs/rl-repair/wide-tuning-grid.json": "fa66bdbed7ab30006d95ecab77fa7576ddc76ace98a328e65943b48e7de66b0d"
     },
     "schemaVersion": 1,
     "selection": "Maximum validation solved count, then minimum parameters, then grid order; Lean checked",

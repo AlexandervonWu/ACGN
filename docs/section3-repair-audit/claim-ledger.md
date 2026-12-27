@@ -327,7 +327,7 @@ phase is eligible for a ballot. Until then, all seven phases remain blocked.
 Pinned prover command:
 
 ```text
-/home/augustus/.elan/bin/elan run leanprover/lean4:v4.33.0 lean <file>
+.elan/bin/elan run leanprover/lean4:v4.33.0 lean <file>
 ```
 
 Abstract formal files for Phases 1, A2, 2, 4, 5, and 6, the repair metric, the

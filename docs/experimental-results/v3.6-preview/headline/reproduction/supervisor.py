@@ -344,7 +344,7 @@ class Supervisor:
         stages.append(('slot-typing-synthetic', ['/usr/bin/python3','-B', REPO/'scripts/run_slot_typing_synthetic.py',
             '--dataset',REPO/'synthetic-data/slot-typing-grid','--output',synthetic,'--workers','8','--heap','768m',
             '--timeout-seconds','300','--seed','20261107','--min-available-gib','6','--min-free-disk-gib','32'],lambda: synthetic_gate(synthetic),synthetic))
-        stages.append(('synthetic-figures', ['/home/augustus/anaconda3/bin/python3','-B',REPO/'scripts/plot_slot_typing_grid.py',
+        stages.append(('synthetic-figures', ['python3','-B',REPO/'scripts/plot_slot_typing_grid.py',
             '--run',synthetic,'--output',figures],None,figures))
         commands = self.art / 'planned-commands.txt' 
         commands.write_text('\n'.join(shlex.join(map(str, command)) for _, command, _, _ in stages) + '\n')

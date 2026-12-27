@@ -1,13 +1,13 @@
 import {assert,fs,cp,ctl,owner,read,update,out,root as original} from '../common.mjs';
 import {verify,validatePlan} from '../../publication-studies-20261115-v3/stage-runner.mjs';
 import {childEnvironment} from '../../publication-capability-repair-20261115-v4/runtime.mjs';
-import {guardEnvironment,managerEnvironment} from '/media/augustus/8618-0ED0/ACGN/supervision/dependency-repair-20261110-e4CjEz/focused-long-run-launcher-v3/guard-environment.mjs';
+import {guardEnvironment,managerEnvironment} from './storage/ACGN/supervision/dependency-repair-20261110-e4CjEz/focused-long-run-launcher-v3/guard-environment.mjs';
 import {write,load,meta,emit,seal,witness,checkOrder,checkReceipt} from './receipts.mjs';
 import {randomUUID} from 'node:crypto';
-export const guard='/media/augustus/8618-0ED0/ACGN/supervision/dependency-repair-20261110-e4CjEz/runner-v3-corpus-window';
+export const guard='storage/ACGN/supervision/dependency-repair-20261110-e4CjEz/runner-v3-corpus-window';
 const script=import.meta.filename;
 function boundary(p,a){
- assert.equal(fs.statSync(out).dev,fs.statSync('/home/augustus/ACGN').dev);assert.equal(fs.statSync(original).dev,fs.statSync(guard).dev);
+ assert.equal(fs.statSync(out).dev,fs.statSync('.').dev);assert.equal(fs.statSync(original).dev,fs.statSync(guard).dev);
  const review=load(a.review);assert.equal(review.decision,'ACCEPT');assert.equal(review.reviewerId,'01a1b7ca-e043-7ad0-8162-0de59a5feda6');assert(review.authorizedStages.includes(p.stage));
  for(const ref of [a.plan,meta(script),meta(process.execPath),...p.launcherInputs]){
   assert.deepEqual(meta(ref.file),ref);assert(review.bindings.some(v=>v.file===ref.file&&v.sha256===ref.sha256),'UNBOUND '+ref.file);

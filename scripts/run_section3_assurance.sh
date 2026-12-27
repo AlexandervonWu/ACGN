@@ -116,9 +116,9 @@ write_input_manifest() {
       return 1
     fi
   done
-  local governing_prompt="${SECTION3_GOVERNING_PROMPT:-/home/augustus/文档/ARTIFACT_REPAIR_PROMPT.md}"
+  local governing_prompt="${SECTION3_GOVERNING_PROMPT:-ARTIFACT_REPAIR_PROMPT.md}"
   if [[ ! -f "$governing_prompt" ]]; then
-    printf 'missing governing prompt: %s\n' "$governing_prompt" >&2
+    printf 'missing governing prompt: %s (set SECTION3_GOVERNING_PROMPT to its location)\n' "$governing_prompt" >&2
     return 1
   fi
   printf '%s\t%s\texternal-file\t%s\n' \

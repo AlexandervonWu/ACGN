@@ -4,7 +4,7 @@ java-and-certificates	Replay the five bounded obligation repairs in two clean bu
 java-and-certificates	Replay the five bounded obligation repairs in two clean builds	2026-09-07T19:15:17.2341942Z env:
 java-and-certificates	Replay the five bounded obligation repairs in two clean builds	2026-09-07T19:15:17.2342269Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
 java-and-certificates	Replay the five bounded obligation repairs in two clean builds	2026-09-07T19:15:17.2342786Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
-java-and-certificates	Replay the five bounded obligation repairs in two clean builds	2026-09-07T19:15:17.2343200Z   ELAN_HOME: /home/runner/work/_temp/acgn-elan
+java-and-certificates	Replay the five bounded obligation repairs in two clean builds	2026-09-07T19:15:17.2343200Z   ELAN_HOME: runner/work/_temp/acgn-elan
 java-and-certificates	Replay the five bounded obligation repairs in two clean builds	2026-09-07T19:15:17.2343489Z ##[endgroup]
 java-and-certificates	Replay the five bounded obligation repairs in two clean builds	2026-09-07T19:15:17.3509685Z [bounded-five] lean-version
 java-and-certificates	Replay the five bounded obligation repairs in two clean builds	2026-09-07T19:15:17.4152410Z [bounded-five] java-version

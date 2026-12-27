@@ -27,9 +27,9 @@
 2026-12-15T06:12:15.868421+00:00 JVM exited 1 143 shard-0787 attempt 1
 2026-12-15T06:12:15.870409+00:00 JVM exited 18 143 shard-0782 attempt 1
 Traceback (most recent call last):
-  File "/home/augustus/.local/state/acgn-experiments/v3.8-resume/native/run/runner/supervise.py", line 281, in <module>
+  File "runs/v3.8-resume/native/run/runner/supervise.py", line 281, in <module>
     run(json.loads(IDENTITY.read_bytes()))
-  File "/home/augustus/.local/state/acgn-experiments/v3.8-resume/native/run/runner/supervise.py", line 247, in run
+  File "runs/v3.8-resume/native/run/runner/supervise.py", line 247, in run
     if f.done():f.result();del tasks[slot]
                 ^^^^^^^^^^
   File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
@@ -40,7 +40,7 @@ Traceback (most recent call last):
   File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
     result = self.fn(*self.args, **self.kwargs)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/augustus/.local/state/acgn-experiments/v3.8-resume/native/run/runner/supervise.py", line 178, in worker
+  File "runs/v3.8-resume/native/run/runner/supervise.py", line 178, in worker
     ret=json.loads(outcome)
         ^^^^^^^^^^^^^^^^^^^
   File "/usr/lib/python3.12/json/__init__.py", line 346, in loads

@@ -2332,7 +2332,7 @@
       "rows": 675
     }
   },
-  "bulkPath": "/media/augustus/Shitgames/slopcache/v3.7-native-open-census-20261208T105250Z",
+  "bulkPath": "storage/experiments/v3.7-native-open-census-20261208T105250Z",
   "cohortSha256": "c39f4b59345f1d695c5aedf4bcc78633646fa52b767ed5937fcf388f180e316e",
   "completedOfficialRows": 504359,
   "diagnosticOnly": true,
@@ -2341,7 +2341,7 @@
   "frozenJar": "dc5fd5e904dbd22c151b6aab801c42d98e5504e3d65b87ac8686769f9583250b",
   "fullUnionRows": 1894168,
   "headlineSha256": "5df8a1c39e08dda0ce8d05af3161b322375972070bc990027d744d0120897285",
-  "officialWorkspace": "/home/augustus/.local/state/acgn-experiments/v3.7-full-replay-20261208T063126Z/native/run",
+  "officialWorkspace": "runs/v3.7-full-replay-20261208T063126Z/native/run",
   "originalStopSha256": "7cf5cb1b930abfa0b49c208aaba3bea2ec37fa5c2cba13253dcadf336226c894",
   "plansSha256": "eb003bad60d5e47eb8bc2bc225ee3b086d68a2fb083682d727a78fe2cee856c5",
   "remainingRows": 1389809,

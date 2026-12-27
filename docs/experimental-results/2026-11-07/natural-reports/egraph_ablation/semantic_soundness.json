@@ -5,7 +5,7 @@
   "threadCount": 16,
   "claimSourceGitSha": "3ef7d93bcab87ecd30ffba4c02e01c690981a137",
   "exactAdapterVersion": "typed-alloy-normal-form-adapter-v13",
-  "inputRoot": "/home/augustus/ACGN/classified-data",
+  "inputRoot": "classified-data",
   "checks": [
     {
       "relativePath": "classroom_fol/correct/22c33R4ECiCdiSyMg_inv1.als",
@@ -69743,5 +69743,5 @@
     }
   ],
   "boundedByModelCommands": true,
-  "resultsRoot": "/media/augustus/8618-0ED0/ACGN/intermediate/full-corpus-8g-20261107T062202Z/artifacts/egraph_ablation"
+  "resultsRoot": "storage/ACGN/intermediate/full-corpus-8g-20261107T062202Z/artifacts/egraph_ablation"
 }

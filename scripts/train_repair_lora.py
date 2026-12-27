@@ -54,7 +54,7 @@ def main():
             decoder.gradient_checkpointing=index >= len(layers)-4
         return model
     peft.get_peft_model=checkpointed_model
-    aix=Path('/home/augustus/AIx')
+    aix=Path(os.environ.get('ACGN_AIX_ROOT') or Path(__file__).resolve().parents[2] / 'AIx').resolve()
     runner=aix/'scripts/train_distillation_offload.py'
     base=aix/'.local/hf-training/models--unsloth--Qwen3.8-27B-unsloth-bnb-4bit/snapshots/8aa5f05d26b7205477066e1449e0af13f762a299'
     sys.path.insert(0,str(runner.parent))

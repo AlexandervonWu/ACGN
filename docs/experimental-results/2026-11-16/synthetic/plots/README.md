@@ -10,4 +10,4 @@ Five generated paired shapes per cell are input replicates, not five independent
 
 ![Completion grid](completion-grid.png)
 
-Raw evidence: `/media/augustus/8618-0ED0/ACGN/intermediate/publication-studies-20261115-v3/synthetic-run`. Source hashes are in surface-data.json.
+Raw evidence: `storage/ACGN/intermediate/publication-studies-20261115-v3/synthetic-run`. Source hashes are in surface-data.json.

@@ -1103,7 +1103,7 @@ projection's existing semantics and universal optimality are not newly proved.
 
 The old full inventory is `evidence/summary.json` and its companion CSV/JSON.
 On this workstation, the new read-only audit lives in
-`/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/natural-assessment-20261107/`.
+`storage/ACGN/supervision/v3-20261107/natural-assessment-20261107/`.
 Its `summary.json` pins input hashes, `paired-mismatches.csv` lists all differing
 paired components, and `correct-pool-zero-disagreements.json` retains the six
 exact source pairs. Raw completed outputs remain in the run's original

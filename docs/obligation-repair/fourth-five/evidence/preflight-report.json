@@ -22357,11 +22357,11 @@
   "commands": [
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "--version"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
-      "cwd": "/home/augustus/ACGN",
+      "cwd": ".",
       "environment": {
         "ELAN_TOOLCHAIN": "leanprover/lean4:v4.33.0",
         "java": "openjdk version \"17.0.20\" 2026-07-21\nOpenJDK Runtime Environment (build 17.0.20+8-1-24.04-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.20+8-1-24.04-Ubuntu, mixed mode, sharing)",
@@ -22385,7 +22385,7 @@
         "-version"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
-      "cwd": "/home/augustus/ACGN",
+      "cwd": ".",
       "environment": {
         "ELAN_TOOLCHAIN": "leanprover/lean4:v4.33.0",
         "java": "openjdk version \"17.0.20\" 2026-07-21\nOpenJDK Runtime Environment (build 17.0.20+8-1-24.04-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.20+8-1-24.04-Ubuntu, mixed mode, sharing)",
@@ -22409,7 +22409,7 @@
         "-version"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
-      "cwd": "/home/augustus/ACGN",
+      "cwd": ".",
       "environment": {
         "ELAN_TOOLCHAIN": "leanprover/lean4:v4.33.0",
         "java": "openjdk version \"17.0.20\" 2026-07-21\nOpenJDK Runtime Environment (build 17.0.20+8-1-24.04-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.20+8-1-24.04-Ubuntu, mixed mode, sharing)",
@@ -22429,11 +22429,11 @@
     },
     {
       "argv": [
-        "/home/augustus/anaconda3/bin/python3",
-        "/home/augustus/ACGN/scripts/test_fourth_obligation_repairs.py"
+        "anaconda3/bin/python3",
+        "scripts/test_fourth_obligation_repairs.py"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
-      "cwd": "/home/augustus/ACGN",
+      "cwd": ".",
       "environment": {
         "ELAN_TOOLCHAIN": "leanprover/lean4:v4.33.0",
         "java": "openjdk version \"17.0.20\" 2026-07-21\nOpenJDK Runtime Environment (build 17.0.20+8-1-24.04-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.20+8-1-24.04-Ubuntu, mixed mode, sharing)",
@@ -22453,11 +22453,11 @@
     },
     {
       "argv": [
-        "/home/augustus/anaconda3/bin/python3",
-        "/home/augustus/ACGN/scripts/test_next_obligation_replays.py"
+        "anaconda3/bin/python3",
+        "scripts/test_next_obligation_replays.py"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
-      "cwd": "/home/augustus/ACGN",
+      "cwd": ".",
       "environment": {
         "ELAN_TOOLCHAIN": "leanprover/lean4:v4.33.0",
         "java": "openjdk version \"17.0.20\" 2026-07-21\nOpenJDK Runtime Environment (build 17.0.20+8-1-24.04-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.20+8-1-24.04-Ubuntu, mixed mode, sharing)",
@@ -22477,11 +22477,11 @@
     },
     {
       "argv": [
-        "/home/augustus/anaconda3/bin/python3",
-        "/home/augustus/ACGN/scripts/test_fourth_container_replays.py"
+        "anaconda3/bin/python3",
+        "scripts/test_fourth_container_replays.py"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
-      "cwd": "/home/augustus/ACGN",
+      "cwd": ".",
       "environment": {
         "ELAN_TOOLCHAIN": "leanprover/lean4:v4.33.0",
         "java": "openjdk version \"17.0.20\" 2026-07-21\nOpenJDK Runtime Environment (build 17.0.20+8-1-24.04-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.20+8-1-24.04-Ubuntu, mixed mode, sharing)",
@@ -22501,11 +22501,11 @@
     },
     {
       "argv": [
-        "/home/augustus/anaconda3/bin/python3",
-        "/home/augustus/ACGN/scripts/test_fourth_chain_replays.py"
+        "anaconda3/bin/python3",
+        "scripts/test_fourth_chain_replays.py"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
-      "cwd": "/home/augustus/ACGN",
+      "cwd": ".",
       "environment": {
         "ELAN_TOOLCHAIN": "leanprover/lean4:v4.33.0",
         "java": "openjdk version \"17.0.20\" 2026-07-21\nOpenJDK Runtime Environment (build 17.0.20+8-1-24.04-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.20+8-1-24.04-Ubuntu, mixed mode, sharing)",
@@ -22525,11 +22525,11 @@
     },
     {
       "argv": [
-        "/home/augustus/anaconda3/bin/python3",
-        "/home/augustus/ACGN/scripts/test_fourth_profile_replays.py"
+        "anaconda3/bin/python3",
+        "scripts/test_fourth_profile_replays.py"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
-      "cwd": "/home/augustus/ACGN",
+      "cwd": ".",
       "environment": {
         "ELAN_TOOLCHAIN": "leanprover/lean4:v4.33.0",
         "java": "openjdk version \"17.0.20\" 2026-07-21\nOpenJDK Runtime Environment (build 17.0.20+8-1-24.04-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.20+8-1-24.04-Ubuntu, mixed mode, sharing)",
@@ -22706,7 +22706,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "--version"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -23257,7 +23257,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "ContainerWitnessTransitions.olean",
         "ContainerWitnessTransitions.lean"
@@ -23285,7 +23285,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "DependentChainWitnesses.olean",
         "DependentChainWitnesses.lean"
@@ -23313,7 +23313,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "SemanticProfileWire.olean",
         "SemanticProfileWire.lean"
@@ -23446,7 +23446,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "ContainerWitnessReplay.olean",
         "ContainerWitnessReplay.lean"
@@ -23474,7 +23474,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "DependentChainWitnessReplay.olean",
         "DependentChainWitnessReplay.lean"
@@ -23502,7 +23502,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "SemanticProfileWireReplay.olean",
         "SemanticProfileWireReplay.lean"
@@ -23548,7 +23548,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectContainerWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -23574,7 +23574,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectContainerWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -23600,7 +23600,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectContainerWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -23626,7 +23626,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectContainerWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -23652,7 +23652,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectContainerWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -23678,7 +23678,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectContainerWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -23704,7 +23704,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectContainerWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -23730,7 +23730,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectContainerWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -23756,7 +23756,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectContainerWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -23782,7 +23782,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -23808,7 +23808,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -23834,7 +23834,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -23860,7 +23860,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -23886,7 +23886,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -23912,7 +23912,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -23938,7 +23938,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -23964,7 +23964,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -23990,7 +23990,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -24016,7 +24016,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -24042,7 +24042,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -24068,7 +24068,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -24094,7 +24094,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -24120,7 +24120,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -24146,7 +24146,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -24172,7 +24172,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -24198,7 +24198,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectSemanticProfileWire.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -24224,7 +24224,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectSemanticProfileWire.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -24250,7 +24250,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectSemanticProfileWire.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -24276,7 +24276,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectSemanticProfileWire.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -24302,7 +24302,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectSemanticProfileWire.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -24328,7 +24328,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectSemanticProfileWire.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -24354,7 +24354,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectSemanticProfileWire.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -24380,7 +24380,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectSemanticProfileWire.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -24406,7 +24406,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectSemanticProfileWire.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -24432,7 +24432,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectSemanticProfileWire.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -24458,7 +24458,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectSemanticProfileWire.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -25928,7 +25928,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "--version"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -26479,7 +26479,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "ContainerWitnessTransitions.olean",
         "ContainerWitnessTransitions.lean"
@@ -26507,7 +26507,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "DependentChainWitnesses.olean",
         "DependentChainWitnesses.lean"
@@ -26535,7 +26535,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "SemanticProfileWire.olean",
         "SemanticProfileWire.lean"
@@ -26668,7 +26668,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "ContainerWitnessReplay.olean",
         "ContainerWitnessReplay.lean"
@@ -26696,7 +26696,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "DependentChainWitnessReplay.olean",
         "DependentChainWitnessReplay.lean"
@@ -26724,7 +26724,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "SemanticProfileWireReplay.olean",
         "SemanticProfileWireReplay.lean"
@@ -26770,7 +26770,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectContainerWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -26796,7 +26796,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectContainerWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -26822,7 +26822,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectContainerWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -26848,7 +26848,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectContainerWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -26874,7 +26874,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectContainerWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -26900,7 +26900,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectContainerWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -26926,7 +26926,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectContainerWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -26952,7 +26952,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectContainerWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -26978,7 +26978,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectContainerWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -27004,7 +27004,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -27030,7 +27030,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -27056,7 +27056,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -27082,7 +27082,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -27108,7 +27108,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -27134,7 +27134,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -27160,7 +27160,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -27186,7 +27186,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -27212,7 +27212,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -27238,7 +27238,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -27264,7 +27264,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -27290,7 +27290,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -27316,7 +27316,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -27342,7 +27342,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -27368,7 +27368,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -27394,7 +27394,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectDependentChainWitness.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -27420,7 +27420,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectSemanticProfileWire.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -27446,7 +27446,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectSemanticProfileWire.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -27472,7 +27472,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectSemanticProfileWire.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -27498,7 +27498,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectSemanticProfileWire.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -27524,7 +27524,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectSemanticProfileWire.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -27550,7 +27550,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectSemanticProfileWire.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -27576,7 +27576,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectSemanticProfileWire.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -27602,7 +27602,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectSemanticProfileWire.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -27628,7 +27628,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectSemanticProfileWire.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -27654,7 +27654,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectSemanticProfileWire.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",
@@ -27680,7 +27680,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectSemanticProfileWire.lean"
       ],
       "closureId": "fourth-five-v1-0f5608a4698658c2",

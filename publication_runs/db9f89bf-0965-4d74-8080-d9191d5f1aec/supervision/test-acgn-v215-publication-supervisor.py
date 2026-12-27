@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-spec = importlib.util.spec_from_file_location('supervisor', '/tmp/acgn-v215-publication-supervisor.py')
+spec = importlib.util.spec_from_file_location('supervisor', Path(__file__).with_name('acgn-v215-publication-supervisor.py'))
 s = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(s)
 

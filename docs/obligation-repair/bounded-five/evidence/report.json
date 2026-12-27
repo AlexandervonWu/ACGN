@@ -1887,7 +1887,7 @@
   "commands": [
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "--version"
       ],
       "exitCode": 0,
@@ -1920,7 +1920,7 @@
     },
     {
       "argv": [
-        "/home/augustus/anaconda3/bin/python3",
+        "anaconda3/bin/python3",
         "scripts/test_bounded_obligation_repairs.py"
       ],
       "exitCode": 0,
@@ -1931,7 +1931,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "--version"
       ],
       "exitCode": 0,
@@ -2356,7 +2356,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "/tmp/acgn-v212-pinned-five/build1/formal/PolicyRepresentation.olean",
         "PolicyRepresentation.lean"
@@ -2384,7 +2384,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "/tmp/acgn-v212-pinned-five/build1/formal/DependentJoinGuard.olean",
         "DependentJoinGuard.lean"
@@ -2427,7 +2427,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "/tmp/acgn-v212-pinned-five/build1/formal/FlatRootPort.olean",
         "FlatRootPort.lean"
@@ -2455,7 +2455,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "/tmp/acgn-v212-pinned-five/build1/formal/ZeroArgumentCall.olean",
         "ZeroArgumentCall.lean"
@@ -2499,7 +2499,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "/tmp/acgn-v212-pinned-five/build1/formal/BuiltinIdentity.olean",
         "BuiltinIdentity.lean"
@@ -2528,7 +2528,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "BuiltinReplay.olean",
         "BuiltinReplay.lean"
@@ -2541,7 +2541,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectBuiltin.lean"
       ],
       "exitCode": 1,
@@ -2552,7 +2552,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectBuiltin.lean"
       ],
       "exitCode": 1,
@@ -2563,7 +2563,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectBuiltin.lean"
       ],
       "exitCode": 1,
@@ -2574,7 +2574,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "ZeroCallReplay.olean",
         "ZeroCallReplay.lean"
@@ -2587,7 +2587,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectZeroCall.lean"
       ],
       "exitCode": 1,
@@ -2598,7 +2598,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectZeroCall.lean"
       ],
       "exitCode": 1,
@@ -2609,7 +2609,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectZeroCall.lean"
       ],
       "exitCode": 1,
@@ -2620,7 +2620,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "ExtractedPolicy.olean",
         "ExtractedPolicy.lean"
@@ -2633,7 +2633,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "ExtractedJoin.olean",
         "ExtractedJoin.lean"
@@ -2662,7 +2662,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectJoinThreshold.lean"
       ],
       "exitCode": 1,
@@ -2705,7 +2705,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "ExtractedFlatRoot.olean",
         "ExtractedFlatRoot.lean"
@@ -2734,7 +2734,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectFlatTwo.lean"
       ],
       "exitCode": 1,
@@ -2857,7 +2857,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "--version"
       ],
       "exitCode": 0,
@@ -3282,7 +3282,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "/tmp/acgn-v212-pinned-five/build2/formal/PolicyRepresentation.olean",
         "PolicyRepresentation.lean"
@@ -3310,7 +3310,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "/tmp/acgn-v212-pinned-five/build2/formal/DependentJoinGuard.olean",
         "DependentJoinGuard.lean"
@@ -3353,7 +3353,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "/tmp/acgn-v212-pinned-five/build2/formal/FlatRootPort.olean",
         "FlatRootPort.lean"
@@ -3381,7 +3381,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "/tmp/acgn-v212-pinned-five/build2/formal/ZeroArgumentCall.olean",
         "ZeroArgumentCall.lean"
@@ -3425,7 +3425,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "/tmp/acgn-v212-pinned-five/build2/formal/BuiltinIdentity.olean",
         "BuiltinIdentity.lean"
@@ -3454,7 +3454,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "BuiltinReplay.olean",
         "BuiltinReplay.lean"
@@ -3467,7 +3467,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectBuiltin.lean"
       ],
       "exitCode": 1,
@@ -3478,7 +3478,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectBuiltin.lean"
       ],
       "exitCode": 1,
@@ -3489,7 +3489,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectBuiltin.lean"
       ],
       "exitCode": 1,
@@ -3500,7 +3500,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "ZeroCallReplay.olean",
         "ZeroCallReplay.lean"
@@ -3513,7 +3513,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectZeroCall.lean"
       ],
       "exitCode": 1,
@@ -3524,7 +3524,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectZeroCall.lean"
       ],
       "exitCode": 1,
@@ -3535,7 +3535,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectZeroCall.lean"
       ],
       "exitCode": 1,
@@ -3546,7 +3546,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "ExtractedPolicy.olean",
         "ExtractedPolicy.lean"
@@ -3559,7 +3559,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "ExtractedJoin.olean",
         "ExtractedJoin.lean"
@@ -3588,7 +3588,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectJoinThreshold.lean"
       ],
       "exitCode": 1,
@@ -3631,7 +3631,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "-o",
         "ExtractedFlatRoot.olean",
         "ExtractedFlatRoot.lean"
@@ -3660,7 +3660,7 @@
     },
     {
       "argv": [
-        "/home/augustus/.elan/bin/lean",
+        ".elan/bin/lean",
         "RejectFlatTwo.lean"
       ],
       "exitCode": 1,

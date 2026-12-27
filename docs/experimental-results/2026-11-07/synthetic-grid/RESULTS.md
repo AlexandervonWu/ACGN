@@ -92,7 +92,7 @@ single parallel schedule or its five input shapes per cell.
 
 Combined run: `232dea4d-0814-4c6e-8a1d-7e00eed953fd`.
 Raw evidence root:
-`/media/augustus/8618-0ED0/ACGN/final-results/slot-typing-grid-20261107`.
+`storage/ACGN/final-results/slot-typing-grid-20261107`.
 
 The original attempt stopped when other desktop workloads reduced host available
 memory below the 6 GiB reserve. It retained 866 completed observations (786

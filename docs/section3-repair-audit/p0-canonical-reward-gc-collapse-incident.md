@@ -3,7 +3,7 @@
 ## Symptom
 
 The rewarded full-corpus `CanonicalBatchTest` run under
-`/home/augustus/acgn-luna-full-20260827T072427Z` slowed near item 62,144 of
+`acgn-luna-full-20260827T072427Z` slowed near item 62,144 of
 66,080 while using 32 scheduling workers, a 4 GiB heap, and reward pool 100.
 Luna deliberately killed PID 789776 after collecting diagnostics. The JVM did
 not independently report `OutOfMemoryError`.

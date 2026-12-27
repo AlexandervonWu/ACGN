@@ -17,10 +17,10 @@ outputs, not verification of the actual five repairs**.
 
 ### H1 [P1]: Exit 1 promotes infrastructure errors to successful controls
 
-Location: [third Commands.run](/home/augustus/ACGN/scripts/run_third_obligation_repairs.py:109),
-delegating to [the inherited exit-only decision](/home/augustus/ACGN/scripts/run_next_obligation_repairs.py:453).
-The two callers are [negative Lean execution](/home/augustus/ACGN/scripts/run_next_obligation_repairs.py:663)
-and [source rejection](/home/augustus/ACGN/scripts/run_next_obligation_repairs.py:677).
+Location: [third Commands.run](scripts/run_third_obligation_repairs.py:109),
+delegating to [the inherited exit-only decision](scripts/run_next_obligation_repairs.py:453).
+The two callers are [negative Lean execution](scripts/run_next_obligation_repairs.py:663)
+and [source rejection](scripts/run_next_obligation_repairs.py:677).
 
 Affected claims: all five TF-* phases; their shared
 `negative-and-source-controls-exit-1`, `two-fresh-builds`, and
@@ -63,12 +63,12 @@ sufficient fix.
 
 ### H2 [P1]: Required PhaseA2 dependency cannot enter the build
 
-Location: [generated dependency audit](/home/augustus/ACGN/scripts/run_third_obligation_repairs.py:154),
-[shared scanner](/home/augustus/ACGN/scripts/run_submission_container_closure.py:176),
-and [strict declaration-form check](/home/augustus/ACGN/scripts/run_next_obligation_repairs.py:360).
+Location: [generated dependency audit](scripts/run_third_obligation_repairs.py:154),
+[shared scanner](scripts/run_submission_container_closure.py:176),
+and [strict declaration-form check](scripts/run_next_obligation_repairs.py:360).
 The unchanged dependency contains
-[productionParserCapability](/home/augustus/ACGN/docs/section3-repair-audit/formal/PhaseA2DependentChains.lean:343)
-and [foreignParserCapability](/home/augustus/ACGN/docs/section3-repair-audit/formal/PhaseA2DependentChains.lean:348),
+[productionParserCapability](docs/section3-repair-audit/formal/PhaseA2DependentChains.lean:343)
+and [foreignParserCapability](docs/section3-repair-audit/formal/PhaseA2DependentChains.lean:348),
 both private theorems.
 
 Affected claims: TF-A2-04 directly, and all five phases through the mandatory
@@ -92,9 +92,9 @@ semantics to satisfy the scanner. This is separate from the already fixed
 
 ### H3 [P2]: The declared JDK 17 boundary is recorded but not enforced
 
-Location: [third Commands.run](/home/augustus/ACGN/scripts/run_third_obligation_repairs.py:109),
-[inherited version recording](/home/augustus/ACGN/scripts/run_next_obligation_repairs.py:768),
-and [declared TCB](/home/augustus/ACGN/docs/obligation-repair/third-five/closure-config.json:292).
+Location: [third Commands.run](scripts/run_third_obligation_repairs.py:109),
+[inherited version recording](scripts/run_next_obligation_repairs.py:768),
+and [declared TCB](docs/obligation-repair/third-five/closure-config.json:292).
 
 Affected claims: all five phases' frozen verifier/dependency boundary. Novel
 evidence: change only the mocked Java/Javac version responses to 21.0.1; retain
@@ -121,14 +121,14 @@ The real Lean negative probe requires the already installed offline pin.
 
 ```sh
 cd /tmp
-PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/home/augustus/ACGN/scripts python3 - <<'PY'
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=scripts python3 - <<'PY'
 from pathlib import Path
 from types import SimpleNamespace
 import hashlib
 import json
 from test_third_obligation_repairs import LifecycleTests, REAL_RUN, replay, write
 
-ROOT = Path('/home/augustus/ACGN')
+ROOT = Path('.')
 LEAN = Path.home() / '.elan/toolchains/leanprover--lean4---v4.33.0/bin/lean'
 for case in ('H1-java', 'H1-lean', 'H2-dependency', 'H3-jdk'):
     t = LifecycleTests()
@@ -334,7 +334,7 @@ INFRASTRUCTURE_FAILURE and zero passed claims. Source-area prefix mismatches,
 plain syntax errors, and false-proposition errors mixed with a normal Lean
 `unknown identifier` diagnostic block. These portions of H1 are repaired.
 
-However, [check_rejection](/home/augustus/ACGN/scripts/run_third_obligation_repairs.py:59)
+However, [check_rejection](scripts/run_third_obligation_repairs.py:59)
 still accepts two same-gap counterexamples:
 
 1. Real pinned Lean compiles a mock control containing
@@ -374,7 +374,7 @@ Exact lifecycle reproduction of the remaining H1 cases:
 
 ```sh
 cd /tmp
-PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/home/augustus/ACGN/scripts python3 - <<'PY'
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=scripts python3 - <<'PY'
 from pathlib import Path
 import json
 from test_third_obligation_repairs import LifecycleTests, REAL_RUN, replay, write

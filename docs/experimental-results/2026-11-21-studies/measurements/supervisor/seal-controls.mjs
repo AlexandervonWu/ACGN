@@ -1,7 +1,7 @@
 import {assert,fs,cp,owner,update,read} from '../common.mjs';
 import {write,load,meta,emit,witness,checkReceipt,checkOrder,seal} from './receipts.mjs';
 import {guard} from './service.mjs';
-import {guardEnvironment} from '/media/augustus/8618-0ED0/ACGN/supervision/dependency-repair-20261110-e4CjEz/focused-long-run-launcher-v3/guard-environment.mjs';
+import {guardEnvironment} from './storage/ACGN/supervision/dependency-repair-20261110-e4CjEz/focused-long-run-launcher-v3/guard-environment.mjs';
 import {randomUUID} from 'node:crypto';
 const d=import.meta.dirname+'/seal-fixture',file=import.meta.filename;
 if(process.argv[2]==='inside'){

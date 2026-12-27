@@ -18,16 +18,10 @@ The four manifest-bound stage trees are mirrored exactly at:
 - `egraph_ablation/`
 - `capability_benchmark/`
 
-The verified path facts are deliberately narrow:
-
-- the immutable manifest records `/absolute/path/to/acgn-publication-run`;
-- the checked-in snapshot was copied from
-  `/home/augustus/acgn-publication-run`; and
-- relative artifact paths and SHA-256 hashes, rather than either absolute
-  path, establish the portable snapshot identity.
-
-No filesystem relationship between those two absolute strings is inferred.
-The archived manifest is retained byte-for-byte.
+The original manifest used the placeholder `/absolute/path/to/acgn-publication-run`.
+The checked-in snapshot came from a directory named `acgn-publication-run`.
+The two names do not establish a filesystem relationship. Check relative
+artifact paths, byte sizes and SHA-256 hashes against the portable manifest.
 
 Materialize the two Git LFS payloads and verify the imported stage artifacts
 from the repository root:

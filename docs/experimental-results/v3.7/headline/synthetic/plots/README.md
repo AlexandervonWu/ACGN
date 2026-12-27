@@ -10,4 +10,4 @@ Five generated paired shapes per cell are input replicates, not five independent
 
 ![Completion grid](completion-grid.png)
 
-Raw evidence: `/media/augustus/Shitgames/slopcache/v3.7-full-ordered-20261208T105800Z/headline/artifacts/slot-typing-synthetic`. Source hashes are in surface-data.json.
+Raw evidence: `storage/experiments/v3.7-full-ordered-20261208T105800Z/headline/artifacts/slot-typing-synthetic`. Source hashes are in surface-data.json.

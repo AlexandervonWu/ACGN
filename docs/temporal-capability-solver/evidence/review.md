@@ -26,7 +26,7 @@ Also reviewed the user's subsequent minimal UNTIL regression and standalone runn
 
 All new artifacts are under `/tmp/acgn-temporal-independent-review`. Seven Alloy probes were executed, including the repeated unbounded case through the CLI, plus one Lean compilation: eight focused checks total, below the limit of ten. The supplied full suite was read, not rerun.
 
-Commands below use `R=/home/augustus/ACGN`, `W=/tmp/acgn-temporal-independent-review`, and `CP="$W/classes:$R/lib/*"` as path abbreviations.
+Commands below use `R=.`, `W=/tmp/acgn-temporal-independent-review`, and `CP="$W/classes:$R/lib/*"` as path abbreviations.
 
 ```sh
 javac --release 17 -encoding UTF-8 -cp "$R/lib/*" -sourcepath "$R/src" -d "$W/classes" "$W/ReviewProbe.java" "$R/src/is/fivefivefive/CanDis/CapabilitySoundnessCheck.java" "$R/src/is/fivefivefive/CanDis/CapabilityBenchmark.java"

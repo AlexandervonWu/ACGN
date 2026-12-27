@@ -12,7 +12,7 @@ from .search_study import ROOT, admit, load, tasks, worker
 
 HOST = 'http://127.0.0.1:11435'
 BASE_MODEL = 'aix-qwen3.8:27b-ud-q3_k_xl'
-AIX = Path('/home/augustus/AIx')
+AIX = Path(os.environ.get('ACGN_AIX_ROOT') or ROOT.parent / 'AIx').resolve()
 BASE = AIX / '.local/hf-training/models--unsloth--Qwen3.8-27B-unsloth-bnb-4bit/snapshots/8aa5f05d26b7205477066e1449e0af13f762a299'
 PYTHON = AIX / '.venv-finetune/bin/python'
 

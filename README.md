@@ -14,7 +14,7 @@
 
 ## Replay repairs in v3.8.1
 
-The [repair guide](docs/replay-safety/README.md) separates changes to canonical forms from changes to printed Alloy and replay. Rebuild prepared forms from source when comparing versions. The study tables and default serial runner below remain pinned to v3.8. Use `ACGN_PIPELINE=workspace` with that runner to evaluate this checkout.
+The [repair guide](docs/replay-safety/README.md) separates changes to canonical forms from changes to printed Alloy and replay. Rebuild prepared forms from source when comparing versions. The study tables below describe v3.8. The serial runner now defaults to [v3.8.2](https://github.com/AlexandervonWu/ACGN/releases/tag/v3.8.2). Use `ACGN_PIPELINE=workspace` with that runner to evaluate this checkout.
 
 The [additional-data audit](docs/replay-safety/Additional.md) retained all prior passes and recovered all three failed native replays. It reports the solver bounds, assisted verdicts and exclusions separately.
 
@@ -54,19 +54,19 @@ The [corrected classification](docs/predicate-rules/reclassification.md) moves 4
 **Requirements (Linux):** Bash, JDK 17, Git, `curl`, Python 3, `flock`, and GNU `time`. Works on the first run even from a fresh blob-filtered clone (`git clone --filter=blob:none`).
 
 ```bash
-# 1. Run the pinned v3.8 four-stage experiment suite (downloads & verifies measured JAR)
+# 1. Run the pinned v3.8.2 four-stage experiment suite (downloads & verifies measured JAR)
 ./scripts/run_experiments_serial.sh
 
 # 2. Fast bounded smoke run (100 natural files, 2 pairs per capability family)
-ACGN_PIPELINE=v3.8 LIMIT=100 CAPABILITY_TARGET=2 ./scripts/run_experiments_serial.sh
+ACGN_PIPELINE=v3.8.2 LIMIT=100 CAPABILITY_TARGET=2 ./scripts/run_experiments_serial.sh
 
-# 3. Compile and test local workspace edits instead of the published v3.8 JAR
+# 3. Compile and test local workspace edits instead of the published v3.8.2 JAR
 ACGN_PIPELINE=workspace LIMIT=100 CAPABILITY_TARGET=2 ./scripts/run_experiments_serial.sh
 ```
 
-The default launcher verifies the measured **v3.8** JAR (SHA-256 `c778e589a6a52d4afb44ac472c15ca24a5768542abfab2d557384a010351f0ce`, source `fa0511cb`, canonical pipeline v46, Fast v54, Certified v37, ablation rules v5, fixed-command comparison v2), caches the runtime under `${XDG_CACHE_HOME:-$HOME/.cache}/acgn`, and writes outputs to a fresh directory under `${XDG_STATE_HOME:-$HOME/.local/state}/acgn-experiments`. Set `ACGN_PIPELINE` to `v3.7`, `v3.6`, `v3.5`, `v3.4`, or `workspace` to switch pipelines.
+The default launcher verifies the measured **v3.8.2** JAR (SHA-256 `02df8f0dd4ad18ed4398819a10e4d5f6c4d963337a21ea76a84ec94093bc77c2`, source `82fe2c72`, canonical pipeline v46, Fast v54, Certified v37, ablation rules v5, fixed-command comparison v2), caches the runtime under `${XDG_CACHE_HOME:-$HOME/.cache}/acgn`, and writes outputs to a fresh directory under `${XDG_STATE_HOME:-$HOME/.local/state}/acgn-experiments`. Set `ACGN_PIPELINE` to `v3.8`, `v3.7`, `v3.6`, `v3.6-preview`, `v3.5`, `v3.4`, or `workspace` to switch pipelines.
 
-[Runner options and Java APIs](documentation/README.md) · [v3.8 runtime pin](scripts/pipelines/v3.8.env) · [Libraries and checksums](lib/README.md)
+[Runner options and Java APIs](documentation/README.md) · [v3.8.2 runtime pin](scripts/pipelines/v3.8.2.env) · [Libraries and checksums](lib/README.md)
 
 ---
 
@@ -86,6 +86,8 @@ The [study report](docs/experimental-results/v3.8/README.md) and [reproduction g
 
 ## Verification Commands
 
+The [portable evidence guide](docs/portable-evidence.md) explains relative run paths, historical checksums and Git LFS archives.
+
 The v3.8 source digest includes test fixtures under `src/`. Use a full Git checkout to verify that exact revision alongside current tests. The [release archives](https://github.com/AlexandervonWu/ACGN/releases/tag/v3.8) support a separate offline recount without Git.
 
 ```bash
@@ -98,7 +100,7 @@ bash scripts/predicate_rules/check.sh --development
 # Run the Lean 4.35.0 rewrite-catalog checks and the bounded Java tests
 bash scripts/run_rewrite_rule_lean_checks.sh && bash scripts/run_bounded_ci_java_tests.sh
 
-# Exercise the pinned v3.8 serial runner regression
+# Exercise the pinned v3.8.2 serial runner regression
 python3 -B scripts/test_serial_runner.py "$(mktemp -d)/run"
 
 # Build the manuscript PDFs (requires Tectonic or TeX Live)

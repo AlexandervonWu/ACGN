@@ -29047,18 +29047,18 @@
     },
     {
       "path": "planned-commands.txt",
-      "sha256": "db90653a1ad3005dbce93d3d40f099003e0924974a1cd054b2ac941b509ae237",
-      "sizeBytes": 1011
+      "sha256": "45c6fbf47ee9fa0bfbbfbd441009d338a64ea98301cab64054f9edfd1149c6d1",
+      "sizeBytes": 821
     },
     {
       "path": "summary.md",
-      "sha256": "785b3b8b4eda20d9cb71a9af454b703599310a4fae7d031627ae4e1fe021b8f8",
-      "sizeBytes": 1372
+      "sha256": "9dea23f2099999ca47ca9a1532cea29fb7eb50f752866e33574eb4a55aecdd34",
+      "sizeBytes": 1187
     }
   ],
   "commands": {
-    "path": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/planned-commands.txt",
-    "sha256": "db90653a1ad3005dbce93d3d40f099003e0924974a1cd054b2ac941b509ae237"
+    "path": "acgn-codex-supervised-20260829T205326Z/run/planned-commands.txt",
+    "sha256": "45c6fbf47ee9fa0bfbbfbd441009d338a64ea98301cab64054f9edfd1149c6d1"
   },
   "completedAt": "2026-08-29T23:30:27.060123Z",
   "configuration": {
@@ -29072,7 +29072,7 @@
   "dataset": {
     "byteCount": 30141317,
     "fileCount": 66080,
-    "root": "/home/augustus/ACGN/classified-data",
+    "root": "classified-data",
     "sha256": "d6741fbf4c4a9b3714d012d068f84cc918052f1f55211bf4d0443b990736a689"
   },
   "dependencies": [
@@ -29113,7 +29113,7 @@
     }
   ],
   "experimentJar": {
-    "path": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/build/acgn-experiments.jar",
+    "path": "acgn-codex-supervised-20260829T205326Z/run/build/acgn-experiments.jar",
     "sha256": "361b33ef56f6ccb1089a7a6fdda2a92bf621e501166c5a1c73330a0cc1686807",
     "sizeBytes": 2292989
   },
@@ -29121,98 +29121,98 @@
     "commit": "fbd9b1497a9036c55780da777f56581bc1c6bcec",
     "dirty": false
   },
-  "identitySha256": "0e416daf54fd6f183eb15350bcc8a10265c0164784743c9379112b124c1ff539",
+  "identitySha256": "1ae1fa90896594de35f23e84d1d8eb77244cd79a00b118467cfef6f18cd155d3",
   "reportBindings": [
     {
-      "report": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/distance_results/summary.md",
+      "report": "acgn-codex-supervised-20260829T205326Z/run/distance_results/summary.md",
       "reportSha256": "0daca790df0998ee989118604918c39bdd280405924d752daa59b740cc7ad6cf",
       "sources": [
         {
-          "path": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/distance_results/distances.json",
+          "path": "acgn-codex-supervised-20260829T205326Z/run/distance_results/distances.json",
           "sha256": "ea243de7477662a817375fe978ad294007c8ff63c48dc5527cce39bc2ce14fb8"
         }
       ]
     },
     {
-      "report": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/alloy4fun-augmented/summary.md",
+      "report": "acgn-codex-supervised-20260829T205326Z/run/alloy4fun-augmented/summary.md",
       "reportSha256": "780a66032b470cbbcc4f94f9af5fc1542f94d9b99aae24fa6048a93d5785be12",
       "sources": [
         {
-          "path": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/alloy4fun-augmented/index.json",
+          "path": "acgn-codex-supervised-20260829T205326Z/run/alloy4fun-augmented/index.json",
           "sha256": "7914e1ffb947d23996e635f35b3c7f126797491a40470ab0615819523150f853"
         }
       ]
     },
     {
-      "report": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/summary.md",
+      "report": "acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/summary.md",
       "reportSha256": "897206b6a3d691130b68a30e201ab77a8c7b5d7932fb22e1e7ed5c56649057bc",
       "sources": [
         {
-          "path": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/comparison.json",
+          "path": "acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/comparison.json",
           "sha256": "ae9e051219a604441db34617b4341c825ff36cd4fe88cf1cead73666927e82f5"
         },
         {
-          "path": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/run-manifest.json",
+          "path": "acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/run-manifest.json",
           "sha256": "66879e01b97ddcd5af7a6f5915071ce7eac51482b6d528771edcf3d34ee754f3"
         }
       ]
     },
     {
-      "report": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/semantic_soundness.md",
+      "report": "acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/semantic_soundness.md",
       "reportSha256": "fe2f02eb0debf401bb94fda340dbf38f84a0b4bed7eed4e3237b83801daab1bd",
       "sources": [
         {
-          "path": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/semantic_soundness.json",
+          "path": "acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/semantic_soundness.json",
           "sha256": "5328be71eae87fcc0a5b03c87a4415644811b2db3dba97c09fc8399e225ab63f"
         }
       ]
     },
     {
-      "report": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/capability_benchmark/REPORT.md",
+      "report": "acgn-codex-supervised-20260829T205326Z/run/capability_benchmark/REPORT.md",
       "reportSha256": "3e6588059978c63214a1aba99817c350f21c6a7a76027bc860f0d54b0eda3b70",
       "sources": [
         {
-          "path": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/capability_benchmark/results.json",
+          "path": "acgn-codex-supervised-20260829T205326Z/run/capability_benchmark/results.json",
           "sha256": "d2786de29f42dcfeeb665011e11b3f51a0a4f3e2e7e55baf03938b3c55b98b6c"
         },
         {
-          "path": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/capability_benchmark/arms/run-manifest.json",
+          "path": "acgn-codex-supervised-20260829T205326Z/run/capability_benchmark/arms/run-manifest.json",
           "sha256": "01f56690d91ed86eced9e0648dfc522598bf182f4b81d07fe94d830a9c61b381"
         }
       ]
     },
     {
-      "report": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/summary.md",
-      "reportSha256": "785b3b8b4eda20d9cb71a9af454b703599310a4fae7d031627ae4e1fe021b8f8",
+      "report": "acgn-codex-supervised-20260829T205326Z/run/summary.md",
+      "reportSha256": "9dea23f2099999ca47ca9a1532cea29fb7eb50f752866e33574eb4a55aecdd34",
       "sources": [
         {
-          "path": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/distance_results/summary.md",
+          "path": "acgn-codex-supervised-20260829T205326Z/run/distance_results/summary.md",
           "sha256": "0daca790df0998ee989118604918c39bdd280405924d752daa59b740cc7ad6cf"
         },
         {
-          "path": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/alloy4fun-augmented/summary.md",
+          "path": "acgn-codex-supervised-20260829T205326Z/run/alloy4fun-augmented/summary.md",
           "sha256": "780a66032b470cbbcc4f94f9af5fc1542f94d9b99aae24fa6048a93d5785be12"
         },
         {
-          "path": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/summary.md",
+          "path": "acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/summary.md",
           "sha256": "897206b6a3d691130b68a30e201ab77a8c7b5d7932fb22e1e7ed5c56649057bc"
         },
         {
-          "path": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/semantic_soundness.md",
+          "path": "acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/semantic_soundness.md",
           "sha256": "fe2f02eb0debf401bb94fda340dbf38f84a0b4bed7eed4e3237b83801daab1bd"
         },
         {
-          "path": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/capability_benchmark/REPORT.md",
+          "path": "acgn-codex-supervised-20260829T205326Z/run/capability_benchmark/REPORT.md",
           "sha256": "3e6588059978c63214a1aba99817c350f21c6a7a76027bc860f0d54b0eda3b70"
         }
       ]
     }
   ],
-  "repositoryRoot": "/home/augustus/ACGN",
+  "repositoryRoot": ".",
   "runId": "df4d8d4c-6265-4fe7-88d5-3aceee60398b",
   "runtime": {
     "cpu": "x86_64",
-    "host": "augustus-x870e",
+    "host": "workstation",
     "java": "openjdk version \"17.0.20\" 2026-07-21\nOpenJDK Runtime Environment (build 17.0.20+8-1-24.04-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.20+8-1-24.04-Ubuntu, mixed mode, sharing)",
     "logicalProcessors": 32,
     "platform": "Linux-7.0.0-30-generic-x86_64-with-glibc2.39",
@@ -29221,59 +29221,59 @@
   "schemaVersion": "acgn-publication-run-v1",
   "semanticChecker": {
     "checkerBuild": {
-      "path": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/build/acgn-experiments.jar",
+      "path": "acgn-codex-supervised-20260829T205326Z/run/build/acgn-experiments.jar",
       "sha256": "361b33ef56f6ccb1089a7a6fdda2a92bf621e501166c5a1c73330a0cc1686807"
     },
     "checkerSource": {
-      "path": "/home/augustus/ACGN/src/is/fivefivefive/CanDis/EGraphSemanticSoundnessCheck.java",
+      "path": "src/is/fivefivefive/CanDis/EGraphSemanticSoundnessCheck.java",
       "sha256": "bace3c127a67d0a3d88e87f27d47aed34fd645912e91d6e9540b6e0ca5465379"
     },
     "datasetSha256": "d6741fbf4c4a9b3714d012d068f84cc918052f1f55211bf4d0443b990736a689",
     "outputs": [
       {
-        "path": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/semantic_soundness.json",
+        "path": "acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/semantic_soundness.json",
         "sha256": "5328be71eae87fcc0a5b03c87a4415644811b2db3dba97c09fc8399e225ab63f"
       },
       {
-        "path": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/semantic_counterexamples.csv",
+        "path": "acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/semantic_counterexamples.csv",
         "sha256": "2c25b4741ae3f8fb2c3722b8f93fceb0baeaec42d94b01b4213180bec2657086"
       },
       {
-        "path": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/semantic_soundness.md",
+        "path": "acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/semantic_soundness.md",
         "sha256": "fe2f02eb0debf401bb94fda340dbf38f84a0b4bed7eed4e3237b83801daab1bd"
       }
     ],
     "pairs": [
       {
-        "path": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/canonical/pairs.csv",
+        "path": "acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/canonical/pairs.csv",
         "sha256": "4d3dec8485880e305ed2d2b97a8dccd907de2414d673840b4b400ed057f34cab"
       },
       {
-        "path": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/java-egglog/pairs.csv",
+        "path": "acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/java-egglog/pairs.csv",
         "sha256": "f9e51745b67382691a547c5f416e010481edf1c7588945e964ab6513babee467"
       },
       {
-        "path": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/java-egglog-debruijn/pairs.csv",
+        "path": "acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/java-egglog-debruijn/pairs.csv",
         "sha256": "3ef6e182f468bf1d13a94cf1f063cdd9cb8690abb0bcef952e777891cfd280f9"
       },
       {
-        "path": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/raw-egraph/pairs.csv",
+        "path": "acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/raw-egraph/pairs.csv",
         "sha256": "f9accabf8370643426782f5988e46a6ebbf90c64e27f7fd1884583193efc8e0b"
       },
       {
-        "path": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/raw-egraph-debruijn/pairs.csv",
+        "path": "acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/raw-egraph-debruijn/pairs.csv",
         "sha256": "45fdf17736766d0beac0f4ac0aacfe4f042246440d576d6eb1c741304828c1db"
       },
       {
-        "path": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/slotted-egraph/pairs.csv",
+        "path": "acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/slotted-egraph/pairs.csv",
         "sha256": "8bcc4ab04711db6db5f4dc002a3720b5aab60c284c5f24be78b910c1dc92ece6"
       },
       {
-        "path": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/typed-slotted-port-egraph/pairs.csv",
+        "path": "acgn-codex-supervised-20260829T205326Z/run/egraph_ablation/typed-slotted-port-egraph/pairs.csv",
         "sha256": "518ec1b611db9e03c267b9f52378e26262b7c631f2c75ec3d6d0500e91b38f5d"
       }
     ],
-    "runIdentitySha256": "0e416daf54fd6f183eb15350bcc8a10265c0164784743c9379112b124c1ff539"
+    "runIdentitySha256": "1ae1fa90896594de35f23e84d1d8eb77244cd79a00b118467cfef6f18cd155d3"
   },
   "source": {
     "byteCount": 5436351,
@@ -29282,8 +29282,8 @@
   },
   "stages": [
     {
-      "command": "CanonicalBatchTest dataset=/home/augustus/ACGN/classified-data output=/home/augustus/acgn-codex-supervised-20260829T205326Z/run/distance_results threads=16 heap=8g rewardPool=100 limit=0",
-      "commandSha256": "5e69da2d93930b98ae7708545404e875759705c8e04081f22eb66e121bdc199f",
+      "command": "CanonicalBatchTest dataset=classified-data output=acgn-codex-supervised-20260829T205326Z/run/distance_results threads=16 heap=8g rewardPool=100 limit=0",
+      "commandSha256": "5643d501317ac3fc42f30d6e463be932741faabe16b34e6078a18624ac76c5f9",
       "name": "canonical-batch",
       "outputs": [
         {
@@ -29298,11 +29298,11 @@
         }
       ],
       "recordedAt": "2026-08-29T21:56:39.653087Z",
-      "root": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/distance_results"
+      "root": "acgn-codex-supervised-20260829T205326Z/run/distance_results"
     },
     {
-      "command": "Alloy4FunAugmenter dataset=/home/augustus/ACGN/classified-data output=/home/augustus/acgn-codex-supervised-20260829T205326Z/run/alloy4fun-augmented threads=16 heap=8g rewardPool=100 limit=0",
-      "commandSha256": "5733bc31038e711987b31d0fc8bb8925a7cbd77c2c5e1a2a79a9b69d9d000295",
+      "command": "Alloy4FunAugmenter dataset=classified-data output=acgn-codex-supervised-20260829T205326Z/run/alloy4fun-augmented threads=16 heap=8g rewardPool=100 limit=0",
+      "commandSha256": "913d839b91925f6ddf27f5cf1ef8ec778e198cf049111a09a0eb0a6d0431dfe5",
       "name": "alloy4fun-augmenter",
       "outputs": [
         {
@@ -30282,11 +30282,11 @@
         }
       ],
       "recordedAt": "2026-08-29T22:35:46.437823Z",
-      "root": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/alloy4fun-augmented"
+      "root": "acgn-codex-supervised-20260829T205326Z/run/alloy4fun-augmented"
     },
     {
-      "command": "EGraphAblationSuite dataset=/home/augustus/ACGN/classified-data output=/home/augustus/acgn-codex-supervised-20260829T205326Z/run/egraph_ablation threads=16 heap=8g seed=55520260811 limit=0;EGraphSemanticSoundnessCheck dataset=/home/augustus/ACGN/classified-data results=/home/augustus/acgn-codex-supervised-20260829T205326Z/run/egraph_ablation threads=16;",
-      "commandSha256": "84f23bff56151024c84c6cb2c85431e0ec9a2e054926546dc74c9f393405255f",
+      "command": "EGraphAblationSuite dataset=classified-data output=acgn-codex-supervised-20260829T205326Z/run/egraph_ablation threads=16 heap=8g seed=55520260811 limit=0;EGraphSemanticSoundnessCheck dataset=classified-data results=acgn-codex-supervised-20260829T205326Z/run/egraph_ablation threads=16;",
+      "commandSha256": "35e2949edb7c7fb1f27c80789cd4bbc70341f919cd1c24e9349d63dee44e2260",
       "name": "ablation-and-semantic-check",
       "outputs": [
         {
@@ -30546,11 +30546,11 @@
         }
       ],
       "recordedAt": "2026-08-29T23:24:24.667376Z",
-      "root": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/egraph_ablation"
+      "root": "acgn-codex-supervised-20260829T205326Z/run/egraph_ablation"
     },
     {
-      "command": "CapabilityBenchmark dataset=/home/augustus/ACGN/classified-data output=/home/augustus/acgn-codex-supervised-20260829T205326Z/run/capability_benchmark natural=/home/augustus/acgn-codex-supervised-20260829T205326Z/run/egraph_ablation target=500 threads=16 heap=8g seed=55520260811",
-      "commandSha256": "ad30a2d65839b26b4913c942e0a52254cdb7a143e4ce8a9c498646fb089d265d",
+      "command": "CapabilityBenchmark dataset=classified-data output=acgn-codex-supervised-20260829T205326Z/run/capability_benchmark natural=acgn-codex-supervised-20260829T205326Z/run/egraph_ablation target=500 threads=16 heap=8g seed=55520260811",
+      "commandSha256": "7a8b5e83c43864f84d5b8ba4ac2133efd29985a500f0a77a5a121bd3fbec96b2",
       "name": "capability",
       "outputs": [
         {
@@ -58355,7 +58355,7 @@
         }
       ],
       "recordedAt": "2026-08-29T23:30:19.429686Z",
-      "root": "/home/augustus/acgn-codex-supervised-20260829T205326Z/run/capability_benchmark"
+      "root": "acgn-codex-supervised-20260829T205326Z/run/capability_benchmark"
     }
   ],
   "startedAt": "2026-08-29T20:53:33.935688Z",

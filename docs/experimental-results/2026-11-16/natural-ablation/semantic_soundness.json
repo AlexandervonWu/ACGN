@@ -5,7 +5,7 @@
   "threadCount": 16,
   "claimSourceGitSha": "2d70f89ab67241cd071387ecedd3b2f432821921",
   "exactAdapterVersion": "typed-alloy-normal-form-adapter-v16-scoped-domains",
-  "inputRoot": "/home/augustus/ACGN/classified-data",
+  "inputRoot": "classified-data",
   "checks": [
     {
       "relativePath": "classroom_fol/correct/22c33R4ECiCdiSyMg_inv1.als",
@@ -71033,5 +71033,5 @@
     }
   ],
   "boundedByModelCommands": true,
-  "resultsRoot": "/media/augustus/8618-0ED0/ACGN/intermediate/publication-studies-20261115-v3/natural-ablation"
+  "resultsRoot": "storage/ACGN/intermediate/publication-studies-20261115-v3/natural-ablation"
 }

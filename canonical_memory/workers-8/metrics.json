@@ -22,7 +22,7 @@
   "heapAfterBookkeepingClearBeforeGcBytes": 232693144,
   "totalScratchMatrices": 4958,
   "totalMasgEdges": 74144,
-  "inputRoot": "/home/augustus/ACGN/classified-data",
+  "inputRoot": "classified-data",
   "rngSeed": 55520260811,
   "totalRawAstNodes": 85365,
   "serialRetries": 0,

@@ -6,9 +6,9 @@
 
 **[P1] The extractor accepts shared schema storage as per-instantiation storage.**
 
-[FlatTypeSubstitutionExtractor.java](/home/augustus/ACGN/scripts/java/FlatTypeSubstitutionExtractor.java:110) checks that modeled classes are final, but does not check their field modifiers. Its constructor-body comparison at line 93 cannot distinguish assignment to an instance field from assignment to a static field. The subsequent symbol check at line 144 covers the substitution argument's owner, not the storage of the resulting schemas.
+[FlatTypeSubstitutionExtractor.java](scripts/java/FlatTypeSubstitutionExtractor.java:110) checks that modeled classes are final, but does not check their field modifiers. Its constructor-body comparison at line 93 cannot distinguish assignment to an instance field from assignment to a static field. The subsequent symbol check at line 144 covers the substitution argument's owner, not the storage of the resulting schemas.
 
-In an isolated source copy, change only [InstantiatedOperator.java](/home/augustus/ACGN/src/is/fivefivefive/CanDis/theory/InstantiatedOperator.java:14):
+In an isolated source copy, change only [InstantiatedOperator.java](src/is/fivefivefive/CanDis/theory/InstantiatedOperator.java:14):
 
 ```diff
 -    private final List<PortSchema> portSchemas;
@@ -32,7 +32,7 @@ SET first.element=Bool first.output=Int first.arguments={a=Int} second.output=Bo
 
 The witness exits 1 for the mutant and 0 for the baseline, where all three first elements remain `Int`. No reflection, concurrency, direct field writes, or hostile intermediate-object mutation is involved. The sole source mutation is a verifier regression fixture; the behavior is triggered by ordinary public construction and getters.
 
-[FlatTypeSubstitutionRegressionTest.java](/home/augustus/ACGN/src/is/fivefivefive/CanDis/theory/FlatTypeSubstitutionRegressionTest.java:70) creates differently instantiated operators but never rechecks the earlier one's schema after constructing the later one. Its operand rejection still succeeds because `outputType` remains an instance field. The Lean preservation theorem models immutable schema values and therefore cannot justify this accepted Java storage behavior.
+[FlatTypeSubstitutionRegressionTest.java](src/is/fivefivefive/CanDis/theory/FlatTypeSubstitutionRegressionTest.java:70) creates differently instantiated operators but never rechecks the earlier one's schema after constructing the later one. Its operand rejection still succeeds because `outputType` remains an instance field. The Lean preservation theorem models immutable schema values and therefore cannot justify this accepted Java storage behavior.
 
 **Smallest fix:** require the existing private, final, nonstatic storage contract for the modeled `InstantiatedOperator` fields, using javac field symbols. The declaration-field check in `FlatRootPortExtractor` is an existing local pattern. Add this one-line source mutant as a required rejection and recheck a retained instance's element/result equality after a second instantiation. No production or theorem change is needed for this witness.
 
@@ -70,7 +70,7 @@ Reviewed extractor SHA-256: `00a4d5292ba0adcaf67fbcc89d094295bd84c1ae40ff0fed777
 
 **PASS**, bounded to the original shared-instance-state finding. The prior FAIL and its evidence above remain historical; the reviewed fix now rejects that exact mutation through both source extraction and the Java regression.
 
-[FlatTypeSubstitutionExtractor.java](/home/augustus/ACGN/scripts/java/FlatTypeSubstitutionExtractor.java:115) requires every field of each modeled class to have exactly `PRIVATE FINAL` modifiers, excluding static storage. [FlatTypeSubstitutionRegressionTest.java](/home/augustus/ACGN/src/is/fivefivefive/CanDis/theory/FlatTypeSubstitutionRegressionTest.java:72) rechecks the retained Int instance after constructing Bool, then checks the Bool instance. The added `flat-shared-instance-state` entry in [next_obligation_replays.py](/home/augustus/ACGN/scripts/next_obligation_replays.py:100) was loaded and asserted to be unique and to select the original one-line `portSchemas` mutation and `FlatTypeSubstitutionExtractor`.
+[FlatTypeSubstitutionExtractor.java](scripts/java/FlatTypeSubstitutionExtractor.java:115) requires every field of each modeled class to have exactly `PRIVATE FINAL` modifiers, excluding static storage. [FlatTypeSubstitutionRegressionTest.java](src/is/fivefivefive/CanDis/theory/FlatTypeSubstitutionRegressionTest.java:72) rechecks the retained Int instance after constructing Bool, then checks the Bool instance. The added `flat-shared-instance-state` entry in [next_obligation_replays.py](scripts/next_obligation_replays.py:100) was loaded and asserted to be unique and to select the original one-line `portSchemas` mutation and `FlatTypeSubstitutionExtractor`.
 
 Fresh source snapshots and separately compiled baseline/mutant outputs are retained under `/tmp/acgn-p206-followup.hk60i0`. The mutant differs only by `private final List<PortSchema> portSchemas;` becoming `private static List<PortSchema> portSchemas;`. The original public-only witness was reused unchanged.
 

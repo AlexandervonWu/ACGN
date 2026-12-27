@@ -8,7 +8,7 @@ Both original discrepancies remain OPEN. No production repair, dataset edit,
 full4072/full66080 restart, or certification claim is made by this investigation.
 
 Evidence directory on the investigation workstation:
-`/media/augustus/8618-0ED0/ACGN/supervision/d8-pattern-check-yYYenq`.
+`storage/ACGN/supervision/d8-pattern-check-yYYenq`.
 `attempt2/manifest.json` binds the frozen inputs, build and diagnostic sources.
 
 ## Extracted Pattern

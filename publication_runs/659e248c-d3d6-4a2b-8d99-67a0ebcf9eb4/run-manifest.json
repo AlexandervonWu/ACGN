@@ -22,13 +22,13 @@
     },
     {
       "path": "capability_validation/regression.log",
-      "sha256": "7a158138450545c0675947f4988046c5000fcd52fcf56a6446d6b94f7b9cfbef",
-      "sizeBytes": 672
+      "sha256": "5f56153b5d6b7790e24bef3f53c8726e933053fec946a047f6e5f1b324c4e87e",
+      "sizeBytes": 632
     },
     {
       "path": "capability_validation/solver.log",
-      "sha256": "c62d5f86d62c0acc9957e3021de40d223c899f0c99e47450a384331ff29e95be",
-      "sizeBytes": 1715
+      "sha256": "ba2961d81bad2ecbc70d974985666e8db761f06b766d60d54032bf40afa6adc8",
+      "sizeBytes": 1675
     },
     {
       "path": "capability_validation/soundness.csv",
@@ -62,8 +62,8 @@
     },
     {
       "path": "inputs/metadata.json",
-      "sha256": "2fd3ad6fc488c600013c36ef49f93deeda97f9a0ede006c391f264b4181954d7",
-      "sizeBytes": 5737004
+      "sha256": "60474866b40037fba59dfa43272cebf3df8eac2cec09713650ce8d073d129392",
+      "sizeBytes": 5736984
     },
     {
       "path": "inputs/publication_manifest.py",
@@ -77,8 +77,8 @@
     },
     {
       "path": "planned-commands.txt",
-      "sha256": "e5956d570d743b2227eeab9d55d653bd5b4bfee3ff203b20806c0f0e93756e71",
-      "sizeBytes": 27894
+      "sha256": "7b9cc34d0a3720ae712adb22b5ad822ebb9fcf8a551b5fd3f7f3d2c3d0ff629d",
+      "sizeBytes": 20868
     },
     {
       "path": "proofs/Phase5SourceRules.olean",
@@ -107,8 +107,8 @@
     }
   ],
   "commands": {
-    "path": "/home/augustus/acgn-v216-validation-final/planned-commands.txt",
-    "sha256": "e5956d570d743b2227eeab9d55d653bd5b4bfee3ff203b20806c0f0e93756e71"
+    "path": "acgn-v216-validation-final/planned-commands.txt",
+    "sha256": "7b9cc34d0a3720ae712adb22b5ad822ebb9fcf8a551b5fd3f7f3d2c3d0ff629d"
   },
   "completedAt": "2026-09-09T04:54:39.690031Z",
   "configuration": {
@@ -122,7 +122,7 @@
   "dataset": {
     "byteCount": 5315709,
     "fileCount": 5500,
-    "root": "/home/augustus/ACGN/capability_benchmark/models",
+    "root": "capability_benchmark/models",
     "sha256": "898d8123ce12ee9a28cb106b801c4d3cb9e1c8aaa2644e0389aedd41e6fb49c3"
   },
   "dependencies": [
@@ -163,7 +163,7 @@
     }
   ],
   "experimentJar": {
-    "path": "/home/augustus/acgn-v216-validation-final/build/acgn-experiments.jar",
+    "path": "acgn-v216-validation-final/build/acgn-experiments.jar",
     "sha256": "67e7dd088ef864a9170178e6b6c963a2c339836fa88b25cffe8e20788714f04a",
     "sizeBytes": 2549918
   },
@@ -171,28 +171,28 @@
     "commit": "8feab00f9190482af6a25334af5b2716653f8ac9",
     "dirty": false
   },
-  "identitySha256": "cfee36eee84b553d0441a0228b19c5a28cd359e5214db5c4d526d05864cb06a6",
+  "identitySha256": "ac6d70be4fc7efe5a4e4229183ad59d3cb37cc447d131412e596e64fd41a7024",
   "reportBindings": [
     {
-      "report": "/home/augustus/acgn-v216-validation-final/capability_validation/SOUNDNESS.md",
+      "report": "acgn-v216-validation-final/capability_validation/SOUNDNESS.md",
       "reportSha256": "6d21321e74f0dd15028d880656ff5422d4fd766f239420360206271e55f6de77",
       "sources": [
         {
-          "path": "/home/augustus/acgn-v216-validation-final/capability_validation/soundness.json",
+          "path": "acgn-v216-validation-final/capability_validation/soundness.json",
           "sha256": "65e8f1f502558220674b5d5bec0203c6ae585af285c1dcc6b26bb2d050927d7f"
         },
         {
-          "path": "/home/augustus/acgn-v216-validation-final/inputs/metadata.csv",
+          "path": "acgn-v216-validation-final/inputs/metadata.csv",
           "sha256": "2fc09f9eb084df6be0979d191a9128124a95609060955dd529f8f93b366b0952"
         }
       ]
     }
   ],
-  "repositoryRoot": "/home/augustus/ACGN",
+  "repositoryRoot": ".",
   "runId": "659e248c-d3d6-4a2b-8d99-67a0ebcf9eb4",
   "runtime": {
     "cpu": "x86_64",
-    "host": "augustus-x870e",
+    "host": "workstation",
     "java": "openjdk version \"17.0.20\" 2026-07-21\nOpenJDK Runtime Environment (build 17.0.20+8-1-24.04-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.20+8-1-24.04-Ubuntu, mixed mode, sharing)",
     "logicalProcessors": 32,
     "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
@@ -206,8 +206,8 @@
   },
   "stages": [
     {
-      "command": "java -ea -Xmx1g -XX:+ExitOnOutOfMemoryError -cp /home/augustus/acgn-v216-validation-final/build/acgn-experiments.jar:/home/augustus/ACGN/lib/\\* is.fivefivefive.CanDis.CapabilitySoundnessCheck --root /home/augustus/ACGN/capability_benchmark --output /home/augustus/acgn-v216-validation-final/capability_validation --per-subtype 1 ",
-      "commandSha256": "60c7436c90accf9af0879a86e2df92d10b161e836f36b721e85780edb8177b02",
+      "command": "java -ea -Xmx1g -XX:+ExitOnOutOfMemoryError -cp acgn-v216-validation-final/build/acgn-experiments.jar:lib/\\* is.fivefivefive.CanDis.CapabilitySoundnessCheck --root capability_benchmark --output acgn-v216-validation-final/capability_validation --per-subtype 1 ",
+      "commandSha256": "51c2a8a0cfd1b58986779debfbfd229ae6dba0823b8815b4d6a97ea11fdfd1a6",
       "name": "capability-validation",
       "outputs": [
         {
@@ -217,13 +217,13 @@
         },
         {
           "path": "regression.log",
-          "sha256": "7a158138450545c0675947f4988046c5000fcd52fcf56a6446d6b94f7b9cfbef",
-          "sizeBytes": 672
+          "sha256": "5f56153b5d6b7790e24bef3f53c8726e933053fec946a047f6e5f1b324c4e87e",
+          "sizeBytes": 632
         },
         {
           "path": "solver.log",
-          "sha256": "c62d5f86d62c0acc9957e3021de40d223c899f0c99e47450a384331ff29e95be",
-          "sizeBytes": 1715
+          "sha256": "ba2961d81bad2ecbc70d974985666e8db761f06b766d60d54032bf40afa6adc8",
+          "sizeBytes": 1675
         },
         {
           "path": "soundness.csv",
@@ -237,7 +237,7 @@
         }
       ],
       "recordedAt": "2026-09-09T04:54:39.435478Z",
-      "root": "/home/augustus/acgn-v216-validation-final/capability_validation"
+      "root": "acgn-v216-validation-final/capability_validation"
     }
   ],
   "startedAt": "2026-09-09T04:54:36.032450Z",

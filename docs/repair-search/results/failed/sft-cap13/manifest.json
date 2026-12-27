@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "experimental": true,
-  "base": "/home/augustus/AIx/.local/hf-training/models--unsloth--Qwen3.8-27B-unsloth-bnb-4bit/snapshots/8aa5f05d26b7205477066e1449e0af13f762a299",
+  "base": "AIx/.local/hf-training/models--unsloth--Qwen3.8-27B-unsloth-bnb-4bit/snapshots/8aa5f05d26b7205477066e1449e0af13f762a299",
   "base_config_sha256": "2d239652486841d13eab478b738beaa43bac88e2052f9b4c5afbefd94e59522a",
   "dataset": "/tmp/acgn-search-study-01/data/sft.jsonl",
   "dataset_sha256": "1bbe64d394e6c9132290ec15abbf39f7e1c35840def871e19336d6ff7daf5625",

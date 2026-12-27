@@ -30,7 +30,7 @@
     "javaSourceSha256": "093d73d9b3ccab35b48fed5785930ffd6f4f5f824eb4dd4c8ee519a455bf7e2d",
     "logicalProcessors": 16,
     "osVersion": "7.0.0-43-generic",
-    "host": "augustus-x870e",
+    "host": "workstation",
     "limit": 0,
     "datasetFileCount": 5500,
     "datasetSha256": "898d8123ce12ee9a28cb106b801c4d3cb9e1c8aaa2644e0389aedd41e6fb49c3",
@@ -43,7 +43,7 @@
     "osName": "Linux",
     "dirtyTree": false,
     "manifestSchemaVersion": "candis-ablation-manifest-v3",
-    "datasetRoot": "/home/augustus/.local/state/acgn-experiments/v3.5-publication-hnGoLAQq/headline/run/artifacts/capability_benchmark/models",
+    "datasetRoot": "runs/v3.5-publication-hnGoLAQq/headline/run/artifacts/capability_benchmark/models",
     "gitSha": "b35202f2d84f64f12f9bc03e1992265304151d40",
     "datasetByteCount": 5315709,
     "ruleNames": [
@@ -75,7 +75,7 @@
     "runId": "be3f4b98-567f-4c52-ad44-1eed4e597fa4"
   },
   "threadCount": 16,
-  "inputRoot": "/home/augustus/.local/state/acgn-experiments/v3.5-publication-hnGoLAQq/headline/run/artifacts/capability_benchmark/models",
+  "inputRoot": "runs/v3.5-publication-hnGoLAQq/headline/run/artifacts/capability_benchmark/models",
   "logicalProcessors": 16,
   "equivalenceTransitions": [
     {

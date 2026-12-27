@@ -4,12 +4,12 @@
   "authorDecisionDate": "2026-11-07",
   "sourceCommit": "3ef7d93bcab87ecd30ffba4c02e01c690981a137",
   "runId": "03817f3e-1542-4ce1-98b2-753bd2b320d1",
-  "rawEvidenceRoot": "/media/augustus/8618-0ED0/ACGN/intermediate/full-corpus-8g-20261107T062202Z",
-  "finalRetentionRoot": "/media/augustus/8618-0ED0/ACGN/final-results/natural-corpus-20261107",
+  "rawEvidenceRoot": "storage/ACGN/intermediate/full-corpus-8g-20261107T062202Z",
+  "finalRetentionRoot": "storage/ACGN/final-results/natural-corpus-20261107",
   "originalCombinedRunComplete": false,
   "regularFilesRetained": 7164,
   "originalManifestOutputsVerified": 5826,
-  "preservationInventory": "/media/augustus/8618-0ED0/ACGN/final-results/natural-corpus-20261107/PRESERVED_SHA256SUMS",
+  "preservationInventory": "storage/ACGN/final-results/natural-corpus-20261107/PRESERVED_SHA256SUMS",
   "inventorySha256": "e08470a1d1c28268fbf7c13b0b713b4695c3678831d352a81cbbcbeaa4039c55",
   "preservation": "Retain entire original tree in place; no deletion, movement, or raw-data rewriting",
   "finalStages": [
@@ -26,18 +26,18 @@
   "compactReports": [
     {
       "path": "natural-reports/distance_results/summary.md",
-      "sha256": "3f0727bfc0d7b24f4173b31a02e393551cae72d0d5106f9d2fd42d805e8938bc",
-      "bytes": 26140
+      "sha256": "a52b8a14c272b089d2cb474e86be233a53bf836305239cbbf900242711dba28d",
+      "bytes": 26120
     },
     {
       "path": "natural-reports/alloy4fun-augmented/summary.md",
-      "sha256": "a4aa5e697ad8c88dc27c04781440afcdf67839a8709a1c6835ea2d2ba1987fcb",
-      "bytes": 49049
+      "sha256": "96ebb85a0e7d1ad3c2ebf4abff87986aed833d1905f548572b5ae26fde41d0f5",
+      "bytes": 49011
     },
     {
       "path": "natural-reports/egraph_ablation/summary.md",
-      "sha256": "0591bdcc0a88518c919f43f320a2824e6a2b638d60d9689fcda9abd6507bfde0",
-      "bytes": 11711
+      "sha256": "1b952e294d1042a86a3b99e4562be804a5b84f6801c751181832ef8112dffaa0",
+      "bytes": 11653
     },
     {
       "path": "natural-reports/egraph_ablation/semantic_soundness.md",
@@ -46,13 +46,13 @@
     },
     {
       "path": "natural-reports/egraph_ablation/semantic_soundness.json",
-      "sha256": "6c17e6149e64e93db2e53382da8610eaa19695ea75e48dba43ac66206daf51e2",
-      "bytes": 1947411
+      "sha256": "e349757d14cb51e7baa3fd58d536bfc3b68f4de7b6976811561a978037d36503",
+      "bytes": 1947373
     },
     {
       "path": "natural-reports/capability_benchmark/arms/summary.md",
-      "sha256": "800e05c2228c4838ff7a998903c7c014f80a5d2083e5534d39a876ae5e2c86ba",
-      "bytes": 11770
+      "sha256": "0e3ae4361f6fceaf07f9b24fb3c5a6bccdc75288d8a5f5aa8d4c1ea9a8187bba",
+      "bytes": 11716
     },
     {
       "path": "natural-reports/capability_benchmark/results.json",
@@ -71,28 +71,28 @@
     },
     {
       "path": "natural-reports/slot-typing-natural/summary.md",
-      "sha256": "12a3448cdeb287733d67634ea2f3e8d0f8f4799983c5715f151a7f12c12c48d7",
-      "bytes": 6753
+      "sha256": "6ba448a74641f7dd43a2878a5335c2b3fe6325a4c36471fa5fccbf2fffb05a66",
+      "bytes": 6715
     },
     {
       "path": "natural-reports/slot-typing-natural/comparison.json",
-      "sha256": "8aaf285e74ba8ef1616e9a33a8a77ba80875295e7fc2070ae129a3e65c3d5229",
-      "bytes": 13090
+      "sha256": "e6385d6e8e02bc7d6324255127f7791d185054715a47d1f1109192e75e55affb",
+      "bytes": 13047
     },
     {
       "path": "natural-reports/slot-typing-natural/slotted-egraph/summary.json",
-      "sha256": "56b488fdb428d7d5f9a16c5f6cdd94a891f1af31376ec8efe85f4bbeb9cb35f1",
-      "bytes": 117710
+      "sha256": "012230bbda22b9c67f47d56b7a2e0cc4233909a00ed4d3d8e2a08501b62485f2",
+      "bytes": 117690
     },
     {
       "path": "natural-reports/slot-typing-natural/slotted-egraph-typed/summary.json",
-      "sha256": "317b4f487194c5775f3aaf461ec9d23273b0c33ca6beeb385a1f6db12305ba11",
-      "bytes": 129243
+      "sha256": "690102c1a701eaae6a497bfb67071d204c461045e51e0122aff7f3c6b486764e",
+      "bytes": 129223
     }
   ],
   "report": {
     "path": "README.md",
-    "sha256": "61b94ab198d1b92bb15f7d3d0dac23296e10c9c679b5b1bf05c65d5299164442"
+    "sha256": "6073080f86cf4b49b4981a973b4225d47bbf97d74c367fd7215b37551af08025"
   },
   "syntheticReport": "synthetic-grid/RESULTS.md"
 }

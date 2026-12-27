@@ -118,22 +118,20 @@ def main():
     if 'Ran 14 tests' not in replay_result or not re.search(r'^OK$', replay_result, re.M):
         raise ValueError('Replay suite did not execute all fourteen tests')
     test_results['CausalReplayTest'] = 14
-    run([os.environ.get('ACGN_RL_PYTHON', '/home/augustus/.venvs/acgn-rl-cu130/bin/python'),
-         '-m', 'unittest', 'experiments.feedback_repair.test_learning.LearningTest', '-v'], 'LearningBoundaryTest.log',
+    rl_python = os.environ.get('ACGN_RL_PYTHON', sys.executable)
+    run([rl_python, '-m', 'unittest', 'experiments.feedback_repair.test_learning.LearningTest', '-v'], 'LearningBoundaryTest.log',
         env={**os.environ, 'FEEDBACK_TEST_CLASSES': str(classes), 'OMP_NUM_THREADS': '2'})
     learning_log = (out / 'LearningBoundaryTest.log').read_text()
     if 'Ran 7 tests' not in learning_log or not re.search(r'^OK$', learning_log, re.M):
         raise ValueError('Learning boundary suite did not execute all seven tests')
     test_results['LearningBoundaryTest'] = 7
-    run([os.environ.get('ACGN_RL_PYTHON', '/home/augustus/.venvs/acgn-rl-cu130/bin/python'),
-         '-m', 'unittest', 'experiments.feedback_repair.test_gnn.GNNTest', '-v'], 'GNNTest.log',
+    run([rl_python, '-m', 'unittest', 'experiments.feedback_repair.test_gnn.GNNTest', '-v'], 'GNNTest.log',
         env={**os.environ, 'FEEDBACK_TEST_CLASSES': str(classes), 'OMP_NUM_THREADS': '2'})
     gnn_log = (out / 'GNNTest.log').read_text()
     if 'Ran 7 tests' not in gnn_log or not re.search(r'^OK$', gnn_log, re.M):
         raise ValueError('GNN boundary suite did not execute all seven tests')
     test_results['GNNTest'] = 7
-    run([os.environ.get('ACGN_RL_PYTHON', '/home/augustus/.venvs/acgn-rl-cu130/bin/python'),
-         '-m', 'unittest', 'experiments.feedback_repair.test_scaling.ScalingTest', '-v'], 'ScalingTest.log',
+    run([rl_python, '-m', 'unittest', 'experiments.feedback_repair.test_scaling.ScalingTest', '-v'], 'ScalingTest.log',
         env={**os.environ, 'FEEDBACK_TEST_CLASSES': str(classes), 'OMP_NUM_THREADS': '2'})
     scaling_log = (out / 'ScalingTest.log').read_text()
     if 'Ran 9 tests' not in scaling_log or not re.search(r'^OK$', scaling_log, re.M):

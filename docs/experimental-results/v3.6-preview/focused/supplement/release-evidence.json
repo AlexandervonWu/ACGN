@@ -51,7 +51,7 @@
   },
   "frozenBinary": {
     "classCount": 1627,
-    "jar": "/home/augustus/.local/state/acgn-experiments/dependent-n-replay.4GQ8iGQN/preview/frozen/acgn-experiments.jar",
+    "jar": "runs/dependent-n-replay.4GQ8iGQN/preview/frozen/acgn-experiments.jar",
     "producerCommit": "8361da8fe97a4efcc0d932bf553b43f8466f7a26",
     "sha256": "4e02133f91e5ad398a3f4f2a411e5f514f3faaa8512325a39fc82492855c0fea"
   },

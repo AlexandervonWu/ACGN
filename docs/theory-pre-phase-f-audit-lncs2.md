@@ -3,7 +3,7 @@
 ## Audit identity
 
 - Date: `2026-08-16`
-- Normative draft: `/home/augustus/桌面/E_Graphs_Draft_LNCS-2.pdf`
+- Normative draft: `桌面/E_Graphs_Draft_LNCS-2.pdf`
 - PDF SHA-256: `4e83fd4039216988877527438db0999dbe29dd24029f73b46de3d882e5d57f33`
 - Previous audited draft SHA-256:
   `6e44bae88fcd82fd9cd26db54d52025affb9f7d21d5cc3a2165211ab52a9d42f`

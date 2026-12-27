@@ -70,10 +70,10 @@ historical snapshots remain on this workstation's external drive; the Git
 checkpoint alone is not a portable self-contained reproduction package.
 
 External root:
-`/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3`
+`storage/ACGN/supervision/v3-20261107/stopped-investigation/phase-mapping-link-6GanxC/final-r3`
 
 Controller:
-`/media/augustus/8618-0ED0/ACGN/supervision/v3-20261107/stopped-investigation/opseq-controller-20261107/state.json`
+`storage/ACGN/supervision/v3-20261107/stopped-investigation/opseq-controller-20261107/state.json`
 
 1. Read current controller state, `COVERAGE_REPAIR_METHOD.md`, repository retention
    rules, the index and external `paused-checkpoint/restart-handoff.json`.
