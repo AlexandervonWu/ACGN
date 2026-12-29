@@ -9,8 +9,8 @@ import subprocess
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_PIPELINE = "v3.8.2"
-ORDERED_RELEASES = (DEFAULT_PIPELINE, "v3.8")
+DEFAULT_PIPELINE = "v3.8.3"
+ORDERED_RELEASES = (DEFAULT_PIPELINE, "v3.8.2", "v3.8")
 CANONICAL_VERSION = "canonical-alloy-pipeline-v46-predicate-rules"
 FAST_VERSION = "typed-fast-distance-v54-predicate-rules"
 CERTIFIED_VERSION = "certified-fast-rewrite-repair-distance-v37-predicate-rules"
@@ -226,7 +226,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("work", type=Path)
     parser.add_argument("--prepublication", action="store_true",
-                        help="run the default v3.8.2, historical v3.8, v3.7 and v3.4, and workspace pipelines (optionally seeding v3.8.2 from ACGN_PREPUBLICATION_JAR)")
+                        help="run the default v3.8.3, historical v3.8.2, v3.8, v3.7 and v3.4, and workspace pipelines (optionally seeding v3.8.3 from ACGN_PREPUBLICATION_JAR)")
     args = parser.parse_args()
     pipelines = (*ORDERED_RELEASES, "v3.7", "v3.4", "workspace") if args.prepublication else (DEFAULT_PIPELINE,)
     main(args.work.resolve(), pipelines, check_pins=True, prepublication=args.prepublication)
