@@ -36,12 +36,27 @@
 +    assert int(r['checked'])==(d['visited']-d['materialized'] if typed and m>1 else 0)
 --- a/repeat_natural.py
 +++ b/repeat_natural.py
-@@ -22 +22 @@
+@@ -1 +1 @@
+-"""Two order-balanced blocks of the original 16-worker natural slot study."""
++"""Interleave both binaries within the two order-balanced natural slot blocks."""
+@@ -6,0 +7 @@
++cli.add_argument('baseline',type=Path)
+@@ -22 +23 @@
 -receipt=json.loads((study/'headline/run-receipt.json').read_bytes())
 +expected_jar='d479f579db96d60f8402e0cc8db9f01ade07b9c1d1b8309e2791c68d9829f42f'
-@@ -24 +24 @@
+@@ -24 +25,2 @@
 -assert sha(args.jar)==receipt['experimentJar']['sha256']
 +assert sha(args.jar)==expected_jar
-@@ -53 +53 @@
++assert sha(args.baseline)==json.loads((study/'headline/run-receipt.json').read_bytes())['experimentJar']['sha256']
+@@ -29 +31 @@
+-cp=os.pathsep.join(map(str,[args.jar.resolve(),*(repo/l['path'] for l in libs)]))
++versions=[args.baseline.resolve(),args.jar.resolve()]
+@@ -34 +36,4 @@
+-for i,arm in enumerate('UTTUTUUT'):
++for i,arm in enumerate('UUTTTTUUTTUUUUTT'):
++    # Reverse each pair's order in the second block.
++    jar=versions[int("0110011010011001"[i])]
++    cp=os.pathsep.join(map(str,[jar,*(repo/l['path'] for l in libs)]))
+@@ -53 +58 @@
 -    result=dict(i=i,arm=key,started=start,jar=receipt['experimentJar']['sha256'],tree=tree,
-+    result=dict(i=i,arm=key,started=start,jar=expected_jar,tree=tree,
++    result=dict(i=i,arm=key,started=start,jar=sha(jar),tree=tree,
