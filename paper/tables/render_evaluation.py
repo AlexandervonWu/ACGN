@@ -7,11 +7,17 @@ import hashlib
 import json
 from pathlib import Path
 
-from render_study import ARMS, CANDIS, CERTIFIED, load_study, panel, require, row, table
+from render_study import ARMS, CANDIS, CERTIFIED, load_study, panel, require, row, table, study_inputs
+from study_reuse import HISTORICAL, DISCOVERY, reference_reuse, rule_reuse
 
 
 def render(study):
     h, natural, cap, pools = load_study(study)
+    archived = h["edition"] == "v3.8"
+    # Only the rule-tier and exclusion experiments retain the original producer.
+    original = h if archived else study_inputs(HISTORICAL)[0]
+    require(original["edition"] == "v3.8" and original["dataset"]["sha256"] == h["dataset"]["sha256"]
+            and original["statuses"] == h["statuses"], "Discovery study used a different cohort")
     hashes = dict(line.split("  ", 1)[::-1] for line in (study / "HEADLINE-SHA256SUMS").read_text().splitlines())
 
     def bound(name):
@@ -74,12 +80,12 @@ def render(study):
     runtime = table("eval-runtime", "Natural ablation in a fresh 16-worker JVM for each arm. "
                     "CPU time sums worker measurements. RSS is the maximum resident set size.", 3,
                     panel(row("Arm", "Wall (s)", "CPU (s)", "Max file (s)", "Heap (MiB)", "RSS (MiB)"), times))
-    discovery = study.parent.parent / "v3.8-discovery"
+    discovery = DISCOVERY
     tiers = json.loads((discovery / "tiers.json").read_bytes())
     require((tiers["correct"], tiers["incorrect"]) == (h["correct"], h["incorrect"])
             and [x["tier"] for x in tiers["tiers"]] == [1, 2, 3, 4]
-            and tiers["tiers"][0]["correct"] == arms["slotted-egraph"]["correctEquivalentPairs"]
-            and tiers["tiers"][-1]["correct"] == h["structuralZeros"]
+            and tiers["tiers"][0]["correct"] == original["armStats"]["slotted-egraph"]["correctEquivalentPairs"]
+            and tiers["tiers"][-1]["correct"] == original["structuralZeros"]
             and not any(x["incorrect"] for x in tiers["tiers"]), "Tier cohort mismatch")
     labels = ("Typed slotted e-graph, binders, ACI", "Relational core incl. RexGen (ABZ 2018)",
               "+ Reusable predicate laws", "+ 1,354 indexed predicate certificates")
@@ -88,16 +94,19 @@ def render(study):
         tier_rows.append(row(str(x["tier"]) + r"\quad " + label, x["correct"],
                              f"{100*x['correct']/h['correct']:.2f}" + r"\%",
                              x.get("gained", "--"), x.get("lost", "--"), x["incorrect"]))
+    tier_caption = ("Structural matches by rule tier. " if archived else
+                    "Structural matches by rule tier in the archived v3.8 experiment. ")
     effectiveness = table("eval-effectiveness",
-                          "Structural matches by rule tier. Gains and losses compare correct pairs "
+                          tier_caption + "Gains and losses compare correct pairs "
                           "with the preceding row. Tier 4 measures certified closure on the development corpus.", 3.5,
                           panel(row("Tier and available laws", "Correct", "Recall", "Gain", "Loss", "Incorrect"),
                                 tier_rows))
 
-    usage = json.loads((discovery / "reuse.json").read_bytes())
+    usage = (json.loads((discovery / "reuse.json").read_bytes()) if archived
+             else rule_reuse(study, h, hashes))
     premises = json.loads((discovery / "premises.json").read_bytes())
     cohort = usage["cohorts"]["all"]
-    require(usage["pairedSha256"] == hashes["paired-comparisons.jsonl.gz"]
+    require(usage["commit"] == h["source"]["commit"] and usage["pairedSha256"] == hashes["paired-comparisons.jsonl.gz"]
             and usage["runId"] == h["runId"] and cohort["exercises"] == h["correctPools"]["groups"]
             and cohort["rows"] == h["measured"], "Rule-use cohort mismatch")
     use, positive = cohort["views"]["any"], usage["cohorts"]["correct"]["views"]["any"]
@@ -125,7 +134,7 @@ def render(study):
 
     transfer = json.loads((discovery / "transfer.json").read_bytes())
     require(transfer["middleTextSha256"] == tiers["middleTextSha256"]
-            and transfer["measuredJarSha256"] == h["provenance"]["sha256"]
+            and transfer["measuredJarSha256"] == original["provenance"]["sha256"]
             and transfer["indexedKeys"] == use["indexed"]["total"]
             and transfer["structuralKeys"] == use["indexed"]["structuralEligible"],
             "Different transfer inputs")
@@ -146,18 +155,23 @@ def render(study):
                     ((x["score"] == 0 and x["omit"] and "RANKED:fieldDomain:" in x["right"])
                      or (x["score"] == 5 and not x["omit"] and "RESIDUAL:78ec28d4" in x["right"]))
                     for x in losses), "Unexpected loss-control outcome")
-    holdout = table("transfer", "Transfer of indexed laws on the same correct pairs. "
+    transfer_caption = ("Transfer of indexed laws on the same correct pairs. " if archived else
+                        "Transfer of indexed laws on the same correct pairs in v3.8. ")
+    holdout = table("transfer", transfer_caption +
                     "Each fold omits the indicated examples from both the theorem and template indices. "
                     "Gains and losses are relative to Tier 3.", 3.5,
                     panel(row("Withheld", "Folds", "Matches", "Recall", "Gain", "Loss", "Folds gaining"), folds))
 
     nearest, grid, pool = h["nearest"], h["synthetic"], h["correctPools"]
+    run_ids = (("Five-stage " + h["edition"] + " run", h["runId"]),)
+    if archived:
+        run_ids = (("Paired run", json.loads(bound("reproduction/stage1-manifest.json").read_bytes())["runId"]),
+                   ("Continuation", h["runId"]))
     reproduction = table("reproduction", "Identifiers of the measured artifacts. The release receipt "
                          "gives the complete Git and SHA-256 digests.", 4,
                          panel(row("Artifact", "Identifier"),
                                [row(label, r"\texttt{" + value + "}") for label, value in (
-                                   ("Paired run", json.loads(bound("reproduction/stage1-manifest.json").read_bytes())["runId"]),
-                                   ("Continuation", h["runId"]), ("Synthetic grid", grid["runId"]),
+                                   *run_ids, ("Synthetic grid", grid["runId"]),
                                    ("Producer commit (prefix)", h["source"]["commit"][:16]),
                                    ("Corpus SHA-256 (prefix)", h["dataset"]["sha256"][:16]),
                                    ("JAR SHA-256 (prefix)", h["provenance"]["sha256"][:16]))]))
@@ -166,7 +180,8 @@ def render(study):
         exclusions = sum(1 for _ in csv.DictReader(stream))
     require(not h["missingStructuralZerosVersusSlotted"] and not nearest["numericRankingDisagreements"]
             and not pool["poolsWithMissingContext"], "Unexpected regression or incompatible pool")
-    analysis = json.loads((study.parent / "comparison-reduction/summary.json").read_bytes())
+    analysis = (json.loads((study.parent / "comparison-reduction/summary.json").read_bytes()) if archived
+                else reference_reuse(study, h, hashes))
     star, full = analysis["oracle"], analysis["exhaustive"]
     partitions = analysis["partitions"]
     own, shared = partitions["ownDigest"], partitions["sharedClass"]
@@ -179,7 +194,10 @@ def render(study):
             and shared["classes"] == pool["groups"] and not shared["missingFixedAliases"]
             and not own["variableQueries"] and not own["fallbackIncreases"]
             and sum(witnesses.values()) == h["correct"], "Comparison analysis mismatch")
-    comparisons = table("pool-comparisons", "Grouping references within invariants. The proof column "
+    grouping = "Grouping references within invariants. "
+    if not archived:
+        grouping += "Independent oracle links agree with the exhaustive audit. "
+    comparisons = table("pool-comparisons", grouping + "The proof column "
                         "counts only positive scores joined by a model-valid rule. Each remaining pair "
                         "in a component is connected by a path.", 4,
                         panel(row("Procedure", "Pairs tested", "Direct zeros", "Proofs", "By path", "Components"),
@@ -255,7 +273,21 @@ def render(study):
     for key in ("side", "family", "indexed"):
         numbers["StudyReuse" + key.title()] = use[key]["exercises"]["atLeastTwo"]
         numbers["StudyPositive" + key.title()] = positive[key]["exercises"]["atLeastTwo"]
-    out = [r"% Generated from the v3.8 study and discovery replay by render_evaluation.py."]
+    if archived:
+        out = [r"% Generated from the v3.8 study and discovery replay by render_evaluation.py."]
+    else:
+        numbers.update(StudyEdition=h["edition"], StudyProducer=h["source"]["commit"][:8],
+                       StudyFastWall=f"{arms['canonical']['processElapsedSeconds']:.2f}",
+                       StudyCertifiedWall=f"{arms[CERTIFIED]['processElapsedSeconds']:.2f}",
+                       StudyEngineMedianTyped=f"{1000 * grid['matched']['typed']['medianEngineSeconds']:,.2f}",
+                       StudyEngineMedianUntyped=f"{1000 * grid['matched']['untyped']['medianEngineSeconds']:,.2f}")
+        if h["edition"] == "v3.8.3":
+            cells = json.loads(bound("synthetic/plots/surface-data.json").read_bytes())["cells"]
+            ratios = {(c["variables"], c["types"]): 10 ** c["matchedLog10EngineSpeedup"] for c in cells}
+            require(len(ratios) == 54 and all(ratios[n, 1] < 1 for n in range(2, 11)),
+                    "Check the one-type comparison in the manuscript")
+            numbers.update(StudyOneType=f"{ratios[10, 1]:.2f}", StudyTenTypes=f"{ratios[10, 10]:.1f}")
+        out = [f"% Generated from {h['edition']} by render_evaluation.py. Rule tiers and transfer use v3.8."]
     for name, value in numbers.items():
         text = f"{value:,}" if isinstance(value, int) else str(value)
         out.append(r"\newcommand{\%s}{%s}" % (name, text))

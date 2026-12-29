@@ -1,4 +1,4 @@
-"""Render the six evaluation tables from one verified v3.8 compact study."""
+"""Render the six evaluation tables from one verified CanDis compact study."""
 import argparse
 import csv
 import gzip
@@ -33,6 +33,8 @@ def study_inputs(root):
     def load(name):
         raw = (root / name).read_bytes()
         require(hashlib.sha256(raw).hexdigest() == pins[name], "Changed study input " + name)
+        if name.endswith(".pdf"):
+            return raw
         if name.endswith(".json"):
             return json.loads(raw)
         if name.endswith(".gz"):
@@ -43,11 +45,14 @@ def study_inputs(root):
 
     h = load("five-stage-headlines.json")
     receipt = load("run-receipt.json")
-    require(h["edition"] == "v3.8" and h["publicationStatus"] == "FIVE_STAGE_VERIFIED"
+    require(h["edition"] in ("v3.8", "v3.8.2", "v3.8.3")
+            and h["schema"] == "acgn-five-stage-edition-v1" and h["publicationStatus"] == "FIVE_STAGE_VERIFIED"
+            and receipt["git"]["dirty"] is False and h["dataset"] == receipt["dataset"]
+            and h["protocol"] == receipt["configuration"]
             and receipt["status"] == "complete" and receipt["fullManifestVerified"]
             and (h["runId"], h["identitySha256"], h["source"], h["provenance"]) ==
             (receipt["runId"], receipt["identitySha256"], receipt["git"], receipt["experimentJar"]),
-            "Expected one verified v3.8 study")
+            "Expected one verified CanDis study")
     pools = list(load("correct-pools.csv"))
     # The pair ledger's left/rightStructuralKey fields already identify the
     # selected representative. Only each member carries its own initial digest.
@@ -143,14 +148,22 @@ def slot_table(h, natural):
 
     values = grid["byBinding"]
     bindings = sorted(values, key=int)
+    totals = [trial("All", grid["all"])]
+    if grid["jointlyCompleted"] == grid["predicates"]:
+        require(grid["all"] == grid["matched"] and grid["completeCells"] == grid["cells"],
+                "The complete grid and matched observations differ")
+        note = f"Both arms completed all {grid['predicates']:,} predicates."
+    else:
+        totals.append(trial("Matched", grid["matched"]))
+        note = rf"The \textsf{{Matched}} row uses the {grid['jointlyCompleted']:,} predicates both arms completed."
     lower = panel(row("$N$", "Predicates", *(["Untyped", "Typed"] * 3)),
-                  [trial(n, values[n]) for n in bindings], trial("All", grid["all"]), trial("Matched", grid["matched"]),
+                  [trial(n, values[n]) for n in bindings], *totals,
                   extra=r"& & \multicolumn{2}{c}{Completed} & \multicolumn{2}{c}{Med.\ engine (s)} & "
                         r"\multicolumn{2}{c}{Med.\ wall (s)}\\" "\n" r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}")
     caption = (f"Slot typing on {h['measured']:,} natural pairs and a synthetic grid with "
                rf"${bindings[0]}\le N\le {bindings[-1]}$ bindings and $1\le M\le N$ types. "
                rf"Each synthetic trial has a {grid['timeoutSeconds']:g}\,s deadline. Medians use successful trials. "
-               rf"The \textsf{{Matched}} row uses the {grid['jointlyCompleted']:,} predicates both arms completed.")
+               + note)
     return table("typing-ablation", caption, 2.8, upper, lower)
 
 

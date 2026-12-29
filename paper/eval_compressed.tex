@@ -3,8 +3,9 @@
 
 How much work can we share across correct solutions? We examine
 independent preparation, proof-based grouping and repair ranking.
-We then measure the contribution of the rewrite tiers to agreement
-between structural equality and the semantic labels.
+We use \CanDis{} \StudyEdition{} for the five-stage study.
+The tier and transfer experiments use the earlier v3.8 run on the
+same corrected corpus.
 
 \paragraph{Corpus.}
 We use the Alloy4Fun submissions~\cite{alloy4funDataset2023,alloy4fun}
@@ -126,11 +127,13 @@ of queries and summed the deficits over pools. This loss follows from
 using one representative for every query in the pool.
 
 \paragraph{Replay.}
-Fast and Certified agree on scores and ordered repair witnesses for
-all \StudyPaired{} student--oracle pairs and all \StudyRanks{} ranked
-pairs. We compare ordered actions for flat programs and ordered block
-effects for temporal ones. A separate regression compares both scalar
-scores for each of the \StudyPoolPairs{} unordered reference pairs.
+Fast and Certified agree on the score and ordered repair witness
+for each of the \StudyPaired{} student--oracle pairs. We compare
+ordered actions for flat programs and ordered block effects for
+temporal ones. The two engines also agree on every score for the
+\StudyRanks{} ranked pairs and the \StudyPoolPairs{} unordered
+reference pairs. The separate witness replay for ranked pairs used
+v3.8 (Appendix~\ref{app:evaluation-detail}).
 Appendix~\ref{app:repair-diagnostics} reports score distributions
 and nearest-reference coverage.
 
@@ -141,7 +144,7 @@ We now prepare each student and oracle together in their own model.
 We check whether equal structural keys predict the corrected positive
 label. Key equality coincides with a zero structural score on every
 enrolled pair in the full engine. Table~\ref{tab:eval-effectiveness}
-compares four tiers on the same \StudyPaired{} pairs.
+compares four tiers on the same \StudyPaired{} pairs in v3.8.
 
 \input{tables/tab_effectiveness}
 
@@ -251,6 +254,14 @@ search still contains $10!=3{,}628{,}800$ permutations. Two equally
 sized types leave $5!\,5!=14{,}400$. Giving every binding a distinct
 type leaves one permutation.
 
+Both arms visit candidates in the same order as in v3.8.2. For
+independent declarations, the implementation can compare the domains
+before constructing the whole renamed term. If the first difference
+already favors the current minimum, the candidate cannot win. A
+similar test applies when every ordering of the remaining operands
+loses. Each rejected candidate still counts toward the search limit,
+and ties retain the first winner.
+
 We isolate this effect by running two slotted representations with
 the same laws and no certificate construction. On the natural pairs
 the untyped and typed arms find \StudyNaturalUntyped{} and
@@ -260,41 +271,45 @@ time (Table~\ref{tab:typing-ablation}).
 
 \begin{figure}[tbp]
 \centering
-\includegraphics[width=0.94\linewidth]{figures/completion-grid.pdf}
-\vspace{2pt}
-\includegraphics[width=0.72\linewidth]{figures/engine-speedup-surface.pdf}
-\caption{The upper panel gives completions out of ten predicates per
-cell. The lower surface shows the mean paired $\log_{10}$ ratio of
-untyped to typed engine time in the \StudyCells{} complete cells.
-The deadline is 300 seconds per predicate and arm.}
+\includegraphics[width=\linewidth]{figures/engine-time-grid.pdf}
+\caption{Effect of type restrictions on slot search. Each cell gives
+the geometric mean of the ten paired ratios of untyped to typed
+engine time. A value of 2 means the typed arm took half as long.}
 \label{fig:synthetic-grid}
 \end{figure}
 
 The synthetic grid varies the number of bindings from two to ten and
-the number of types from one to $N$. Its 54 cells contain 270 seeded
-source pairs, or 540 predicates. We ran 1,080 trials with eight
-isolated JVM workers, 768\,MiB per worker, and seed \texttt{20261107}.
-With 300 seconds per trial, typed slots completed \StudyTyped{} predicates
-and untyped slots completed \StudyUntyped{}. Among the \StudyMultiTrials{}
-predicates with more than one type, the counts were \StudyMultiTyped{}
-and \StudyMultiUntyped{} (Figure~\ref{fig:synthetic-grid}).
+the number of types from one to $N$. Its \StudyCells{} cells contain
+270 seeded source pairs, or \StudyCommon{} predicates. We ran 1,080
+trials with eight isolated JVM workers, 768\,MiB per worker, and seed
+\texttt{20261107}. Both arms finished every predicate within 300 seconds.
+With the same budget, v3.8.2 had timed out on ten typed and 98 untyped
+trials. All 972 previously completed trials retained their representation
+digests and graph counts.
 
-For the \StudyCommon{} predicates both arms finished, the ratio of
-untyped to typed median engine time was \StudyEngineRatio{} and the
-corresponding end-to-end ratio was \StudyWallRatio{}.
-Figure~\ref{fig:synthetic-wall-surface} shows the wall-time comparison.
-We report timeouts separately and omit them from the matched medians.
+Type restrictions can save little work. With one type, the ratio
+of untyped to typed engine time stays below one at every binding
+count. With ten bindings it rises from \StudyOneType{} for one type to
+\StudyTenTypes{} for ten types (Figure~\ref{fig:synthetic-grid}).
+
+Across all \StudyCommon{} predicates, median engine time fell from
+\StudyEngineMedianUntyped{}\,ms without types to
+\StudyEngineMedianTyped{}\,ms with types, a factor of
+\StudyEngineRatio{}. Including
+startup, parsing and output reduced the ratio of medians to
+\StudyWallRatio{} (Figure~\ref{fig:synthetic-wall-surface}).
 
 \subsection{Runtime and Memory}
 \label{sec:eval-cost}
 
 For the natural ablation and controlled suite we used OpenJDK~17,
 16 workers, a 6\,GiB heap limit, and seed \texttt{55520260811}.
-The Certified arm used \StudyTimeRatio{} times the elapsed time and
-\StudyRssRatio{} times the maximum resident memory of the Fast arm
-(Table~\ref{tab:eval-runtime}). These measurements include all
-differences between the two paths. They do not isolate the cost of
-constructing certificates.
+On all \StudyPaired{} measured pairs, Fast took
+\StudyFastWall{}\,s and Certified took \StudyCertifiedWall{}\,s
+(Table~\ref{tab:eval-runtime}). Certified used \StudyTimeRatio{} times
+the elapsed time and \StudyRssRatio{} times the peak resident memory.
+These are single runs of the full pipelines. Their difference includes
+graph construction and invariant checks as well as certificates.
 
 \subsection{Scope and Limitations}
 \label{sec:eval-limits}
@@ -305,6 +320,6 @@ can share declarations, or even an oracle, with another exercise.
 Observed reuse therefore cannot establish accuracy on unseen models.
 A positive score leaves equivalence open. The command results depend
 on the exercise scopes. Native replay checks the enrolled direction
-from each submission to its references. The proofs cover the abstract
+from each submission to its oracle. The proofs cover the abstract
 model and the stated laws. The translation from raw inputs to repair
 programs remains outside those proofs (Appendix~\ref{app:formal-details}).

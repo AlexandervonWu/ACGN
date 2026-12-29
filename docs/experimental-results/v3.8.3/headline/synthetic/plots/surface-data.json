@@ -1,0 +1,1364 @@
+{
+  "cells": [
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": -0.09349743690840126,
+      "matchedLog10WallSpeedup": -0.008708640822409122,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.017078816,
+      "typedEngineSecondsP95": 0.02012591,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.16389572905609384,
+      "typedWallSecondsP95": 0.20045210199896246,
+      "types": 1,
+      "untypedEngineSecondsMedian": 0.013477898,
+      "untypedEngineSecondsP95": 0.018265347,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.16387194453272969,
+      "untypedWallSecondsP95": 0.20043967198580503,
+      "variables": 2
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": -0.05713480250700694,
+      "matchedLog10WallSpeedup": 0.00825317879836406,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.015262407,
+      "typedEngineSecondsP95": 0.017293028,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.16380308201769367,
+      "typedWallSecondsP95": 0.1653333849972114,
+      "types": 2,
+      "untypedEngineSecondsMedian": 0.012603661,
+      "untypedEngineSecondsP95": 0.016387072,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.16378767299465835,
+      "untypedWallSecondsP95": 0.20041388901881874,
+      "variables": 2
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": -0.05951898954284128,
+      "matchedLog10WallSpeedup": -0.026280076689732708,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.017804502,
+      "typedEngineSecondsP95": 0.023101745,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.1639363169670105,
+      "typedWallSecondsP95": 0.20041706797201186,
+      "types": 1,
+      "untypedEngineSecondsMedian": 0.015399713,
+      "untypedEngineSecondsP95": 0.018968923,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.16376282001147047,
+      "untypedWallSecondsP95": 0.2003698069602251,
+      "variables": 3
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": -0.09629718151062884,
+      "matchedLog10WallSpeedup": -0.008801725654384451,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.018016073,
+      "typedEngineSecondsP95": 0.022546648,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.16376311203930527,
+      "typedWallSecondsP95": 0.20054865803103894,
+      "types": 2,
+      "untypedEngineSecondsMedian": 0.0143983685,
+      "untypedEngineSecondsP95": 0.018260705,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.16374596650712192,
+      "untypedWallSecondsP95": 0.16388383007142693,
+      "variables": 3
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": -0.09335369702776063,
+      "matchedLog10WallSpeedup": -0.01760889415161041,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.018317837,
+      "typedEngineSecondsP95": 0.025698785,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.16397252801107243,
+      "typedWallSecondsP95": 0.20040714798960835,
+      "types": 3,
+      "untypedEngineSecondsMedian": 0.0151887065,
+      "untypedEngineSecondsP95": 0.019065424,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.16377158899558708,
+      "untypedWallSecondsP95": 0.2003813679330051,
+      "variables": 3
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": -0.07138799971173315,
+      "matchedLog10WallSpeedup": -7.07141555371002e-06,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.0198121235,
+      "typedEngineSecondsP95": 0.024030731,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.1637564820703119,
+      "typedWallSecondsP95": 0.2003620699979365,
+      "types": 1,
+      "untypedEngineSecondsMedian": 0.01695557,
+      "untypedEngineSecondsP95": 0.021045298,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.16376921301707625,
+      "untypedWallSecondsP95": 0.20035071996971965,
+      "variables": 4
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": -0.13950205346457337,
+      "matchedLog10WallSpeedup": -0.01020981053794061,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.0208249955,
+      "typedEngineSecondsP95": 0.033291034,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.16372499900171533,
+      "typedWallSecondsP95": 0.20741552393883467,
+      "types": 2,
+      "untypedEngineSecondsMedian": 0.015382437,
+      "untypedEngineSecondsP95": 0.020081049,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.16370234347414225,
+      "untypedWallSecondsP95": 0.20048024994321167,
+      "variables": 4
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": -0.061782975570850975,
+      "matchedLog10WallSpeedup": -0.034655119140274866,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.018064443,
+      "typedEngineSecondsP95": 0.025872955,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.16386656451504678,
+      "typedWallSecondsP95": 0.20047340006567538,
+      "types": 3,
+      "untypedEngineSecondsMedian": 0.0159123715,
+      "untypedEngineSecondsP95": 0.020832374,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.16384079452836886,
+      "untypedWallSecondsP95": 0.1647703000344336,
+      "variables": 4
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 0.0020859461778482548,
+      "matchedLog10WallSpeedup": -0.008826691025875492,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.01635758,
+      "typedEngineSecondsP95": 0.023167724,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.16383124742424116,
+      "typedWallSecondsP95": 0.2004381549777463,
+      "types": 4,
+      "untypedEngineSecondsMedian": 0.016821378499999998,
+      "untypedEngineSecondsP95": 0.022944031,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.1637725344626233,
+      "untypedWallSecondsP95": 0.2002657629782334,
+      "variables": 4
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": -0.0404184177304214,
+      "matchedLog10WallSpeedup": -0.0089671271860386,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.024034868,
+      "typedEngineSecondsP95": 0.036486969,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.18209395953454077,
+      "typedWallSecondsP95": 0.20135742193087935,
+      "types": 1,
+      "untypedEngineSecondsMedian": 0.025357156,
+      "untypedEngineSecondsP95": 0.027184077,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.16380748857045546,
+      "untypedWallSecondsP95": 0.20040277496445924,
+      "variables": 5
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": -0.10397254245759142,
+      "matchedLog10WallSpeedup": -0.008832173206128106,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.026356479000000002,
+      "typedEngineSecondsP95": 0.030746745,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.18210601748432964,
+      "typedWallSecondsP95": 0.20049309206660837,
+      "types": 2,
+      "untypedEngineSecondsMedian": 0.019657926,
+      "untypedEngineSecondsP95": 0.028320676,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.16382250154856592,
+      "untypedWallSecondsP95": 0.2004200710216537,
+      "variables": 5
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": -0.015165706753892796,
+      "matchedLog10WallSpeedup": 0.00888711120933972,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.022362489,
+      "typedEngineSecondsP95": 0.029142141,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.16385398647980765,
+      "typedWallSecondsP95": 0.20038778299931437,
+      "types": 3,
+      "untypedEngineSecondsMedian": 0.0206916995,
+      "untypedEngineSecondsP95": 0.029066965,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.18212035845499486,
+      "untypedWallSecondsP95": 0.20054039801470935,
+      "variables": 5
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 0.009071052156701077,
+      "matchedLog10WallSpeedup": -0.008655025695584049,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.020082145500000002,
+      "typedEngineSecondsP95": 0.024203621,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.200375760497991,
+      "typedWallSecondsP95": 0.20045456301886588,
+      "types": 4,
+      "untypedEngineSecondsMedian": 0.020366338,
+      "untypedEngineSecondsP95": 0.026618634,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.1820933119743131,
+      "untypedWallSecondsP95": 0.20070659392513335,
+      "variables": 5
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 0.030607114138811026,
+      "matchedLog10WallSpeedup": 0.026248338103568154,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.0186795635,
+      "typedEngineSecondsP95": 0.024200054,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.16382182750385255,
+      "typedWallSecondsP95": 0.20040380500722677,
+      "types": 5,
+      "untypedEngineSecondsMedian": 0.0189923315,
+      "untypedEngineSecondsP95": 0.02748268,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.20034820103319362,
+      "untypedWallSecondsP95": 0.20047201903071254,
+      "variables": 5
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": -0.037036571374317595,
+      "matchedLog10WallSpeedup": -0.01747079000060974,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.032344939,
+      "typedEngineSecondsP95": 0.04150551,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.20036527299089357,
+      "typedWallSecondsP95": 0.20044327795039862,
+      "types": 1,
+      "untypedEngineSecondsMedian": 0.030017060499999998,
+      "untypedEngineSecondsP95": 0.042609929,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.20034733798820525,
+      "untypedWallSecondsP95": 0.20056262996513397,
+      "variables": 6
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": -0.081095363772418,
+      "matchedLog10WallSpeedup": 0.0008283771007129206,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.033041679,
+      "typedEngineSecondsP95": 0.043918159,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.20031903946073726,
+      "typedWallSecondsP95": 0.200452427030541,
+      "types": 2,
+      "untypedEngineSecondsMedian": 0.027867787499999998,
+      "untypedEngineSecondsP95": 0.031724276,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.20031991956057027,
+      "untypedWallSecondsP95": 0.20043912692926824,
+      "variables": 6
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 0.014053877117259925,
+      "matchedLog10WallSpeedup": -8.390532862479043e-05,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.0236894545,
+      "typedEngineSecondsP95": 0.027676499,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.16382035095011815,
+      "typedWallSecondsP95": 0.2004862519679591,
+      "types": 3,
+      "untypedEngineSecondsMedian": 0.024441499,
+      "untypedEngineSecondsP95": 0.033776822,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.16378145600901917,
+      "untypedWallSecondsP95": 0.20037247391883284,
+      "variables": 6
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 0.05831105416481455,
+      "matchedLog10WallSpeedup": 4.946703968258989e-05,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.0229680425,
+      "typedEngineSecondsP95": 0.027977014,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.2003194370190613,
+      "typedWallSecondsP95": 0.20044608891475946,
+      "types": 4,
+      "untypedEngineSecondsMedian": 0.026377349,
+      "untypedEngineSecondsP95": 0.028511787,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.20027853350620717,
+      "untypedWallSecondsP95": 0.20042498502880335,
+      "variables": 6
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 0.08124673507798096,
+      "matchedLog10WallSpeedup": -0.008847438886678986,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.021506391,
+      "typedEngineSecondsP95": 0.029032993,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.18205653748009354,
+      "typedWallSecondsP95": 0.20045326696708798,
+      "types": 5,
+      "untypedEngineSecondsMedian": 0.026272157,
+      "untypedEngineSecondsP95": 0.02990891,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.16384481644490734,
+      "untypedWallSecondsP95": 0.20043331396300346,
+      "variables": 6
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 0.08910060472744115,
+      "matchedLog10WallSpeedup": -0.0087634254850975,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.0209123025,
+      "typedEngineSecondsP95": 0.025630785,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.20030913391383365,
+      "typedWallSecondsP95": 0.2004641389939934,
+      "types": 6,
+      "untypedEngineSecondsMedian": 0.024692843,
+      "untypedEngineSecondsP95": 0.032944433,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.2003069519996643,
+      "untypedWallSecondsP95": 0.20046868897043169,
+      "variables": 6
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": -0.09021835009909844,
+      "matchedLog10WallSpeedup": -0.03537371011383114,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.075106085,
+      "typedEngineSecondsP95": 0.125502663,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.23162000451702625,
+      "typedWallSecondsP95": 0.31378016294911504,
+      "types": 1,
+      "untypedEngineSecondsMedian": 0.06415301600000001,
+      "untypedEngineSecondsP95": 0.094574544,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.20755565346917138,
+      "untypedWallSecondsP95": 0.2640304520027712,
+      "variables": 7
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": -0.17305588252101106,
+      "matchedLog10WallSpeedup": -0.043838002881503066,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.06886042,
+      "typedEngineSecondsP95": 0.081841741,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.2246111329877749,
+      "typedWallSecondsP95": 0.2637715060263872,
+      "types": 2,
+      "untypedEngineSecondsMedian": 0.043260691000000004,
+      "untypedEngineSecondsP95": 0.053951206,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.2004112055292353,
+      "untypedWallSecondsP95": 0.20757408090867102,
+      "variables": 7
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 0.08437813701735036,
+      "matchedLog10WallSpeedup": -7.39143440183025e-06,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.0347821355,
+      "typedEngineSecondsP95": 0.040908863,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.20044650201452896,
+      "typedWallSecondsP95": 0.20336954796221107,
+      "types": 3,
+      "untypedEngineSecondsMedian": 0.041982234,
+      "untypedEngineSecondsP95": 0.048965733,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.20042309199925512,
+      "untypedWallSecondsP95": 0.20367984601762146,
+      "variables": 7
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 0.20166158320234567,
+      "matchedLog10WallSpeedup": 0.038068758697667064,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.02627632,
+      "typedEngineSecondsP95": 0.029104411,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.20031040598405525,
+      "typedWallSecondsP95": 0.2004743410507217,
+      "types": 4,
+      "untypedEngineSecondsMedian": 0.042559098000000004,
+      "untypedEngineSecondsP95": 0.053152392,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.20033918850822374,
+      "untypedWallSecondsP95": 0.21551159105729312,
+      "variables": 7
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 0.2214076432720197,
+      "matchedLog10WallSpeedup": 0.03501017090538249,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.023727074,
+      "typedEngineSecondsP95": 0.027772819,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.2002581275301054,
+      "typedWallSecondsP95": 0.20092805090826005,
+      "types": 5,
+      "untypedEngineSecondsMedian": 0.0387192045,
+      "untypedEngineSecondsP95": 0.056579299,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.20030089298961684,
+      "untypedWallSecondsP95": 0.20074904907960445,
+      "variables": 7
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 0.2803715540777245,
+      "matchedLog10WallSpeedup": 0.07888053960334013,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.0217457495,
+      "typedEngineSecondsP95": 0.023491999,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.16376102156937122,
+      "typedWallSecondsP95": 0.20035312697291374,
+      "types": 6,
+      "untypedEngineSecondsMedian": 0.0392130025,
+      "untypedEngineSecondsP95": 0.043501789,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.20037356950342655,
+      "untypedWallSecondsP95": 0.20041905797552317,
+      "variables": 7
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 0.2566362516915407,
+      "matchedLog10WallSpeedup": 0.04400984411869037,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.02254962,
+      "typedEngineSecondsP95": 0.024732696,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.18214878748403862,
+      "typedWallSecondsP95": 0.20043978793546557,
+      "types": 7,
+      "untypedEngineSecondsMedian": 0.038549415000000004,
+      "untypedEngineSecondsP95": 0.050632508,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.20043332653585821,
+      "untypedWallSecondsP95": 0.20149408595170826,
+      "variables": 7
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": -0.04392126757430376,
+      "matchedLog10WallSpeedup": -0.028265654585934774,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.274009284,
+      "typedEngineSecondsP95": 0.359459629,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.42380251100985333,
+      "typedWallSecondsP95": 0.5139930309960619,
+      "types": 1,
+      "untypedEngineSecondsMedian": 0.22946266650000002,
+      "untypedEngineSecondsP95": 0.349059136,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.382279732497409,
+      "untypedWallSecondsP95": 0.513826280948706,
+      "variables": 8
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": -0.16296000639503214,
+      "matchedLog10WallSpeedup": -0.07789054007718325,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.2290811155,
+      "typedEngineSecondsP95": 0.280643639,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.40057191194500774,
+      "typedWallSecondsP95": 0.46385644702240825,
+      "types": 2,
+      "untypedEngineSecondsMedian": 0.15704197450000001,
+      "untypedEngineSecondsP95": 0.201717526,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.3140117824659683,
+      "untypedWallSecondsP95": 0.3639687239192426,
+      "variables": 8
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 0.42707846549152684,
+      "matchedLog10WallSpeedup": 0.15811700657412914,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.0486618045,
+      "typedEngineSecondsP95": 0.067419419,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.2004371174843982,
+      "typedWallSecondsP95": 0.2636422209907323,
+      "types": 3,
+      "untypedEngineSecondsMedian": 0.12557640650000002,
+      "untypedEngineSecondsP95": 0.206972077,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.28874986548908055,
+      "untypedWallSecondsP95": 0.36391714098863304,
+      "variables": 8
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 0.6587823529678568,
+      "matchedLog10WallSpeedup": 0.2241382235995533,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.0324439225,
+      "typedEngineSecondsP95": 0.036725426,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.20038053498137742,
+      "typedWallSecondsP95": 0.2004877069266513,
+      "types": 4,
+      "untypedEngineSecondsMedian": 0.15137314750000003,
+      "untypedEngineSecondsP95": 0.1860202,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.3137421270366758,
+      "untypedWallSecondsP95": 0.36418636702001095,
+      "variables": 8
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 0.6582840105486369,
+      "matchedLog10WallSpeedup": 0.20633164302929655,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.0297767165,
+      "typedEngineSecondsP95": 0.041189205,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.20035997399827465,
+      "typedWallSecondsP95": 0.20159148902166635,
+      "types": 5,
+      "untypedEngineSecondsMedian": 0.14678189200000002,
+      "untypedEngineSecondsP95": 0.18853709,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.3139437719946727,
+      "untypedWallSecondsP95": 0.3639292810112238,
+      "variables": 8
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 0.7186131918728595,
+      "matchedLog10WallSpeedup": 0.24391667694077454,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.0259817955,
+      "typedEngineSecondsP95": 0.031239138,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.16392841149354354,
+      "typedWallSecondsP95": 0.20039642602205276,
+      "types": 6,
+      "untypedEngineSecondsMedian": 0.14180261300000002,
+      "untypedEngineSecondsP95": 0.194828644,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.3138061389909126,
+      "untypedWallSecondsP95": 0.3638123170239851,
+      "variables": 8
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 0.7453499763139222,
+      "matchedLog10WallSpeedup": 0.22658319573576916,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.0238196045,
+      "typedEngineSecondsP95": 0.033935794,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.20029013452585787,
+      "typedWallSecondsP95": 0.20051385799888521,
+      "types": 7,
+      "untypedEngineSecondsMedian": 0.12933496,
+      "untypedEngineSecondsP95": 0.203170987,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.31379150348948315,
+      "untypedWallSecondsP95": 0.3639880890259519,
+      "variables": 8
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 0.6893879962751592,
+      "matchedLog10WallSpeedup": 0.21159869956233712,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.023195441,
+      "typedEngineSecondsP95": 0.030947588,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.1638878969824873,
+      "typedWallSecondsP95": 0.2003970619989559,
+      "types": 8,
+      "untypedEngineSecondsMedian": 0.12320529,
+      "untypedEngineSecondsP95": 0.166546952,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.31369574449490756,
+      "untypedWallSecondsP95": 0.3138790311058983,
+      "variables": 8
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": -0.013452394145135355,
+      "matchedLog10WallSpeedup": -0.008165418910024164,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 1.133825397,
+      "typedEngineSecondsP95": 1.71202284,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 1.3084946000017226,
+      "typedWallSecondsP95": 1.8642488500336185,
+      "types": 1,
+      "untypedEngineSecondsMedian": 1.0958011605,
+      "untypedEngineSecondsP95": 1.631110627,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 1.2574648145819083,
+      "untypedWallSecondsP95": 1.8013387699611485,
+      "variables": 9
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": -0.04577687130844003,
+      "matchedLog10WallSpeedup": -0.03217761384690658,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.649919873,
+      "typedEngineSecondsP95": 0.855547824,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.8390193079831079,
+      "typedWallSecondsP95": 1.0158107759198174,
+      "types": 2,
+      "untypedEngineSecondsMedian": 0.5705077949999999,
+      "untypedEngineSecondsP95": 0.914564936,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.7639286064659245,
+      "untypedWallSecondsP95": 1.1140385619364679,
+      "variables": 9
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 0.732487435190191,
+      "matchedLog10WallSpeedup": 0.4477202850992484,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.115533617,
+      "typedEngineSecondsP95": 0.164426151,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.2887977144564502,
+      "typedWallSecondsP95": 0.36391717300284654,
+      "types": 3,
+      "untypedEngineSecondsMedian": 0.5867642980000001,
+      "untypedEngineSecondsP95": 0.885681162,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.7823221804574132,
+      "untypedWallSecondsP95": 1.0642743969801813,
+      "variables": 9
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 1.1256195308827681,
+      "matchedLog10WallSpeedup": 0.6005239243069996,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.046548626499999995,
+      "typedEngineSecondsP95": 0.05558465,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.2004053039709106,
+      "typedWallSecondsP95": 0.2156577669084072,
+      "types": 4,
+      "untypedEngineSecondsMedian": 0.592599373,
+      "untypedEngineSecondsP95": 1.016005937,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.7641466014902107,
+      "untypedWallSecondsP95": 1.1642161670606583,
+      "variables": 9
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 1.2605239937198565,
+      "matchedLog10WallSpeedup": 0.5861934487401779,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.031816634499999996,
+      "typedEngineSecondsP95": 0.038365858,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.20036583702312782,
+      "typedWallSecondsP95": 0.2156281389761716,
+      "types": 5,
+      "untypedEngineSecondsMedian": 0.6104132065000001,
+      "untypedEngineSecondsP95": 0.946246731,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.7989851699676365,
+      "untypedWallSecondsP95": 1.1144691400695592,
+      "variables": 9
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 1.3109221440338241,
+      "matchedLog10WallSpeedup": 0.6261968915955661,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.0271537695,
+      "typedEngineSecondsP95": 0.034081024,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.18203390948474407,
+      "typedWallSecondsP95": 0.20047134393826127,
+      "types": 6,
+      "untypedEngineSecondsMedian": 0.5898185574999999,
+      "untypedEngineSecondsP95": 0.838253712,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.7573768069851212,
+      "untypedWallSecondsP95": 1.0005689419340342,
+      "variables": 9
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 1.3636795474394852,
+      "matchedLog10WallSpeedup": 0.6308573853485155,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.025701275500000002,
+      "typedEngineSecondsP95": 0.037029127,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.20027172000845894,
+      "typedWallSecondsP95": 0.20758529601152986,
+      "types": 7,
+      "untypedEngineSecondsMedian": 0.6107914755,
+      "untypedEngineSecondsP95": 0.937546648,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.8005718350177631,
+      "untypedWallSecondsP95": 1.1142572269309312,
+      "variables": 9
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 1.3141713468010872,
+      "matchedLog10WallSpeedup": 0.5610744102359988,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.0247547265,
+      "typedEngineSecondsP95": 0.033393965,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.20027967548230663,
+      "typedWallSecondsP95": 0.2004442629404366,
+      "types": 8,
+      "untypedEngineSecondsMedian": 0.48981921500000003,
+      "untypedEngineSecondsP95": 0.785027658,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.6480115989688784,
+      "untypedWallSecondsP95": 0.9640991010237485,
+      "variables": 9
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 1.3452577413138944,
+      "matchedLog10WallSpeedup": 0.5764467230911229,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.0235705675,
+      "typedEngineSecondsP95": 0.031683611,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.20030232903081924,
+      "typedWallSecondsP95": 0.20048677001614124,
+      "types": 9,
+      "untypedEngineSecondsMedian": 0.5799087395,
+      "untypedEngineSecondsP95": 0.746808405,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 0.7640200825408101,
+      "untypedWallSecondsP95": 0.9139820729615167,
+      "variables": 9
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": -0.015276662834509657,
+      "matchedLog10WallSpeedup": -0.01548786894648708,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 10.491973509000001,
+      "typedEngineSecondsP95": 16.206001895,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 10.67714928946225,
+      "typedWallSecondsP95": 16.36957387102302,
+      "types": 1,
+      "untypedEngineSecondsMedian": 10.208282348000001,
+      "untypedEngineSecondsP95": 16.040912446,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 10.3687670265208,
+      "untypedWallSecondsP95": 16.207013232982717,
+      "variables": 10
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 0.35978434321630237,
+      "matchedLog10WallSpeedup": 0.3385662939272584,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 1.7037072575,
+      "typedEngineSecondsP95": 2.206907583,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 1.8732433299883269,
+      "typedWallSecondsP95": 2.3645584379555658,
+      "types": 2,
+      "untypedEngineSecondsMedian": 3.8846865069999996,
+      "untypedEngineSecondsP95": 6.632778813,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 4.05838574655354,
+      "untypedWallSecondsP95": 6.803109128028154,
+      "variables": 10
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 1.0152513621934083,
+      "matchedLog10WallSpeedup": 0.8711732148839195,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.385468547,
+      "typedEngineSecondsP95": 0.529195684,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.5639646140043624,
+      "typedWallSecondsP95": 0.7139609919395298,
+      "types": 3,
+      "untypedEngineSecondsMedian": 3.7794030715,
+      "untypedEngineSecondsP95": 5.73074358,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 3.965088516531978,
+      "untypedWallSecondsP95": 5.915964392013848,
+      "variables": 10
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 1.628721102776743,
+      "matchedLog10WallSpeedup": 1.1970225438375497,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.0881925105,
+      "typedEngineSecondsP95": 0.116616363,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.26366672007134184,
+      "typedWallSecondsP95": 0.26387103903107345,
+      "types": 4,
+      "untypedEngineSecondsMedian": 3.694344408,
+      "untypedEngineSecondsP95": 5.556893199,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 3.8583935180213302,
+      "untypedWallSecondsP95": 5.765732422005385,
+      "variables": 10
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 1.9633989374463847,
+      "matchedLog10WallSpeedup": 1.2976311573423758,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.040207705499999996,
+      "typedEngineSecondsP95": 0.05409191,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.20031050604302436,
+      "typedWallSecondsP95": 0.20041389798279852,
+      "types": 5,
+      "untypedEngineSecondsMedian": 3.6906000695000003,
+      "untypedEngineSecondsP95": 6.170459397,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 3.8583231134689413,
+      "untypedWallSecondsP95": 6.365888050990179,
+      "variables": 10
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 2.0477549118167975,
+      "matchedLog10WallSpeedup": 1.3096355176574483,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.0336559695,
+      "typedEngineSecondsP95": 0.039803131,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.20035376597661525,
+      "typedWallSecondsP95": 0.20047796797007322,
+      "types": 6,
+      "untypedEngineSecondsMedian": 3.6613884504999996,
+      "untypedEngineSecondsP95": 5.5975985,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 3.840348019497469,
+      "untypedWallSecondsP95": 5.766544701065868,
+      "variables": 10
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 2.1216172675022533,
+      "matchedLog10WallSpeedup": 1.3271515365573654,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.029968623,
+      "typedEngineSecondsP95": 0.032549691,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.2002745739882812,
+      "typedWallSecondsP95": 0.2004001640016213,
+      "types": 7,
+      "untypedEngineSecondsMedian": 3.7498431070000002,
+      "untypedEngineSecondsP95": 6.182445433,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 3.915010672470089,
+      "untypedWallSecondsP95": 6.365850921021774,
+      "variables": 10
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 2.1213354617532527,
+      "matchedLog10WallSpeedup": 1.3315180361020205,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.0267306525,
+      "typedEngineSecondsP95": 0.0351385,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.16389005654491484,
+      "typedWallSecondsP95": 0.20050391706172377,
+      "types": 8,
+      "untypedEngineSecondsMedian": 3.4831873755,
+      "untypedEngineSecondsP95": 5.437757996,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 3.658231911540497,
+      "untypedWallSecondsP95": 5.603496404015459,
+      "variables": 10
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 2.136300755016266,
+      "matchedLog10WallSpeedup": 1.3073874601135307,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.0258374415,
+      "typedEngineSecondsP95": 0.033176836,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.20030722400406376,
+      "typedWallSecondsP95": 0.2033747739624232,
+      "types": 9,
+      "untypedEngineSecondsMedian": 3.670803061,
+      "untypedEngineSecondsP95": 5.36538266,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 3.8332137980032712,
+      "untypedWallSecondsP95": 5.516379136010073,
+      "variables": 10
+    },
+    {
+      "completeMatchedCell": true,
+      "matched": 10,
+      "matchedLog10EngineSpeedup": 2.1834537813257437,
+      "matchedLog10WallSpeedup": 1.3294507660063548,
+      "predicates": 10,
+      "typedEngineSecondsMedian": 0.023371213000000002,
+      "typedEngineSecondsP95": 0.027162939,
+      "typedStatuses": {
+        "SUCCESS": 10
+      },
+      "typedSuccessRate": 1.0,
+      "typedWallSecondsMedian": 0.1638792295125313,
+      "typedWallSecondsP95": 0.20038785494398326,
+      "types": 10,
+      "untypedEngineSecondsMedian": 3.5577700539999997,
+      "untypedEngineSecondsP95": 5.64592693,
+      "untypedStatuses": {
+        "SUCCESS": 10
+      },
+      "untypedSuccessRate": 1.0,
+      "untypedWallSecondsMedian": 3.7331969200167805,
+      "untypedWallSecondsP95": 5.802634011954069,
+      "variables": 10
+    }
+  ],
+  "continuation": null,
+  "interpolation": "piecewise linear; no extrapolation, smoothing, or timeout imputation",
+  "runId": "00f341d5-78c6-42c5-99bd-721a57bafc8d",
+  "runRoot": "storage/experiments/v3.8.3-headline-20261229T1303Z/headline/artifacts/slot-typing-synthetic",
+  "sourceHashes": {
+    "manifest.json": "fb11b386771219d7153d3ecd58c3d0ce975f42eedb4fc13bbf9b2dacb85744ce",
+    "summary.json": "21cecb4a1fa23b70f0a3a66aee77ad703f7a6a71884a99a86291d304fcda2783",
+    "trials.jsonl": "b7dd676ebc51329b1d242abff6bdb74e3d3e0f33fd75c2d0cd597c8fdea6ecec"
+  },
+  "statistic": "mean log10(untyped/typed engine elapsed time), matching exact predicate"
+}

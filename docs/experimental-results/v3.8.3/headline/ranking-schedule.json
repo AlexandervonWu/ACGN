@@ -1,0 +1,53 @@
+{
+  "commands": [
+    [
+      "java",
+      "-Xmx12g",
+      "-XX:+ExitOnOutOfMemoryError",
+      "-cp",
+      "storage/experiments/v3.8.3-headline-20261229T1303Z/headline/artifacts/build/acgn-experiments.jar:runs/v3.8.3-headline-20261229T1303Z/headline/runtime/lib/AlloyASG-Release.jar:runs/v3.8.3-headline-20261229T1303Z/headline/runtime/lib/slf4j-simple-2.0.20.jar:runs/v3.8.3-headline-20261229T1303Z/headline/runtime/lib/commons-cli-1.11.0.jar:runs/v3.8.3-headline-20261229T1303Z/headline/runtime/lib/json-java.jar:runs/v3.8.3-headline-20261229T1303Z/headline/runtime/lib/slf4j-api-2.0.20.jar:runs/v3.8.3-headline-20261229T1303Z/headline/runtime/lib/AlloyParser.jar:runs/v3.8.3-headline-20261229T1303Z/headline/runtime/lib/AlloyASG.jar:runs/v3.8.3-headline-20261229T1303Z/headline/runtime/lib/alloy.jar",
+      "is.fivefivefive.CanDis.Alloy4FunAugmenter",
+      "runs/v3.8.3-headline-20261229T1303Z/producer/classified-data",
+      "storage/experiments/v3.8.3-headline-20261229T1303Z/headline/artifacts/alloy4fun-augmented",
+      "--threads",
+      "16",
+      "--reward-pool",
+      "100"
+    ]
+  ],
+  "end": "2026-12-29T13:28:41.931736+00:00",
+  "files": 66080,
+  "groups": [
+    [
+      "classroom_fol",
+      "classroom_rl",
+      "coursesNew",
+      "coursesOld",
+      "cv_v1",
+      "cv_v2",
+      "graphs",
+      "lts",
+      "productionLineNew",
+      "productionLine_v1",
+      "productionLine_v2",
+      "socialMedia",
+      "trainStationNew",
+      "trainStationOld",
+      "trash_fol",
+      "trash_ltl",
+      "trash_rl"
+    ]
+  ],
+  "initialMemoryGiB": 21.00725555419922,
+  "runId": "c418e744-d8b1-44fe-8b4f-dbfa1bc4e703",
+  "sourceSha256": "12443944f3545e4dc1fa49d5ad27017541a40a13a713d7a21b32088a72446af3",
+  "split": false,
+  "stages": [
+    {
+      "end": "2026-12-29T13:28:41.369694+00:00",
+      "indexSha256": "178817f892cd1230a71088b2ed07e1984e1de493c9ce2f9da16d0f1df631c723",
+      "start": "2026-12-29T13:19:59.058148+00:00"
+    }
+  ],
+  "start": "2026-12-29T13:19:59.057854+00:00"
+}

@@ -1,0 +1,8 @@
+# Build products sit beside the TeX sources. Figures are versioned separately.
+/*.aux
+/*.bbl
+/*.blg
+/*.log
+/main_compressed.pdf
+/supplement.pdf
+/full_draft.pdf

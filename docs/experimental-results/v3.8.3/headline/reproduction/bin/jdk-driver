@@ -1,0 +1,23 @@
+#!/usr/bin/python3 -B
+"""Expand every wildcard classpath in archived and synthetic helpers to the frozen JDK order."""
+from pathlib import Path
+import os,sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from settings import CLASSPATH, DEPENDENCIES, DEPS, check, sha
+tool=Path(sys.argv[0]).name
+check(tool in ('java','javac'),'Unexpected executable')
+args=sys.argv[1:]
+for i,arg in enumerate(args[:-1]):
+    if arg in ('-cp','-classpath','--class-path'):
+        parts=[]
+        for item in args[i+1].split(os.pathsep):
+            if item.endswith('/*'):
+                directory=Path(item[:-2])
+                check({p.name for p in directory.glob('*.jar')}=={p.name for p in DEPENDENCIES},'Unexpected wildcard libraries '+str(directory))
+                # The synthetic launcher separately fingerprints its copied libraries. Always execute frozen verified bytes.
+                parts.extend(map(str,DEPENDENCIES))
+            else:
+                check('*' not in item,'Unsupported classpath wildcard '+item)
+                parts.append(item)
+        args[i+1]=os.pathsep.join(parts)
+os.execv('/usr/bin/'+tool,[tool,*args])

@@ -1,20 +1,24 @@
 # CanDis Documentation Index
 
-The default runner uses [v3.8.2 producer `82fe2c72`](../scripts/pipelines/v3.8.2.env). The v3.8 study used [producer `fa0511cb`](../scripts/pipelines/v3.8.env). The [whole-predicate normalizer](predicate-rules/README.md) checks declarations and the required model facts. The [targeted review](predicate-rules/residual-review.md) records the structural equalities and counterexamples found after stopping the study.
+The default runner uses [v3.8.3 producer `4806008e`](../scripts/pipelines/v3.8.3.env). The v3.8 study used [producer `fa0511cb`](../scripts/pipelines/v3.8.env). The [whole-predicate normalizer](predicate-rules/README.md) checks declarations and the required model facts. The [targeted review](predicate-rules/residual-review.md) records the structural equalities and counterexamples found after stopping the study.
 
 ## Quick Navigation by Goal
 
 | If you want to… | Start here |
 | --- | --- |
-| **Run the pinned v3.8.2 experiments or use the Java APIs** | [CanDis Implementation & Runner Guide](../documentation/README.md) |
+| **Run the pinned v3.8.3 experiments or use the Java APIs** | [CanDis Implementation & Runner Guide](../documentation/README.md) |
 | **Understand what changed from v3.6 → v3.7 (ABZ '18 RexGen rules)** | [RexGen Relational Algebra Equivalences](rexgen-relational-rewrites.md) |
 | **Inspect or verify the v3.8 corpus & native-replay results** | [v3.8 Release Report & Verifier](experimental-results/v3.8/README.md) · [Reproduction Guide](experimental-results/v3.8/reproduction.md) |
 | **Read the full canonicalization specification** | [Rewrite-System Specification](../documentation/REWRITE_SYSTEM.md) · [Catalog Beyond Alpha & ACI](experimental-results/v3.7/canonicalization-rewrites.md) |
-| **Read or build the manuscript & appendices** | [Paper PDF (v3.8)](https://github.com/AlexandervonWu/ACGN/releases/download/v3.8/paper-v3.8.pdf) · [Paper Build Guide](../paper/README.md) · [Provenance Note](../paper/PROVENANCE_NOTE.md) |
+| **Read or build the manuscript & appendices** | [Paper PDF (v3.8.3)](https://github.com/AlexandervonWu/ACGN/releases/download/v3.8.3/paper-v3.8.3.pdf) · [Paper Build Guide](../paper/README.md) · [Provenance Note](../paper/PROVENANCE_NOTE.md) |
 
 ---
 
-## 1. v3.8 Results and Reproduction
+## 1. v3.8.3 Results and Reproduction
+
+The [current results](experimental-results/v3.8.3/README.md) cover all five stages, the [comparison with v3.8.2](experimental-results/v3.8.3/regression.json) and [paper tables](../paper/README.md). Run `bash scripts/verify_v383_release.sh` from the repository root. The [performance review](performance/README.md) explains the optimized code and proof obligations.
+
+### v3.8 archive
 
 The [release report](experimental-results/v3.8/README.md) separates structural zeros, additional command matches and reference components. The [reproduction guide](experimental-results/v3.8/reproduction.md) covers the five stages and two additional regressions. The [verifier](experimental-results/v3.8/verify.py) recomputes the measurements on the corrected corpus and checks the scalar and ordered replay evidence.
 

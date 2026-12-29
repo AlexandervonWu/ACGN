@@ -1,4 +1,4 @@
-"""Render the reference figures and LaTeX panels from a verified v3.8 headline directory.
+"""Render the reference figures and import synthetic plots from the same verified study.
 
 Run python3 -B paper/figures/plot_study.py STUDY [--output DIR] [--check].
 Use the same Matplotlib version and bundled DejaVu Sans fonts for byte checks.
@@ -35,7 +35,20 @@ def load_study(root):
     h, records, read = study_inputs(root)
     pools = pool_counts(h["correctPools"], records)
     radii = coverage(h, read("nearest-distances.csv.gz"), read("repair-coverage.csv"))
-    return h, pools, radii
+    # The measured surfaces encode the original interpolation and worker timing.
+    # Preserve the archived PDF bytes, including the original timestamps.
+    grid = h["synthetic"]
+    surface = read("synthetic/plots/surface-data.json")
+    require(surface["runId"] == grid["runId"] and
+            all(surface["sourceHashes"][name] == grid["inputHashes"][name]
+                for name in ("manifest.json", "trials.jsonl", "summary.json")) and
+            len(surface["cells"]) == grid["cells"] and
+            sum(c["matched"] for c in surface["cells"]) == grid["jointlyCompleted"] and
+            sum(c["completeMatchedCell"] for c in surface["cells"]) == grid["completeCells"],
+            "The synthetic plots do not match the reported trial grid")
+    plots = {name: read("synthetic/plots/" + name) for name in
+             ("completion-grid.pdf", "engine-speedup-surface.pdf", "wall-speedup-surface.pdf")}
+    return h, pools, radii, plots, surface
 
 
 def pool_counts(summary, records):
@@ -97,6 +110,37 @@ def pdf(title, pages):
         for fig in pages:
             document.savefig(fig)
     return out.getvalue()
+
+
+def timing_grid(cells, metric):
+    """Display each observed cell without interpolating between discrete type counts."""
+    records = {(r["variables"], r["types"]): r for r in cells}
+    require(len(records) == len(cells) == 54 and all(r["matched"] == r["predicates"] == 10
+            and r["completeMatchedCell"] for r in cells), "Incomplete paired timing grid")
+    fig = Figure(figsize=(6.2, 3.45))
+    axis = fig.add_axes((0, 0, 1, 1), xlim=(-1.17, 10.04), ylim=(9.08, -1.8))
+    axis.set_axis_off()
+    axis.text(5, -1.35, "Number of types", ha="center", va="center", weight="bold")
+    axis.text(-.91, 4.5, "Bindings", ha="center", va="center", rotation=90, weight="bold")
+    for t in range(1, 11):
+        axis.text(t-.5, -.46, str(t), ha="center", va="center", weight="bold")
+    for n in range(2, 11):
+        axis.text(-.32, n-1.5, str(n), ha="center", va="center", weight="bold")
+        for t in range(1, n+1):
+            ratio = 10 ** records[n, t]["matchedLog10" + metric + "Speedup"]
+            background = ("#f4d9c4" if ratio < .995 else "#eef1f4" if ratio < 1.005 else
+                          "#c9e7e4" if ratio < 2 else "#67beb6" if ratio < 10 else
+                          "#146b70" if ratio < 100 else "#09434d")
+            axis.add_patch(Rectangle((t-1, n-2), 1, 1, facecolor=background,
+                                     edgecolor="white", linewidth=1.0))
+            axis.text(t-.5, n-1.5, f"{ratio:.2f}" if ratio < 10 else f"{ratio:.1f}",
+                      ha="center", va="center", color="white" if ratio >= 10 else INK, size=10.4)
+    axis.text(6.2, .8, "Untyped time / typed time", weight="bold", size=10, va="center")
+    for y, fill, label in [(1.65, "#f4d9c4", "Below 1  ·  untyped faster"),
+                           (2.5, "#67beb6", "Above 1  ·  typed faster")]:
+        axis.add_patch(Rectangle((6.2, y-.23), .26, .46, facecolor=fill))
+        axis.text(6.6, y, label, size=9.4, va="center")
+    return fig
 
 
 def coverage_plot(total, points, cutoffs):
@@ -193,10 +237,15 @@ def main():
     parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parent)
     parser.add_argument("--check", action="store_true", help="check existing files without writing")
     args = parser.parse_args()
-    h, pools, curve = load_study(args.study)
+    h, pools, curve, synthetic, surface = load_study(args.study)
     with mpl.rc_context({"font.family": FONT, "font.size": 10.5, "pdf.fonttype": 42,
                          "text.color": INK, "axes.labelcolor": INK, "text.usetex": False}):
         files = render(pools, curve)
+        files.update(synthetic)
+        if h["edition"] == "v3.8.3":
+            for key in ("Engine", "Wall"):
+                files[key.lower() + "-time-grid.pdf"] = pdf(key + " time by bindings and types",
+                                                              [timing_grid(surface["cells"], key)])
     if not args.check:
         args.output.mkdir(parents=True, exist_ok=True)
     for name, data in files.items():
@@ -205,7 +254,7 @@ def main():
             require(path.read_bytes() == data, "Outdated figure " + str(path))
         else:
             path.write_bytes(data)
-    print(f"Rendered reference figures for {h['edition']} study {h['runId']}")
+    print(f"Checked reference and synthetic figures for {h['edition']} study {h['runId']}")
 
 
 if __name__ == "__main__":

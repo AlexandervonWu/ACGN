@@ -1,0 +1,1918 @@
+{
+  "all": {
+    "higherDistance": 6341,
+    "lowerDistance": 1628,
+    "medianCpuChangeUs": 2.69,
+    "n": 61598,
+    "typed": {
+      "concurrentTaskCount": 15.222301710517266,
+      "cpuSeconds": {
+        "adapter": 1.122489228,
+        "comparison": 9.560989047,
+        "engine": 10.719122904,
+        "parse": 149.665957399,
+        "total": 160.999960469
+      },
+      "engineCpuMaxUs": 47346.334,
+      "engineCpuMedianUs": 115.279,
+      "engineCpuP95Us": 455.319,
+      "engineCpuP99Us": 964.267,
+      "means": {
+        "eclasses": 32.771,
+        "enodes": 35.2378,
+        "estimatedBytes": 12725.2019,
+        "slotMappings": 70.4143,
+        "slots": 26.2998
+      },
+      "processCpuSeconds": 201.94,
+      "taskElapsedSeconds": {
+        "engine": 11.10630259,
+        "parse": 277.893860621,
+        "total": 289.699247811
+      },
+      "totalDistance": 1011552,
+      "wallLoopSeconds": 19.031238069,
+      "wallSeconds": 19.63,
+      "zeros": 2228
+    },
+    "typedEngineFaster": 27210,
+    "typedEngineSavingsSeconds": 8.663532184,
+    "typedEngineSlower": 34383,
+    "untyped": {
+      "concurrentTaskCount": 15.2317270262062,
+      "cpuSeconds": {
+        "adapter": 0.490438387,
+        "comparison": 18.854987201,
+        "engine": 19.382655088,
+        "parse": 148.334472231,
+        "total": 168.4927234
+      },
+      "engineCpuMaxUs": 1514397.87,
+      "engineCpuMedianUs": 109.534,
+      "engineCpuP95Us": 604.048,
+      "engineCpuP99Us": 1853.432,
+      "means": {
+        "eclasses": 31.8446,
+        "enodes": 34.3114,
+        "estimatedBytes": 9465.1237,
+        "slotMappings": 68.6998,
+        "slots": 25.1606
+      },
+      "processCpuSeconds": 211.51,
+      "taskElapsedSeconds": {
+        "engine": 20.00994098,
+        "parse": 265.38622233,
+        "total": 286.267343587
+      },
+      "totalDistance": 1005568,
+      "wallLoopSeconds": 18.794148759,
+      "wallSeconds": 19.38,
+      "zeros": 2228
+    }
+  },
+  "armOrder": [
+    "slotted-egraph",
+    "slotted-egraph-typed"
+  ],
+  "bindingCounts": {
+    "noSideWithFiveBinders": 59917,
+    "noSideWithSevenBinders": 61467,
+    "noSideWithSixBinders": 60477,
+    "noSideWithThreeBinders": 45882,
+    "noSideWithTwoBinders": 26327
+  },
+  "byMaxSourceSlots": {
+    "0": {
+      "higherDistance": 0,
+      "lowerDistance": 0,
+      "medianCpuChangeUs": -0.41,
+      "n": 3821,
+      "typed": {
+        "cpuSeconds": {
+          "adapter": 0.010297913,
+          "comparison": 0.109502065,
+          "engine": 0.121637327,
+          "parse": 7.925572593,
+          "total": 8.061151177
+        },
+        "engineCpuMaxUs": 330.568,
+        "engineCpuMedianUs": 28.99,
+        "engineCpuP95Us": 56.8,
+        "engineCpuP99Us": 107.14,
+        "means": {
+          "eclasses": 12.1871,
+          "enodes": 13.6378,
+          "estimatedBytes": 3701.2253,
+          "slotMappings": 0.0,
+          "slots": 0.0
+        },
+        "taskElapsedSeconds": {
+          "engine": 0.12464772,
+          "parse": 14.367753191,
+          "total": 14.51042489
+        },
+        "totalDistance": 17665,
+        "zeros": 190
+      },
+      "typedEngineFaster": 2045,
+      "typedEngineSavingsSeconds": 0.003969629,
+      "typedEngineSlower": 1776,
+      "untyped": {
+        "cpuSeconds": {
+          "adapter": 0.011142421,
+          "comparison": 0.112631832,
+          "engine": 0.125606956,
+          "parse": 7.925212915,
+          "total": 8.064862925
+        },
+        "engineCpuMaxUs": 1217.426,
+        "engineCpuMedianUs": 29.449,
+        "engineCpuP95Us": 59.979,
+        "engineCpuP99Us": 112.33,
+        "means": {
+          "eclasses": 12.1871,
+          "enodes": 13.6378,
+          "estimatedBytes": 3408.7344,
+          "slotMappings": 0.0,
+          "slots": 0.0
+        },
+        "taskElapsedSeconds": {
+          "engine": 0.126431959,
+          "parse": 14.050902198,
+          "total": 14.194419755
+        },
+        "totalDistance": 17665,
+        "zeros": 190
+      }
+    },
+    "1": {
+      "higherDistance": 650,
+      "lowerDistance": 0,
+      "medianCpuChangeUs": 5.476,
+      "n": 22506,
+      "typed": {
+        "cpuSeconds": {
+          "adapter": 0.254596537,
+          "comparison": 1.745147017,
+          "engine": 2.0115329,
+          "parse": 44.887142672,
+          "total": 47.050489833
+        },
+        "engineCpuMaxUs": 9456.545,
+        "engineCpuMedianUs": 78.06,
+        "engineCpuP95Us": 175.36,
+        "engineCpuP99Us": 271.809,
+        "means": {
+          "eclasses": 24.3379,
+          "enodes": 26.3688,
+          "estimatedBytes": 8598.1682,
+          "slotMappings": 31.7779,
+          "slots": 11.7452
+        },
+        "taskElapsedSeconds": {
+          "engine": 2.076766934,
+          "parse": 84.767575958,
+          "total": 87.020506284
+        },
+        "totalDistance": 214039,
+        "zeros": 1896
+      },
+      "typedEngineFaster": 7592,
+      "typedEngineSavingsSeconds": -0.129183723,
+      "typedEngineSlower": 14911,
+      "untyped": {
+        "cpuSeconds": {
+          "adapter": 0.125279189,
+          "comparison": 1.745108019,
+          "engine": 1.882349177,
+          "parse": 44.477126339,
+          "total": 46.555757383
+        },
+        "engineCpuMaxUs": 9470.647,
+        "engineCpuMedianUs": 71.48,
+        "engineCpuP95Us": 171.92,
+        "engineCpuP99Us": 268.689,
+        "means": {
+          "eclasses": 24.2669,
+          "enodes": 26.2978,
+          "estimatedBytes": 6982.7019,
+          "slotMappings": 31.6741,
+          "slots": 11.6743
+        },
+        "taskElapsedSeconds": {
+          "engine": 1.937340667,
+          "parse": 81.837080721,
+          "total": 83.998936245
+        },
+        "totalDistance": 213149,
+        "zeros": 1896
+      }
+    },
+    "10": {
+      "higherDistance": 0,
+      "lowerDistance": 0,
+      "medianCpuChangeUs": -1723.443,
+      "n": 12,
+      "typed": {
+        "cpuSeconds": {
+          "adapter": 0.000433259,
+          "comparison": 0.016954036,
+          "engine": 0.017396565,
+          "parse": 0.027368079,
+          "total": 0.044984784
+        },
+        "engineCpuMaxUs": 3765.576,
+        "engineCpuMedianUs": 1384.025,
+        "engineCpuP95Us": 3765.576,
+        "engineCpuP99Us": 3765.576,
+        "means": {
+          "eclasses": 76.1667,
+          "enodes": 80.1667,
+          "estimatedBytes": 32865.0,
+          "slotMappings": 254.5,
+          "slots": 86.9167
+        },
+        "taskElapsedSeconds": {
+          "engine": 0.017404979,
+          "parse": 0.056160246,
+          "total": 0.073790607
+        },
+        "totalDistance": 1079,
+        "zeros": 0
+      },
+      "typedEngineFaster": 11,
+      "typedEngineSavingsSeconds": 1.570240582,
+      "typedEngineSlower": 1,
+      "untyped": {
+        "cpuSeconds": {
+          "adapter": 0.000167149,
+          "comparison": 1.587460598,
+          "engine": 1.587637147,
+          "parse": 0.02780456,
+          "total": 1.615718937
+        },
+        "engineCpuMaxUs": 1514397.87,
+        "engineCpuMedianUs": 2966.988,
+        "engineCpuP95Us": 1514397.87,
+        "engineCpuP99Us": 1514397.87,
+        "means": {
+          "eclasses": 68.25,
+          "enodes": 72.25,
+          "estimatedBytes": 21431.6667,
+          "slotMappings": 227.4167,
+          "slots": 73.3333
+        },
+        "taskElapsedSeconds": {
+          "engine": 1.62333005,
+          "parse": 0.050427063,
+          "total": 1.674038956
+        },
+        "totalDistance": 1079,
+        "zeros": 0
+      }
+    },
+    "11": {
+      "higherDistance": 0,
+      "lowerDistance": 0,
+      "medianCpuChangeUs": -22961.235,
+      "n": 5,
+      "typed": {
+        "cpuSeconds": {
+          "adapter": 0.000288827,
+          "comparison": 0.008965348,
+          "engine": 0.009257845,
+          "parse": 0.013065984,
+          "total": 0.022418288
+        },
+        "engineCpuMaxUs": 3998.265,
+        "engineCpuMedianUs": 1546.204,
+        "engineCpuP95Us": 3998.265,
+        "engineCpuP99Us": 3998.265,
+        "means": {
+          "eclasses": 117.4,
+          "enodes": 121.8,
+          "estimatedBytes": 54812.0,
+          "slotMappings": 509.8,
+          "slots": 180.8
+        },
+        "taskElapsedSeconds": {
+          "engine": 0.009259281,
+          "parse": 0.023051738,
+          "total": 0.032407629
+        },
+        "totalDistance": 601,
+        "zeros": 0
+      },
+      "typedEngineFaster": 5,
+      "typedEngineSavingsSeconds": 0.772961292,
+      "typedEngineSlower": 0,
+      "untyped": {
+        "cpuSeconds": {
+          "adapter": 9.4789e-05,
+          "comparison": 0.782119958,
+          "engine": 0.782219137,
+          "parse": 0.013296491,
+          "total": 0.795665597
+        },
+        "engineCpuMaxUs": 690833.408,
+        "engineCpuMedianUs": 24513.168,
+        "engineCpuP95Us": 690833.408,
+        "engineCpuP99Us": 690833.408,
+        "means": {
+          "eclasses": 101.2,
+          "enodes": 105.6,
+          "estimatedBytes": 32460.8,
+          "slotMappings": 455.4,
+          "slots": 154.0
+        },
+        "taskElapsedSeconds": {
+          "engine": 0.805148074,
+          "parse": 0.023028917,
+          "total": 0.828328794
+        },
+        "totalDistance": 601,
+        "zeros": 0
+      }
+    },
+    "2": {
+      "higherDistance": 2248,
+      "lowerDistance": 781,
+      "medianCpuChangeUs": 4.551,
+      "n": 19555,
+      "typed": {
+        "cpuSeconds": {
+          "adapter": 0.317878922,
+          "comparison": 2.43977093,
+          "engine": 2.768630608,
+          "parse": 49.508409793,
+          "total": 52.454927639
+        },
+        "engineCpuMaxUs": 12195.513,
+        "engineCpuMedianUs": 122.1,
+        "engineCpuP95Us": 268.499,
+        "engineCpuP99Us": 416.978,
+        "means": {
+          "eclasses": 33.1723,
+          "enodes": 35.6716,
+          "estimatedBytes": 12733.4874,
+          "slotMappings": 66.8947,
+          "slots": 25.1732
+        },
+        "taskElapsedSeconds": {
+          "engine": 2.852941017,
+          "parse": 94.323930307,
+          "total": 97.377026923
+        },
+        "totalDistance": 316413,
+        "zeros": 136
+      },
+      "typedEngineFaster": 8108,
+      "typedEngineSavingsSeconds": -0.060019569,
+      "typedEngineSlower": 11445,
+      "untyped": {
+        "cpuSeconds": {
+          "adapter": 0.145025256,
+          "comparison": 2.552006481,
+          "engine": 2.708611039,
+          "parse": 49.270454764,
+          "total": 52.209198469
+        },
+        "engineCpuMaxUs": 13096.495,
+        "engineCpuMedianUs": 117.929,
+        "engineCpuP95Us": 272.909,
+        "engineCpuP99Us": 437.329,
+        "means": {
+          "eclasses": 32.2044,
+          "enodes": 34.7037,
+          "estimatedBytes": 9543.0018,
+          "slotMappings": 65.6713,
+          "slots": 24.2014
+        },
+        "taskElapsedSeconds": {
+          "engine": 2.777329192,
+          "parse": 89.546168142,
+          "total": 92.580148353
+        },
+        "totalDistance": 314676,
+        "zeros": 136
+      }
+    },
+    "3": {
+      "higherDistance": 2253,
+      "lowerDistance": 709,
+      "medianCpuChangeUs": -10.77,
+      "n": 10490,
+      "typed": {
+        "cpuSeconds": {
+          "adapter": 0.29039019,
+          "comparison": 2.674538837,
+          "engine": 2.971896315,
+          "parse": 29.659324273,
+          "total": 32.7865825
+        },
+        "engineCpuMaxUs": 29035.344,
+        "engineCpuMedianUs": 229.104,
+        "engineCpuP95Us": 569.298,
+        "engineCpuP99Us": 936.926,
+        "means": {
+          "eclasses": 45.4352,
+          "enodes": 48.6041,
+          "estimatedBytes": 18929.7684,
+          "slotMappings": 129.7307,
+          "slots": 48.6369
+        },
+        "taskElapsedSeconds": {
+          "engine": 3.087475179,
+          "parse": 54.347725171,
+          "total": 57.60861521
+        },
+        "totalDistance": 266069,
+        "zeros": 4
+      },
+      "typedEngineFaster": 5973,
+      "typedEngineSavingsSeconds": 0.380814846,
+      "typedEngineSlower": 4517,
+      "untyped": {
+        "cpuSeconds": {
+          "adapter": 0.112825822,
+          "comparison": 3.232386637,
+          "engine": 3.352711161,
+          "parse": 29.377372901,
+          "total": 32.92077716
+        },
+        "engineCpuMaxUs": 42479.273,
+        "engineCpuMedianUs": 248.779,
+        "engineCpuP95Us": 636.418,
+        "engineCpuP99Us": 1086.406,
+        "means": {
+          "eclasses": 43.5468,
+          "enodes": 46.7157,
+          "estimatedBytes": 13273.0633,
+          "slotMappings": 125.9173,
+          "slots": 46.1701
+        },
+        "taskElapsedSeconds": {
+          "engine": 3.469003838,
+          "parse": 51.720449796,
+          "total": 55.403990148
+        },
+        "totalDistance": 264287,
+        "zeros": 4
+      }
+    },
+    "4": {
+      "higherDistance": 1015,
+      "lowerDistance": 115,
+      "medianCpuChangeUs": -86.45,
+      "n": 3545,
+      "typed": {
+        "cpuSeconds": {
+          "adapter": 0.186230319,
+          "comparison": 1.615145802,
+          "engine": 1.804298916,
+          "parse": 13.752569894,
+          "total": 15.647210832
+        },
+        "engineCpuMaxUs": 24203.989,
+        "engineCpuMedianUs": 396.678,
+        "engineCpuP95Us": 1137.846,
+        "engineCpuP99Us": 2244.711,
+        "means": {
+          "eclasses": 55.8691,
+          "enodes": 59.567,
+          "estimatedBytes": 24103.0832,
+          "slotMappings": 178.3879,
+          "slots": 66.5267
+        },
+        "taskElapsedSeconds": {
+          "engine": 1.876819036,
+          "parse": 22.83111735,
+          "total": 24.810765429
+        },
+        "totalDistance": 119138,
+        "zeros": 0
+      },
+      "typedEngineFaster": 2451,
+      "typedEngineSavingsSeconds": 1.992318714,
+      "typedEngineSlower": 1094,
+      "untyped": {
+        "cpuSeconds": {
+          "adapter": 0.072251937,
+          "comparison": 3.721257373,
+          "engine": 3.79661763,
+          "parse": 13.45057815,
+          "total": 17.361360883
+        },
+        "engineCpuMaxUs": 30028.012,
+        "engineCpuMedianUs": 549.408,
+        "engineCpuP95Us": 2436.681,
+        "engineCpuP99Us": 15644.992,
+        "means": {
+          "eclasses": 52.6601,
+          "enodes": 56.358,
+          "estimatedBytes": 16237.5554,
+          "slotMappings": 170.6528,
+          "slots": 61.9137
+        },
+        "taskElapsedSeconds": {
+          "engine": 3.938659297,
+          "parse": 21.425448595,
+          "total": 25.488536378
+        },
+        "totalDistance": 117809,
+        "zeros": 0
+      }
+    },
+    "5": {
+      "higherDistance": 61,
+      "lowerDistance": 8,
+      "medianCpuChangeUs": -225.014,
+      "n": 560,
+      "typed": {
+        "cpuSeconds": {
+          "adapter": 0.02886255,
+          "comparison": 0.29813488,
+          "engine": 0.327387497,
+          "parse": 1.505750354,
+          "total": 1.842209348
+        },
+        "engineCpuMaxUs": 29321.223,
+        "engineCpuMedianUs": 392.773,
+        "engineCpuP95Us": 970.657,
+        "engineCpuP99Us": 3045.688,
+        "means": {
+          "eclasses": 59.2214,
+          "enodes": 63.0054,
+          "estimatedBytes": 25090.3179,
+          "slotMappings": 183.9661,
+          "slots": 66.0911
+        },
+        "taskElapsedSeconds": {
+          "engine": 0.342021526,
+          "parse": 2.830805922,
+          "total": 3.182900319
+        },
+        "totalDistance": 26490,
+        "zeros": 0
+      },
+      "typedEngineFaster": 446,
+      "typedEngineSavingsSeconds": 0.429134087,
+      "typedEngineSlower": 114,
+      "untyped": {
+        "cpuSeconds": {
+          "adapter": 0.011479635,
+          "comparison": 0.744585312,
+          "engine": 0.756521584,
+          "parse": 1.487241251,
+          "total": 2.254388662
+        },
+        "engineCpuMaxUs": 45965.691,
+        "engineCpuMedianUs": 628.768,
+        "engineCpuP95Us": 5501.67,
+        "engineCpuP99Us": 8857.007,
+        "means": {
+          "eclasses": 56.0464,
+          "enodes": 59.8304,
+          "estimatedBytes": 17296.825,
+          "slotMappings": 176.3071,
+          "slots": 61.5286
+        },
+        "taskElapsedSeconds": {
+          "engine": 0.79297303,
+          "parse": 2.660146328,
+          "total": 3.46600049
+        },
+        "totalDistance": 26390,
+        "zeros": 0
+      }
+    },
+    "6": {
+      "higherDistance": 106,
+      "lowerDistance": 15,
+      "medianCpuChangeUs": 4.479,
+      "n": 990,
+      "typed": {
+        "cpuSeconds": {
+          "adapter": 0.029193352,
+          "comparison": 0.551916417,
+          "engine": 0.581764947,
+          "parse": 2.069424797,
+          "total": 2.665373271
+        },
+        "engineCpuMaxUs": 47346.334,
+        "engineCpuMedianUs": 222.599,
+        "engineCpuP95Us": 1574.564,
+        "engineCpuP99Us": 2464.591,
+        "means": {
+          "eclasses": 58.8071,
+          "enodes": 61.697,
+          "estimatedBytes": 25230.2404,
+          "slotMappings": 187.1242,
+          "slots": 69.6707
+        },
+        "taskElapsedSeconds": {
+          "engine": 0.610067486,
+          "parse": 3.763956185,
+          "total": 4.39011377
+        },
+        "totalDistance": 41744,
+        "zeros": 2
+      },
+      "typedEngineFaster": 482,
+      "typedEngineSavingsSeconds": 3.335158468,
+      "typedEngineSlower": 508,
+      "untyped": {
+        "cpuSeconds": {
+          "adapter": 0.010548917,
+          "comparison": 3.905696101,
+          "engine": 3.916923415,
+          "parse": 2.003818564,
+          "total": 5.937314439
+        },
+        "engineCpuMaxUs": 74863.241,
+        "engineCpuMedianUs": 212.544,
+        "engineCpuP95Us": 32443.088,
+        "engineCpuP99Us": 55335.473,
+        "means": {
+          "eclasses": 55.8818,
+          "enodes": 58.7717,
+          "estimatedBytes": 17156.7737,
+          "slotMappings": 181.4626,
+          "slots": 65.9152
+        },
+        "taskElapsedSeconds": {
+          "engine": 4.052454779,
+          "parse": 3.530002529,
+          "total": 7.60039317
+        },
+        "totalDistance": 41607,
+        "zeros": 2
+      }
+    },
+    "7": {
+      "higherDistance": 1,
+      "lowerDistance": 0,
+      "medianCpuChangeUs": -750.518,
+      "n": 63,
+      "typed": {
+        "cpuSeconds": {
+          "adapter": 0.002165935,
+          "comparison": 0.049557025,
+          "engine": 0.05177007,
+          "parse": 0.145916857,
+          "total": 0.198656554
+        },
+        "engineCpuMaxUs": 3921.056,
+        "engineCpuMedianUs": 571.008,
+        "engineCpuP95Us": 1949.132,
+        "engineCpuP99Us": 3921.056,
+        "means": {
+          "eclasses": 65.5397,
+          "enodes": 69.1587,
+          "estimatedBytes": 28065.3651,
+          "slotMappings": 214.0317,
+          "slots": 74.6032
+        },
+        "taskElapsedSeconds": {
+          "engine": 0.053546056,
+          "parse": 0.273585215,
+          "total": 0.328126299
+        },
+        "totalDistance": 3979,
+        "zeros": 0
+      },
+      "typedEngineFaster": 55,
+      "typedEngineSavingsSeconds": 0.17175196,
+      "typedEngineSlower": 8,
+      "untyped": {
+        "cpuSeconds": {
+          "adapter": 0.000824896,
+          "comparison": 0.222643414,
+          "engine": 0.22352203,
+          "parse": 0.133407818,
+          "total": 0.358108374
+        },
+        "engineCpuMaxUs": 21941.938,
+        "engineCpuMedianUs": 1797.553,
+        "engineCpuP95Us": 13649.729,
+        "engineCpuP99Us": 21941.938,
+        "means": {
+          "eclasses": 61.6825,
+          "enodes": 65.3016,
+          "estimatedBytes": 19183.3651,
+          "slotMappings": 203.5714,
+          "slots": 68.9048
+        },
+        "taskElapsedSeconds": {
+          "engine": 0.226312094,
+          "parse": 0.251843532,
+          "total": 0.479361234
+        },
+        "totalDistance": 3977,
+        "zeros": 0
+      }
+    },
+    "8": {
+      "higherDistance": 7,
+      "lowerDistance": 0,
+      "medianCpuChangeUs": -1607.984,
+      "n": 37,
+      "typed": {
+        "cpuSeconds": {
+          "adapter": 0.001544377,
+          "comparison": 0.032013051,
+          "engine": 0.033587868,
+          "parse": 0.121614081,
+          "total": 0.155924337
+        },
+        "engineCpuMaxUs": 2771.38,
+        "engineCpuMedianUs": 860.897,
+        "engineCpuP95Us": 1952.143,
+        "engineCpuP99Us": 2771.38,
+        "means": {
+          "eclasses": 74.9459,
+          "enodes": 78.8108,
+          "estimatedBytes": 32509.7838,
+          "slotMappings": 254.0,
+          "slots": 91.4595
+        },
+        "taskElapsedSeconds": {
+          "engine": 0.033803379,
+          "parse": 0.207114066,
+          "total": 0.241657431
+        },
+        "totalDistance": 2966,
+        "zeros": 0
+      },
+      "typedEngineFaster": 32,
+      "typedEngineSavingsSeconds": 0.172884276,
+      "typedEngineSlower": 5,
+      "untyped": {
+        "cpuSeconds": {
+          "adapter": 0.000551278,
+          "comparison": 0.205887306,
+          "engine": 0.206472144,
+          "parse": 0.120190144,
+          "total": 0.32782856
+        },
+        "engineCpuMaxUs": 58829.552,
+        "engineCpuMedianUs": 2993.489,
+        "engineCpuP95Us": 36588.523,
+        "engineCpuP99Us": 58829.552,
+        "means": {
+          "eclasses": 69.0,
+          "enodes": 72.8649,
+          "estimatedBytes": 21461.5676,
+          "slotMappings": 235.0811,
+          "slots": 81.5676
+        },
+        "taskElapsedSeconds": {
+          "engine": 0.217479658,
+          "parse": 0.205660794,
+          "total": 0.424330463
+        },
+        "totalDistance": 2959,
+        "zeros": 0
+      }
+    },
+    "9": {
+      "higherDistance": 0,
+      "lowerDistance": 0,
+      "medianCpuChangeUs": -477.428,
+      "n": 14,
+      "typed": {
+        "cpuSeconds": {
+          "adapter": 0.000607047,
+          "comparison": 0.019343639,
+          "engine": 0.019962046,
+          "parse": 0.049798022,
+          "total": 0.070031906
+        },
+        "engineCpuMaxUs": 3420.617,
+        "engineCpuMedianUs": 1303.235,
+        "engineCpuP95Us": 3420.617,
+        "engineCpuP99Us": 3420.617,
+        "means": {
+          "eclasses": 83.4286,
+          "enodes": 87.2857,
+          "estimatedBytes": 36017.7143,
+          "slotMappings": 288.5,
+          "slots": 97.3571
+        },
+        "taskElapsedSeconds": {
+          "engine": 0.021549997,
+          "parse": 0.101085272,
+          "total": 0.12291302
+        },
+        "totalDistance": 1369,
+        "zeros": 0
+      },
+      "typedEngineFaster": 10,
+      "typedEngineSavingsSeconds": 0.023501622,
+      "typedEngineSlower": 4,
+      "untyped": {
+        "cpuSeconds": {
+          "adapter": 0.000247098,
+          "comparison": 0.04320417,
+          "engine": 0.043463668,
+          "parse": 0.047968334,
+          "total": 0.091742011
+        },
+        "engineCpuMaxUs": 10470.981,
+        "engineCpuMedianUs": 1703.694,
+        "engineCpuP95Us": 10470.981,
+        "engineCpuP99Us": 10470.981,
+        "means": {
+          "eclasses": 80.7143,
+          "enodes": 84.5714,
+          "estimatedBytes": 25122.7143,
+          "slotMappings": 283.1429,
+          "slots": 94.0
+        },
+        "taskElapsedSeconds": {
+          "engine": 0.043478342,
+          "parse": 0.085063715,
+          "total": 0.128859601
+        },
+        "totalDistance": 1369,
+        "zeros": 0
+      }
+    }
+  },
+  "byMixAndSize": {
+    "mixed 0-2": {
+      "higherDistance": 1989,
+      "lowerDistance": 781,
+      "medianCpuChangeUs": 3.579,
+      "n": 13246,
+      "typed": {
+        "cpuSeconds": {
+          "adapter": 0.218196016,
+          "comparison": 1.536956823,
+          "engine": 1.762522168,
+          "parse": 35.759270871,
+          "total": 37.646782678
+        },
+        "engineCpuMaxUs": 12195.513,
+        "engineCpuMedianUs": 114.85,
+        "engineCpuP95Us": 246.639,
+        "engineCpuP99Us": 390.119,
+        "means": {
+          "eclasses": 33.2228,
+          "enodes": 35.6259,
+          "estimatedBytes": 12705.6526,
+          "slotMappings": 65.1389,
+          "slots": 24.9973
+        },
+        "taskElapsedSeconds": {
+          "engine": 1.825765578,
+          "parse": 68.33432068,
+          "total": 70.30069494
+        },
+        "totalDistance": 203613,
+        "zeros": 87
+      },
+      "typedEngineFaster": 5706,
+      "typedEngineSavingsSeconds": -0.019716169,
+      "typedEngineSlower": 7539,
+      "untyped": {
+        "cpuSeconds": {
+          "adapter": 0.100465301,
+          "comparison": 1.634514849,
+          "engine": 1.742805999,
+          "parse": 35.606809798,
+          "total": 37.513324455
+        },
+        "engineCpuMaxUs": 13096.495,
+        "engineCpuMedianUs": 112.004,
+        "engineCpuP95Us": 255.459,
+        "engineCpuP99Us": 422.979,
+        "means": {
+          "eclasses": 31.8316,
+          "enodes": 34.2348,
+          "estimatedBytes": 9401.3492,
+          "slotMappings": 63.3772,
+          "slots": 23.6006
+        },
+        "taskElapsedSeconds": {
+          "engine": 1.782813489,
+          "parse": 64.882019491,
+          "total": 66.844888883
+        },
+        "totalDistance": 202168,
+        "zeros": 87
+      }
+    },
+    "mixed 3-5": {
+      "higherDistance": 3259,
+      "lowerDistance": 832,
+      "medianCpuChangeUs": -31.649,
+      "n": 11824,
+      "typed": {
+        "cpuSeconds": {
+          "adapter": 0.424157749,
+          "comparison": 3.504856277,
+          "engine": 3.937436184,
+          "parse": 39.48021021,
+          "total": 43.637144396
+        },
+        "engineCpuMaxUs": 29321.223,
+        "engineCpuMedianUs": 246.794,
+        "engineCpuP95Us": 721.497,
+        "engineCpuP99Us": 1423.525,
+        "means": {
+          "eclasses": 49.2263,
+          "enodes": 52.5155,
+          "estimatedBytes": 20718.8354,
+          "slotMappings": 144.1064,
+          "slots": 54.7194
+        },
+        "taskElapsedSeconds": {
+          "engine": 4.093302468,
+          "parse": 69.850127157,
+          "total": 74.191128957
+        },
+        "totalDistance": 322395,
+        "zeros": 4
+      },
+      "typedEngineFaster": 7717,
+      "typedEngineSavingsSeconds": 2.804464593,
+      "typedEngineSlower": 4107,
+      "untyped": {
+        "cpuSeconds": {
+          "adapter": 0.168715153,
+          "comparison": 6.564110977,
+          "engine": 6.741900777,
+          "parse": 38.957693085,
+          "total": 45.974950312
+        },
+        "engineCpuMaxUs": 45965.691,
+        "engineCpuMedianUs": 284.299,
+        "engineCpuP95Us": 1443.865,
+        "engineCpuP99Us": 5195.811,
+        "means": {
+          "eclasses": 46.4469,
+          "enodes": 49.736,
+          "estimatedBytes": 14179.3577,
+          "slotMappings": 138.051,
+          "slots": 50.9401
+        },
+        "taskElapsedSeconds": {
+          "engine": 6.987236322,
+          "parse": 66.056694762,
+          "total": 73.348104011
+        },
+        "totalDistance": 319276,
+        "zeros": 4
+      }
+    },
+    "mixed 6+": {
+      "higherDistance": 114,
+      "lowerDistance": 15,
+      "medianCpuChangeUs": -9.31,
+      "n": 991,
+      "typed": {
+        "cpuSeconds": {
+          "adapter": 0.030137027,
+          "comparison": 0.40482925,
+          "engine": 0.435624115,
+          "parse": 2.184631356,
+          "total": 2.634935695
+        },
+        "engineCpuMaxUs": 3998.265,
+        "engineCpuMedianUs": 222.759,
+        "engineCpuP95Us": 1453.085,
+        "engineCpuP99Us": 1952.143,
+        "means": {
+          "eclasses": 60.1615,
+          "enodes": 63.0272,
+          "estimatedBytes": 25899.2876,
+          "slotMappings": 193.0414,
+          "slots": 72.3946
+        },
+        "taskElapsedSeconds": {
+          "engine": 0.452401543,
+          "parse": 3.947263822,
+          "total": 4.416254445
+        },
+        "totalDistance": 43325,
+        "zeros": 2
+      },
+      "typedEngineFaster": 530,
+      "typedEngineSavingsSeconds": 6.073343521,
+      "typedEngineSlower": 461,
+      "untyped": {
+        "cpuSeconds": {
+          "adapter": 0.010964002,
+          "comparison": 6.497312637,
+          "engine": 6.508967636,
+          "parse": 2.104636939,
+          "total": 8.631228083
+        },
+        "engineCpuMaxUs": 1514397.87,
+        "engineCpuMedianUs": 211.83,
+        "engineCpuP95Us": 32718.568,
+        "engineCpuP99Us": 58328.651,
+        "means": {
+          "eclasses": 56.556,
+          "enodes": 59.4218,
+          "estimatedBytes": 17370.3128,
+          "slotMappings": 185.336,
+          "slots": 67.5641
+        },
+        "taskElapsedSeconds": {
+          "engine": 6.710635941,
+          "parse": 3.670934012,
+          "total": 10.400567267
+        },
+        "totalDistance": 43179,
+        "zeros": 2
+      }
+    },
+    "noBinders 0-2": {
+      "higherDistance": 0,
+      "lowerDistance": 0,
+      "medianCpuChangeUs": -0.41,
+      "n": 3821,
+      "typed": {
+        "cpuSeconds": {
+          "adapter": 0.010297913,
+          "comparison": 0.109502065,
+          "engine": 0.121637327,
+          "parse": 7.925572593,
+          "total": 8.061151177
+        },
+        "engineCpuMaxUs": 330.568,
+        "engineCpuMedianUs": 28.99,
+        "engineCpuP95Us": 56.8,
+        "engineCpuP99Us": 107.14,
+        "means": {
+          "eclasses": 12.1871,
+          "enodes": 13.6378,
+          "estimatedBytes": 3701.2253,
+          "slotMappings": 0.0,
+          "slots": 0.0
+        },
+        "taskElapsedSeconds": {
+          "engine": 0.12464772,
+          "parse": 14.367753191,
+          "total": 14.51042489
+        },
+        "totalDistance": 17665,
+        "zeros": 190
+      },
+      "typedEngineFaster": 2045,
+      "typedEngineSavingsSeconds": 0.003969629,
+      "typedEngineSlower": 1776,
+      "untyped": {
+        "cpuSeconds": {
+          "adapter": 0.011142421,
+          "comparison": 0.112631832,
+          "engine": 0.125606956,
+          "parse": 7.925212915,
+          "total": 8.064862925
+        },
+        "engineCpuMaxUs": 1217.426,
+        "engineCpuMedianUs": 29.449,
+        "engineCpuP95Us": 59.979,
+        "engineCpuP99Us": 112.33,
+        "means": {
+          "eclasses": 12.1871,
+          "enodes": 13.6378,
+          "estimatedBytes": 3408.7344,
+          "slotMappings": 0.0,
+          "slots": 0.0
+        },
+        "taskElapsedSeconds": {
+          "engine": 0.126431959,
+          "parse": 14.050902198,
+          "total": 14.194419755
+        },
+        "totalDistance": 17665,
+        "zeros": 190
+      }
+    },
+    "single 0-2": {
+      "higherDistance": 909,
+      "lowerDistance": 0,
+      "medianCpuChangeUs": 5.71,
+      "n": 28815,
+      "typed": {
+        "cpuSeconds": {
+          "adapter": 0.354279443,
+          "comparison": 2.647961124,
+          "engine": 3.01764134,
+          "parse": 58.636281594,
+          "total": 61.858634794
+        },
+        "engineCpuMaxUs": 9456.545,
+        "engineCpuMedianUs": 88.049,
+        "engineCpuP95Us": 223.199,
+        "engineCpuP99Us": 342.549,
+        "means": {
+          "eclasses": 26.249,
+          "enodes": 28.4266,
+          "estimatedBytes": 9516.3854,
+          "slotMappings": 40.2738,
+          "slots": 14.7661
+        },
+        "taskElapsedSeconds": {
+          "engine": 3.103942373,
+          "parse": 110.757185585,
+          "total": 114.096838267
+        },
+        "totalDistance": 326839,
+        "zeros": 1945
+      },
+      "typedEngineFaster": 9994,
+      "typedEngineSavingsSeconds": -0.169487123,
+      "typedEngineSlower": 18817,
+      "untyped": {
+        "cpuSeconds": {
+          "adapter": 0.169839144,
+          "comparison": 2.662599651,
+          "engine": 2.848154217,
+          "parse": 58.140771305,
+          "total": 61.251631397
+        },
+        "engineCpuMaxUs": 9470.647,
+        "engineCpuMedianUs": 80.92,
+        "engineCpuP95Us": 219.909,
+        "engineCpuP99Us": 336.209,
+        "means": {
+          "eclasses": 26.1762,
+          "enodes": 28.3538,
+          "estimatedBytes": 7608.392,
+          "slotMappings": 40.1724,
+          "slots": 14.6933
+        },
+        "taskElapsedSeconds": {
+          "engine": 2.93185637,
+          "parse": 106.501229372,
+          "total": 109.734195715
+        },
+        "totalDistance": 325657,
+        "zeros": 1945
+      }
+    },
+    "single 3-5": {
+      "higherDistance": 70,
+      "lowerDistance": 0,
+      "medianCpuChangeUs": 11.979,
+      "n": 2771,
+      "typed": {
+        "cpuSeconds": {
+          "adapter": 0.08132531,
+          "comparison": 1.082963242,
+          "engine": 1.166146544,
+          "parse": 5.437434311,
+          "total": 6.638858284
+        },
+        "engineCpuMaxUs": 29035.344,
+        "engineCpuMedianUs": 334.249,
+        "engineCpuP95Us": 826.617,
+        "engineCpuP99Us": 1408.534,
+        "means": {
+          "eclasses": 45.3926,
+          "enodes": 48.8495,
+          "estimatedBytes": 19159.0646,
+          "slotMappings": 141.5976,
+          "slots": 49.0967
+        },
+        "taskElapsedSeconds": {
+          "engine": 1.213013273,
+          "parse": 10.159521286,
+          "total": 11.411152001
+        },
+        "totalDistance": 89302,
+        "zeros": 0
+      },
+      "typedEngineFaster": 1153,
+      "typedEngineSavingsSeconds": -0.002196946,
+      "typedEngineSlower": 1618,
+      "untyped": {
+        "cpuSeconds": {
+          "adapter": 0.027842241,
+          "comparison": 1.134118345,
+          "engine": 1.163949598,
+          "parse": 5.357499217,
+          "total": 6.561576393
+        },
+        "engineCpuMaxUs": 42479.273,
+        "engineCpuMedianUs": 314.129,
+        "engineCpuP95Us": 831.607,
+        "engineCpuP99Us": 1283.286,
+        "means": {
+          "eclasses": 45.3569,
+          "enodes": 48.8138,
+          "estimatedBytes": 14011.5713,
+          "slotMappings": 141.5568,
+          "slots": 49.061
+        },
+        "taskElapsedSeconds": {
+          "engine": 1.213399843,
+          "parse": 9.749349957,
+          "total": 11.010423005
+        },
+        "totalDistance": 89210,
+        "zeros": 0
+      }
+    },
+    "single 6+": {
+      "higherDistance": 0,
+      "lowerDistance": 0,
+      "medianCpuChangeUs": -1.72,
+      "n": 130,
+      "typed": {
+        "cpuSeconds": {
+          "adapter": 0.00409577,
+          "comparison": 0.273920266,
+          "engine": 0.278115226,
+          "parse": 0.242556464,
+          "total": 0.522453445
+        },
+        "engineCpuMaxUs": 47346.334,
+        "engineCpuMedianUs": 1171.031,
+        "engineCpuP95Us": 3917.476,
+        "engineCpuP99Us": 46151.188,
+        "means": {
+          "eclasses": 62.8462,
+          "enodes": 66.8154,
+          "estimatedBytes": 26580.0923,
+          "slotMappings": 203.6385,
+          "slots": 66.3462
+        },
+        "taskElapsedSeconds": {
+          "engine": 0.293229635,
+          "parse": 0.4776889,
+          "total": 0.772754311
+        },
+        "totalDistance": 8413,
+        "zeros": 0
+      },
+      "typedEngineFaster": 65,
+      "typedEngineSavingsSeconds": -0.026845321,
+      "typedEngineSlower": 65,
+      "untyped": {
+        "cpuSeconds": {
+          "adapter": 0.001470125,
+          "comparison": 0.24969891,
+          "engine": 0.251269905,
+          "parse": 0.241848972,
+          "total": 0.495149835
+        },
+        "engineCpuMaxUs": 35346.157,
+        "engineCpuMedianUs": 1069.551,
+        "engineCpuP95Us": 3869.785,
+        "engineCpuP99Us": 30333.247,
+        "means": {
+          "eclasses": 62.8462,
+          "enodes": 66.8154,
+          "estimatedBytes": 19577.3692,
+          "slotMappings": 203.6385,
+          "slots": 66.3462
+        },
+        "taskElapsedSeconds": {
+          "engine": 0.257567056,
+          "parse": 0.475092538,
+          "total": 0.734744951
+        },
+        "totalDistance": 8413,
+        "zeros": 0
+      }
+    }
+  },
+  "bySourceTypeMix": {
+    "mixed": {
+      "higherDistance": 5362,
+      "lowerDistance": 1628,
+      "medianCpuChangeUs": -3.09,
+      "n": 26061,
+      "typed": {
+        "cpuSeconds": {
+          "adapter": 0.672490792,
+          "comparison": 5.44664235,
+          "engine": 6.135582467,
+          "parse": 77.424112437,
+          "total": 83.918862769
+        },
+        "engineCpuMaxUs": 29321.223,
+        "engineCpuMedianUs": 163.309,
+        "engineCpuP95Us": 568.797,
+        "engineCpuP99Us": 1223.505,
+        "means": {
+          "eclasses": 41.508,
+          "enodes": 44.3308,
+          "estimatedBytes": 16842.9753,
+          "slotMappings": 105.8305,
+          "slots": 40.2847
+        },
+        "taskElapsedSeconds": {
+          "engine": 6.371469589,
+          "parse": 142.131711659,
+          "total": 148.908078342
+        },
+        "totalDistance": 569333,
+        "zeros": 93
+      },
+      "typedEngineFaster": 13953,
+      "typedEngineSavingsSeconds": 8.858091945,
+      "typedEngineSlower": 12107,
+      "untyped": {
+        "cpuSeconds": {
+          "adapter": 0.280144456,
+          "comparison": 14.695938463,
+          "engine": 14.993674412,
+          "parse": 76.669139822,
+          "total": 92.11950285
+        },
+        "engineCpuMaxUs": 1514397.87,
+        "engineCpuMedianUs": 163.0,
+        "engineCpuP95Us": 1072.156,
+        "engineCpuP99Us": 4868.231,
+        "means": {
+          "eclasses": 39.4028,
+          "enodes": 42.2255,
+          "estimatedBytes": 11872.1836,
+          "slotMappings": 101.8947,
+          "slots": 37.6764
+        },
+        "taskElapsedSeconds": {
+          "engine": 15.480685752,
+          "parse": 134.609648265,
+          "total": 150.593560161
+        },
+        "totalDistance": 564623,
+        "zeros": 93
+      }
+    },
+    "noBinders": {
+      "higherDistance": 0,
+      "lowerDistance": 0,
+      "medianCpuChangeUs": -0.41,
+      "n": 3821,
+      "typed": {
+        "cpuSeconds": {
+          "adapter": 0.010297913,
+          "comparison": 0.109502065,
+          "engine": 0.121637327,
+          "parse": 7.925572593,
+          "total": 8.061151177
+        },
+        "engineCpuMaxUs": 330.568,
+        "engineCpuMedianUs": 28.99,
+        "engineCpuP95Us": 56.8,
+        "engineCpuP99Us": 107.14,
+        "means": {
+          "eclasses": 12.1871,
+          "enodes": 13.6378,
+          "estimatedBytes": 3701.2253,
+          "slotMappings": 0.0,
+          "slots": 0.0
+        },
+        "taskElapsedSeconds": {
+          "engine": 0.12464772,
+          "parse": 14.367753191,
+          "total": 14.51042489
+        },
+        "totalDistance": 17665,
+        "zeros": 190
+      },
+      "typedEngineFaster": 2045,
+      "typedEngineSavingsSeconds": 0.003969629,
+      "typedEngineSlower": 1776,
+      "untyped": {
+        "cpuSeconds": {
+          "adapter": 0.011142421,
+          "comparison": 0.112631832,
+          "engine": 0.125606956,
+          "parse": 7.925212915,
+          "total": 8.064862925
+        },
+        "engineCpuMaxUs": 1217.426,
+        "engineCpuMedianUs": 29.449,
+        "engineCpuP95Us": 59.979,
+        "engineCpuP99Us": 112.33,
+        "means": {
+          "eclasses": 12.1871,
+          "enodes": 13.6378,
+          "estimatedBytes": 3408.7344,
+          "slotMappings": 0.0,
+          "slots": 0.0
+        },
+        "taskElapsedSeconds": {
+          "engine": 0.126431959,
+          "parse": 14.050902198,
+          "total": 14.194419755
+        },
+        "totalDistance": 17665,
+        "zeros": 190
+      }
+    },
+    "single": {
+      "higherDistance": 979,
+      "lowerDistance": 0,
+      "medianCpuChangeUs": 5.869,
+      "n": 31716,
+      "typed": {
+        "cpuSeconds": {
+          "adapter": 0.439700523,
+          "comparison": 4.004844632,
+          "engine": 4.46190311,
+          "parse": 64.316272369,
+          "total": 69.019946523
+        },
+        "engineCpuMaxUs": 47346.334,
+        "engineCpuMedianUs": 94.245,
+        "engineCpuP95Us": 362.048,
+        "engineCpuP99Us": 747.587,
+        "means": {
+          "eclasses": 28.0715,
+          "enodes": 30.3683,
+          "estimatedBytes": 10428.8002,
+          "slotMappings": 49.796,
+          "slots": 17.977
+        },
+        "taskElapsedSeconds": {
+          "engine": 4.610185281,
+          "parse": 121.394395771,
+          "total": 126.280744579
+        },
+        "totalDistance": 424554,
+        "zeros": 1945
+      },
+      "typedEngineFaster": 11212,
+      "typedEngineSavingsSeconds": -0.19852939,
+      "typedEngineSlower": 20500,
+      "untyped": {
+        "cpuSeconds": {
+          "adapter": 0.19915151,
+          "comparison": 4.046416906,
+          "engine": 4.26337372,
+          "parse": 63.740119494,
+          "total": 68.308357625
+        },
+        "engineCpuMaxUs": 42479.273,
+        "engineCpuMedianUs": 87.17,
+        "engineCpuP95Us": 347.379,
+        "engineCpuP99Us": 743.597,
+        "means": {
+          "eclasses": 28.0023,
+          "enodes": 30.299,
+          "estimatedBytes": 8216.8917,
+          "slotMappings": 49.7003,
+          "slots": 17.9077
+        },
+        "taskElapsedSeconds": {
+          "engine": 4.402823269,
+          "parse": 116.725671867,
+          "total": 121.479363671
+        },
+        "totalDistance": 423280,
+        "zeros": 1945
+      }
+    }
+  },
+  "byUntypedCost": {
+    "10": {
+      "higherDistance": 2,
+      "lowerDistance": 0,
+      "medianCpuChangeUs": -58131.577,
+      "n": 10,
+      "typed": {
+        "cpuSeconds": {
+          "adapter": 0.000558518,
+          "comparison": 0.016358081,
+          "engine": 0.016925229,
+          "parse": 0.045685312,
+          "total": 0.062813249
+        },
+        "engineCpuMaxUs": 3998.265,
+        "engineCpuMedianUs": 1291.331,
+        "engineCpuP95Us": 3998.265,
+        "engineCpuP99Us": 3998.265,
+        "means": {
+          "eclasses": 100.2,
+          "enodes": 106.0,
+          "estimatedBytes": 50342.0,
+          "slotMappings": 513.7,
+          "slots": 178.9
+        },
+        "taskElapsedSeconds": {
+          "engine": 0.016933997,
+          "parse": 0.081449822,
+          "total": 0.09859137
+        },
+        "totalDistance": 848,
+        "zeros": 0
+      },
+      "typedEngineFaster": 10,
+      "typedEngineSavingsSeconds": 2.688312244,
+      "typedEngineSlower": 0,
+      "untyped": {
+        "cpuSeconds": {
+          "adapter": 0.00019707,
+          "comparison": 2.705030993,
+          "engine": 2.705237473,
+          "parse": 0.048502288,
+          "total": 2.754002009
+        },
+        "engineCpuMaxUs": 1514397.87,
+        "engineCpuMedianUs": 59431.673,
+        "engineCpuP95Us": 1514397.87,
+        "engineCpuP99Us": 1514397.87,
+        "means": {
+          "eclasses": 91.9,
+          "enodes": 97.7,
+          "estimatedBytes": 30531.8,
+          "slotMappings": 492.0,
+          "slots": 166.6
+        },
+        "taskElapsedSeconds": {
+          "engine": 2.779962944,
+          "parse": 0.078491126,
+          "total": 2.858722355
+        },
+        "totalDistance": 846,
+        "zeros": 0
+      }
+    },
+    "100": {
+      "higherDistance": 17,
+      "lowerDistance": 4,
+      "medianCpuChangeUs": -31376.298,
+      "n": 100,
+      "typed": {
+        "cpuSeconds": {
+          "adapter": 0.054005847,
+          "comparison": 0.393955092,
+          "engine": 0.448093298,
+          "parse": 1.234096827,
+          "total": 1.702203977
+        },
+        "engineCpuMaxUs": 47346.334,
+        "engineCpuMedianUs": 1347.69,
+        "engineCpuP95Us": 25607.266,
+        "engineCpuP99Us": 46151.188,
+        "means": {
+          "eclasses": 96.52,
+          "enodes": 102.24,
+          "estimatedBytes": 47880.8,
+          "slotMappings": 475.52,
+          "slots": 168.79
+        },
+        "taskElapsedSeconds": {
+          "engine": 0.485791478,
+          "parse": 1.998017095,
+          "total": 2.509861544
+        },
+        "totalDistance": 6900,
+        "zeros": 0
+      },
+      "typedEngineFaster": 98,
+      "typedEngineSavingsSeconds": 5.423535001,
+      "typedEngineSlower": 2,
+      "untyped": {
+        "cpuSeconds": {
+          "adapter": 0.017685205,
+          "comparison": 5.853806636,
+          "engine": 5.871628299,
+          "parse": 1.290065866,
+          "total": 7.180761731
+        },
+        "engineCpuMaxUs": 1514397.87,
+        "engineCpuMedianUs": 33691.524,
+        "engineCpuP95Us": 59312.299,
+        "engineCpuP99Us": 690833.408,
+        "means": {
+          "eclasses": 88.24,
+          "enodes": 93.96,
+          "estimatedBytes": 29018.78,
+          "slotMappings": 453.51,
+          "slots": 156.48
+        },
+        "taskElapsedSeconds": {
+          "engine": 6.077388559,
+          "parse": 2.012056716,
+          "total": 8.117178362
+        },
+        "totalDistance": 6879,
+        "zeros": 0
+      }
+    },
+    "616": {
+      "higherDistance": 177,
+      "lowerDistance": 12,
+      "medianCpuChangeUs": -3063.483,
+      "n": 616,
+      "typed": {
+        "cpuSeconds": {
+          "adapter": 0.113399575,
+          "comparison": 0.944900933,
+          "engine": 1.058958274,
+          "parse": 3.996374357,
+          "total": 5.106831441
+        },
+        "engineCpuMaxUs": 47346.334,
+        "engineCpuMedianUs": 873.152,
+        "engineCpuP95Us": 3482.057,
+        "engineCpuP99Us": 24203.989,
+        "means": {
+          "eclasses": 70.75,
+          "enodes": 75.4399,
+          "estimatedBytes": 32718.8442,
+          "slotMappings": 284.5049,
+          "slots": 103.6721
+        },
+        "taskElapsedSeconds": {
+          "engine": 1.143809347,
+          "parse": 6.098689155,
+          "total": 7.305800054
+        },
+        "totalDistance": 28869,
+        "zeros": 0
+      },
+      "typedEngineFaster": 601,
+      "typedEngineSavingsSeconds": 7.799459539,
+      "typedEngineSlower": 15,
+      "untyped": {
+        "cpuSeconds": {
+          "adapter": 0.040167812,
+          "comparison": 8.817480704,
+          "engine": 8.858417813,
+          "parse": 3.947631698,
+          "total": 12.867785604
+        },
+        "engineCpuMaxUs": 1514397.87,
+        "engineCpuMedianUs": 3979.33,
+        "engineCpuP95Us": 41579.745,
+        "engineCpuP99Us": 59204.409,
+        "means": {
+          "eclasses": 65.5097,
+          "enodes": 70.1997,
+          "estimatedBytes": 20865.8312,
+          "slotMappings": 270.2078,
+          "slots": 95.6169
+        },
+        "taskElapsedSeconds": {
+          "engine": 9.184133794,
+          "parse": 5.718445624,
+          "total": 14.981617157
+        },
+        "totalDistance": 28650,
+        "zeros": 0
+      }
+    }
+  },
+  "dataset": "12443944f3545e4dc1fa49d5ad27017541a40a13a713d7a21b32088a72446af3",
+  "excludeFirstRows": {
+    "1000": {
+      "higherDistance": 6154,
+      "lowerDistance": 1628,
+      "medianCpuChangeUs": 2.75,
+      "n": 60598,
+      "typed": {
+        "cpuSeconds": {
+          "adapter": 0.924022887,
+          "comparison": 8.679391189,
+          "engine": 9.637758377,
+          "parse": 140.735423017,
+          "total": 150.894532972
+        },
+        "engineCpuMaxUs": 17617.584,
+        "engineCpuMedianUs": 113.84,
+        "engineCpuP95Us": 421.019,
+        "engineCpuP99Us": 793.847,
+        "means": {
+          "eclasses": 32.5817,
+          "enodes": 35.0366,
+          "estimatedBytes": 12631.6647,
+          "slotMappings": 69.5574,
+          "slots": 25.9417
+        },
+        "taskElapsedSeconds": {
+          "engine": 9.948250109,
+          "parse": 267.274201547,
+          "total": 277.8114925
+        },
+        "totalDistance": 989474,
+        "zeros": 2228
+      },
+      "typedEngineFaster": 26657,
+      "typedEngineSavingsSeconds": 8.240644341,
+      "typedEngineSlower": 33936,
+      "untyped": {
+        "cpuSeconds": {
+          "adapter": 0.431461943,
+          "comparison": 17.410988163,
+          "engine": 17.878402718,
+          "parse": 139.317029223,
+          "total": 157.857652056
+        },
+        "engineCpuMaxUs": 1514397.87,
+        "engineCpuMedianUs": 108.004,
+        "engineCpuP95Us": 538.388,
+        "engineCpuP99Us": 1553.124,
+        "means": {
+          "eclasses": 31.6794,
+          "enodes": 34.1343,
+          "estimatedBytes": 9412.5967,
+          "slotMappings": 67.909,
+          "slots": 24.8414
+        },
+        "taskElapsedSeconds": {
+          "engine": 18.394523301,
+          "parse": 254.86566194,
+          "total": 273.996755185
+        },
+        "totalDistance": 983718,
+        "zeros": 2228
+      }
+    },
+    "5000": {
+      "higherDistance": 5878,
+      "lowerDistance": 1628,
+      "medianCpuChangeUs": 2.841,
+      "n": 56598,
+      "typed": {
+        "cpuSeconds": {
+          "adapter": 0.823003083,
+          "comparison": 7.779102753,
+          "engine": 8.633186092,
+          "parse": 130.949409362,
+          "total": 140.034123064
+        },
+        "engineCpuMaxUs": 7762.701,
+        "engineCpuMedianUs": 111.805,
+        "engineCpuP95Us": 395.519,
+        "engineCpuP99Us": 727.507,
+        "means": {
+          "eclasses": 32.4891,
+          "enodes": 34.929,
+          "estimatedBytes": 12563.2264,
+          "slotMappings": 68.6659,
+          "slots": 25.5259
+        },
+        "taskElapsedSeconds": {
+          "engine": 8.897549985,
+          "parse": 251.545837954,
+          "total": 260.957142126
+        },
+        "totalDistance": 924363,
+        "zeros": 2196
+      },
+      "typedEngineFaster": 24667,
+      "typedEngineSavingsSeconds": 7.176473439,
+      "typedEngineSlower": 31926,
+      "untyped": {
+        "cpuSeconds": {
+          "adapter": 0.369377745,
+          "comparison": 15.407672249,
+          "engine": 15.809659531,
+          "parse": 130.32923387,
+          "total": 146.711144446
+        },
+        "engineCpuMaxUs": 1514397.87,
+        "engineCpuMedianUs": 106.36,
+        "engineCpuP95Us": 495.648,
+        "engineCpuP99Us": 1397.244,
+        "means": {
+          "eclasses": 31.6195,
+          "enodes": 34.0594,
+          "estimatedBytes": 9389.8875,
+          "slotMappings": 67.1153,
+          "slots": 24.4836
+        },
+        "taskElapsedSeconds": {
+          "engine": 16.263496699,
+          "parse": 240.353056793,
+          "total": 257.255383109
+        },
+        "totalDistance": 918947,
+        "zeros": 2196
+      }
+    }
+  },
+  "excludingTwoLargestSavings": {
+    "higherDistance": 6341,
+    "lowerDistance": 1628,
+    "medianCpuChangeUs": 2.691,
+    "n": 61596,
+    "typed": {
+      "cpuSeconds": {
+        "adapter": 1.122373028,
+        "comparison": 9.554771811,
+        "engine": 10.712788118,
+        "parse": 149.656601069,
+        "total": 160.984236503
+      },
+      "engineCpuMaxUs": 47346.334,
+      "engineCpuMedianUs": 115.274,
+      "engineCpuP95Us": 455.258,
+      "engineCpuP99Us": 961.886,
+      "means": {
+        "eclasses": 32.7679,
+        "enodes": 35.2345,
+        "estimatedBytes": 12723.49,
+        "slotMappings": 70.3941,
+        "slots": 26.2928
+      },
+      "taskElapsedSeconds": {
+        "engine": 11.099966376,
+        "parse": 277.875916916,
+        "total": 289.674934122
+      },
+      "totalDistance": 1011290,
+      "zeros": 2228
+    },
+    "typedEngineFaster": 27208,
+    "typedEngineSavingsSeconds": 6.464635692,
+    "typedEngineSlower": 34383,
+    "untyped": {
+      "cpuSeconds": {
+        "adapter": 0.490396277,
+        "comparison": 16.649799733,
+        "engine": 17.17742381,
+        "parse": 148.324654944,
+        "total": 166.277616276
+      },
+      "engineCpuMaxUs": 74863.241,
+      "engineCpuMedianUs": 109.529,
+      "engineCpuP95Us": 603.508,
+      "engineCpuP99Us": 1848.194,
+      "means": {
+        "eclasses": 31.8417,
+        "enodes": 34.3084,
+        "estimatedBytes": 9464.1427,
+        "slotMappings": 68.6803,
+        "slots": 25.1539
+      },
+      "taskElapsedSeconds": {
+        "engine": 17.751853516,
+        "parse": 265.370814118,
+        "total": 283.993788179
+      },
+      "totalDistance": 1005306,
+      "zeros": 2228
+    }
+  },
+  "pairFileHashes": {
+    "slotted-egraph": "41ac9ca17ae90e280218a661f459570c2acf064accb45ac7b8cf1b5011e2d681",
+    "slotted-egraph-typed": "779bb584d185cae5f10a1b6284a22dafb2d17deef58a4e5dbbe56713791d0d6f"
+  },
+  "producer": "82fe2c726f0a64f093d392f534ff7ca4ef4d366e",
+  "rowHashExcludingTiming": "df499d4729c3bfdc9c3a06025df769a7a7c959c7cef027f902a5a859c3ca2a6a",
+  "runId": "f460fada-0783-4659-8585-15bb2c545f23",
+  "topSavings": [
+    {
+      "path": "coursesOld/both/qYmq7gitNeA9qJSbg_inv15.als",
+      "typedCpuMs": 2.336521,
+      "untypedCpuMs": 1514.39787
+    },
+    {
+      "path": "coursesOld/both/nSyGq6eeKWYxE9QzD_inv15.als",
+      "typedCpuMs": 3.998265,
+      "untypedCpuMs": 690.833408
+    },
+    {
+      "path": "coursesOld/both/uknECBLDdaDC2NZLE_inv15.als",
+      "typedCpuMs": 1.173596,
+      "untypedCpuMs": 74.863241
+    },
+    {
+      "path": "coursesOld/both/uoErYTsLPdyuz4mfe_inv15.als",
+      "typedCpuMs": 1.551055,
+      "untypedCpuMs": 71.228044
+    },
+    {
+      "path": "coursesOld/both/toPuoQRopJm2YW2Wm_inv15.als",
+      "typedCpuMs": 1.177496,
+      "untypedCpuMs": 59.551048
+    },
+    {
+      "path": "coursesOld/both/G9HRBHCukYjYYsfgy_inv15.als",
+      "typedCpuMs": 1.314806,
+      "untypedCpuMs": 59.204409
+    },
+    {
+      "path": "coursesOld/both/rgTBFdwvRvufXhdTj_inv7.als",
+      "typedCpuMs": 1.120795,
+      "untypedCpuMs": 58.829552
+    },
+    {
+      "path": "coursesNew/both/BnGdzaL9hjzFeNdi2_inv15.als",
+      "typedCpuMs": 1.813993,
+      "untypedCpuMs": 59.312299
+    },
+    {
+      "path": "coursesOld/both/5nRPk2XLgeZqvbrBc_inv15.als",
+      "typedCpuMs": 1.267856,
+      "untypedCpuMs": 58.688951
+    },
+    {
+      "path": "coursesOld/both/vKKPK3WiT8vEMZr2t_inv15.als",
+      "typedCpuMs": 1.170846,
+      "untypedCpuMs": 58.328651
+    }
+  ]
+}

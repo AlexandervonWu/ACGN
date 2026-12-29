@@ -1,5 +1,7 @@
 # Avoiding repeated work in CanDis
 
+The [v3.8.3 study](../experimental-results/v3.8.3/README.md) checks these changes and the [follow-up optimizations](FollowUp.md) against the idle v3.8.2 run. The [compiler review](CompilerGuards.md) identifies which source observations changed. The development notes below describe the stages leading to the measured candidate.
+
 The v3.8.2 headline rerun uses the released binary, with an independent checkout for this investigation. None of the changes here apply to that measurement. The original corpus has 66,080 inputs and 61,598 measured pairs. Ranking uses one 12 GiB JVM. Other natural arms use 6 GiB with 16 workers. Synthetic trials use eight 768 MiB JVMs and a 300 s limit per trial.
 
 ## Initial observations and static coupling analysis

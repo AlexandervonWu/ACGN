@@ -1,8 +1,9 @@
 \section{Experimental Detail and Reproduction}
 \label{app:evaluation-detail}
 
-All tables, plots, and checksums in this appendix correspond directly to the
-\CanDis{} evaluation reported in Section~\ref{sec:evaluation}.
+The \StudyEdition{} run supplies the five-stage measurements in
+Section~\ref{sec:evaluation}. We identify the separate v3.8 experiments
+below.
 
 \subsection{Pipeline Variants}
 
@@ -45,7 +46,8 @@ Slotted & ordered invocations and integer slots & frontier plus bounded slot can
 \label{app:discovery-measurement}
 
 \paragraph{Matched tiers.}
-For Tier~1 we used the typed slot experiment. Its zero set coincides
+For the v3.8 tier and transfer studies we used producer
+\texttt{fa0511cb}. Tier~1 used the typed slot experiment. Its zero set coincides
 pairwise with that of the untyped Slotted arm in the natural ablation.
 Both use the same 24 baseline simplifications. For the other tiers
 we loaded the measured Java archive and parsed each of the same
@@ -181,13 +183,25 @@ eligible reference within radius $r$ in that score's own units. All
 
 \input{tables/tab_slot_typing}
 
+\paragraph{Why fewer permutations can cost more.}
+An independent traversal reproduced all 1,080 final representation
+digests. Consider the ten predicates with eight bindings and two
+balanced types. In each of 54 canonicalization passes the untyped
+arm visited $8!=40{,}320$ mappings, the typed arm only
+$4!\,4!=576$. The early rejection test requires a common slot type.
+The untyped arm erases the slot types but retains the declaration
+domains. It can often reject a mapping by domain order alone.
+Over all passes it constructed only 1,028 renamed candidate trees.
+The typed arm constructed all 31,104. With three types it constructed
+3,888 and was faster on all ten predicates.
+
+
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.78\linewidth]{figures/wall-speedup-surface.pdf}
-\caption{End-to-end wall time on the synthetic grid. Each value is
-the mean paired $\log_{10}$ ratio of untyped to typed time for a cell.
-The surface covers \StudyCells{} of 54 cells. Cells with incomplete
-observations remain open.}
+\includegraphics[width=\linewidth]{figures/wall-time-grid.pdf}
+\caption{End-to-end wall time on the synthetic grid. Each of the
+\StudyCells{} cells gives the geometric mean of the ten paired ratios
+of untyped to typed time, including startup, parsing and output.}
 \label{fig:synthetic-wall-surface}
 \end{figure}
 
@@ -223,53 +237,41 @@ The artifact records the direction, bounds and satisfying model for
 each counterexample, including the failing step for temporal cases.
 
 \paragraph{Reproduction.}
-The measured producer is Git revision \texttt{fa0511cb}. We preserved
-the completed paired run and its manifest when we restarted reference
-ranking with a 12\,GiB JVM heap and a 16\,GiB service limit. The
-continuation verifies the hashes of the original paired outputs before
-ranking.
+The \StudyEdition{} run used Git revision \texttt{\StudyProducer{}}
+and a fresh manifest for all five stages. We assigned the ranking JVM
+a 12\,GiB heap and limited the service to 16\,GiB. We compared the
+results with a separate v3.8.2 run on the same inputs and budgets.
+All paired scores and ordered witness records, reference forms, ranking
+orders and ties agreed. The release includes the measured Java archive,
+the corpus fingerprint, the per-pair records and a verifier for the
+published results.
 
-The separate ranking replay checks 1,824,409 flat action sequences
-and 25,269 temporal block comparisons. One worker exhausted its
-heap. We validated its saved rows and resumed with the same inputs
-and a larger heap. The final audit covers every enrolled comparison
-exactly once. The release includes the measured JAR, the corpus
-fingerprint, the per-pair distances
-and keys, the ranking ledger, the reference-pool partitions, and hashes
-of the ordered repair witnesses. The reproduction guide records the
-commands for rebuilding the study and checking the temporal witnesses.
-The additional tier and transfer replays use the same producer and
-corrected cohort. Their scripts and results accompany the revised paper.
+The new run checked ordered witnesses for the \StudyPaired{}
+student--oracle comparisons and scalar scores for the \StudyRanks{}
+ranked comparisons. The separate v3.8 ranking replay checked
+1,824,409 flat action sequences and 25,269 temporal block comparisons.
+Its witness evidence applies to that producer.
 \input{tables/tab_reproduction}
 
 \paragraph{Independent comparison replay.}
-We ran the oracle procedure separately from the exhaustive audit,
-using the measured Java archive, the reference catalog and the
-original Alloy sources. We verified the digest of each source,
-resolved the predicate in its original module and prepared it
-without using its companion as a rewrite target. For a positive
-score, we checked that the two predicates could be placed in a common
-model with the same dependencies, declarations and facts. We then
-queried the whole-predicate matcher and required a structural rule.
-A match that depended solely on the exercise command would fail
-this check. The replay recorded the two reference identifiers, both
-scores and whether a structural rule supplied the link.
+We checked each source digest and prepared each reference in its own
+module without using its companion as a target. For a positive score,
+we required a common model with the same dependencies, declarations
+and facts, then checked for a whole-predicate structural rule. A
+command-only match would fail this check. We recorded the identifiers,
+both scores and whether a rule supplied the link.
 
-After the replay, we compared these records with the exhaustive
-audit, verified that each non-oracle reference occurred exactly once
-and reconstructed both partitions. A singleton contributes a component
-and requires no comparison. The \StudyOraclePairs{} links are minimal
-for a procedure that builds a connected graph in each pool by adding
-one edge per successful comparison. This bound allows other procedures,
-such as indexing identical forms, to combine several references in one
-operation.
+We checked every link against the exhaustive audit and verified
+that each non-oracle reference occurred exactly once. Both methods
+gave the same partition. Connecting $k$ references by pairwise links
+takes at least $k-1$ edges, including zero for a singleton. The
+\StudyOraclePairs{} links attain that bound. Indexing identical forms
+could combine several references in a single operation.
 
 \paragraph{Checking score reuse.}
-The ranking analysis uses each reference's own digest before any
-pool merges. It partitions the references within each invariant, then
-removes ineligible references for each query. It tests every remaining
-score against the first eligible member of its group and compares the
-minimum over representatives with the full minimum. Neither the grouping
-nor the ranking analysis assumes that a digest identifies the proof
-or the repair witness. The release includes the per-pool counts and
-a checker that rebuilds these groups from the recorded comparisons.
+We grouped references within each invariant by their individual digests
+before any merges. For each query we removed ineligible references,
+compared every score with that of the first remaining member of its
+group and compared the representative minimum with the full minimum.
+Equal scores do not imply equal repair witnesses. The release includes
+per-pool counts and a checker that reconstructs the groups.

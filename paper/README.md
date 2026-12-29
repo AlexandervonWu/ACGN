@@ -1,35 +1,53 @@
-# Certified equivalence discovery in CanDis v3.8
+# Certified equivalence discovery in CanDis v3.8.3
 
-*Typed Flexible-Arity Slotted E-Graphs for Certified Equivalence Discovery in Alloy* pairs compositional canonicalization with a [discovery and refutation loop](discovery_compressed.tex). The [new measurements](../docs/experimental-results/v3.8-discovery/README.md) separate four rule tiers, count cross-exercise reuse and test what happens when the index loses the examples from each exercise. The [v3.8 release PDF](https://github.com/AlexandervonWu/ACGN/releases/download/v3.8/paper-v3.8.pdf) contains the combined manuscript and supplement built from this revision.
+[*Typed Flexible-Arity Slotted E-Graphs for Certified Equivalence Discovery in Alloy*](https://github.com/AlexandervonWu/ACGN/releases/download/v3.8.3/paper-v3.8.3.pdf) presents a [discovery and refutation loop](discovery_compressed.tex) and evaluates it on the corrected Alloy corpus. The [v3.8.3 study](../docs/experimental-results/v3.8.3/headline/five-stage-headlines.json) checks ordered repair witnesses for 61,598 student–oracle pairs and compares Fast and Certified scores for 1,849,678 eligible ranking pairs.
 
-The [comparison replay](../docs/experimental-results/v3.8/comparison-reduction/README.md) distinguishes grouping equivalent solutions from ranking repairs. Independent preparation compresses 4,323 reference ASTs into 383 digests across 181 pools. Reusing one score per query and digest preserves all 1,849,678 measured scores. Selecting one member of each proof-connected pool raises 12,760 minima. See the [provenance note](PROVENANCE_NOTE.md) for source records.
+The [score analysis](../docs/experimental-results/v3.8.3/comparison-reduction/summary.json) groups 4,323 reference ASTs by 383 independently computed digests. On this corpus, one evaluation per query and digest would reproduce all ranking scores with 107,491 evaluations. Keeping one representative per proof-connected pool raises the nearest score for 12,695 of 42,820 queries.
+
+The [provenance note](PROVENANCE_NOTE.md) separates these measurements from the v3.8 rule tiers, transfer experiments and exhaustive replay of ordered ranking witnesses.
 
 ## Build the PDFs
 
-From the repository root, use [Tectonic](https://tectonic-typesetting.github.io/) or TeX Live with `latexmk`.
+Run all commands from the repository root. The checked-in tables and figures suffice for the build. Use Tectonic 0.17.0 for the release build. The script also supports TeX Live with `latexmk`.
 
 ```sh
 SOURCE_DATE_EPOCH=1797292800 sh paper/build.sh
 ```
 
-The release uses Tectonic 0.17.0 and the fixed build timestamp above. The script runs each TeX pass in a separate process to avoid an intermittent crash after BibTeX.
+The script resolves cross-references between the manuscript and supplement and produces `paper/main_compressed.pdf`, `paper/supplement.pdf` and the combined `paper/full_draft.pdf`.
 
-The build creates the main paper (`paper/main_compressed.pdf`), the supplement (`paper/supplement.pdf`), and their combined version (`paper/full_draft.pdf`). It runs the main document twice to resolve cross-references to the supplement. The checked-in tables and plots are sufficient for this build.
+## Check the published data
 
-## Check the data
-
-Run the following in a full checkout of this revision with Python 3.12 and Matplotlib 3.10.9. The release verifier uses the original producer and checks the archived results separately from the new measurements. The figure checks compare rendered PDF bytes and depend on the plotting library and fonts.
+Use a full checkout with Python 3.12 and GNU `sha256sum`. The [release verifier](../scripts/verify_v383_release.sh) checks the portable study, runtime pins, comparison with v3.8.2, controls, rule use, score reuse and generated tables. The figure check compares PDF bytes and requires Matplotlib 3.10.9 with the bundled DejaVu Sans fonts.
 
 ```sh
-study=docs/experimental-results/v3.8/headline
-bash scripts/verify_v38_release.sh
-discovery=docs/experimental-results/v3.8-discovery
-for program in tiers reuse premises transfer; do
-  python3 -B "$discovery/$program.py" --check || exit 1
-done
-python3 -B paper/tables/render_study.py "$study" --check
-python3 -B paper/tables/render_evaluation.py "$study" --check
+set -e
+study=docs/experimental-results/v3.8.3/headline
+bash scripts/verify_v383_release.sh
 python3 -B paper/figures/plot_study.py "$study" --check
 ```
 
-To refresh the generated tables, manuscript quantities, and reference plots, omit `--check` from the three rendering commands. The three synthetic plots come directly from the study's [plot directory](../docs/experimental-results/v3.8/headline/synthetic/plots/).
+For a fresh replay of the reference and temporal controls, use the [Java 17 instructions](../docs/experimental-results/v3.8.3/README.md#repeat-the-checks) with the measured JAR.
+
+Check the historical v3.8 evidence separately. The archived verifier needs the full Git history.
+
+```sh
+set -e
+bash scripts/verify_v38_release.sh
+for program in tiers reuse premises transfer; do
+  python3 -B "docs/experimental-results/v3.8-discovery/$program.py" --check
+done
+```
+
+## Regenerate the manuscript data
+
+These commands use the published ledgers. The first checks the comparison and rule-use summary. The renderers refresh the tables, in-text quantities and reference figures, then render the engine and wall-time grids and copy the three verified [synthetic plots](../docs/experimental-results/v3.8.3/headline/synthetic/plots/). Run the PDF build again after regeneration.
+
+```sh
+set -e
+study=docs/experimental-results/v3.8.3/headline
+python3 -B paper/tables/study_reuse.py "$study" --check
+python3 -B paper/tables/render_study.py "$study"
+python3 -B paper/tables/render_evaluation.py "$study"
+python3 -B paper/figures/plot_study.py "$study"
+```

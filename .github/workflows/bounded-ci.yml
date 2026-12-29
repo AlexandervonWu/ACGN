@@ -40,6 +40,9 @@ jobs:
         run: ./scripts/run_distance_parity_tests.sh --measured-v34
       - name: Compile and audit cataloged rewrite obligations
         run: ./scripts/run_rewrite_rule_lean_checks.sh
+      - name: Verify the performance invariants
+        run: |
+          for proof in docs/performance/*.lean; do lean "$proof"; done
       - name: Exercise proven rewrite rule scopes and audit compiled Lean dependencies
         run: bash scripts/proven-rules/test.sh
       - name: Rebuild and kernel-check the whole-predicate Lean modules and test both matcher orientations
@@ -300,3 +303,5 @@ jobs:
           python-version: "3.12"
       - name: Verify v3.8 pins, commands, distances and ordered native replay on the corrected cohort
         run: bash scripts/verify_v38_release.sh
+      - name: Recount v3.8.3 headline ledgers and regenerate paper tables in check mode
+        run: bash scripts/verify_v383_release.sh

@@ -1,0 +1,26 @@
+{
+  "additionalProofs": 507,
+  "catalogSha256": "d9183151ea060d6bb7ea6aaaa30a52842a2c4b7ac78c99437b1dd6622baf8544",
+  "directZeros": 96273,
+  "disagreements": 0,
+  "oracleLinks": 4142,
+  "oracleSha256": "41a47ded6d8227b5978fc32e73bd5745e867055a4f4e51cbb003ecb70b66197a",
+  "producer": {
+    "commit": "4806008e6eebc2dea9cad349f6bde258850dd7e6",
+    "decisions": "1c998bb61f5ba554facc275c272402c6f2b97217f274d7e2d4f4c9b165e0ae7b",
+    "jarSha256": "0797d2d9f9aa96e017f48ae0119fccc5932b64095a02b2d55ddbf568c8106094",
+    "parity": "ec0fcf21920bb9fe5d2c9c10036beaeae104b9ca96584e752d1b448b39c86918",
+    "references": "b3582937fad909d73116cb1b85b01e4309abab238b97e86bab777f05708f0a9d",
+    "runId": "c418e744-d8b1-44fe-8b4f-dbfa1bc4e703"
+  },
+  "readers": {
+    "docs/experimental-results/v3.8/comparison-reduction/OracleFirst.java": "c26b0378635fb4cd56b9c8fcbe55239dc4e10e74a1fe5b431412eada4b0ee62e",
+    "docs/experimental-results/v3.8/reference-scalars/PoolScalars.java": "87797d8f82d68cff970aa25ba44bb3d8e2daeda7513a431bbfa6b7b107c59d70",
+    "docs/experimental-results/v3.8/temporal-controls/CheckStaticTemporal.java": "cc5a0241eccfe10fc4387f97b27020c7f173a5f26d774ae8ff8dad0f5ffe7ca7"
+  },
+  "scalarPairs": 124207,
+  "scoresSha256": "c856137142b4c5f05caf11e50049ea2de19b668ad22585f71eea63751fea80f1",
+  "staticTemporalCases": 17,
+  "status": "VERIFIED",
+  "temporalSha256": "685cd77cc174e52ac4d5c6e73a51905a24bcc70bb5528a282c03e7d86d530102"
+}
