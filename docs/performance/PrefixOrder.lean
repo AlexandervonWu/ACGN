@@ -104,3 +104,157 @@ theorem stripMatch (cmp : α → α → Ordering)
   · simp [lex, gt]
 
 end PrefixOrder
+
+namespace PrefixOrder
+
+variable {Label Tag Domain Block Ordinal Operand : Type}
+
+/-- A block owns its exact type. Permuting ordinals inside blocks cannot
+    change the type of a target, even for a singleton or an empty type tag. -/
+theorem target_type (owner : Block → Tag)
+    (a b : Block × Ordinal) (s t : Tag)
+    (ha : s = owner a.1) (hb : t = owner b.1) (same : a = b) : s = t := by
+  rw [ha, hb, same]
+
+/-- A renamed variable leaf keeps its type. Its key uses the target name
+    first, even when the source types would order in the other direction. -/
+theorem projected_leaf (name : Label → Label → Ordering) (tag : Tag → Tag → Ordering)
+    (a b : Label) (s t : Tag) :
+    field name tag (a, s) (b, t) =
+      if name a b = .eq then tag s t else name a b := by
+  cases h : name a b <;> simp [field, h]
+
+abbrev Decl (Label Tag Domain : Type) := (Label × Tag) × Domain
+
+/-- A complete assignment of distinct labels to the incumbent positions,
+    checked for the same type at each target. No constraint on the payload
+    domains, which may differ even within a single type partition. -/
+structure Aligned (before : Label → Label → Prop)
+    (xs ys : List (Decl Label Tag Domain)) : Prop where
+  orderedX : (xs.map (fun d => d.1.1)).Pairwise before
+  orderedY : (ys.map (fun d => d.1.1)).Pairwise before
+  targets : (xs.map (fun d => d.1.1)).Perm (ys.map (fun d => d.1.1))
+  types : ∀ x ∈ xs, ∀ y ∈ ys, x.1.1 = y.1.1 → x.1.2 = y.1.2
+
+/-- Each traversal uses the same label inventory. Even if declarations
+    move, the tag at a given target is fixed by its owning block. Sorting
+    and the label inventory do not require a common tag for all slots. -/
+theorem Aligned.of_partitions {before : Label → Label → Prop}
+    (encode : Block × Ordinal → Label) (unique : ∀ i j, encode i = encode j → i = j)
+    (owner : Block → Tag) (targets : List (Block × Ordinal))
+    {xs ys : List (Decl Label Tag Domain)}
+    (sx : (xs.map (fun d => d.1.1)).Pairwise before)
+    (sy : (ys.map (fun d => d.1.1)).Pairwise before)
+    (px : (xs.map Prod.fst).Perm (targets.map (fun t => (encode t, owner t.1))))
+    (py : (ys.map Prod.fst).Perm (targets.map (fun t => (encode t, owner t.1)))) :
+    Aligned before xs ys := by
+  refine ⟨sx, sy, ?_, ?_⟩
+  · simpa [Function.comp_def] using (px.trans py.symm).map Prod.fst
+  · intro x hx y hy same
+    obtain ⟨a, _, ha⟩ := List.mem_map.mp (px.mem_iff.mp (List.mem_map.mpr ⟨x, hx, rfl⟩))
+    obtain ⟨b, _, hb⟩ := List.mem_map.mp (py.mem_iff.mp (List.mem_map.mpr ⟨y, hy, rfl⟩))
+    exact target_type owner a b _ _ (congrArg Prod.snd ha.symm) (congrArg Prod.snd hb.symm)
+      (unique a b ((congrArg Prod.fst ha).trans (same.trans (congrArg Prod.fst hb.symm))))
+
+theorem Aligned.keys {before : Label → Label → Prop}
+    (strict : ∀ a b, before a b → before b a → False)
+    {xs ys : List (Decl Label Tag Domain)} (ok : Aligned before xs ys) :
+    xs.map Prod.fst = ys.map Prod.fst := by
+  have names := ok.targets.eq_of_pairwise
+    (fun a b _ _ ab ba => (strict a b ab ba).elim) ok.orderedX ok.orderedY
+  have tags := ok.types
+  clear ok
+  induction xs generalizing ys with
+  | nil => cases ys <;> simp_all
+  | cons x xs ih =>
+    cases ys with
+    | nil => simp at names
+    | cons y ys =>
+      obtain ⟨first, rest⟩ := List.cons.inj names
+      simp only [List.map_cons, List.cons.injEq]
+      exact And.intro (Prod.ext first (tags x (by simp) y (by simp) first))
+        (ih rest (fun a ha b hb => tags a (by simp [ha]) b (by simp [hb])))
+
+/-- This is equality of the full declaration comparison, including ties.
+    Sorting uses the actual order of labels, independent of how ordinals
+    are encoded or how many type partitions there are. -/
+theorem mixed_domains {before : Label → Label → Prop}
+    (strict : ∀ a b, before a b → before b a → False)
+    (name : Label → Label → Ordering) (nr : ∀ a, name a a = .eq)
+    (tag : Tag → Tag → Ordering) (tr : ∀ a, tag a a = .eq)
+    (domain : Domain → Domain → Ordering)
+    {xs ys : List (Decl Label Tag Domain)} (ok : Aligned before xs ys) :
+    lex (field (field name tag) domain) xs ys =
+      lex domain (xs.map Prod.snd) (ys.map Prod.snd) := by
+  have keys := ok.keys strict
+  have len := congrArg List.length keys
+  have h := same_labels (field name tag) (by intro k; simp [field, nr, tr])
+    domain (xs.map Prod.fst) (xs.map Prod.snd) (ys.map Prod.snd)
+    (by simp) (by simpa using len.symm)
+  rw [← List.zip_of_prod (xs := xs) rfl rfl,
+      ← List.zip_of_prod (xs := ys) keys.symm rfl] at h
+  exact h
+
+/-- Evidence produced by the unordered operand scan. A smaller or
+    undecidable projection cannot be used to construct either case. -/
+inductive OperandLoss (cmp : Operand → Operand → Ordering) :
+    List Operand → List Operand → Prop where
+  | worse {zs y ys} (nonempty : zs ≠ [])
+      (all : ∀ a ∈ zs, cmp a y = .gt) : OperandLoss cmp zs (y :: ys)
+  | matchOne {zs y ys rest} (remove : zs.Perm (y :: rest))
+      (ge : ∀ a ∈ zs, a = y ∨ cmp a y = .gt)
+      (tail : OperandLoss cmp rest ys) : OperandLoss cmp zs (y :: ys)
+
+theorem OperandLoss.sound {cmp : Operand → Operand → Ordering}
+    (refl : ∀ a, cmp a a = .eq) {zs ys : List Operand}
+    (loss : OperandLoss cmp zs ys) :
+    ∀ xs, zs.Perm xs → lex cmp xs ys = .gt := by
+  induction loss with
+  | worse ne all =>
+    intro xs p
+    cases xs with
+    | nil => exact (ne (List.Perm.eq_nil p)).elim
+    | cons x xs => exact allGreater cmp _ _ _ _ _ all p
+  | matchOne remove ge _ ih =>
+    intro xs p
+    have q := remove.symm.trans p
+    cases xs with
+    | nil => simp at q
+    | cons x xs =>
+      exact stripMatch cmp _ _ _ _ _ (fun a ha => ge a (remove.mem_iff.mpr ha))
+        q ih refl
+
+/-- Composition with stable_winner. The model admits arbitrary metadata on
+    each candidate. The sorted body can be ANY permutation of its operands.
+    Uniform blocks are included as the constant-tag case. -/
+theorem mixed_winner {C : Type}
+    {before : Label → Label → Prop} (strict : ∀ a b, before a b → before b a → False)
+    (name : Label → Label → Ordering) (nr : ∀ a, name a a = .eq)
+    (tag : Tag → Tag → Ordering) (tr : ∀ a, tag a a = .eq)
+    (domain : Domain → Domain → Ordering)
+    (op : Operand → Operand → Ordering) (opr : ∀ a, op a a = .eq)
+    (decls : C → List (Decl Label Tag Domain)) (raw body : C → List Operand)
+    (sorted : ∀ x, (raw x).Perm (body x))
+    (cmp : C → C → Ordering) (reject : C → C → Bool)
+    (order : ∀ x y, Aligned before (decls x) (decls y) →
+      cmp x y = match lex (field (field name tag) domain) (decls x) (decls y) with
+        | .eq => lex op (body x) (body y)
+        | c => c)
+    (evidence : ∀ x y, reject x y = true →
+      Aligned before (decls x) (decls y) ∧
+      (let d := lex domain ((decls x).map Prod.snd) ((decls y).map Prod.snd)
+       d = .gt ∨ (d = .eq ∧ OperandLoss op (raw x) (body y))))
+    (first : C) (candidates : List C) :
+    candidates.foldl (fun inc next =>
+      if reject next inc then inc else choose cmp inc next) first =
+    candidates.foldl (choose cmp) first := by
+  apply stable_winner
+  intro x y rejectXY
+  obtain ⟨ok, why⟩ := evidence x y rejectXY
+  rw [order x y ok, mixed_domains strict name nr tag tr domain ok]
+  rcases why with gt | ⟨eq, loss⟩
+  · rw [gt]
+  · rw [eq]
+    exact loss.sound opr _ (sorted x)
+
+end PrefixOrder
