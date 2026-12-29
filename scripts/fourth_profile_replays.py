@@ -22,7 +22,7 @@ SOURCES = {
     "Codec": ("org.acgn.cert.Codec", "c0869254cca18a781b4952ae50e4c752d015f3734347dc877c2d60f62bafb1ec", "099694a8e4863290df0dbe1ef62e69237d728b92d2cfef1c5826cc5c28b1d77b"),
     "SemanticEvidenceVerifier": ("org.acgn.cert.SemanticEvidenceVerifier", "85f06b745f3974245747abc0cb30b749864c54d716212132e53d0a4cf0502d95", "800f352adbfef4646c7bd58e37f2a8b7b239653ef1ebd87358df0154c38decc4"),
     "SemanticProfile": (P + "SemanticProfile", "2e7f3ce494388bbd2d7d983b2bee30f1a25a38c9fcd7c7dfa148b038ebe3c65c", "3bb8166269c04aa1cb967873088cfdeaefc3bafdbc3399c01122f12e1b99334b"),
-    "StructuralKey": (P + "StructuralKey", "62183e7e02a6c3cb416290405dea37ea44a00d9cfe662b74e1c04ccc7e91ba96", "63f1e1524ff3c28e48a3991dccdbeeee7e9319f5b5bf47dc03523bfd8392386f"),
+    "StructuralKey": (P + "StructuralKey", "2a09d16710416f9bf3b4c5d0c0ac1689ab56385a72d4f3eb3d89a63c27f65cae", "c04c327c29d21a19adc5de93852d84c8aeb328c0b4a4bba5ded8482c9e516160"),
     "Wire": ("org.acgn.cert.Wire", "5f62baead2c72f173aad5319a4c84a46d5e757f91c1b973e021e37b707a37e84", "46015d7ca07b6ba13eb1b1fdebccb382f7492ee90d2827d9539bdde8853ad86e"),
 }
 TEXTS = ["plain", "[]{}:012", 'quote"slash\\', "line\nnext\tcell", "\u03b1\u4e2d", "\U0001f600", "e\u0301", "x\0y"]
