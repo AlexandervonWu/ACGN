@@ -1,0 +1,47 @@
+--- a/SlotAudit.java
++++ b/SlotAudit.java
+@@ -37,0 +38,2 @@
++        boolean checkLosses;
++        long checked;
+@@ -52,0 +55,5 @@
++                            if (checkLosses) {
++                                AlloyTerm full = (AlloyTerm) sort.invoke(null, rename.invoke(null, input, names));
++                                if (full.compareTo(best[0]) <= 0) throw new AssertionError("unsafe rejection " + names);
++                                checked++;
++                            }
+@@ -115,0 +123 @@
++                    c.checkLosses=typed && Integer.parseInt(f[8])>1;
+@@ -119,0 +128,2 @@
++                    if (c.checkLosses && (c.checked != c.domain+c.operand || c.eligible!=c.passes))
++                        throw new AssertionError("incomplete mixed check");
+@@ -121 +131 @@
+-                        ""+c.visited,""+c.domain,""+c.operand,""+c.built,""+c.wins,f[arm+3]));
++                        ""+c.visited,""+c.domain,""+c.operand,""+c.built,""+c.wins,""+c.checked,f[arm+3]));
+--- a/run.py
++++ b/run.py
+@@ -18 +18 @@
+-assert sha(jar)==json.loads((study/'run-receipt.json').read_text())['experimentJar']['sha256']
++assert sha(jar)=='d479f579db96d60f8402e0cc8db9f01ade07b9c1d1b8309e2791c68d9829f42f'
+@@ -42 +42 @@
+-    row=[u['path'],u['predicate'],u['sourceSha256'],u['representationSha256'],t['representationSha256'],u['iterations'],u['rewriteApplications'],rounds]
++    row=[u['path'],u['predicate'],u['sourceSha256'],u['representationSha256'],t['representationSha256'],u['iterations'],u['rewriteApplications'],rounds,m]
+@@ -73 +73 @@
+-extras=['passes','eligible','visited','rejectedDomain','rejectedBody','materialized','newBest'] if is_trace else ['round','order','adaptCpuNs','reprCpuNs','adaptBytes','reprBytes']
++extras=['passes','eligible','visited','rejectedDomain','rejectedBody','materialized','newBest','checked'] if is_trace else ['round','order','adaptCpuNs','reprCpuNs','adaptBytes','reprBytes']
+--- a/summarize.py
++++ b/summarize.py
+@@ -31 +31,2 @@
+-    assert d['eligible']==(0 if typed and m>1 else d['passes'])
++    assert d['eligible']==d['passes']
++    assert int(r['checked'])==(d['visited']-d['materialized'] if typed and m>1 else 0)
+--- a/repeat_natural.py
++++ b/repeat_natural.py
+@@ -22 +22 @@
+-receipt=json.loads((study/'headline/run-receipt.json').read_bytes())
++expected_jar='d479f579db96d60f8402e0cc8db9f01ade07b9c1d1b8309e2791c68d9829f42f'
+@@ -24 +24 @@
+-assert sha(args.jar)==receipt['experimentJar']['sha256']
++assert sha(args.jar)==expected_jar
+@@ -53 +53 @@
+-    result=dict(i=i,arm=key,started=start,jar=receipt['experimentJar']['sha256'],tree=tree,
++    result=dict(i=i,arm=key,started=start,jar=expected_jar,tree=tree,
