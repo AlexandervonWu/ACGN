@@ -221,6 +221,7 @@ final class SlotCanonicalizer {
     private static final class PrefixBound {
         private final List<AlloyTerm> declarations;
         private final AlloyTerm body;
+        private final boolean mixedTypes;
         private final Map<String, Integer> positions = new HashMap<>();
         private final AlloyTerm[] domains;
         private final boolean[] consumed;
@@ -240,21 +241,25 @@ final class SlotCanonicalizer {
             if (count < 2 || !SlotBindingBlocks.isExchangeBlock(block)) return null;
             List<AlloyTerm> declarations = block.children().subList(0, count);
             AlloyTerm first = declarations.get(0);
+            String firstType = first.children().get(0).slotType();
+            boolean mixed = false;
             for (AlloyTerm decl : declarations) {
                 if (decl.children().size() != 2 || !decl.atom().equals(first.atom())
                         || !decl.slotType().equals(first.slotType())) return null;
                 AlloyTerm var = decl.children().get(0), domain = decl.children().get(1);
-                if (!var.children().isEmpty() || !var.slotType().equals(first.children().get(0).slotType())
+                mixed |= !var.slotType().equals(firstType);
+                if (!var.children().isEmpty()
                         || !domain.head().equals("UE/ONE") || domain.children().size() != 1
                         || !domain.children().get(0).head().equals("SIG")
                         || !domain.children().get(0).children().isEmpty()) return null;
             }
-            return new PrefixBound(declarations, block.children().get(count));
+            return new PrefixBound(declarations, block.children().get(count), mixed);
         }
 
-        private PrefixBound(List<AlloyTerm> declarations, AlloyTerm body) {
+        private PrefixBound(List<AlloyTerm> declarations, AlloyTerm body, boolean mixedTypes) {
             this.declarations = declarations;
             this.body = body;
+            this.mixedTypes = mixedTypes;
             domains = new AlloyTerm[declarations.size()];
             consumed = new boolean[body.children().size()];
         }
@@ -270,12 +275,15 @@ final class SlotCanonicalizer {
 
         boolean loses(Map<String, String> names) {
             if (incumbent == null || positions.size() != domains.length) return false;
-            // After sorting by distinct target names, only domains can differ.
+            // Each target belongs to one exact-type partition. Confirm that
+            // correspondence before comparing just the domains in label order.
             java.util.Arrays.fill(domains, null);
             for (int i = 0; i < domains.length; i++) {
                 var parts = declarations.get(i).children();
                 Integer pos = positions.get(names.get(parts.get(0).atom()));
                 if (pos == null || domains[pos] != null) return false;
+                if (mixedTypes && !parts.get(0).slotType().equals(
+                        incumbent.children().get(pos).children().get(0).slotType())) return false;
                 domains[pos] = parts.get(1);
             }
             for (int i = 0; i < domains.length; i++) {
@@ -308,9 +316,11 @@ final class SlotCanonicalizer {
             if (head != 0) return head;
             if (term.isVariable()) {
                 String name = names.get(term.atom());
-                if (name == null || !term.children().isEmpty() || !best.children().isEmpty()
-                        || !term.slotType().equals(best.slotType())) return -1;
-                return name.compareTo(best.atom());
+                if (name == null || !term.children().isEmpty() || !best.children().isEmpty()) return -1;
+                // Different operands can use different partitions. Follow
+                // AlloyTerm.compareTo on the renamed leaf, atom before type.
+                int atom = name.compareTo(best.atom());
+                return atom != 0 ? atom : term.slotType().compareTo(best.slotType());
             }
             if (!term.atom().equals(best.atom()) || !term.slotType().equals(best.slotType())
                     || term.children().size() != best.children().size() || isBinder(term)
