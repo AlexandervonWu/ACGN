@@ -65,3 +65,35 @@ mixed subset domains, repeated operands, scope barriers, free names and
 multi-digit partition indices. Check a stream exceeding the cap in bounded
 mode. No public switch, reflective access, or production counter is needed.
 The separate v3.8.3 observer measures whether pruning actually happens.
+
+## Static coupling review before extending the diagnostic observer
+
+Use a separate copy of the v3.8.3 SlotAudit reader. No release artifact or
+measurement class is an edit target. Its trace callback has the current
+input, the exact map for this visit and the full winning term. Before
+counting a rejected mixed typed candidate, ask the existing rename and
+sortCommutative methods to build it and require compareTo against the
+current full winner to be positive. This includes unary wrappers. The
+extra call creates a new free-name table and sorts freshly allocated
+children. It neither changes the mapping nor records a winner. Obtain
+the mixed-cell designation from the sealed grid metadata so the check
+does not depend on the new guard. Count and reconcile all checked losses
+with those reported by the observer. Keep the instrumented reader out
+of the timing path. The separate warm protocol calls the original public
+representation builder with the unchanged set of measured inputs.
+
+## Historical source checks
+
+The bounded workflow audits the v3.8.3 compact against all Java files
+including tests. Use the measured commit recorded in its checksummed
+receipt to materialize that source inventory in a temporary directory.
+Continue checking the current corpus, reclassification list, released
+ledgers and paper tables. The published release and all digests remain
+unchanged. With no commit history, the verifier still checks the on-disk
+Java inventory against the release receipt.
+
+The older P5-11 standalone qualification hashes resolved method bodies.
+It already differs from its historical pin on v3.8.3. The archived
+qualification is outside the bounded suite. Preserve that pin. The
+mixed-prefix edit changes the observed census from 1,535 to 1,543
+resolved symbols across the same 162 methods.
