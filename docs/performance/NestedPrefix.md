@@ -64,3 +64,33 @@ sibling, reversed and repeated occurrences, mixed domains, unbound names,
 nested local-key ties, multiple commutative heads, arities either side of
 64 and multiple levels of ordered and unordered children. Use only
 AlloyTerm builders. No reflection, production switch or solver changes.
+
+## Static coupling review before generating the diagnostic classes
+
+The existing [bounded census](mixed-prefix/natural/NaturalAudit.java)
+calls the normal typed Slotted entry points. It accumulates per-thread
+counters at canonicalizeOnce and checks the sum of two independent sides
+against the real comparison (except for the initial-pass flag). Its
+reader uses named columns. Append counters only. Preserve the first
+sixteen fields, per-input thread isolation, caps, and module error checks.
+
+The two versions differ only in PrefixBound. Compile a separate observing
+copy in a temporary directory, pinned to both source digests. Rename the
+previous class and expose only its nested checker within this package.
+Also generate a counterfactual checker from the new version by returning
+unknown at the recursive commutative call. This isolates gains requiring
+recursion from gains possible using just headers and ordered bodies.
+Neither helper is used to select the winner. Compare all three decisions
+on the same visit before the mutable map changes. Populate incumbents
+only from the real winner. Score every visit, including every rejection,
+by the unmodified rename, sort and full comparison. Require each skip to
+be strictly worse and require object identity with an independent
+first-minimum accumulator after each visit. This checks provenance even
+where structural equality would hide a changed tie. Run performance
+comparisons on unmodified jars, with no diagnostic classes loaded.
+
+The synthetic control reuses SlotAudit unchanged. Its reflective access
+to prepare, record, loses, domains and the incumbent is unaffected. It
+replays the same complete visit stream and reconstructs mixed skips
+separately. Keep the expensive uniform synthetic traversal separate from
+the exhaustive natural strict-loss audit.
