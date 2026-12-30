@@ -237,6 +237,7 @@ final class SlotCanonicalizer {
         private final List<AlloyTerm> declarations;
         private final AlloyTerm body;
         private final boolean mixedTypes;
+        private final boolean fixedDomains;
         private final Map<String, Integer> positions = new HashMap<>();
         private final AlloyTerm[] domains;
         private final boolean[] consumed;
@@ -275,8 +276,28 @@ final class SlotCanonicalizer {
             this.declarations = declarations;
             this.body = body;
             this.mixedTypes = mixedTypes;
+            fixedDomains = domainsFixedByType(declarations, mixedTypes);
             domains = new AlloyTerm[declarations.size()];
             consumed = new boolean[body.children().size()];
+        }
+
+        // The generator permutes only within exact types. A type can still
+        // have different domains, especially after type erasure.
+        private static boolean domainsFixedByType(List<AlloyTerm> declarations, boolean mixed) {
+            if (!mixed) {
+                var first = declarations.get(0).children().get(1);
+                for (int i = 1; i < declarations.size(); i++) {
+                    if (!first.equals(declarations.get(i).children().get(1))) return false;
+                }
+                return true;
+            }
+            Map<String, AlloyTerm> byType = new HashMap<>();
+            for (var decl : declarations) {
+                var parts = decl.children();
+                var prior = byType.putIfAbsent(parts.get(0).slotType(), parts.get(1));
+                if (prior != null && !prior.equals(parts.get(1))) return false;
+            }
+            return true;
         }
 
         void record(AlloyTerm winner) {
@@ -285,24 +306,35 @@ final class SlotCanonicalizer {
             for (int i = 0; i < domains.length; i++) {
                 String label = incumbent.children().get(i).children().get(0).atom();
                 positions.put(label, i);
+                if (fixedDomains) domains[i] = incumbent.children().get(i).children().get(1);
             }
         }
 
-        boolean loses(Map<String, String> names) {
-            if (incumbent == null || positions.size() != domains.length) return false;
+        private int domainOrder(Map<String, String> names) {
             // Each target belongs to one exact-type partition. Confirm that
             // correspondence before comparing just the domains in label order.
             java.util.Arrays.fill(domains, null);
             for (int i = 0; i < domains.length; i++) {
                 var parts = declarations.get(i).children();
                 Integer pos = positions.get(names.get(parts.get(0).atom()));
-                if (pos == null || domains[pos] != null) return false;
+                if (pos == null || domains[pos] != null) return -1;
                 if (mixedTypes && !parts.get(0).slotType().equals(
-                        incumbent.children().get(pos).children().get(0).slotType())) return false;
+                        incumbent.children().get(pos).children().get(0).slotType())) return -1;
                 domains[pos] = parts.get(1);
             }
             for (int i = 0; i < domains.length; i++) {
                 int cmp = domains[i].compareTo(incumbent.children().get(i).children().get(1));
+                if (cmp != 0) return cmp;
+            }
+            return 0;
+        }
+
+        boolean loses(Map<String, String> names) {
+            if (incumbent == null || positions.size() != domains.length) return false;
+            // All visits use the same scoped blocks and label inventory.
+            // If a type determines its domain, every sorted prefix ties.
+            if (!fixedDomains) {
+                int cmp = domainOrder(names);
                 if (cmp != 0) return cmp > 0;
             }
             AlloyTerm bestBody = incumbent.children().get(domains.length);
