@@ -48,6 +48,8 @@ tests=(
   is.fivefivefive.CanDis.UnusedBindingD8Test
   is.fivefivefive.CanDis.core.UnusedBindingEvidenceTest
   is.fivefivefive.CanDis.PerformanceRegressionTest
+  is.fivefivefive.CanDis.augmentation.rules.FormulaRenderingTest
+  is.fivefivefive.CanDis.augmentation.rules.RankedMatchTest
   is.fivefivefive.CanDis.core.PreparedOrbitCacheTest
   is.fivefivefive.CanDis.PreparedMetadataConcurrencyTest
   is.fivefivefive.CanDis.PrefixBinderPlanTest

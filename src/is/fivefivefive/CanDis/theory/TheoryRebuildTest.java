@@ -66,8 +66,10 @@ public final class TheoryRebuildTest {
         TypedSlotContext empty = TypedSlotContext.empty();
         TypedEClassInterface child = emptyClass(11, GraphType.BOOL);
         TypedEClassInterface owner = emptyClass(12, GraphType.BOOL);
+        TypedEClassInterface destination = emptyClass(13, GraphType.BOOL);
         var graph = new TypedSlottedPortEGraph();
         graph.registerEmptyClassForPhaseF(child);
+        graph.registerEmptyClassForPhaseF(destination);
         var port = new OnePortSchema(GraphType.BOOL);
         var a = invocationShape(fixedOperator("wrap-a", port, GraphType.BOOL), child);
         var b = invocationShape(fixedOperator("wrap-b", port, GraphType.BOOL), child);
@@ -98,6 +100,18 @@ public final class TheoryRebuildTest {
         graph.checkInvariants();
         check(initial.equals(graph.stateStructuralKey()),
                 "Restoring the equation after failures restores the original graph");
+
+        // Move the very same shape and witness. Only the owner has changed.
+        invokePrivate(graph, "removeStoredRecord", new Class<?>[] {ParentRecordKey.class}, key);
+        invokePrivate(graph, "installStoredRecord",
+                new Class<?>[] {EClassId.class, CanonicalShape.class, ShapeWitness.class,
+                        TypedEqualityCertificate.class},
+                destination.id(), key.shape(), shared,
+                shapeEquation(destination, key.shape(), shared, "moved", 2));
+        graph.checkInvariants();
+        check(live.containsKey(new ParentRecordKey(destination.id(), key.shape()))
+                        && !live.containsKey(key),
+                "Only the new owner has the equation for the moved shape");
     }
 
     /** A changed occurrence witness invalidates a negative pair in the same rebuild. */
