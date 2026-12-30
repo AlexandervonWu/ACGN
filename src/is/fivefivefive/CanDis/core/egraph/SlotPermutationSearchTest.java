@@ -17,6 +17,14 @@ public final class SlotPermutationSearchTest {
 
     public static void main(String[] args) throws Exception {
         verifyBlockOrder();
+        verifyBorrowed(AlloyTerm.atom("CONST", "true"), true, 1);
+        verifyBorrowed(declaration("B", "A", "C", "A", "B", "C", "A"), true, 24);
+        verifyBorrowed(declaration("A", "A", "A", "A", "A", "A", "A", "A"), true, 40_320);
+        verifyBorrowed(declaration("A", "A", "A", "A", "A", "A", "A", "A", "A"), false, 40_320);
+        // The inner level writes s0 and s1 again, shadowing the outer keys.
+        var outer = declaration("A", "A", "A");
+        verifyBorrowed(AlloyTerm.node("QF/ALL", outer.children().get(0),
+                declaration("B", "B")), true, 12);
         AlloyTerm mixed = declaration("A", "A", "A", "A", "B", "B", "B", "B");
         verify(mixed, 576, true);
         verify(mixed, 576, false);
@@ -35,6 +43,28 @@ public final class SlotPermutationSearchTest {
                     predicate.getName().equals("p") ? 40_320 : expected, false);
         }
         System.out.println("SlotPermutationSearchTest: " + checks + " checks passed");
+    }
+
+    private static void verifyBorrowed(AlloyTerm input, boolean uncapped, int expected) {
+        List<Map<String, String>> snapshots = new ArrayList<>();
+        long count = SlotPermutationSearch.forEach(input, uncapped, snapshots::add);
+        var rows = snapshots.iterator();
+        int[] index = {0};
+        long observed = SlotPermutationSearch.forEachBorrowed(input, uncapped, names -> {
+            var current = rows.next();
+            check(current.equals(names), "same assignment in traversal order");
+            if (index[0]++ == 0) {
+                try {
+                    names.put("unexpected", "write");
+                    throw new AssertionError("writable traversal view");
+                } catch (UnsupportedOperationException expectedFailure) {
+                    // The callback has read-only access.
+                }
+                SlotPermutationSearch.forEachBorrowed(declaration("X", "X"), true, nested ->
+                        check(current.equals(names), "reentrant traversal preserves outer mapping"));
+            }
+        });
+        check(!rows.hasNext() && observed == count && count == expected, "same stream length and cap");
     }
 
     private static void verifyBlockOrder() {
