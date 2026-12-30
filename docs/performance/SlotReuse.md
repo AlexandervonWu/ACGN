@@ -88,3 +88,32 @@ same census, matched historical traversal counts and module inventory.
 Check each complete row against the nested study separately, since the
 older comparison against the pre-nested baseline deliberately removes
 some new columns. Neither diagnostic class belongs in the timed JARs.
+
+## Static coupling review before caching invariant domains
+
+The [additional proof](PrefixOrder.lean) establishes fixed_prefix and
+cached_domains for every family aligned by label and type whose domain
+is a function of type. This condition is checked per traversal. Structural
+equality of AlloyTerm agrees with a zero full comparison. For eligible
+declarations the payload is a closed ONE of an atomic signature, so its
+structure survives rename and sort.
+
+PrefixBound.prepare is private and used by canonicalizeOnce and the
+external observers. All callers supply SlotPermutationSearch assignments
+of the same scoped, normalized term. scopeDeclaration gives unique bound
+names. A normalized exchange block contributes every slot, including
+singletons, partitioned by exact type. The immutable target label encodes
+block and ordinal. No inner binder can overwrite an outer scoped name.
+Labels remain unique on further passes and the declarations have matching
+headers. The prior Aligned.of_partitions proof therefore applies to every
+candidate of this block. This shortcut relies on the generated mapping
+family and must not be used for arbitrary user-supplied maps.
+
+Use one structural check per prepared bound. Compare to the first domain
+in a uniform block. For mixed blocks compare to the first observed
+domain for each exact tag. A mismatch, including after type erasure,
+keeps the full position, type and domain checks. Keep recording the
+incumbent, checking unique positions and supplying domains in its actual
+sorted order for observers. No change to the body comparison, rejection
+test, tie policy, public API or traversal. Recheck all natural decisions
+and synthetic traces because this optimization bypasses repeated work.
