@@ -8,8 +8,8 @@ set -euo pipefail
 #   ACGN_RUN_ROOT, DATASET, DISTANCE_OUTPUT, AUGMENTED_OUTPUT, ABLATION_OUTPUT,
 #   CAPABILITY_OUTPUT, SERIAL_SUMMARY, THREADS, MAX_HEAP, AUGMENTER_HEAP,
 #   CAPABILITY_TARGET, SEED, LIMIT, REWARD_POOL.
-#   The default uses measured CanDis v3.8.3. Set ACGN_PIPELINE to v3.4, v3.5,
-#   v3.6-preview, v3.6, v3.7, v3.8, v3.8.2 or workspace to select another release or build local sources.
+#   The default uses measured CanDis v3.8.4. Set ACGN_PIPELINE to v3.4, v3.5,
+#   v3.6-preview, v3.6, v3.7, v3.8, v3.8.2, v3.8.3 or workspace to select another release or build local sources.
 #   ACGN_EXPERIMENT_JAR selects a caller-provided JAR.
 # Rewarder uses 100 instances by default for the first two stages. Set
 # REWARD_POOL=0 only for an explicitly reward-free structural smoke run.
@@ -71,15 +71,15 @@ if [[ -n "${ACGN_EXPERIMENT_JAR:-}" ]]; then
   ACGN_EXPERIMENT_JAR="$(realpath -e -- "$ACGN_EXPERIMENT_JAR")"
   pipeline="custom JAR"
 else
-  pipeline="${ACGN_PIPELINE:-v3.8.3}"
+  pipeline="${ACGN_PIPELINE:-v3.8.4}"
   case "$pipeline" in
-    v3.4|v3.5|v3.6-preview|v3.6|v3.7|v3.8|v3.8.2|v3.8.3)
+    v3.4|v3.5|v3.6-preview|v3.6|v3.7|v3.8|v3.8.2|v3.8.3|v3.8.4)
       measured=true
       source "$ROOT/scripts/pipelines/$pipeline.env"
       for key in canonical_pipeline_version fast_metric_version certified_metric_version; do
         [[ -n "${!key}" ]] || fail "missing $key pin for $pipeline"
       done
-      if [[ "$pipeline" == v3.8 || "$pipeline" == v3.8.2 || "$pipeline" == v3.8.3 ]]; then
+      if [[ "$pipeline" == v3.8 || "$pipeline" == v3.8.2 || "$pipeline" == v3.8.3 || "$pipeline" == v3.8.4 ]]; then
         ordered_classpath=true
         [[ -n "$comparison_version" ]] || fail "missing command comparison pin for $pipeline"
       fi
@@ -91,7 +91,7 @@ else
       ACGN_EXPERIMENT_JAR="$runtime/acgn-experiments.jar"
       ;;
     workspace) ;;
-    *) fail "unknown ACGN_PIPELINE '$pipeline' (expected v3.4, v3.5, v3.6-preview, v3.6, v3.7, v3.8, v3.8.2, v3.8.3 or workspace)" ;;
+    *) fail "unknown ACGN_PIPELINE '$pipeline' (expected v3.4, v3.5, v3.6-preview, v3.6, v3.7, v3.8, v3.8.2, v3.8.3, v3.8.4 or workspace)" ;;
   esac
 fi
 if "$ordered_classpath"; then
