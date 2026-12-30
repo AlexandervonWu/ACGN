@@ -57,3 +57,12 @@ or deferred computation. No consumer uses map iteration order. Switch
 this one invocation for both bounded comparison and uncapped representation.
 The prefix checker, domain array, sort, selection logic and search observer
 entry points stay unchanged.
+
+## Static coupling review before editing SlotPermutationSearchTest
+
+The two existing snapshot collectors remain untouched. The standalone
+main can compare copied borrowed assignments against retained snapshots
+in exact order, including the last capped assignment. Use the existing
+declaration builder, a product with shadowed names and a reentrant
+callback. Assert that mutation is rejected. No producer dependency on
+test code, reflection or timing thresholds is required.

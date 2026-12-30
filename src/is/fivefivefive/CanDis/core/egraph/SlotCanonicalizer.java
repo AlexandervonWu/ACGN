@@ -136,7 +136,7 @@ final class SlotCanonicalizer {
             }
         }
         Selection selection = new Selection();
-        SlotPermutationSearch.forEach(term, uncapped, selection);
+        SlotPermutationSearch.forEachBorrowed(term, uncapped, selection);
         return selection.best == null
                 ? sortCommutative(rename(term, Collections.emptyMap()))
                 : selection.best;
