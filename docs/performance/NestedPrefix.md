@@ -53,3 +53,14 @@ It permanently disables a strict loss in that frame. An exact match for
 every occurrence still proves a tie. Stop on a missing match and never
 prune a top-level tie. Do not compare in source order or reuse a local
 key computed before inner reordering.
+
+## Static coupling review before the SlotBindingBlocksTest patch
+
+The existing bounded CI and ablation test scripts invoke this standalone
+test. Its inert wrapper prevents entry to PrefixBound without altering the
+underlying traversal or orientation. Reuse that oracle in both modes.
+Exercise a swapped equality that must tie before a decisive ordered
+sibling, reversed and repeated occurrences, mixed domains, unbound names,
+nested local-key ties, multiple commutative heads, arities either side of
+64 and multiple levels of ordered and unordered children. Use only
+AlloyTerm builders. No reflection, production switch or solver changes.

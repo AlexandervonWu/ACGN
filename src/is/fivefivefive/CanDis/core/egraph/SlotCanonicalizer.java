@@ -305,8 +305,9 @@ final class SlotCanonicalizer {
                 int cmp = domains[i].compareTo(incumbent.children().get(i).children().get(1));
                 if (cmp != 0) return cmp > 0;
             }
-            if (!COMMUTATIVE_HEADS.contains(body.head())) return false;
-            var best = incumbent.children().get(domains.length).children();
+            AlloyTerm bestBody = incumbent.children().get(domains.length);
+            if (!COMMUTATIVE_HEADS.contains(body.head())) return projectedOrder(body, bestBody, names) > 0;
+            var best = bestBody.children();
             java.util.Arrays.fill(consumed, false);
             // Prove a loss for every possible operand order. Match equal
             // occurrences one at a time. A smaller or unknown operand stops us.
@@ -337,12 +338,42 @@ final class SlotCanonicalizer {
                 int atom = name.compareTo(best.atom());
                 return atom != 0 ? atom : term.slotType().compareTo(best.slotType());
             }
-            if (!term.atom().equals(best.atom()) || !term.slotType().equals(best.slotType())
-                    || term.children().size() != best.children().size() || isBinder(term)
-                    || term.head().startsWith("DECL/") || COMMUTATIVE_HEADS.contains(term.head())) return -1;
+            int atom = term.atom().compareTo(best.atom());
+            if (atom != 0) return atom;
+            int type = term.slotType().compareTo(best.slotType());
+            if (type != 0) return type;
+            int arity = Integer.compare(term.children().size(), best.children().size());
+            if (arity != 0) return arity;
+            if (isBinder(term) || term.head().startsWith("DECL/")) return -1;
+            if (COMMUTATIVE_HEADS.contains(term.head()))
+                return nestedOrder(term.children(), best.children(), names);
             for (int i = 0; i < term.children().size(); i++) {
                 int cmp = projectedOrder(term.children().get(i), best.children().get(i), names);
                 if (cmp != 0) return cmp;
+            }
+            return 0;
+        }
+
+        // Equal arities. Local slot keys can put children in a different order
+        // from compareTo. Prove loss for every permutation, or prove a tie by
+        // matching the entire bag: both full lists use the same total sort.
+        private static int nestedOrder(List<AlloyTerm> children, List<AlloyTerm> best,
+                Map<String, String> names) {
+            long used = 0;
+            boolean[] wide = children.size() > Long.SIZE ? new boolean[children.size()] : null;
+            boolean canLose = true;
+            for (int i = 0; i < best.size(); i++) {
+                int match = -1;
+                for (int j = 0; j < children.size(); j++) {
+                    if (wide == null ? (used & (1L << j)) != 0 : wide[j]) continue;
+                    int cmp = projectedOrder(children.get(j), best.get(i), names);
+                    if (cmp < 0) canLose = false;
+                    if (cmp == 0) match = j;
+                    if (!canLose && match >= 0) break;
+                }
+                if (match < 0) return canLose ? 1 : -1;
+                if (wide == null) used |= 1L << match;
+                else wide[match] = true;
             }
             return 0;
         }
