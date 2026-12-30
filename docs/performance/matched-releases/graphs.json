@@ -1,0 +1,41 @@
+{
+  "blocks": [
+    [
+      "canonical",
+      "BC"
+    ],
+    [
+      "typed-slotted-port-egraph",
+      "BC"
+    ],
+    [
+      "canonical",
+      "CB"
+    ],
+    [
+      "typed-slotted-port-egraph",
+      "CB"
+    ],
+    [
+      "canonical",
+      "CB"
+    ],
+    [
+      "typed-slotted-port-egraph",
+      "CB"
+    ],
+    [
+      "canonical",
+      "BC"
+    ],
+    [
+      "typed-slotted-port-egraph",
+      "BC"
+    ]
+  ],
+  "jars": {
+    "B": "a7cb0b8d67cc860b8c7863dfeea8677bbf946df9355bedbc7dd1a0bb292dbc4d",
+    "C": "a2a50755c49c503a80dfc9f06ef81c576fd8a922090533440abf8dfd11c0baaa"
+  },
+  "profile": false
+}
