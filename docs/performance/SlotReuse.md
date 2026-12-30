@@ -110,6 +110,55 @@ bounded typed Slotted audit on loaded predicates. Its additional pair
 statistics use the existing inventory. It does not reevaluate historical
 additional Alloy solver verdicts.
 
+## Full experiment and regression results
+
+The five-stage run `a6cf4981-ede2-4730-8f65-c6450ee810f3` used the
+same 66,080 original files, frozen dependencies and 16 workers. The
+ranking stage ran in one 12 GiB JVM after 90 seconds of sustained
+availability, starting with 15.66 GiB available. See the comparisons
+against [the nested version](slot-reuse/regression.json) and
+[the pre-nested baseline](slot-reuse/baseline.json).
+
+* All 61,598 scored pairs matched, including native actions and distances.
+  All 18,778 positive pairs retained zero distance. No canonical forms,
+  reward points, 42,820 ordered rankings or 1,849,678 scores changed.
+* [Independent replay](slot-reuse/reference-checks.json) reproduced the
+  124,207 direct reference comparisons, 4,142 oracle links and 17 temporal
+  controls. The decompressed native replay CSV matched B exactly.
+* Every natural and capability arm retained its results. Slotted, Fast
+  and Certified each recognized all 5,500 constructed equivalences. The
+  typed slot run differed from B in JSON key order in 10,719 map fields,
+  with identical keys and values. [All bounded checks](slot-reuse/checks.json)
+  agreed, including 18,778 natural claims, four probes and 29 capability cases.
+* All [1,080 synthetic trials](slot-reuse/trials.jsonl.gz) succeeded.
+  All representation hashes, iteration and graph counts were unchanged.
+  The independent observer's uncompressed trace matched
+  [B's trace](nested-prefix/trace.csv.gz) byte for byte, including
+  visits, skips, materializations and first-winner update counts.
+  It rebuilt all 1,003,480 rejected mixed typed assignments to verify
+  strict loss. The uniform and untyped grid checks compare complete
+  trace counts and outputs without rebuilding billions of rejected trees.
+
+The [measured synthetic stage](slot-reuse/load.json) took 86.18 seconds,
+down from 118.23 seconds with B (27.11% less elapsed time). The entire
+five-stage interval through the start of finalization took 2,261 seconds
+versus 2,313 seconds. These single-run totals include preparation and
+scheduling. Host load is sampled, so a near-zero estimate of other CPU
+use can fall just below zero from sampling error.
+
+In the single original workload run the typed arm used 10.54 engine CPU
+seconds, up from 10.19 with B and below 10.68 with A. Its wall time fell
+from 19.50 to 19.09 seconds versus B. The untyped arm used 12.83 CPU
+seconds versus 12.85 and took 19.55 seconds versus 19.45. The paired
+controls above provide the repeated comparison. The single run does
+not establish a general end-to-end natural speedup.
+
+All five performance Lean files, both slot suites and the v3.8.3 release
+verifier passed. The search suite performed 1,307,813 checks, including
+exact visitation order against retained snapshots, read-only and
+reentrant callbacks, shadowing and the capped prefix. The independent
+binding-block suite performed 309 checks.
+
 ## Proof before integration
 
 [SlotReuse.lean](SlotReuse.lean) treats an environment as pointwise lookup.
@@ -190,9 +239,9 @@ The production artifact never loads the trace observer during measurement.
 ## Static coupling review before adapting the natural observer
 
 The [prior observer](nested-prefix/instrument.py) pins the whole
-SlotCanonicalizer source and scores every visit. Validate that replacing
-only the production traversal call with its historical spelling gives
-the exact prior source bytes. Leave the instrumented selection, reference
+SlotCanonicalizer source and scores every visit. At the map-only step, the production change
+in this class is the spelling of the traversal call. The final observer
+also checks the domain optimization as described below. Leave the instrumented selection, reference
 checkers and full scoring unchanged. All reads are synchronous. Use the
 same census, matched historical traversal counts and module inventory.
 Check each complete row against the nested study separately, since the
@@ -239,3 +288,70 @@ scan reuses the private scratch array after the production decision. It
 must restore the cached entries before continuing. There is no switch in
 the production code. The full-scoring and historical row checks remain
 independent of these assertions.
+
+## Reproduction
+
+Build the three revisions in [binaries.json](slot-reuse/binaries.json)
+with JDK 17, the [frozen dependency order](../experimental-results/v3.8.3/headline/reproduction/dependencies.json),
+sorted sources and the fixed JAR timestamp as in the
+[mixed study](MixedPrefix.md). The previous nested observer patch is
+reused. Its trace driver for C takes the new borrowed path, while warm
+measurements invoke public production representation directly for every
+binary. The measured JAR excludes all diagnostic classes.
+
+Use fresh directories and absolute local paths for the environment
+variables. Set BASE, NESTED and CANDIDATE to A, B and C respectively.
+Use ORIGINAL for the full typed pairs CSV and ADDITIONAL, PLAN and
+PRIOR as in the [earlier inventory](mixed-prefix/natural/README.md).
+Use PREVIOUS_WORK for the nested raw census. The controls and observer
+initially used B's pairs and the paired audit was repeated against C's
+fresh pairs after the five-stage experiment.
+
+```bash
+set -euo pipefail
+study=docs/experimental-results/v3.8.3
+nested=docs/performance/nested-prefix
+here=docs/performance/slot-reuse
+export WORK="$ROOT/census" DRIVERS="$ROOT/drivers" RESULTS="$ROOT/warm"
+export JAR="$CANDIDATE"
+mkdir -p "$ROOT"/{tool,warm,drivers/{a,b,c}}
+cp "$nested"/{census.sh,instrument.py} "$ROOT/tool/"
+patch --batch --fuzz=0 -d "$ROOT/tool" -p1 < "$here/observer.patch"
+bash "$ROOT/tool/census.sh"
+python3 -B "$here/reconcile.py" "$PREVIOUS_WORK" "$WORK"
+for side in a b c; do
+    driver="$DRIVERS/$side"
+    cp "$study"/slot-analysis/probe/{SlotAudit.java,run.py,summarize.py} \
+        "$study"/slot-analysis/repeat_natural.py "$driver/"
+    patch --batch --fuzz=0 -d "$driver" -p1 < docs/performance/mixed-prefix/observer.patch
+    case $side in a) jar=$BASE ;; b) jar=$NESTED ;; c) jar=$CANDIDATE ;; esac
+    sed -i "s/$(sha256sum "$BASE"|cut -d' ' -f1)/$(sha256sum "$jar"|cut -d' ' -f1)/" "$driver/run.py"
+done
+sed -i 's/SlotPermutationSearch.forEach(input/SlotPermutationSearch.forEachBorrowed(input/' "$DRIVERS/c/SlotAudit.java"
+python3 -B "$DRIVERS/c/run.py" . "$CANDIDATE" "$ROOT/trace" trace --workers 6
+cmp <(gzip -dc "$nested/trace.csv.gz") "$ROOT/trace/trace.csv"
+bash "$here/warm.sh"
+python3 -B "$here/warm.py" "$RESULTS"
+python3 -B "$here/natural.py" "$ROOT/natural" "$ORIGINAL" "$ADDITIONAL" "$PLAN" "$BASE" "$NESTED" "$CANDIDATE"
+mkdir "$ROOT/report"
+cp "$here/summary.py" "$RESULTS/warm.json" "$ROOT/natural/natural.json" "$ROOT/report/"
+python3 -B "$ROOT/report/summary.py"
+```
+
+For the diagnostic profile, run the existing warm SlotAudit main on
+[the ten N8 inputs](slot-reuse/profile-input.tsv) in order 0, one JVM
+per JAR. Use the snapshot observer class on the classpath after the
+measured binary and dependencies. Use `-XX:ActiveProcessorCount=1`,
+`-Xmx768m`, `-XX:+UseSerialGC` and
+`-XX:StartFlightRecording=filename=run.jfr,settings=profile,dumponexit=true`.
+Export with `jfr print --json --stack-depth 18 --events jdk.ExecutionSample,jdk.ObjectAllocationSample run.jfr | gzip > run.json.gz`.
+Run `python3 -B docs/performance/slot-reuse/profile.py run.json.gz` to
+attribute samples. The JVM's representation CPU and allocation readings
+are fields 7 and 9 of the ten-field observer output.
+
+The standalone checks are `lean docs/performance/SlotReuse.lean`,
+`lean docs/performance/PrefixOrder.lean`,
+`bash scripts/run_slot_typing_ablation_tests.sh`,
+`bash scripts/run_slot_typing_synthetic_tests.sh` and
+`bash scripts/verify_v383_release.sh`. The five-stage and replay
+comparison procedures are the [same as for the nested study](NestedPrefix.md#reproduction).

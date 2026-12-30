@@ -1,0 +1,120 @@
+[
+  {
+    "capability": {
+      "elapsedSeconds": 46.204,
+      "estimatedOtherCpus": 0.479,
+      "maxSampledServiceGiB": 7.248,
+      "meanServiceCpus": 17.935,
+      "sampledSeconds": 40.005,
+      "serviceOomKills": 0
+    },
+    "full": {
+      "elapsedSeconds": 2313.358,
+      "estimatedOtherCpus": 0.344,
+      "maxSampledServiceGiB": 12.66,
+      "meanServiceCpus": 10.722,
+      "sampledSeconds": 2300.35,
+      "serviceOomKills": 0
+    },
+    "natural": {
+      "elapsedSeconds": 402.19,
+      "estimatedOtherCpus": 0.477,
+      "maxSampledServiceGiB": 9.304,
+      "meanServiceCpus": 14.652,
+      "sampledSeconds": 390.181,
+      "serviceOomKills": 0
+    },
+    "paired": {
+      "elapsedSeconds": 866.659,
+      "estimatedOtherCpus": 0.36,
+      "maxSampledServiceGiB": 7.662,
+      "meanServiceCpus": 12.016,
+      "sampledSeconds": 860.081,
+      "serviceOomKills": 0
+    },
+    "ranking": {
+      "elapsedSeconds": 635.302,
+      "estimatedOtherCpus": 0.272,
+      "maxSampledServiceGiB": 12.66,
+      "meanServiceCpus": 8.629,
+      "sampledSeconds": 630.055,
+      "serviceOomKills": 0
+    },
+    "runId": "d346ad0e-8652-4bdf-9e72-2a8c709a1713",
+    "slots": {
+      "elapsedSeconds": 42.352,
+      "estimatedOtherCpus": 0.046,
+      "maxSampledServiceGiB": 4.127,
+      "meanServiceCpus": 10.021,
+      "sampledSeconds": 30.002,
+      "serviceOomKills": 0
+    },
+    "synthetic": {
+      "elapsedSeconds": 118.232,
+      "estimatedOtherCpus": 0.276,
+      "maxSampledServiceGiB": 4.047,
+      "meanServiceCpus": 10.98,
+      "sampledSeconds": 110.008,
+      "serviceOomKills": 0
+    }
+  },
+  {
+    "capability": {
+      "elapsedSeconds": 46.194,
+      "estimatedOtherCpus": 0.396,
+      "maxSampledServiceGiB": 7.318,
+      "meanServiceCpus": 17.589,
+      "sampledSeconds": 40.004,
+      "serviceOomKills": 0
+    },
+    "full": {
+      "elapsedSeconds": 2261.177,
+      "estimatedOtherCpus": 0.354,
+      "maxSampledServiceGiB": 11.783,
+      "meanServiceCpus": 10.853,
+      "sampledSeconds": 2250.224,
+      "serviceOomKills": 0
+    },
+    "natural": {
+      "elapsedSeconds": 396.019,
+      "estimatedOtherCpus": 0.481,
+      "maxSampledServiceGiB": 9.313,
+      "meanServiceCpus": 14.746,
+      "sampledSeconds": 390.05,
+      "serviceOomKills": 0
+    },
+    "paired": {
+      "elapsedSeconds": 868.728,
+      "estimatedOtherCpus": 0.402,
+      "maxSampledServiceGiB": 7.623,
+      "meanServiceCpus": 12.116,
+      "sampledSeconds": 860.088,
+      "serviceOomKills": 0
+    },
+    "ranking": {
+      "elapsedSeconds": 621.297,
+      "estimatedOtherCpus": 0.26,
+      "maxSampledServiceGiB": 11.783,
+      "meanServiceCpus": 8.917,
+      "sampledSeconds": 610.057,
+      "serviceOomKills": 0
+    },
+    "runId": "a6cf4981-ede2-4730-8f65-c6450ee810f3",
+    "slots": {
+      "elapsedSeconds": 40.334,
+      "estimatedOtherCpus": -0.053,
+      "maxSampledServiceGiB": 4.078,
+      "meanServiceCpus": 10.077,
+      "sampledSeconds": 30.002,
+      "serviceOomKills": 0
+    },
+    "synthetic": {
+      "elapsedSeconds": 86.184,
+      "estimatedOtherCpus": 0.273,
+      "maxSampledServiceGiB": 3.33,
+      "meanServiceCpus": 11.629,
+      "sampledSeconds": 80.005,
+      "serviceOomKills": 0
+    }
+  }
+]

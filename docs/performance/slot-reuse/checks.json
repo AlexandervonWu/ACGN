@@ -1,0 +1,36 @@
+{
+  "bounded-capability-checks.json/checks": 29,
+  "bounded-capability-checks.json/perSubtype": 1,
+  "bounded-natural-checks.json.gz/checks": 18778,
+  "bounded-natural-checks.json.gz/targetedProbes": 4,
+  "grid": {
+    "mixedTyped": {
+      "currentChecked": 1003480,
+      "currentSkipped": 1003480,
+      "newBest": 4372,
+      "predicates": 450,
+      "previousChecked": 1003480,
+      "previousSkipped": 1003480,
+      "visited": 1057806
+    },
+    "typed": {
+      "currentChecked": 0,
+      "currentSkipped": 218044825,
+      "newBest": 2409,
+      "predicates": 90,
+      "previousChecked": 0,
+      "previousSkipped": 218044825,
+      "visited": 218047248
+    },
+    "untyped": {
+      "currentChecked": 0,
+      "currentSkipped": 2155434868,
+      "newBest": 72210,
+      "predicates": 540,
+      "previousChecked": 0,
+      "previousSkipped": 2155434868,
+      "visited": 2155507092
+    }
+  },
+  "nativeRows": 61598
+}
