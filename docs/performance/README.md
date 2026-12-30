@@ -1,5 +1,8 @@
 # Avoiding repeated work in CanDis
 
+The [assignment reuse study](SlotReuse.md) addresses the synthetic slowdown
+with a synchronous permutation visitor and invariant domain prefixes.
+
 The [nested prefix study](NestedPrefix.md) checks recursive commutative
 comparisons against full scoring on the original and additional datasets.
 

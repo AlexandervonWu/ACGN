@@ -1,0 +1,95 @@
+{
+  "fixed": {
+    "invocations": 120,
+    "jfr": {
+      "sampledBytes": {
+        "SlotCanonicalizer.canonicalize": 5359776,
+        "SlotCanonicalizer.lambda$localSlotKey$2": 5357456,
+        "SlotCanonicalizer.localSlotKey": 222270272,
+        "SlotCanonicalizer.rename": 107477816,
+        "SlotCanonicalizer.scopeVariables": 7963000,
+        "SlotCanonicalizer.sortCommutative": 11007832,
+        "SlotCanonicalizer.sortOperands": 13485800,
+        "SlotPermutationSearch.addSlots": 7982400,
+        "SlotPermutationSearch.collect": 7943856,
+        "other": 155602840
+      },
+      "samples": {
+        "SlotCanonicalizer$1Selection.accept": 22,
+        "SlotCanonicalizer$PrefixBound.loses": 119,
+        "SlotCanonicalizer$PrefixBound.projectedOrder": 498,
+        "SlotCanonicalizer.isBinder": 3,
+        "SlotCanonicalizer.rename": 1,
+        "SlotPermutationSearch.visit": 32,
+        "other": 7
+      }
+    },
+    "reprBytes": 353492560,
+    "reprCpuNs": 6915103958,
+    "sha256": "a7cb0b8d67cc860b8c7863dfeea8677bbf946df9355bedbc7dd1a0bb292dbc4d"
+  },
+  "nested": {
+    "invocations": 120,
+    "jfr": {
+      "sampledBytes": {
+        "SlotCanonicalizer$PrefixBound.<init>": 2751312,
+        "SlotCanonicalizer.canonicalize": 5500592,
+        "SlotCanonicalizer.lambda$localSlotKey$2": 13755720,
+        "SlotCanonicalizer.localSlotKey": 285649976,
+        "SlotCanonicalizer.rename": 76659904,
+        "SlotCanonicalizer.scopeDeclaration": 2750840,
+        "SlotCanonicalizer.scopeVariables": 8253696,
+        "SlotCanonicalizer.sortCommutative": 5502304,
+        "SlotCanonicalizer.sortOperands": 5500432,
+        "SlotPermutationSearch.addPartitions": 2749368,
+        "SlotPermutationSearch.collect": 2750984,
+        "SlotPermutationSearch.visit": 14393221568,
+        "other": 233967448
+      },
+      "samples": {
+        "SlotCanonicalizer$1Selection.accept": 4,
+        "SlotCanonicalizer$PrefixBound.loses": 702,
+        "SlotCanonicalizer$PrefixBound.projectedOrder": 441,
+        "SlotCanonicalizer.canonicalize": 2,
+        "SlotCanonicalizer.sortOperands": 1,
+        "SlotPermutationSearch.addSlots": 1,
+        "SlotPermutationSearch.visit": 136,
+        "other": 7
+      }
+    },
+    "reprBytes": 11221510736,
+    "reprCpuNs": 12054957937,
+    "sha256": "6097b660b3da9516722b5d565313e2748a07b423d19e6d9f7f5c6cbe962cebb3"
+  },
+  "reuse": {
+    "invocations": 120,
+    "jfr": {
+      "sampledBytes": {
+        "SlotCanonicalizer$PrefixBound.prepare": 5338128,
+        "SlotCanonicalizer.canonicalize": 7997432,
+        "SlotCanonicalizer.lambda$localSlotKey$2": 21591920,
+        "SlotCanonicalizer.localSlotKey": 207019416,
+        "SlotCanonicalizer.rename": 78018952,
+        "SlotCanonicalizer.scopeDeclaration": 5318664,
+        "SlotCanonicalizer.scopeVariables": 10657016,
+        "SlotCanonicalizer.sortCommutative": 5421296,
+        "SlotCanonicalizer.sortOperands": 10676704,
+        "SlotPermutationSearch.collect": 5149904,
+        "other": 192653504
+      },
+      "samples": {
+        "SlotCanonicalizer$1Selection.accept": 22,
+        "SlotCanonicalizer$PrefixBound.loses": 557,
+        "SlotCanonicalizer$PrefixBound.projectedOrder": 597,
+        "SlotCanonicalizer.localSlotKey": 1,
+        "SlotCanonicalizer.rename": 1,
+        "SlotCanonicalizer.sortCommutative": 1,
+        "SlotPermutationSearch.visit": 29,
+        "other": 11
+      }
+    },
+    "reprBytes": 357998184,
+    "reprCpuNs": 11595701122,
+    "sha256": "a3eb64e87c854ed5e1f20fe695a640104cad8074f4bcc35ea36cdb8dd1e6948b"
+  }
+}

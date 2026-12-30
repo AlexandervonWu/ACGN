@@ -1,5 +1,115 @@
 # Reusing slot assignments during canonicalization
 
+The [nested rule](NestedPrefix.md) kept the right winner, but its
+typed synthetic representation CPU rose 1.04% in the earlier matched
+test. Two changes remove work paid on every assignment. The canonicalizer
+reads a reusable map and overwrites only the part that changed. A
+prepared checker also skips domain projection when each exact slot type
+determines a single domain in that block. Ordinary snapshot consumers and
+the fallback for different domains within one type keep their old behavior.
+
+## Measured effect
+
+[Three pinned binaries](slot-reuse/binaries.json) ran in all six JVM
+orders. A is the pre-nested implementation `c62b1dfb6`, B the nested
+implementation `e955c9d24`, C the combined change `ab4f342b4`.
+The earlier slowdown reproduced in the new controls. B used 1.00% more
+typed CPU than A. C used 43.33% less than A and 43.89% less than B.
+
+### Synthetic control
+
+[Warm measurements](slot-reuse/warm.json) on the same 260 predicates
+used twelve balanced blocks. The five shards in each block had identical
+inputs, warmups, order, repetitions and output digests across binaries.
+Each column in milliseconds is the mean across blocks of summed
+per-predicate medians for thread CPU in representation construction.
+A win means less CPU than B on that entire block.
+
+| Group | A ms | B ms | C ms | CPU vs B | Allocation vs B | Wins |
+|---|---:|---:|---:|---:|---:|---:|
+| Typed | 1,349.50 | 1,362.95 | 764.71 | −43.89% | −69.22% | 12/12 |
+| Mixed typed | 118.73 | 120.51 | 107.18 | −11.06% | −5.93% | 12/12 |
+| Uniform typed | 1,230.77 | 1,242.44 | 657.52 | −47.08% | −91.58% | 12/12 |
+| Uniform typed, eight binders | 1,061.86 | 1,079.44 | 560.49 | −48.08% | −96.78% | 12/12 |
+| Untyped | 2,540.55 | 2,542.18 | 1,691.51 | −33.46% | −87.42% | 12/12 |
+
+The ten uniform eight-binder predicates account for most of the original
+cost. In one traversal per predicate the nested checker still sees
+2,177,280 assignments and builds just 279 candidates. It cannot save
+much more by rejecting additional candidates.
+
+A [focused profile](slot-reuse/profile.json) isolated these ten inputs
+in both arms. Each trace used two warmups and six measured rounds per
+arm. Flight Recorder attributed 14.39 GB of sampled main-thread
+allocation to the visitor out of 15.04 GB including warmups and setup.
+The table uses direct thread counters for the 120 measured calls only.
+The intermediate JAR came from `dd10d8459`. These single profile runs
+help identify costs. The twelve matched blocks above measure the net
+change independently.
+
+| Implementation | CPU seconds | Allocated GB |
+|---|---:|---:|
+| Nested | 12.055 | 11.222 |
+| Reusable assignments | 11.596 | 0.358 |
+| Reuse plus fixed domains | 6.915 | 0.353 |
+
+Reusing the map eliminated most allocation. Repeated domain projection
+still dominated many visits. For example, a block with eight declarations
+over one signature always has the same sorted declaration prefix. Checking
+that property once eliminates all later per-slot lookups and comparisons
+for that prefix. The same argument works on mixed blocks as long as the
+domain is constant separately within each type. An erased type that puts
+two different signatures in one partition still needs the full scan.
+
+### Natural controls
+
+[Original comparisons and generated modules](slot-reuse/natural.json)
+used six balanced blocks and the same uninstrumented drivers, two warmups
+and three measured rounds as the nested study. Groups are fixed by the
+original A to B decision counts. Values exclude parsing and adaptation.
+
+| Workload | Size | A ms | B ms | C ms | C vs A | C vs B |
+|---|---:|---:|---:|---:|---:|---:|
+| All original pairs | 61,598 | 5,583.56 | 5,437.47 | 5,461.92 | −2.18% | +0.45% |
+| Gained skips | 5,296 | 1,110.03 | 946.68 | 947.81 | −14.61% | +0.12% |
+| Recursive mixed gains | 1,386 | 439.67 | 397.01 | 396.30 | −9.87% | −0.18% |
+| Unchanged skips | 56,302 | 4,473.53 | 4,490.80 | 4,514.11 | +0.91% | +0.52% |
+| Crowdfunding, module 527 | 4,177 | 247.33 | 211.60 | 212.20 | −14.20% | +0.28% |
+| EPXCrowdsale, module 532 | 5,202 | 709.09 | 409.68 | 387.80 | −45.31% | −5.34% |
+
+The aggregate advantage over A held in every block on original pairs and
+both generated modules. The small differences against B went both ways
+on original pairs (−0.71% to +2.19%, three wins), the gained subset
+(−1.33% to +1.98%, four wins) and module 527 (−8.75% to +8.06%, two
+wins). Module 532 improved in all six. No equivalence margin was set.
+These controls support retained gains over A without establishing an
+additional speedup for the whole natural workload. The two additional
+timing controls cover the two smallest of the seven generated modules.
+[Block ranges and allocation changes](slot-reuse/summary.json) are
+computed from the same observations.
+
+## Natural correctness checks
+
+The fresh audit checks every mapped assignment. At each eligible step
+it demands the same rejection bit as the previous nested checker. On a
+cached declaration prefix it independently recomputes the full projection
+and requires both a tie and identical ordered domains. It fully constructs
+every visited candidate, including skips, and checks identity with the
+first full-scoring minimum after every step.
+
+[Every output row matched](slot-reuse/parity.json) the previous audit:
+61,598 original pairs, 123,196 side records, 48,762 additional modules
+and 510,792 additional local predicate declarations. The complete counts
+are [unchanged](nested-prefix/counts.json). The traversal covered 687,482
+original visits and 8,339,798 visits on additional representatives.
+Including duplicate paths gives 911,713 additional predicate occurrences
+and 15,566,570 visits. All 74,319 additional paths matched by size and
+digest. The same 581 representatives covering 599 paths failed to load.
+Mixed skip counts stayed at 20,990 and 6,289,524 respectively. This is a
+bounded typed Slotted audit on loaded predicates. Its additional pair
+statistics use the existing inventory. It does not reevaluate historical
+additional Alloy solver verdicts.
+
 ## Proof before integration
 
 [SlotReuse.lean](SlotReuse.lean) treats an environment as pointwise lookup.
