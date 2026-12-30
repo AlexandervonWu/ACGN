@@ -28,3 +28,23 @@ These secondary views reuse data, so intervals are descriptive. Check any candid
 ## Candidate schedule
 
 C uses the Java source from `0b6e624fe`. The [construction review](GraphConstruction.md) documents the invariants, their ordinary meanings and the coupling of each change. The only new state is local to the graph or an immutable factory. No new CLI options, no operator selection changes and no different validation limits are needed. Use four BC/CB blocks per arm for Fast, Certified and ranking, in addition to a separate full five-stage study. Match the release comparison protocol and compare every row with the same v3.8.4 reference. Use one separate profiling run per construction arm to check the mechanism. Keep profiling outside all timing estimates.
+
+## Released Fast and ranking results
+
+The [published studies](../experimental-results/v3.8.4/README.md) had Fast at 44.11 and 44.25 s, and the ranking JVM at 522.31 and 526.65 s. In the old ranking logs, rewards alone moved from 272.774 to 276.478 s. That is 3.704 s of the 4.334 s increase. Ranking the incorrect predicates took 117.195 and 117.814 s. The published [host samples](../experimental-results/v3.8.4/load.json) also show more CPU use by other processes, and the two studies used different storage locations. No single counter separates those effects.
+
+The matched runs used OpenJDK 17.0.21.1 on an AMD Ryzen 9 9950X3D and the physical input tree with SHA-256 `12443944f3545e4dc1fa49d5ad27017541a40a13a713d7a21b32088a72446af3`. Each row below gives arithmetic means in seconds and the paired geometric percentage change. Negative numbers indicate that v3.8.4 was faster. Intervals are approximate, conditional on this host and workload. They treat neighboring block differences as independent.
+
+| Observation | Pairs | v3.8.3 | v3.8.4 | Change | 95% interval |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Fast JVM](matched-releases/fast-results.json) | 12 | 43.789 | 43.999 | +0.48% | −0.21% to +1.17% |
+| Fast process CPU | 12 | 660.145 | 664.542 | +0.66% | −0.80% to +2.14% |
+| [Ranking JVM](matched-releases/rank-results.json) | 8 | 519.970 | 519.214 | −0.15% | −0.45% to +0.16% |
+| Ranking process CPU | 8 | 5,370.299 | 5,359.764 | −0.20% | −0.69% to +0.30% |
+| Comparing correct pairs | 8 | 54.693 | 54.830 | +0.26% | −0.88% to +1.41% |
+| Ranking incorrect predicates | 8 | 116.078 | 115.519 | −0.48% | −1.09% to +0.13% |
+| Computing rewards | 8 | 272.658 | 272.457 | −0.07% | −0.53% to +0.38% |
+
+The ranking regression did not reproduce. The earlier 0.83% increase is outside this paired interval. The 90.01 to 180.02 seconds of idle and memory admission per JVM, corpus hashing and all output checks were outside the timer. Every JVM retained the same 1,849,678 ordered scores, 42,820 reward rows and 607,091 nearest-distance sum. The mean background estimate was 0.043 and 0.019 CPUs during ranking, and 0.128 and 0.140 CPUs during Fast. This supports run-to-run variation as an explanation, without attributing the difference exclusively to CPU contention.
+
+Fast gave the same 61,598 distances on each run, summing to 664,083. The initial estimate leaves a small slowdown possible. Nine of the twelve blocks favored A and the log change was +0.46% in AB and +0.49% in BA. To check that direction independently, schedule [another sixteen pairs](matched-releases/replicate.json) after the candidate study. Report these as a separate replication whatever the outcome. Keep the first interval and avoid selecting the best repeats.
