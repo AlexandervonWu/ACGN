@@ -29,7 +29,19 @@ final class SlotPermutationSearch {
     static long forEach(AlloyTerm scopedTerm, boolean uncapped,
             Consumer<Map<String, String>> visitor) {
         SlotPermutationSearch search = new SlotPermutationSearch(scopedTerm, uncapped, visitor);
-        search.visit(0, Collections.emptyMap());
+        search.visit(0, Collections.emptyMap(), null);
+        return search.candidates;
+    }
+
+    /**
+     * Like forEach, but the read-only assignment is valid only during the callback.
+     * Consumers may keep individual strings, never the map or its views.
+     */
+    static long forEachBorrowed(AlloyTerm scopedTerm, boolean uncapped,
+            Consumer<Map<String, String>> visitor) {
+        SlotPermutationSearch search = new SlotPermutationSearch(scopedTerm, uncapped, visitor);
+        Map<String, String> names = search.blocks.isEmpty() ? Collections.emptyMap() : new HashMap<>();
+        search.visit(0, names, Collections.unmodifiableMap(names));
         return search.candidates;
     }
 
@@ -80,36 +92,40 @@ final class SlotPermutationSearch {
         };
     }
 
-    private void visit(int index, Map<String, String> names) {
+    private void visit(int index, Map<String, String> names, Map<String, String> borrowed) {
         if (!uncapped && candidates >= MAX_CANDIDATES) return;
         if (index == blocks.size()) {
             candidates++;
-            visitor.accept(Collections.unmodifiableMap(names));
+            visitor.accept(borrowed == null ? Collections.unmodifiableMap(names) : borrowed);
             return;
         }
         Block block = blocks.get(index);
         int[] permutation = new int[block.names().size()];
         for (int i = 0; i < permutation.length; i++) permutation[i] = i;
+        // Only the borrowed path retains the unchanged prefix. Every descent
+        // rewrites all inner blocks before the visitor can read their keys.
+        int first = 0;
         do {
-            Map<String, String> extended = new HashMap<>(names);
-            for (int i = 0; i < permutation.length; i++) {
+            Map<String, String> extended = borrowed == null ? new HashMap<>(names) : names;
+            for (int i = borrowed == null ? 0 : first; i < permutation.length; i++) {
                 extended.put(block.names().get(i), block.labels().get(permutation[i]));
             }
-            visit(index + 1, extended);
+            visit(index + 1, extended, borrowed);
             if (!uncapped && candidates >= MAX_CANDIDATES) return;
-        } while (nextPermutation(permutation));
+        } while ((first = nextPermutation(permutation)) >= 0);
     }
 
-    private static boolean nextPermutation(int[] values) {
+    /** Return the first changed index, or -1 at the final permutation. */
+    private static int nextPermutation(int[] values) {
         int pivot = values.length - 2;
         while (pivot >= 0 && values[pivot] >= values[pivot + 1]) pivot--;
-        if (pivot < 0) return false;
+        if (pivot < 0) return -1;
         int successor = values.length - 1;
         while (values[successor] <= values[pivot]) successor--;
         int swap = values[pivot]; values[pivot] = values[successor]; values[successor] = swap;
         for (int left = pivot + 1, right = values.length - 1; left < right; left++, right--) {
             swap = values[left]; values[left] = values[right]; values[right] = swap;
         }
-        return true;
+        return pivot;
     }
 }

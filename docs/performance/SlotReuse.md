@@ -44,3 +44,16 @@ refreshes all keys of the old suffix before the next leaf is observed.
 The snapshot path must fill every index in each new map. There are no
 changes to block collection, eligibility, label naming, limits, shared
 rewrite operations or persistent state.
+
+## Static coupling review before editing SlotCanonicalizer
+
+Only canonicalizeOnce passes a visitor to the search. Selection.accept
+reads names through PrefixBound.loses (including projectedOrder), then
+through rename if needed. Both use get on string keys. Recursive rename
+uses an independent map for free names. The immutable term stores label
+strings. PrefixBound.record stores an immutable winner and rebuilds a
+private label index. Neither retains an assignment, view, entry, iterator
+or deferred computation. No consumer uses map iteration order. Switch
+this one invocation for both bounded comparison and uncapped representation.
+The prefix checker, domain array, sort, selection logic and search observer
+entry points stay unchanged.
