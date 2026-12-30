@@ -66,3 +66,25 @@ in exact order, including the last capped assignment. Use the existing
 declaration builder, a product with shadowed names and a reentrant
 callback. Assert that mutation is rejected. No producer dependency on
 test code, reflection or timing thresholds is required.
+
+## Static coupling review before adapting the grid observer
+
+The historical SlotAudit trace path independently walks a scoped term,
+using reflection for the unchanged PrefixBound, rename and sort methods.
+It calls loses and consumes names synchronously without saving the map.
+Use the borrowed API for the new trace. Leave the two baseline observers
+and all warm timing paths untouched. Check the complete trace against the
+previous snapshot trace, including rejection totals and winner counts.
+The production artifact never loads the trace observer during measurement.
+
+## Static coupling review before adapting the natural observer
+
+The [prior observer](nested-prefix/instrument.py) pins the whole
+SlotCanonicalizer source and scores every visit. Validate that replacing
+only the production traversal call with its historical spelling gives
+the exact prior source bytes. Leave the instrumented selection, reference
+checkers and full scoring unchanged. All reads are synchronous. Use the
+same census, matched historical traversal counts and module inventory.
+Check each complete row against the nested study separately, since the
+older comparison against the pre-nested baseline deliberately removes
+some new columns. Neither diagnostic class belongs in the timed JARs.
