@@ -41,3 +41,20 @@ Use a graph-private identity table from the previous successful scan. Check shap
 ## Regression boundaries
 
 The bounded test script already compiles every Java file and runs main methods with assertions in a disposable directory. Register both rendering and matching tests there and check their general Lean laws alongside ConstructionReuse. The published v3.8.4 receipt binds all source files including tests. Its check must still use the recorded source tree after any later change. As for v3.8.3, use the receipt's immutable Git producer when available, retaining the checked-out corpus and published data. Keep source-only verification of an original release. This affects historical validation only and leaves the original receipt, artifacts and defaults untouched.
+
+## Candidate and directly matched results
+
+The candidate is commit `0b6e624fe70fe6300d2d6dec65a414403db85073`, JAR SHA-256 `a2a50755c49c503a80dfc9f06ef81c576fd8a922090533440abf8dfd11c0baaa`. Its four production files implement the changes above plus [formula rendering](FormulaRendering.md) and [ordered matching](RankedMatch.md). The finite-injection lemma is a separate result. No TypedRenaming change is part of this binary. The [matched design](MatchedReleases.md) pairs the candidate with v3.8.4 under the same conditions. Each JVM used a fresh process, 16 worker threads and the fixed corpus. The results describe the combined patch. They cannot apportion time savings to individual edits.
+
+| [Measurement](matched-releases/graphs-results.json) | v3.8.4 mean, s | Candidate mean, s | Change | Paired 95% interval |
+| --- | ---: | ---: | ---: | ---: |
+| Fast elapsed | 43.934 | 38.658 | −12.01% | −14.52% to −9.44% |
+| Fast engine CPU | 351.926 | 244.479 | −30.54% | −34.90% to −25.90% |
+| Fast process CPU | 659.547 | 530.080 | −19.63% | −21.95% to −17.24% |
+| Certified elapsed | 252.637 | 180.509 | −28.55% | −30.32% to −26.73% |
+| Certified engine CPU | 3,532.230 | 2,499.038 | −29.25% | −30.73% to −27.74% |
+| Certified process CPU | 4,157.252 | 3,029.600 | −27.13% | −29.23% to −24.96% |
+
+All four paired comparisons favored the candidate in each arm, including both orders. In all sixteen JVMs the 61,598 outputs matched the released per-row ledger after excluding timing and normalizing map key order. The engine CPU reduction is larger than the Fast elapsed reduction because parsing, scheduling and other process work remain. The intervals reflect variation across four blocks on this machine.
+
+The candidate tests exercised exactly the same new owner-move and equation-replacement checks on the v3.8.4 binary and on the patched graph. The graph tests passed all 532 rebuild, 4,234 state, 19 insertion and 424 unfolding checks. CertificateVerificationScopeTest passed 34 checks along with 2,930 guarded join-chain checks. The immutable arity and foundation suites passed 4,459 and 1,053 checks. Rendering agreed for 67 shapes and 4,489 ordered comparisons. The ranked matcher agreed across the rule-family sweep and its focused tests. All eight performance proof files checked with Lean 4.35.0, with only standard logical axioms in the new theorems.
