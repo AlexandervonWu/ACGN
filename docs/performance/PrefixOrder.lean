@@ -314,3 +314,174 @@ theorem delayed_strict {C : Type}
   | true => simp [choose, sound x a h]
 
 end PrefixOrder
+
+namespace PrefixOrder.Nested
+
+/-! Structural values omit evidence. A tie must identify the very same
+    structure, whereas the enclosing selection still carries its evidence.
+    No comparison is inferred from an unavailable projection. -/
+variable {T Key H : Type}
+
+def Evidence (cmp : T → T → Ordering) (x y : T) (o : Ordering) : Prop :=
+  (o = .eq ∧ x = y) ∨ (o = .gt ∧ cmp x y = .gt)
+
+/-- Order of local slot keys, with the full structural value breaking ties.
+    Equality of local keys alone does not authorize consuming an occurrence. -/
+def sortedBy (key : T → Key) (kc : Key → Key → Ordering) (cmp : T → T → Ordering)
+    (x y : T) : Prop :=
+  field kc cmp (key x, x) (key y, y) ≠ .gt
+
+theorem antisymm {key : T → Key} {kc : Key → Key → Ordering} {cmp : T → T → Ordering}
+    (flip : ∀ a b, kc a b = .lt → kc b a = .gt)
+    (tie : ∀ a b, kc a b = .eq → kc b a = .eq)
+    (reverse : ∀ a b, cmp a b = .lt → cmp b a = .gt)
+    (exactEq : ∀ a b, cmp a b = .eq → a = b)
+    {x y : T} (xy : sortedBy key kc cmp x y) (yx : sortedBy key kc cmp y x) : x = y := by
+  simp only [sortedBy, field] at xy yx
+  cases h : kc (key x) (key y) with
+  | gt => simp [h] at xy
+  | lt => simp [flip _ _ h] at yx
+  | eq =>
+    simp only [h] at xy
+    simp only [tie _ _ h] at yx
+    cases c : cmp x y with
+    | gt => exact (xy c).elim
+    | lt => exact (yx (reverse _ _ c)).elim
+    | eq => exact exactEq _ _ c
+
+abbrev Test (T : Type) := T → T → Ordering → Prop
+
+/-- A strict ordered decision needs only an equal prefix. -/
+inductive InOrder (p : Test T) : List T → List T → Ordering → Prop where
+  | empty : InOrder p [] [] .eq
+  | worse {x y xs ys} (first : p x y .gt) : InOrder p (x :: xs) (y :: ys) .gt
+  | step {x y xs ys o} (first : p x y .eq) (rest : InOrder p xs ys o) :
+      InOrder p (x :: xs) (y :: ys) o
+
+/-- A match removes exactly one occurrence. For strict loss every earlier
+    row must also exclude a smaller child. An exact bag match alone can
+    establish a tie irrespective of the order in which matches are found. -/
+inductive Bag (p : Test T) : List T → List T → Ordering → Prop where
+  | empty : Bag p [] [] .eq
+  | worse {xs y ys} (ne : xs ≠ []) (all : ∀ x ∈ xs, p x y .gt) :
+      Bag p xs (y :: ys) .gt
+  | step {xs x y rest ys o}
+      (remove : xs.Perm (x :: rest)) (one : p x y .eq)
+      (safe : o = .gt → ∀ a ∈ xs, p a y .eq ∨ p a y .gt)
+      (tail : Bag p rest ys o) : Bag p xs (y :: ys) o
+
+theorem ordered_sound {cmp : T → T → Ordering} {p : Test T}
+    (refl : ∀ a, cmp a a = .eq) (ih : ∀ x y o, p x y o → Evidence cmp x y o)
+    {xs ys o} (run : InOrder p xs ys o) : Evidence (lex cmp) xs ys o := by
+  induction run with
+  | empty => exact .inl ⟨rfl,rfl⟩
+  | worse first =>
+    have h := ih _ _ _ first
+    simp [Evidence] at h
+    exact .inr ⟨rfl, by simp [lex,h]⟩
+  | step first _ rest =>
+    have h := ih _ _ _ first
+    simp [Evidence] at h
+    subst_vars
+    simpa [Evidence,lex,refl] using rest
+
+theorem bag_sound {cmp : T → T → Ordering} {p : Test T}
+    (ih : ∀ x y o, p x y o → Evidence cmp x y o)
+    {xs ys o} (run : Bag p xs ys o) :
+    (o = .eq ∧ xs.Perm ys) ∨ (o = .gt ∧ OperandLoss cmp xs ys) := by
+  induction run with
+  | empty => exact .inl ⟨rfl,.nil⟩
+  | worse ne all =>
+    exact .inr ⟨rfl,.worse ne (fun x hx => by simpa [Evidence] using ih _ _ _ (all x hx))⟩
+  | step remove one safe _ tail =>
+    have same := ih _ _ _ one
+    simp [Evidence] at same
+    subst_vars
+    rcases tail with ⟨eq,perm⟩ | ⟨gt,loss⟩
+    · exact .inl ⟨eq,remove.trans (perm.cons _)⟩
+    · refine .inr ⟨gt,.matchOne remove ?_ loss⟩
+      intro a ha
+      rcases safe gt a ha with h | h
+      · left; simpa [Evidence] using ih _ _ _ h
+      · right; simpa [Evidence] using ih _ _ _ h
+
+/-- Only for exact matches do we need the two sorted orders to agree.
+    A proven strict loss works for any permutation, even with repeated keys. -/
+theorem reordered_sound {cmp : T → T → Ordering} {p : Test T} {before : T → T → Prop}
+    (refl : ∀ a, cmp a a = .eq)
+    (anti : ∀ a b, before a b → before b a → a = b)
+    (ih : ∀ x y o, p x y o → Evidence cmp x y o)
+    {raw xs ys o} (perm : raw.Perm xs) (sx : xs.Pairwise before)
+    (sy : ys.Pairwise before) (run : Bag p raw ys o) :
+    Evidence (lex cmp) xs ys o := by
+  rcases bag_sound ih run with ⟨eq,same⟩ | ⟨gt,loss⟩
+  · exact .inl ⟨eq,(perm.symm.trans same).eq_of_pairwise
+        (fun a b _ _ => anti a b) sx sy⟩
+  · exact .inr ⟨gt,loss.sound refl xs perm⟩
+
+/-- The depth index bounds a derivation, not the arity or depth of terms.
+    Children in raw order are the fully projected subtrees, before their
+    parent orientation. The host supplies the actual sorted permutation.
+    Headers include the projected atom, tag and arity. -/
+def Projection (children : T → List T) (header : T → T → Ordering)
+    (before : T → T → Prop) : Nat → Test T
+  | 0 => fun _ _ _ => False
+  | n+1 => fun x y o =>
+    (o = .gt ∧ header x y = .gt) ∨
+    (header x y = .eq ∧
+      (InOrder (Projection children header before n) (children x) (children y) o ∨
+       ∃ raw : List T, raw.Perm (children x) ∧ (children x).Pairwise before ∧
+         (children y).Pairwise before ∧
+         Bag (Projection children header before n) raw (children y) o))
+
+theorem projection_sound (cmp header : T → T → Ordering) (children : T → List T)
+    (before : T → T → Prop) (anti : ∀ a b, before a b → before b a → a = b)
+    (refl : ∀ a, cmp a a = .eq) (exactEq : ∀ a b, cmp a b = .eq → a = b)
+    (order : ∀ a b, cmp a b = match header a b with
+      | .eq => lex cmp (children a) (children b)
+      | c => c)
+    (depth : Nat) (x y : T) (o : Ordering)
+    (run : Projection children header before depth x y o) : Evidence cmp x y o := by
+  induction depth generalizing x y o with
+  | zero => exact False.elim run
+  | succ n ih =>
+    rcases run with ⟨gt,h⟩ | ⟨h,proof⟩
+    · exact .inr ⟨gt,by rw [order x y, h]⟩
+    have result : Evidence (lex cmp) (children x) (children y) o := by
+      rcases proof with ordered | ⟨raw, perm, sx, sy, bag⟩
+      · exact ordered_sound refl ih ordered
+      · exact reordered_sound refl anti ih perm sx sy bag
+    rcases result with ⟨eq,same⟩ | ⟨gt,loss⟩
+    · refine .inl ⟨eq,exactEq x y ?_⟩
+      rw [order x y,h,same]
+      suffices ∀ xs, lex cmp xs xs = .eq from this _
+      intro xs
+      induction xs with
+      | nil => rfl
+      | cons a xs tail => simp [lex,refl,tail]
+    · exact .inr ⟨gt,by rw [order x y,h]; exact loss⟩
+
+/-- A strict projected body comparison after a tied declaration prefix
+    preserves the complete first winner, even when evidence differs on ties.
+    The first and second clauses cover the old domain and new body tests. -/
+theorem winner {C : Type} (cmp : C → C → Ordering) (prefixCmp : C → C → Ordering)
+    (body : C → T) (tc : T → T → Ordering) (test : Test T)
+    (sound : ∀ x y o, test x y o → Evidence tc x y o)
+    (order : ∀ a b, cmp a b = match prefixCmp a b with
+      | .eq => tc (body a) (body b)
+      | c => c)
+    (reject : C → C → Bool) (proof : ∀ x y, reject x y = true →
+      prefixCmp x y = .gt ∨ (prefixCmp x y = .eq ∧ test (body x) (body y) .gt))
+    (xs : List C) :
+    delayed id (fun a x => if reject x a then a else choose cmp a x) id xs =
+      match xs with
+      | [] => none
+      | a :: rest => some (rest.foldl (choose cmp) a) := by
+  apply delayed_strict
+  intro x y h
+  rw [order x y]
+  rcases proof x y h with gt | ⟨eq,loss⟩
+  · rw [gt]
+  · simpa [Evidence,eq] using sound _ _ _ loss
+
+end PrefixOrder.Nested
