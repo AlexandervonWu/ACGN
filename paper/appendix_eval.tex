@@ -2,8 +2,8 @@
 \label{app:evaluation-detail}
 
 The \StudyEdition{} run supplies the five-stage measurements in
-Section~\ref{sec:evaluation}. We identify the separate v3.8 experiments
-below.
+Section~\ref{sec:evaluation}. We identify earlier experiments and
+separate timing controls below.
 
 \subsection{Pipeline Variants}
 
@@ -184,7 +184,8 @@ eligible reference within radius $r$ in that score's own units. All
 \input{tables/tab_slot_typing}
 
 \paragraph{What the search saves.}
-An independent traversal reproduced all 1,080 representation digests.
+An independent traversal in v3.8.4 reproduced all 1,080 representation
+digests. They match the \StudyEdition{} grid.
 Consider the ten predicates with eight bindings split evenly between
 two types. In each of 54 passes, the untyped arm visited
 $8!=40{,}320$ mappings and the typed arm visited $4!\,4!=576$.
@@ -199,8 +200,8 @@ on all ten predicates, by a geometric mean factor of
 \paragraph{Cost per visit.}
 With eight bindings of one type, each arm visited 2,177,280 mappings
 and built only 279 trees across the ten predicates. To measure the
-cost of the remaining visits, we ran a separate control with warm
-JVMs on 260 grid predicates. We balanced the order of the binaries
+cost of the remaining visits, we tested v3.8.4 in a separate control
+with warm JVMs on 260 grid predicates. We balanced the order of the binaries
 across twelve blocks. Relative to the same pruning algorithm with
 fresh assignments and repeated domain comparisons, the two shortcuts
 reduced typed representation CPU time by 43.89\%. We summed
@@ -221,15 +222,25 @@ of untyped to typed time, including startup, parsing and output.}
 \subsection{Checks and Reproduction}
 
 \paragraph{Elapsed times.}
-From v3.8.3 to \StudyEdition{}, the synthetic stage fell from
-\StudyPriorSynthetic{} to \StudyCurrentSynthetic{}\,s, while the
-five-stage interval from manifest creation to the start of finalization
-rose from \StudyPriorFull{} to \StudyCurrentFull{}\,s. The ranking
-stage grew from \StudyPriorRanking{} to \StudyCurrentRanking{}\,s.
-The new scheduler required 15\,GiB of available memory for 90\,s
-before launching the JVM. The ranking JVM itself took
-\StudyPriorJvm{} and \StudyCurrentJvm{}\,s, respectively. These
-single runs include scheduling variation.
+From v3.8.4 to \StudyEdition{}, the five-stage interval from manifest
+creation to the start of finalization fell from \StudyPriorFull{} to
+\StudyCurrentFull{}\,s. The synthetic stage took \StudyPriorSynthetic{}
+and \StudyCurrentSynthetic{}\,s, respectively. The ranking stage
+fell from \StudyPriorRanking{} to \StudyCurrentRanking{}\,s. In both
+runs the scheduler required 15\,GiB of available memory for 90\,s
+before launching the JVM. The JVM itself took \StudyPriorJvm{} and
+\StudyCurrentJvm{}\,s, respectively.
+
+\paragraph{Repeated comparisons.}
+The new implementation reduces copying during formula rendering and
+rule matching. It also reuses immutable graph data during invariant
+checks while verifying each current equation. To measure the combined
+effect, we ran each version in a fresh JVM on the same files, with
+four paired trials per task and each version first twice. We excluded
+the memory wait and output checks from JVM time. The geometric mean
+of the paired time ratios showed reductions of 12.0\% for Fast,
+28.5\% for Certified and 8.9\% for ranking. All four pairs favored
+\StudyEdition{} on each task.
 
 \paragraph{Bounded validation.}
 Alloy tested \StudyClaims{} distinct natural equality claims across
@@ -264,7 +275,7 @@ each counterexample, including the failing step for temporal cases.
 The \StudyEdition{} run used Git revision \texttt{\StudyProducer{}}
 and a fresh manifest for all five stages. We assigned the ranking JVM
 a 12\,GiB heap and limited the service to 16\,GiB. We compared the
-results with a separate v3.8.3 run on the same inputs and budgets.
+results with a separate v3.8.4 run on the same inputs and budgets.
 All paired scores and ordered witness records, reference forms, ranking
 orders and ties agreed. The release includes the measured Java archive,
 the corpus fingerprint, the per-pair records and a verifier for the

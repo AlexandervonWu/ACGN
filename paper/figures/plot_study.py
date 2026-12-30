@@ -242,7 +242,7 @@ def main():
                          "text.color": INK, "axes.labelcolor": INK, "text.usetex": False}):
         files = render(pools, curve)
         files.update(synthetic)
-        if release_label(h) in ("v3.8.3", "v3.8.4"):
+        if release_label(h) in ("v3.8.3", "v3.8.4", "v3.8.5"):
             for key in ("Engine", "Wall"):
                 files[key.lower() + "-time-grid.pdf"] = pdf(key + " time by bindings and types",
                                                               [timing_grid(surface["cells"], key)])

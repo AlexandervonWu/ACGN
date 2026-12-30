@@ -1,22 +1,22 @@
 # CanDis Documentation Index
 
-The default runner uses [v3.8.4 producer `ab4f342b`](../scripts/pipelines/v3.8.4.env). The v3.8 study used [producer `fa0511cb`](../scripts/pipelines/v3.8.env). The [whole-predicate normalizer](predicate-rules/README.md) checks declarations and the required model facts. The [targeted review](predicate-rules/residual-review.md) records the structural equalities and counterexamples found after stopping the study.
+The default runner uses [v3.8.5 producer `0b6e624f`](../scripts/pipelines/v3.8.5.env). The v3.8 study used [producer `fa0511cb`](../scripts/pipelines/v3.8.env). The [whole-predicate normalizer](predicate-rules/README.md) checks declarations and the required model facts. The [targeted review](predicate-rules/residual-review.md) records the structural equalities and counterexamples found after stopping the study.
 
 ## Quick Navigation by Goal
 
 | If you want to… | Start here |
 | --- | --- |
-| **Run the pinned v3.8.4 experiments or use the Java APIs** | [CanDis Implementation & Runner Guide](../documentation/README.md) |
+| **Run the pinned v3.8.5 experiments or use the Java APIs** | [CanDis Implementation & Runner Guide](../documentation/README.md) |
 | **Understand what changed from v3.6 → v3.7 (ABZ '18 RexGen rules)** | [RexGen Relational Algebra Equivalences](rexgen-relational-rewrites.md) |
 | **Inspect or verify the v3.8 corpus & native-replay results** | [v3.8 Release Report & Verifier](experimental-results/v3.8/README.md) · [Reproduction Guide](experimental-results/v3.8/reproduction.md) |
 | **Read the full canonicalization specification** | [Rewrite-System Specification](../documentation/REWRITE_SYSTEM.md) · [Catalog Beyond Alpha & ACI](experimental-results/v3.7/canonicalization-rewrites.md) |
-| **Read or build the manuscript & appendices** | [Paper PDF (v3.8.4)](https://github.com/AlexandervonWu/ACGN/releases/download/v3.8.4/paper-v3.8.4.pdf) · [Paper Build Guide](../paper/README.md) · [Provenance Note](../paper/PROVENANCE_NOTE.md) |
+| **Read or build the manuscript & appendices** | [Paper PDF (v3.8.5)](https://github.com/AlexandervonWu/ACGN/releases/download/v3.8.5/paper-v3.8.5.pdf) · [Paper Build Guide](../paper/README.md) · [Provenance Note](../paper/PROVENANCE_NOTE.md) |
 
 ---
 
-## 1. v3.8.4 Results and Reproduction
+## 1. v3.8.5 Results and Reproduction
 
-The [current results](experimental-results/v3.8.4/README.md) cover all five stages, the [comparison with v3.8.3](experimental-results/v3.8.4/regression.json) and [paper tables](../paper/README.md). Run `bash scripts/verify_v384_release.sh` from the repository root. The [slot performance study](performance/SlotReuse.md) explains the measurements and proof obligations. The [v3.8.3 study](experimental-results/v3.8.3/README.md) remains available with its original tables at the v3.8.3 tag.
+The [current results](experimental-results/v3.8.5/README.md) cover all five stages, the [comparison with v3.8.4](experimental-results/v3.8.5/regression.json) and the [paper tables](../paper/README.md). Run `bash scripts/verify_v385_release.sh` from the repository root. The [graph construction study](performance/GraphConstruction.md) reports matched JVM times and explains how the proofs apply to each Java change. The [v3.8.4 study](experimental-results/v3.8.4/README.md) and [slot performance analysis](performance/SlotReuse.md) remain available.
 
 ### v3.8 archive
 

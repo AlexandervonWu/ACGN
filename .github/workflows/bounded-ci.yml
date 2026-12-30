@@ -223,7 +223,7 @@ jobs:
 
   manifest-contracts:
     runs-on: ubuntu-22.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -305,5 +305,7 @@ jobs:
         run: bash scripts/verify_v38_release.sh
       - name: Recount v3.8.3 headline ledgers and verify archived tables
         run: bash scripts/verify_v383_release.sh
-      - name: Recount v3.8.4 headline ledgers and regenerate paper tables in check mode
+      - name: Recount v3.8.4 headline ledgers and verify archived tables
         run: bash scripts/verify_v384_release.sh
+      - name: Recount v3.8.5 ledgers, paired measurements and paper tables
+        run: bash scripts/verify_v385_release.sh

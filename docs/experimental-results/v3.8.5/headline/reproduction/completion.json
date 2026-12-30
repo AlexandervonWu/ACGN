@@ -1,0 +1,11 @@
+{
+  "commit": "0b6e624fe70fe6300d2d6dec65a414403db85073",
+  "endedAt": "2026-12-30T11:25:44.833140+00:00",
+  "exitCode": 0,
+  "freezeSha256": "c0de89213573b0fdf4373c18e9be529a4f3c5f1cb3caced1e6e1387699b1b8de",
+  "jarSha256": "a2a50755c49c503a80dfc9f06ef81c576fd8a922090533440abf8dfd11c0baaa",
+  "manifestSha256": "c547581b6d80afed5627e604f3f532f6a3bc23ff2973b7ab49abfecb60b4d500",
+  "runId": "39442537-ba6a-4d8b-b959-59d38dee3c42",
+  "startedAt": "2026-12-30T10:52:06.467374+00:00",
+  "status": "COMPLETE"
+}

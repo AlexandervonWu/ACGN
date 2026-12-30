@@ -1,0 +1,53 @@
+{
+  "commands": [
+    [
+      "java",
+      "-Xmx12g",
+      "-XX:+ExitOnOutOfMemoryError",
+      "-cp",
+      "storage/experiments/graph-build-20261230T0708Z/headline/artifacts/build/acgn-experiments.jar:runs/graph-build-20261230T0708Z/headline/runtime/lib/AlloyASG-Release.jar:runs/graph-build-20261230T0708Z/headline/runtime/lib/slf4j-simple-2.0.20.jar:runs/graph-build-20261230T0708Z/headline/runtime/lib/commons-cli-1.11.0.jar:runs/graph-build-20261230T0708Z/headline/runtime/lib/json-java.jar:runs/graph-build-20261230T0708Z/headline/runtime/lib/slf4j-api-2.0.20.jar:runs/graph-build-20261230T0708Z/headline/runtime/lib/AlloyParser.jar:runs/graph-build-20261230T0708Z/headline/runtime/lib/AlloyASG.jar:runs/graph-build-20261230T0708Z/headline/runtime/lib/alloy.jar",
+      "is.fivefivefive.CanDis.Alloy4FunAugmenter",
+      "runs/graph-build-20261230T0708Z/producer/classified-data",
+      "storage/experiments/graph-build-20261230T0708Z/headline/artifacts/alloy4fun-augmented",
+      "--threads",
+      "16",
+      "--reward-pool",
+      "100"
+    ]
+  ],
+  "end": "2026-12-30T11:14:30.433179+00:00",
+  "files": 66080,
+  "groups": [
+    [
+      "classroom_fol",
+      "classroom_rl",
+      "coursesNew",
+      "coursesOld",
+      "cv_v1",
+      "cv_v2",
+      "graphs",
+      "lts",
+      "productionLineNew",
+      "productionLine_v1",
+      "productionLine_v2",
+      "socialMedia",
+      "trainStationNew",
+      "trainStationOld",
+      "trash_fol",
+      "trash_ltl",
+      "trash_rl"
+    ]
+  ],
+  "initialMemoryGiB": 22.047657012939453,
+  "runId": "39442537-ba6a-4d8b-b959-59d38dee3c42",
+  "sourceSha256": "12443944f3545e4dc1fa49d5ad27017541a40a13a713d7a21b32088a72446af3",
+  "split": false,
+  "stages": [
+    {
+      "end": "2026-12-30T11:14:29.886487+00:00",
+      "indexSha256": "9db9ed38a31492dd4366a19c6fb7401a1513f37be0cd2d6501e5204978208db2",
+      "start": "2026-12-30T11:06:36.955386+00:00"
+    }
+  ],
+  "start": "2026-12-30T11:06:36.955076+00:00"
+}

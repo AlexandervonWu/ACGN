@@ -1,0 +1,116 @@
+{
+  "approvedJarSha256": "a2a50755c49c503a80dfc9f06ef81c576fd8a922090533440abf8dfd11c0baaa",
+  "commit": "0b6e624fe70fe6300d2d6dec65a414403db85073",
+  "controlGates": {
+    "comparison": "Require identical within-run Fast and Certified scores for every measured student, rank and unordered reference pair. Reject all incorrect structural zeros, invalid or unchecked native records and differing ordered action or temporal commitments.",
+    "fixed": "Verify all source selectors, exact AST exclusion sets, current reference memberships, current Slotted inclusion and solver controls. Recount every current reference pair and the full corrected ranking assignment.",
+    "scope": "Exactly 303 reclassified predicates still have checked equivalences at the original exercise command. Record these separately from structural distance. No circumstantial proof may suppress the positive structural distance of a counterexample."
+  },
+  "edition": "graph-build",
+  "fresh": true,
+  "historical": {
+    "nativeCommands": {
+      "SAT": 105,
+      "UNSAT": 1234
+    },
+    "scope": "Separate controls only. No archived score, ID or assignment determines the study population."
+  },
+  "natural": {
+    "astIdentical": 4482,
+    "augmenterHeap": "12g",
+    "comparisons": 61598,
+    "correct": 18778,
+    "diagnosticNativeOperations": true,
+    "files": 66080,
+    "heap": "6g",
+    "incorrect": 42820,
+    "reclassified": 434,
+    "rewardPool": 100,
+    "seed": 55520260811,
+    "workers": 16
+  },
+  "rankingSchedule": {
+    "groups": [
+      [
+        "classroom_fol",
+        "classroom_rl",
+        "coursesNew"
+      ],
+      [
+        "coursesOld",
+        "cv_v1",
+        "cv_v2",
+        "graphs"
+      ],
+      [
+        "lts",
+        "productionLineNew",
+        "productionLine_v1",
+        "productionLine_v2"
+      ],
+      [
+        "socialMedia"
+      ],
+      [
+        "trainStationNew",
+        "trainStationOld",
+        "trash_fol",
+        "trash_ltl"
+      ],
+      [
+        "trash_rl"
+      ]
+    ],
+    "monolithicAvailableGiB": 15,
+    "partitionHeap": "5g",
+    "rule": "Wait for at least 15 GiB available for 90 seconds then run the whole cohort in one 12 GiB JVM with 16 workers.",
+    "stableSeconds": 90
+  },
+  "resourceGuard": {
+    "heartbeatSeconds": 30,
+    "hostMinimumAvailableGiB": 3,
+    "minimumInternalDiskGiB": 10,
+    "minimumRunDiskGiB": 32,
+    "mountFilesystem": "ntfs3",
+    "mountUUID": "0DFB11BC0DFB11BC",
+    "serviceMemoryHighGiB": 15,
+    "serviceMemoryMaxGiB": 16,
+    "serviceSwapMax": 0,
+    "startupAvailableGiB": 12,
+    "syntheticMinimumAvailableGiB": 6
+  },
+  "schema": "acgn-v38-five-stage-schedule-v1",
+  "separateExhaustiveNativeRankingReplay": false,
+  "stages": [
+    "CanonicalBatchTest plus full candidate-binary SAT/UNSAT archived native controls",
+    "Alloy4FunAugmenter and exhaustive current rank score parity with a fresh reference catalog",
+    "Seven natural ablation arms plus bounded semantic checks",
+    "Eleven capability families with 500 positives per family, each evaluated by all seven arms",
+    "Natural two-arm typed/untyped slot study then complete synthetic slot-typing grid"
+  ],
+  "synthetic": {
+    "cells": 54,
+    "generateFigures": true,
+    "heap": "768m",
+    "pairs": 270,
+    "predicates": 540,
+    "seed": 20261107,
+    "source": "synthetic-data/slot-typing-grid",
+    "successStates": [
+      "SUCCESS",
+      "TIMEOUT"
+    ],
+    "timedComparisons": 1080,
+    "timeoutSecondsPerPredicatePerArm": 300,
+    "workers": 8
+  },
+  "versionPins": {
+    "candidate": {
+      "canonicalPipelineVersion": "canonical-alloy-pipeline-v46-predicate-rules",
+      "comparisonVersion": "fixed-command-source-v2-predicate-rules",
+      "fastRewriteMetricVersion": "typed-fast-distance-v54-predicate-rules",
+      "quotientMetricVersion": "certified-fast-rewrite-repair-distance-v37-predicate-rules",
+      "ruleSetVersion": "canonical-equivalences-v5-predicate-rules"
+    }
+  }
+}

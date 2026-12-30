@@ -2,7 +2,7 @@
 
 <a id="current-experimental-snapshot"></a>
 
-This guide covers the **CanDis v3.8.4** runner, its output files and the Java
+This guide covers the **CanDis v3.8.5** runner, its output files and the Java
 interfaces for structural and command-scoped normalization.
 
 [Run the experiment](#run-the-pinned-v38-experiment) ·
@@ -11,9 +11,9 @@ interfaces for structural and command-scoped normalization.
 [Use the Java APIs](#java-apis) ·
 [Build and test](#building-and-testing-workspace-changes)
 
-See the [v3.8.4 five-stage study](../docs/experimental-results/v3.8.4/README.md)
+See the [v3.8.5 five-stage study](../docs/experimental-results/v3.8.5/README.md)
 for the measured corpus, runtime budgets, reference checks and synthetic grid.
-The [release verifier](../scripts/verify_v384_release.sh) recounts the
+The [release verifier](../scripts/verify_v385_release.sh) recounts the
 published results and checks the paper tables. The original
 [v3.8 reproduction guide](../docs/experimental-results/v3.8/reproduction.md)
 also covers the historical exhaustive ranking witness replay.
@@ -22,7 +22,7 @@ also covers the historical exhaustive ranking witness replay.
 
 <a id="run-the-pinned-v38-experiment"></a>
 
-## 1. Run the Pinned v3.8.4 Experiment
+## 1. Run the Pinned v3.8.5 Experiment
 
 Run from the repository root on Linux with Bash, JDK 17, Git, `curl`,
 Python 3, `flock` and GNU `time`. The serial launcher runs four stages.
@@ -37,15 +37,15 @@ run_dir=$(mktemp -d)
 ACGN_RUN_ROOT="$run_dir" LIMIT=100 CAPABILITY_TARGET=2 ./scripts/run_experiments_serial.sh
 ```
 
-The [v3.8.4 manifest](../scripts/pipelines/v3.8.4.env) pins producer commit
-`ab4f342b4cdfb487e0c514adb47ce28f8f07c87b` and JAR SHA-256
-`a7cb0b8d67cc860b8c7863dfeea8677bbf946df9355bedbc7dd1a0bb292dbc4d`.
+The [v3.8.5 manifest](../scripts/pipelines/v3.8.5.env) pins producer commit
+`0b6e624fe70fe6300d2d6dec65a414403db85073` and JAR SHA-256
+`a2a50755c49c503a80dfc9f06ef81c576fd8a922090533440abf8dfd11c0baaa`.
 The [runtime preparation script](../scripts/prepare_measured_runtime.sh)
 checks the archive, detached checkout and dependency hashes under
 `${XDG_CACHE_HOME:-$HOME/.cache}/acgn`. The
 [launcher](../scripts/run_experiments_serial.sh) uses the measured classpath
 order and verifies five runtime versions before starting. Use
-`ACGN_PIPELINE=v3.8.3` for the preceding release or `ACGN_PIPELINE=v3.8`
+`ACGN_PIPELINE=v3.8.4` for the preceding release or `ACGN_PIPELINE=v3.8`
 for the original study.
 
 | Component | Required version |
@@ -61,14 +61,14 @@ for the original study.
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `ACGN_RUN_ROOT` | fresh directory under `${XDG_STATE_HOME:-$HOME/.local/state}/acgn-experiments` | Output files and run index |
-| `ACGN_PIPELINE` | `v3.8.4` | Select a supported measured release or `workspace` to compile local edits |
+| `ACGN_PIPELINE` | `v3.8.5` | Select a supported measured release or `workspace` to compile local edits |
 | `ACGN_EXPERIMENT_JAR` | unset | Use a custom JAR and this checkout's libraries. Leave `ACGN_PIPELINE` unset for this mode |
 | `LIMIT` | unset | Maximum number of natural files to process |
 | `CAPABILITY_TARGET` | `500` | Generated pairs per capability family |
 | `REWARD_POOL` | `100` | Instance-pool size for the first two stages. Set to `0` for a reward-free smoke run |
 | `THREADS` | logical CPUs, capped at 16 | Worker count |
 | `MAX_HEAP` | `8g` | Default JVM heap cap. The study used `6g` outside ranking. An explicit value also caps ranking unless overridden |
-| `AUGMENTER_HEAP` | `12g` for v3.8, v3.8.2, v3.8.3 and v3.8.4 when `MAX_HEAP` is unset | Separate Stage 2 heap. Other pipelines inherit `MAX_HEAP` |
+| `AUGMENTER_HEAP` | `12g` for v3.8, v3.8.2, v3.8.3, v3.8.4 and v3.8.5 when `MAX_HEAP` is unset | Separate Stage 2 heap. Other pipelines inherit `MAX_HEAP` |
 | `DATASET` | producer's `classified-data` | Classified Alloy corpus |
 | `SEED` | `55520260811` | Seed for benchmark generation |
 
@@ -275,8 +275,8 @@ To emit readable Alloy predicate text from normalized phases, call `CanonicalBac
 ## 5. Building and Testing Workspace Changes
 
 Build with JDK 17 and the producer's dependency order. Several JARs contain
-overlapping packages. Download the [v3.8.4 JAR](https://github.com/AlexandervonWu/ACGN/releases/download/v3.8.4/acgn-experiments.jar)
-and check it against the [runtime manifest](../scripts/pipelines/v3.8.4.env).
+overlapping packages. Download the [v3.8.5 JAR](https://github.com/AlexandervonWu/ACGN/releases/download/v3.8.5/acgn-experiments.jar)
+and check it against the [runtime manifest](../scripts/pipelines/v3.8.5.env).
 
 ```bash
 python3 scripts/restore_java_artifacts.py
@@ -303,7 +303,7 @@ java -cp "$build_dir:$deps" is.fivefivefive.CanDis.CanonicalBatchTest \
 ### Verification & CI Regression Commands
 
 ```bash
-# Cold-cache serial runner check against the live v3.8.4 release JAR
+# Cold-cache serial runner check against the live v3.8.5 release JAR
 test_dir=$(mktemp -d)
 XDG_CACHE_HOME="$test_dir/cache" python3 -B scripts/test_serial_runner.py "$test_dir/run"
 
@@ -315,15 +315,15 @@ bash scripts/proven-rules/test.sh
 # Whole-predicate proofs, guards and stable forms with Lean 4.36.0
 bash scripts/predicate_rules/check.sh --development
 
-# Recount the v3.8.4 study and check the paper tables
-bash scripts/verify_v384_release.sh
+# Recount the v3.8.5 study and check the paper tables
+bash scripts/verify_v385_release.sh
 
 # Check the original v3.8 regression cohorts
 bash scripts/verify_v38_release.sh
 ```
 
 The [CI workflow](../.github/workflows/bounded-ci.yml) includes a cold-cache
-runner check, manifest validation and checks of v3.8 and v3.8.4 evidence.
+runner check, manifest validation and checks of v3.8 and v3.8.5 evidence.
 To replay the command decisions from the reference sources, run
 `bash scripts/proven-rules/replay-default-pool.sh`. For verification of
 every archived temporal capture, follow the

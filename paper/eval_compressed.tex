@@ -284,7 +284,7 @@ the number of types from one to $N$. Its \StudyCells{} cells contain
 270 seeded source pairs, or \StudyCommon{} predicates. We ran 1,080
 trials with eight isolated JVM workers, 768\,MiB per worker, and seed
 \texttt{20261107}. Both arms finished every predicate within 300 seconds.
-All 1,080 trials matched v3.8.3 in representation digest and graph
+All 1,080 trials matched v3.8.4 in representation digest and graph
 counts.
 
 With one type, both arms visit the same permutations and the untyped
@@ -309,8 +309,10 @@ On all \StudyPaired{} measured pairs, Fast took
 \StudyFastWall{}\,s and Certified took \StudyCertifiedWall{}\,s
 (Table~\ref{tab:eval-runtime}). Certified used \StudyTimeRatio{} times
 the elapsed time and \StudyRssRatio{} times the peak resident memory.
-These are single runs of the full pipelines. Their difference includes
+These times cover one run of each pipeline. The difference includes
 graph construction and invariant checks as well as certificates.
+Appendix~\ref{app:evaluation-detail} compares successive versions
+of each pipeline in repeated trials.
 
 \subsection{Scope and Limitations}
 \label{sec:eval-limits}

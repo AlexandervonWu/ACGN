@@ -1,0 +1,17 @@
+{
+  "astIdenticalExclusions": 21,
+  "commit": "0b6e624fe70fe6300d2d6dec65a414403db85073",
+  "correctModels": 18778,
+  "incorrectModels": 42820,
+  "jarSha256": "a2a50755c49c503a80dfc9f06ef81c576fd8a922090533440abf8dfd11c0baaa",
+  "pools": 181,
+  "positiveScoreMismatches": 0,
+  "rankingSha256": "32d80b4a467aee626c4aa46761ffe48ca1ae8c095e6e19aff9bc0bd540897401",
+  "referenceIndexSha256": "9db9ed38a31492dd4366a19c6fb7401a1513f37be0cd2d6501e5204978208db2",
+  "referencePairs": 124207,
+  "referenceScores": 1849678,
+  "references": 4323,
+  "referencesSha256": "b3582937fad909d73116cb1b85b01e4309abab238b97e86bab777f05708f0a9d",
+  "runId": "39442537-ba6a-4d8b-b959-59d38dee3c42",
+  "status": "PASS"
+}

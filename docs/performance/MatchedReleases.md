@@ -27,7 +27,7 @@ These secondary views reuse data, so intervals are descriptive. Check any candid
 
 ## Candidate schedule
 
-C uses the Java source from `0b6e624fe`. The [construction review](GraphConstruction.md) documents the invariants, their ordinary meanings and the coupling of each change. The only new state is local to the graph or an immutable factory. No new CLI options, no operator selection changes and no different validation limits are needed. Use four BC/CB blocks per arm for Fast, Certified and ranking, in addition to a separate full five-stage study. Match the release comparison protocol and compare every row with the same v3.8.4 reference. Use one separate profiling run per construction arm to check the mechanism. Keep profiling outside all timing estimates.
+C is the v3.8.5 binary. It uses the Java source from `0b6e624fe`. The [construction review](GraphConstruction.md) documents the invariants, their ordinary meanings and the coupling of each change. The only new state is local to the graph or an immutable factory. No new CLI options, no operator selection changes and no different validation limits are needed. Use four BC/CB blocks per arm for Fast, Certified and ranking, in addition to a separate full five-stage study. Match the release comparison protocol and compare every row with the same v3.8.4 reference. Use one separate profiling run per construction arm to check the mechanism. Keep profiling outside all timing estimates.
 
 ## Released Fast and ranking results
 

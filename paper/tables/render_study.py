@@ -26,7 +26,13 @@ def require(condition, message):
 
 
 def release_label(h):
-    """Use the release label for the measured slot-reuse run without editing its ledger."""
+    """Map measured development editions to their releases while preserving the ledgers."""
+    if h["edition"] == "graph-build":
+        require(h["source"]["commit"] == "0b6e624fe70fe6300d2d6dec65a414403db85073"
+                and h["runId"] == "39442537-ba6a-4d8b-b959-59d38dee3c42"
+                and h["provenance"]["sha256"] == "a2a50755c49c503a80dfc9f06ef81c576fd8a922090533440abf8dfd11c0baaa",
+                "Unrecognized graph-build run")
+        return "v3.8.5"
     if h["edition"] == "slot-reuse":
         require(h["source"]["commit"] == "ab4f342b4cdfb487e0c514adb47ce28f8f07c87b"
                 and h["runId"] == "a6cf4981-ede2-4730-8f65-c6450ee810f3",

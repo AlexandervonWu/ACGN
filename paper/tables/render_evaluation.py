@@ -16,8 +16,9 @@ def release_timings(study, h):
     """Distinguish each whole ranking stage from the single JVM it launched."""
     previous, current = json.loads((study.parent / "load.json").read_bytes())
     require(current["runId"] == h["runId"], "Load report covers a different study")
+    prior = {"v3.8.4": "v3.8.3", "v3.8.5": "v3.8.4"}[release_label(h)]
     numbers = {}
-    for label, root, report in (("Prior", RESULTS / "v3.8.3/headline", previous),
+    for label, root, report in (("Prior", RESULTS / prior / "headline", previous),
                                 ("Current", study, current)):
         schedule = json.loads((root / "ranking-schedule.json").read_bytes())
         stage, = schedule["stages"]
@@ -302,13 +303,13 @@ def render(study):
                        StudyCertifiedWall=f"{arms[CERTIFIED]['processElapsedSeconds']:.2f}",
                        StudyEngineMedianTyped=f"{1000 * grid['matched']['typed']['medianEngineSeconds']:,.2f}",
                        StudyEngineMedianUntyped=f"{1000 * grid['matched']['untyped']['medianEngineSeconds']:,.2f}")
-        if edition in ("v3.8.3", "v3.8.4"):
+        if edition in ("v3.8.3", "v3.8.4", "v3.8.5"):
             cells = json.loads(bound("synthetic/plots/surface-data.json").read_bytes())["cells"]
             ratios = {(c["variables"], c["types"]): 10 ** c["matchedLog10EngineSpeedup"] for c in cells}
             require(len(ratios) == 54 and all(ratios[n, 1] < 1 for n in range(2, 11)),
                     "Check the one-type comparison in the manuscript")
             numbers.update(StudyOneType=f"{ratios[10, 1]:.2f}", StudyTenTypes=f"{ratios[10, 10]:.1f}")
-            if edition == "v3.8.4":
+            if edition in ("v3.8.4", "v3.8.5"):
                 numbers.update(StudyTwoBalanced=f"{ratios[8, 2]:.2f}", **release_timings(study, h))
         out = [f"% Generated from {h['edition']} by render_evaluation.py. Rule tiers and transfer use v3.8."]
     for name, value in numbers.items():

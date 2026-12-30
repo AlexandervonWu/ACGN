@@ -44,7 +44,7 @@ The bounded test script already compiles every Java file and runs main methods w
 
 ## Candidate and directly matched results
 
-The candidate is commit `0b6e624fe70fe6300d2d6dec65a414403db85073`, JAR SHA-256 `a2a50755c49c503a80dfc9f06ef81c576fd8a922090533440abf8dfd11c0baaa`. Its four production files implement the changes above plus [formula rendering](FormulaRendering.md) and [ordered matching](RankedMatch.md). The finite-injection lemma is a separate result. No TypedRenaming change is part of this binary. The [matched design](MatchedReleases.md) pairs the candidate with v3.8.4 under the same conditions. Each JVM used a fresh process, 16 worker threads and the fixed corpus. The results describe the combined patch. They cannot apportion time savings to individual edits.
+The v3.8.5 candidate is commit `0b6e624fe70fe6300d2d6dec65a414403db85073`, JAR SHA-256 `a2a50755c49c503a80dfc9f06ef81c576fd8a922090533440abf8dfd11c0baaa`. Its four production files implement the changes above plus [formula rendering](FormulaRendering.md) and [ordered matching](RankedMatch.md). The finite-injection lemma is a separate result. No TypedRenaming change is part of this binary. The [matched design](MatchedReleases.md) pairs the candidate with v3.8.4 under the same conditions. Each JVM used a fresh process, 16 worker threads and the fixed corpus. The results describe the combined patch. They cannot apportion time savings to individual edits.
 
 | [Measurement](matched-releases/graphs-results.json) | v3.8.4 mean, s | Candidate mean, s | Change | Paired 95% interval |
 | --- | ---: | ---: | ---: | ---: |
@@ -67,7 +67,7 @@ The [raw comparison](matched-releases/study/regression.json) and [independent au
 | --- | ---: | ---: |
 | Paired canonicalization and native replay | 868.728 | 756.253 |
 | Ranking including preparation and admission | 621.297 | 567.152 |
-| Ranking JVM only | 526.646 | 473.478 |
+| Ranking JVM only | 526.646 | 472.931 |
 | Natural seven-arm stage | 396.019 | 317.740 |
 | Fast arm | 44.25 | 38.64 |
 | Certified arm | 253.12 | 180.62 |
@@ -128,6 +128,6 @@ bash scripts/run_slot_typing_synthetic_tests.sh
 bash scripts/verify_v384_release.sh
 ```
 
-The predicate check retained 501 ranked stable-form equalities, 622 descending alternatives and equal forms for 1,331 structural and 23 command-scoped indexed proofs. Verification of v3.8.4 used its original producer and reproduced the six historical paper tables. The candidate has no release tag. The published runner and headline tables still describe v3.8.4.
+The predicate check retained 501 ranked stable-form equalities, 622 descending alternatives and equal forms for 1,331 structural and 23 command-scoped indexed proofs. Verification of v3.8.4 used its original producer and reproduced the six historical paper tables. The v3.8.5 release pins this candidate as the default and uses the full rerun for the [paper tables](../../paper/README.md).
 
 The [verification script](matched-releases/verify.py) checks the stored block totals, independent evidence hashes and counters, membership ledgers and stage samples. The full raw checks use [compare_runs.py](../experimental-results/v3.8.4/compare_runs.py) against the two sealed artifact directories and [replay_controls.py](../experimental-results/v3.8.4/replay_controls.py) on the fresh study and candidate JAR. Comparing the three controls checks the TSV content, including decompression for the reference scores.
