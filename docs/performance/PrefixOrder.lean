@@ -485,3 +485,50 @@ theorem winner {C : Type} (cmp : C → C → Ordering) (prefixCmp : C → C → 
   · simpa [Evidence,eq] using sound _ _ _ loss
 
 end PrefixOrder.Nested
+
+namespace PrefixOrder
+variable {Label Tag Domain : Type}
+
+/-- When the payload is a function of the exact partition, sorting target
+labels gives one complete declaration prefix for the whole family. A type
+alone is insufficient without the functional-dependency hypothesis. -/
+theorem fixed_prefix {before : Label → Label → Prop}
+    (strict : ∀ a b, before a b → before b a → False)
+    (payload : Tag → Domain)
+    {xs ys : List (Decl Label Tag Domain)}
+    (ok : Aligned before xs ys)
+    (left : ∀ x ∈ xs, x.2 = payload x.1.2)
+    (right : ∀ y ∈ ys, y.2 = payload y.1.2) :
+    xs = ys := by
+  let build := fun p : Label × Tag => (p, payload p.2)
+  have reconstruct (zs : List (Decl Label Tag Domain))
+      (consistent : ∀ z ∈ zs, z.2 = payload z.1.2) :
+      (zs.map Prod.fst).map build = zs := by
+    rw [List.map_map]
+    exact (List.map_congr_left (f := build ∘ Prod.fst) (g := id) (fun z hz => Prod.ext rfl (consistent z hz).symm)).trans (List.map_id _)
+  exact (reconstruct xs left).symm.trans
+    ((congrArg (List.map build) (ok.keys strict)).trans (reconstruct ys right))
+
+/-- Any cached incumbent gives the exact same domain array. Even when
+the winner changes, the full domain scan would proceed to the body. -/
+theorem cached_domains {C : Type} {before : Label → Label → Prop}
+    (strict : ∀ a b, before a b → before b a → False)
+    (decls : C → List (Decl Label Tag Domain))
+    (aligned : ∀ a b, Aligned before (decls a) (decls b))
+    (payload : Tag → Domain)
+    (fixed : ∀ a, ∀ x ∈ decls a, x.2 = payload x.1.2)
+    (cmp : Domain → Domain → Ordering) (refl : ∀ x, cmp x x = .eq)
+    (candidate incumbent cached : C) :
+    let domains := fun c => (decls c).map Prod.snd
+    domains candidate = domains cached ∧
+      lex cmp (domains candidate) (domains incumbent) = .eq := by
+  have eq (a b : C) := fixed_prefix strict payload (aligned a b) (fixed a) (fixed b)
+  have self (xs : List Domain) : lex cmp xs xs = .eq := by
+    induction xs with
+    | nil => rfl
+    | cons x xs ih => simp [lex, refl, ih]
+  dsimp only
+  exact ⟨congrArg (List.map Prod.snd) (eq candidate cached),
+    by rw [eq candidate incumbent]; apply self⟩
+
+end PrefixOrder
