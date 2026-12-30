@@ -94,3 +94,19 @@ to prepare, record, loses, domains and the incumbent is unaffected. It
 replays the same complete visit stream and reconstructs mixed skips
 separately. Keep the expensive uniform synthetic traversal separate from
 the exhaustive natural strict-loss audit.
+
+## Static coupling review before the generated-workload timing driver
+
+The existing CompareOnly driver checks original pairs with a public
+comparison API. The seven generated additions are a predicate workload
+without the matching pair labels. For an isolated timing control use
+the two smallest of those modules by declaration count (IDs 527 and
+532), fixed from the prior inventory. Parse as in NaturalAudit, adapt
+each local predicate once via fromPredicate with types enabled, and time
+only public SlottedEGraph.normalForm. ThreadMXBean measures the calling
+thread, excluding parsing, adaptation, hashing and GC worker threads.
+Use the same class file in separate JVMs with one production JAR at a
+time. Check the ordered sequence of complete structural outputs including
+slot type via a length-delimited digest. Never use AlloyTerm.toString as
+a structural encoding. The driver belongs only to this study. It neither
+imports package-private code nor changes either binary, CI or defaults.
