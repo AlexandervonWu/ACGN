@@ -1,0 +1,733 @@
+{
+  "isolated": [
+    {
+      "block": 0,
+      "byGroup": {
+        "checkedNoLoss": {
+          "comparisonBytes": 1644071152,
+          "comparisonNs": 462924504
+        },
+        "mixedBelowRoot": {
+          "comparisonBytes": 1432980360,
+          "comparisonNs": 371302152
+        },
+        "mixedNoCompetition": {
+          "comparisonBytes": 4868916904,
+          "comparisonNs": 1257309969
+        },
+        "noMixedBlock": {
+          "comparisonBytes": 15456616480,
+          "comparisonNs": 3850770918
+        },
+        "pruned": {
+          "comparisonBytes": 1994982688,
+          "comparisonNs": 545075765
+        }
+      },
+      "version": 0
+    },
+    {
+      "block": 0,
+      "byGroup": {
+        "checkedNoLoss": {
+          "comparisonBytes": 1638318928,
+          "comparisonNs": 466357217
+        },
+        "mixedBelowRoot": {
+          "comparisonBytes": 1425857152,
+          "comparisonNs": 367437102
+        },
+        "mixedNoCompetition": {
+          "comparisonBytes": 4825616296,
+          "comparisonNs": 1225501305
+        },
+        "noMixedBlock": {
+          "comparisonBytes": 15372261736,
+          "comparisonNs": 3824583186
+        },
+        "pruned": {
+          "comparisonBytes": 1806873080,
+          "comparisonNs": 504706175
+        }
+      },
+      "version": 1
+    },
+    {
+      "block": 1,
+      "byGroup": {
+        "checkedNoLoss": {
+          "comparisonBytes": 1633640664,
+          "comparisonNs": 467443344
+        },
+        "mixedBelowRoot": {
+          "comparisonBytes": 1424589936,
+          "comparisonNs": 376628911
+        },
+        "mixedNoCompetition": {
+          "comparisonBytes": 4831422960,
+          "comparisonNs": 1257728664
+        },
+        "noMixedBlock": {
+          "comparisonBytes": 15347192792,
+          "comparisonNs": 3844980705
+        },
+        "pruned": {
+          "comparisonBytes": 1979831544,
+          "comparisonNs": 530272084
+        }
+      },
+      "version": 0
+    },
+    {
+      "block": 1,
+      "byGroup": {
+        "checkedNoLoss": {
+          "comparisonBytes": 1639553520,
+          "comparisonNs": 456933055
+        },
+        "mixedBelowRoot": {
+          "comparisonBytes": 1425919504,
+          "comparisonNs": 363307657
+        },
+        "mixedNoCompetition": {
+          "comparisonBytes": 4822148752,
+          "comparisonNs": 1220983306
+        },
+        "noMixedBlock": {
+          "comparisonBytes": 15365944024,
+          "comparisonNs": 3726228204
+        },
+        "pruned": {
+          "comparisonBytes": 1803840760,
+          "comparisonNs": 502478006
+        }
+      },
+      "version": 1
+    },
+    {
+      "block": 2,
+      "byGroup": {
+        "checkedNoLoss": {
+          "comparisonBytes": 1640682696,
+          "comparisonNs": 459178149
+        },
+        "mixedBelowRoot": {
+          "comparisonBytes": 1429801096,
+          "comparisonNs": 362338980
+        },
+        "mixedNoCompetition": {
+          "comparisonBytes": 4865264776,
+          "comparisonNs": 1250974589
+        },
+        "noMixedBlock": {
+          "comparisonBytes": 15428744816,
+          "comparisonNs": 3767278223
+        },
+        "pruned": {
+          "comparisonBytes": 1990419504,
+          "comparisonNs": 528903587
+        }
+      },
+      "version": 0
+    },
+    {
+      "block": 2,
+      "byGroup": {
+        "checkedNoLoss": {
+          "comparisonBytes": 1645157256,
+          "comparisonNs": 470778136
+        },
+        "mixedBelowRoot": {
+          "comparisonBytes": 1431107336,
+          "comparisonNs": 367834900
+        },
+        "mixedNoCompetition": {
+          "comparisonBytes": 4854641888,
+          "comparisonNs": 1263367103
+        },
+        "noMixedBlock": {
+          "comparisonBytes": 15440998736,
+          "comparisonNs": 3816643142
+        },
+        "pruned": {
+          "comparisonBytes": 1815020136,
+          "comparisonNs": 500046724
+        }
+      },
+      "version": 1
+    },
+    {
+      "block": 3,
+      "byGroup": {
+        "checkedNoLoss": {
+          "comparisonBytes": 1644371120,
+          "comparisonNs": 453342634
+        },
+        "mixedBelowRoot": {
+          "comparisonBytes": 1433393056,
+          "comparisonNs": 363355283
+        },
+        "mixedNoCompetition": {
+          "comparisonBytes": 4870822600,
+          "comparisonNs": 1225034665
+        },
+        "noMixedBlock": {
+          "comparisonBytes": 15451447760,
+          "comparisonNs": 3760445163
+        },
+        "pruned": {
+          "comparisonBytes": 1994891288,
+          "comparisonNs": 536119979
+        }
+      },
+      "version": 0
+    },
+    {
+      "block": 3,
+      "byGroup": {
+        "checkedNoLoss": {
+          "comparisonBytes": 1648191568,
+          "comparisonNs": 467690976
+        },
+        "mixedBelowRoot": {
+          "comparisonBytes": 1434139560,
+          "comparisonNs": 364212926
+        },
+        "mixedNoCompetition": {
+          "comparisonBytes": 4857514152,
+          "comparisonNs": 1211607655
+        },
+        "noMixedBlock": {
+          "comparisonBytes": 15457970576,
+          "comparisonNs": 3723504309
+        },
+        "pruned": {
+          "comparisonBytes": 1817665856,
+          "comparisonNs": 502769462
+        }
+      },
+      "version": 1
+    }
+  ],
+  "natural": [
+    {
+      "byGroup": {
+        "checkedNoLoss": {
+          "adapterNs": 42685046,
+          "comparisonNs": 597738305,
+          "engineNs": 641507888
+        },
+        "mixedBelowRoot": {
+          "adapterNs": 70025454,
+          "comparisonNs": 564295962,
+          "engineNs": 635599811
+        },
+        "mixedNoCompetition": {
+          "adapterNs": 328537232,
+          "comparisonNs": 2165060778,
+          "engineNs": 2501533413
+        },
+        "noMixedBlock": {
+          "adapterNs": 660696172,
+          "comparisonNs": 5570968501,
+          "engineNs": 6257515325
+        },
+        "pruned": {
+          "adapterNs": 83213590,
+          "comparisonNs": 814770114,
+          "engineNs": 899626177
+        }
+      },
+      "index": 2,
+      "jar": "8075e99a4983fabb81e4a5bf5357db07993a31c71dc51faa0a800fdcaa14bcbe",
+      "series": "repeats.json"
+    },
+    {
+      "byGroup": {
+        "checkedNoLoss": {
+          "adapterNs": 43799934,
+          "comparisonNs": 593531569,
+          "engineNs": 638394391
+        },
+        "mixedBelowRoot": {
+          "adapterNs": 66074296,
+          "comparisonNs": 548475148,
+          "engineNs": 615776182
+        },
+        "mixedNoCompetition": {
+          "adapterNs": 324165748,
+          "comparisonNs": 2193342263,
+          "engineNs": 2525038284
+        },
+        "noMixedBlock": {
+          "adapterNs": 663120132,
+          "comparisonNs": 5659191183,
+          "engineNs": 6347818691
+        },
+        "pruned": {
+          "adapterNs": 85807719,
+          "comparisonNs": 898222188,
+          "engineNs": 985624945
+        }
+      },
+      "index": 3,
+      "jar": "0797d2d9f9aa96e017f48ae0119fccc5932b64095a02b2d55ddbf568c8106094",
+      "series": "repeats.json"
+    },
+    {
+      "byGroup": {
+        "checkedNoLoss": {
+          "adapterNs": 42464201,
+          "comparisonNs": 597600976,
+          "engineNs": 641116684
+        },
+        "mixedBelowRoot": {
+          "adapterNs": 65112429,
+          "comparisonNs": 585771170,
+          "engineNs": 652149216
+        },
+        "mixedNoCompetition": {
+          "adapterNs": 319154519,
+          "comparisonNs": 2174885760,
+          "engineNs": 2501561818
+        },
+        "noMixedBlock": {
+          "adapterNs": 653768998,
+          "comparisonNs": 5601648014,
+          "engineNs": 6280933194
+        },
+        "pruned": {
+          "adapterNs": 82707090,
+          "comparisonNs": 899136117,
+          "engineNs": 983434381
+        }
+      },
+      "index": 4,
+      "jar": "0797d2d9f9aa96e017f48ae0119fccc5932b64095a02b2d55ddbf568c8106094",
+      "series": "repeats.json"
+    },
+    {
+      "byGroup": {
+        "checkedNoLoss": {
+          "adapterNs": 40984588,
+          "comparisonNs": 605391128,
+          "engineNs": 647447192
+        },
+        "mixedBelowRoot": {
+          "adapterNs": 68243557,
+          "comparisonNs": 547645814,
+          "engineNs": 617116788
+        },
+        "mixedNoCompetition": {
+          "adapterNs": 314595011,
+          "comparisonNs": 2114555378,
+          "engineNs": 2436725328
+        },
+        "noMixedBlock": {
+          "adapterNs": 639696774,
+          "comparisonNs": 5503131327,
+          "engineNs": 6167952959
+        },
+        "pruned": {
+          "adapterNs": 81908657,
+          "comparisonNs": 836681814,
+          "engineNs": 920133365
+        }
+      },
+      "index": 5,
+      "jar": "8075e99a4983fabb81e4a5bf5357db07993a31c71dc51faa0a800fdcaa14bcbe",
+      "series": "repeats.json"
+    },
+    {
+      "byGroup": {
+        "checkedNoLoss": {
+          "adapterNs": 44351184,
+          "comparisonNs": 607082518,
+          "engineNs": 652504248
+        },
+        "mixedBelowRoot": {
+          "adapterNs": 66629637,
+          "comparisonNs": 533627722,
+          "engineNs": 601484573
+        },
+        "mixedNoCompetition": {
+          "adapterNs": 327730649,
+          "comparisonNs": 2083934682,
+          "engineNs": 2419102792
+        },
+        "noMixedBlock": {
+          "adapterNs": 661838490,
+          "comparisonNs": 5501723138,
+          "engineNs": 6188548574
+        },
+        "pruned": {
+          "adapterNs": 85744134,
+          "comparisonNs": 792404433,
+          "engineNs": 879744742
+        }
+      },
+      "index": 8,
+      "jar": "8075e99a4983fabb81e4a5bf5357db07993a31c71dc51faa0a800fdcaa14bcbe",
+      "series": "repeats.json"
+    },
+    {
+      "byGroup": {
+        "checkedNoLoss": {
+          "adapterNs": 40899250,
+          "comparisonNs": 586287959,
+          "engineNs": 628267580
+        },
+        "mixedBelowRoot": {
+          "adapterNs": 66760060,
+          "comparisonNs": 550684936,
+          "engineNs": 618698035
+        },
+        "mixedNoCompetition": {
+          "adapterNs": 313078828,
+          "comparisonNs": 2149597803,
+          "engineNs": 2470232190
+        },
+        "noMixedBlock": {
+          "adapterNs": 632845597,
+          "comparisonNs": 5465937676,
+          "engineNs": 6124073143
+        },
+        "pruned": {
+          "adapterNs": 80477105,
+          "comparisonNs": 856047162,
+          "engineNs": 938119765
+        }
+      },
+      "index": 9,
+      "jar": "0797d2d9f9aa96e017f48ae0119fccc5932b64095a02b2d55ddbf568c8106094",
+      "series": "repeats.json"
+    },
+    {
+      "byGroup": {
+        "checkedNoLoss": {
+          "adapterNs": 42965640,
+          "comparisonNs": 578431559,
+          "engineNs": 622450215
+        },
+        "mixedBelowRoot": {
+          "adapterNs": 72712540,
+          "comparisonNs": 572295020,
+          "engineNs": 646341335
+        },
+        "mixedNoCompetition": {
+          "adapterNs": 319840853,
+          "comparisonNs": 2186827220,
+          "engineNs": 2514169035
+        },
+        "noMixedBlock": {
+          "adapterNs": 664151604,
+          "comparisonNs": 5615382891,
+          "engineNs": 6305055252
+        },
+        "pruned": {
+          "adapterNs": 84631020,
+          "comparisonNs": 886654181,
+          "engineNs": 972891993
+        }
+      },
+      "index": 14,
+      "jar": "0797d2d9f9aa96e017f48ae0119fccc5932b64095a02b2d55ddbf568c8106094",
+      "series": "repeats.json"
+    },
+    {
+      "byGroup": {
+        "checkedNoLoss": {
+          "adapterNs": 47838717,
+          "comparisonNs": 708015941,
+          "engineNs": 756957520
+        },
+        "mixedBelowRoot": {
+          "adapterNs": 73316452,
+          "comparisonNs": 636640582,
+          "engineNs": 711234087
+        },
+        "mixedNoCompetition": {
+          "adapterNs": 339466744,
+          "comparisonNs": 2426441626,
+          "engineNs": 2773563150
+        },
+        "noMixedBlock": {
+          "adapterNs": 703520034,
+          "comparisonNs": 6330095304,
+          "engineNs": 7059488320
+        },
+        "pruned": {
+          "adapterNs": 86833821,
+          "comparisonNs": 933148819,
+          "engineNs": 1021584983
+        }
+      },
+      "index": 15,
+      "jar": "8075e99a4983fabb81e4a5bf5357db07993a31c71dc51faa0a800fdcaa14bcbe",
+      "series": "repeats.json"
+    },
+    {
+      "byGroup": {
+        "checkedNoLoss": {
+          "adapterNs": 43842901,
+          "comparisonNs": 612369879,
+          "engineNs": 657297569
+        },
+        "mixedBelowRoot": {
+          "adapterNs": 70542321,
+          "comparisonNs": 554073964,
+          "engineNs": 625904612
+        },
+        "mixedNoCompetition": {
+          "adapterNs": 343685444,
+          "comparisonNs": 2159194951,
+          "engineNs": 2510436532
+        },
+        "noMixedBlock": {
+          "adapterNs": 684648343,
+          "comparisonNs": 5609358209,
+          "engineNs": 6319195407
+        },
+        "pruned": {
+          "adapterNs": 87650241,
+          "comparisonNs": 808271099,
+          "engineNs": 897505235
+        }
+      },
+      "index": 2,
+      "jar": "8075e99a4983fabb81e4a5bf5357db07993a31c71dc51faa0a800fdcaa14bcbe",
+      "series": "replication.json"
+    },
+    {
+      "byGroup": {
+        "checkedNoLoss": {
+          "adapterNs": 44308752,
+          "comparisonNs": 604561363,
+          "engineNs": 650011382
+        },
+        "mixedBelowRoot": {
+          "adapterNs": 78616164,
+          "comparisonNs": 577791379,
+          "engineNs": 657743230
+        },
+        "mixedNoCompetition": {
+          "adapterNs": 336703427,
+          "comparisonNs": 2235238506,
+          "engineNs": 2579867381
+        },
+        "noMixedBlock": {
+          "adapterNs": 673594429,
+          "comparisonNs": 5583724762,
+          "engineNs": 6283522925
+        },
+        "pruned": {
+          "adapterNs": 89443677,
+          "comparisonNs": 887041175,
+          "engineNs": 978186196
+        }
+      },
+      "index": 3,
+      "jar": "0797d2d9f9aa96e017f48ae0119fccc5932b64095a02b2d55ddbf568c8106094",
+      "series": "replication.json"
+    },
+    {
+      "byGroup": {
+        "checkedNoLoss": {
+          "adapterNs": 54098219,
+          "comparisonNs": 596660524,
+          "engineNs": 651862719
+        },
+        "mixedBelowRoot": {
+          "adapterNs": 77939443,
+          "comparisonNs": 562990839,
+          "engineNs": 642234750
+        },
+        "mixedNoCompetition": {
+          "adapterNs": 380484862,
+          "comparisonNs": 2186161077,
+          "engineNs": 2574462945
+        },
+        "noMixedBlock": {
+          "adapterNs": 768507372,
+          "comparisonNs": 5576443964,
+          "engineNs": 6371216487
+        },
+        "pruned": {
+          "adapterNs": 97250902,
+          "comparisonNs": 875462161,
+          "engineNs": 974401836
+        }
+      },
+      "index": 4,
+      "jar": "0797d2d9f9aa96e017f48ae0119fccc5932b64095a02b2d55ddbf568c8106094",
+      "series": "replication.json"
+    },
+    {
+      "byGroup": {
+        "checkedNoLoss": {
+          "adapterNs": 42635192,
+          "comparisonNs": 604228797,
+          "engineNs": 647913877
+        },
+        "mixedBelowRoot": {
+          "adapterNs": 69695012,
+          "comparisonNs": 558713534,
+          "engineNs": 629685832
+        },
+        "mixedNoCompetition": {
+          "adapterNs": 330817507,
+          "comparisonNs": 2147327972,
+          "engineNs": 2485660956
+        },
+        "noMixedBlock": {
+          "adapterNs": 671227354,
+          "comparisonNs": 5650041365,
+          "engineNs": 6346341689
+        },
+        "pruned": {
+          "adapterNs": 82506317,
+          "comparisonNs": 799631215,
+          "engineNs": 883741789
+        }
+      },
+      "index": 5,
+      "jar": "8075e99a4983fabb81e4a5bf5357db07993a31c71dc51faa0a800fdcaa14bcbe",
+      "series": "replication.json"
+    },
+    {
+      "byGroup": {
+        "checkedNoLoss": {
+          "adapterNs": 42420110,
+          "comparisonNs": 624770951,
+          "engineNs": 668317725
+        },
+        "mixedBelowRoot": {
+          "adapterNs": 72059883,
+          "comparisonNs": 576623464,
+          "engineNs": 650013995
+        },
+        "mixedNoCompetition": {
+          "adapterNs": 318216483,
+          "comparisonNs": 2152858971,
+          "engineNs": 2478931749
+        },
+        "noMixedBlock": {
+          "adapterNs": 650049170,
+          "comparisonNs": 5617462610,
+          "engineNs": 6293884192
+        },
+        "pruned": {
+          "adapterNs": 84327785,
+          "comparisonNs": 828360889,
+          "engineNs": 914342687
+        }
+      },
+      "index": 8,
+      "jar": "8075e99a4983fabb81e4a5bf5357db07993a31c71dc51faa0a800fdcaa14bcbe",
+      "series": "replication.json"
+    },
+    {
+      "byGroup": {
+        "checkedNoLoss": {
+          "adapterNs": 42476027,
+          "comparisonNs": 594141982,
+          "engineNs": 637703385
+        },
+        "mixedBelowRoot": {
+          "adapterNs": 65704179,
+          "comparisonNs": 548622091,
+          "engineNs": 615599256
+        },
+        "mixedNoCompetition": {
+          "adapterNs": 319842385,
+          "comparisonNs": 2171220854,
+          "engineNs": 2498655713
+        },
+        "noMixedBlock": {
+          "adapterNs": 654249727,
+          "comparisonNs": 5600212899,
+          "engineNs": 6280216313
+        },
+        "pruned": {
+          "adapterNs": 81992191,
+          "comparisonNs": 860708854,
+          "engineNs": 944364898
+        }
+      },
+      "index": 9,
+      "jar": "0797d2d9f9aa96e017f48ae0119fccc5932b64095a02b2d55ddbf568c8106094",
+      "series": "replication.json"
+    },
+    {
+      "byGroup": {
+        "checkedNoLoss": {
+          "adapterNs": 44373609,
+          "comparisonNs": 614554734,
+          "engineNs": 660037649
+        },
+        "mixedBelowRoot": {
+          "adapterNs": 69148852,
+          "comparisonNs": 564488422,
+          "engineNs": 634894878
+        },
+        "mixedNoCompetition": {
+          "adapterNs": 322939064,
+          "comparisonNs": 2186986891,
+          "engineNs": 2517573904
+        },
+        "noMixedBlock": {
+          "adapterNs": 668828709,
+          "comparisonNs": 5686055714,
+          "engineNs": 6380235982
+        },
+        "pruned": {
+          "adapterNs": 84301532,
+          "comparisonNs": 859944064,
+          "engineNs": 945872311
+        }
+      },
+      "index": 14,
+      "jar": "0797d2d9f9aa96e017f48ae0119fccc5932b64095a02b2d55ddbf568c8106094",
+      "series": "replication.json"
+    },
+    {
+      "byGroup": {
+        "checkedNoLoss": {
+          "adapterNs": 43013502,
+          "comparisonNs": 623273919,
+          "engineNs": 667389437
+        },
+        "mixedBelowRoot": {
+          "adapterNs": 69181930,
+          "comparisonNs": 559224146,
+          "engineNs": 629673079
+        },
+        "mixedNoCompetition": {
+          "adapterNs": 317572686,
+          "comparisonNs": 2172088005,
+          "engineNs": 2497397823
+        },
+        "noMixedBlock": {
+          "adapterNs": 666924873,
+          "comparisonNs": 5571287015,
+          "engineNs": 6264247186
+        },
+        "pruned": {
+          "adapterNs": 83615156,
+          "comparisonNs": 810988705,
+          "engineNs": 896257558
+        }
+      },
+      "index": 15,
+      "jar": "8075e99a4983fabb81e4a5bf5357db07993a31c71dc51faa0a800fdcaa14bcbe",
+      "series": "replication.json"
+    }
+  ],
+  "pairs": {
+    "checkedNoLoss": 1388,
+    "mixedBelowRoot": 1593,
+    "mixedNoCompetition": 11644,
+    "noMixedBlock": 44930,
+    "pruned": 2043
+  }
+}

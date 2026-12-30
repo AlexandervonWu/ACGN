@@ -75,6 +75,10 @@ untyped beat typed on all 70 isolated inputs in both versions.
 
 ### Natural workload
 
+The [follow-up census](mixed-prefix/natural/README.md) found actual
+mixed-type pruning on 2,043 of 61,598 pairs. It isolates the comparison
+cost and checks the same search on the additional Alloy corpus.
+
 The [16 interleaved executions](mixed-prefix/repeats.json) and the
 [16-run replication](mixed-prefix/replication.json) reproduced every
 non-timing value of the corresponding natural slot arm. Each mean below
