@@ -58,3 +58,27 @@ The candidate is commit `0b6e624fe70fe6300d2d6dec65a414403db85073`, JAR SHA-256 
 All four paired comparisons favored the candidate in each arm, including both orders. In all sixteen JVMs the 61,598 outputs matched the released per-row ledger after excluding timing and normalizing map key order. The engine CPU reduction is larger than the Fast elapsed reduction because parsing, scheduling and other process work remain. The intervals reflect variation across four blocks on this machine.
 
 The candidate tests exercised exactly the same new owner-move and equation-replacement checks on the v3.8.4 binary and on the patched graph. The graph tests passed all 532 rebuild, 4,234 state, 19 insertion and 424 unfolding checks. CertificateVerificationScopeTest passed 34 checks along with 2,930 guarded join-chain checks. The immutable arity and foundation suites passed 4,459 and 1,053 checks. Rendering agreed for 67 shapes and 4,489 ordered comparisons. The ranked matcher agreed across the rule-family sweep and its focused tests. All eight performance proof files checked with Lean 4.35.0, with only standard logical axioms in the new theorems.
+
+## Full experiment
+
+The [raw comparison](matched-releases/study/regression.json) and [independent audit](matched-releases/study/independent/result.json) describe the fresh five-stage study. Candidate run `39442537-ba6a-4d8b-b959-59d38dee3c42` used the same 66,080 classified files, dependency order, seeds, heaps, scopes, timeouts and single ranking JVM as v3.8.4. The [service timings](matched-releases/study/load.json) include the resource guard in each ranking stage. From manifest creation to the start of finalization the release took 2,261.177 s and the candidate took 2,000.248 s, a reduction of 260.929 s (11.54%). This is a single repeat of the full experiment.
+
+| Stage or arm | v3.8.4, s | Candidate, s |
+| --- | ---: | ---: |
+| Paired canonicalization and native replay | 868.728 | 756.253 |
+| Ranking including preparation and admission | 621.297 | 567.152 |
+| Ranking JVM only | 526.646 | 473.478 |
+| Natural seven-arm stage | 396.019 | 317.740 |
+| Fast arm | 44.25 | 38.64 |
+| Certified arm | 253.12 | 180.62 |
+| Constructed seven-arm stage | 46.194 | 40.181 |
+| Natural slot stage | 40.334 | 42.334 |
+| Synthetic slot stage | 86.184 | 86.180 |
+
+* All 61,598 native replays matched, with 18,778 structural zeros. The native replay CSV contents also matched the prior run byte for byte after decompression. The 303 positive structural distances with zero command comparison stayed separate.
+* All 1,849,678 ordered scores across 42,820 incorrect predicates agreed, as did assignments, ties, rewards, pool forms, reference membership and AST exclusions. The [independent controls](matched-releases/study/reference-checks.json) rechecked 124,207 pairs, 4,142 oracle links and 17 temporal cases. The three output ledgers matched the v3.8.4 controls.
+* All seven natural and constructed arms, both natural slot arms and all 1,080 synthetic representations and graph statistics retained their compared values. This includes the 5,500 constructed cases per arm and 540 source–companion comparisons. The native replay verdicts concern the measured pairs. The invariant proofs concern the abstract operations, with the Java assumptions checked separately.
+
+### Secondary performance checks
+
+The repeated study raised two questions. Raw constructed engine CPU rose from 0.957 to 1.093 s even as its JVM elapsed time fell. Both slot arms rose slightly in the natural slot stage. EGraphAblationStudy dispatches them through RawEGraph or SlottedEGraph and the AlloyTerm adapter. The candidate leaves all three unchanged. The source scan found no direct references to the changed classes from the term adapter or these independent e-graph implementations. The two-second difference in the slot stage is also about one supervisor polling interval. Test both observations directly with the same [eight pairs for each slot arm](matched-releases/controlslots.json) and [eight constructed raw pairs](matched-releases/raw.json). The offline driver uses the matching arm's existing output ledger and supplies the pinned candidate digest. No production change is involved.

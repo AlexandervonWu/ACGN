@@ -1,0 +1,104 @@
+{
+  "ablation": {
+    "canonical": {
+      "correctZeros": 18778,
+      "distanceSum": 664083,
+      "pairs": 61598
+    },
+    "java-egglog": {
+      "correctZeros": 820,
+      "distanceSum": 1014962,
+      "pairs": 61598
+    },
+    "java-egglog-debruijn": {
+      "correctZeros": 2160,
+      "distanceSum": 986687,
+      "pairs": 61598
+    },
+    "raw-egraph": {
+      "correctZeros": 820,
+      "distanceSum": 1022926,
+      "pairs": 61598
+    },
+    "raw-egraph-debruijn": {
+      "correctZeros": 2160,
+      "distanceSum": 994542,
+      "pairs": 61598
+    },
+    "slotted-egraph": {
+      "correctZeros": 2228,
+      "distanceSum": 1005568,
+      "pairs": 61598
+    },
+    "typed-slotted-port-egraph": {
+      "correctZeros": 18778,
+      "distanceSum": 664083,
+      "pairs": 61598
+    }
+  },
+  "capability": {
+    "canonical": {
+      "correctZeros": 5500,
+      "distanceSum": 0,
+      "pairs": 5500
+    },
+    "java-egglog": {
+      "correctZeros": 2585,
+      "distanceSum": 11631,
+      "pairs": 5500
+    },
+    "java-egglog-debruijn": {
+      "correctZeros": 3628,
+      "distanceSum": 3744,
+      "pairs": 5500
+    },
+    "raw-egraph": {
+      "correctZeros": 2585,
+      "distanceSum": 11631,
+      "pairs": 5500
+    },
+    "raw-egraph-debruijn": {
+      "correctZeros": 3628,
+      "distanceSum": 3744,
+      "pairs": 5500
+    },
+    "slotted-egraph": {
+      "correctZeros": 5500,
+      "distanceSum": 0,
+      "pairs": 5500
+    },
+    "typed-slotted-port-egraph": {
+      "correctZeros": 5500,
+      "distanceSum": 0,
+      "pairs": 5500
+    }
+  },
+  "capabilityInconclusive": 0,
+  "commit": "0b6e624fe70fe6300d2d6dec65a414403db85073",
+  "jarSha256": "a2a50755c49c503a80dfc9f06ef81c576fd8a922090533440abf8dfd11c0baaa",
+  "naturalSlottedTyping": {
+    "slotted-egraph": {
+      "correctZeros": 2228,
+      "distanceSum": 1005568,
+      "pairs": 61598
+    },
+    "slotted-egraph-typed": {
+      "correctZeros": 2228,
+      "distanceSum": 1011552,
+      "pairs": 61598
+    }
+  },
+  "pairedByStatus": {
+    "BOTH": 21857,
+    "CORRECT": 18778,
+    "OVERCONSTRAINED": 8230,
+    "UNDERCONSTRAINED": 12733
+  },
+  "pairedNativeMatched": 61598,
+  "semanticControlOutcomes": {
+    "SAT": 105,
+    "UNSAT": 1234
+  },
+  "sourceRunId": "39442537-ba6a-4d8b-b959-59d38dee3c42",
+  "status": "VERIFIED"
+}

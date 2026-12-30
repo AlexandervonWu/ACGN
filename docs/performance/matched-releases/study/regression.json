@@ -1,0 +1,295 @@
+{
+  "capability_benchmark/arms": {
+    "canonical": {
+      "changedValues": 0,
+      "distanceSum": 0,
+      "engineCpuSeconds": [
+        64.502216977,
+        53.04429183
+      ],
+      "reorderedMapFields": 0,
+      "rows": 5500,
+      "wallSeconds": [
+        6.95,
+        6.34
+      ],
+      "zeros": 5500
+    },
+    "java-egglog": {
+      "changedValues": 0,
+      "distanceSum": 11631,
+      "engineCpuSeconds": [
+        0.700714304,
+        0.708557393
+      ],
+      "reorderedMapFields": 0,
+      "rows": 5500,
+      "wallSeconds": [
+        2.49,
+        2.48
+      ],
+      "zeros": 2585
+    },
+    "java-egglog-debruijn": {
+      "changedValues": 0,
+      "distanceSum": 3744,
+      "engineCpuSeconds": [
+        0.803335905,
+        0.772684468
+      ],
+      "reorderedMapFields": 0,
+      "rows": 5500,
+      "wallSeconds": [
+        2.54,
+        2.62
+      ],
+      "zeros": 3628
+    },
+    "raw-egraph": {
+      "changedValues": 0,
+      "distanceSum": 11631,
+      "engineCpuSeconds": [
+        0.957091581,
+        1.092775222
+      ],
+      "reorderedMapFields": 0,
+      "rows": 5500,
+      "wallSeconds": [
+        2.66,
+        2.57
+      ],
+      "zeros": 2585
+    },
+    "raw-egraph-debruijn": {
+      "changedValues": 0,
+      "distanceSum": 3744,
+      "engineCpuSeconds": [
+        1.026227211,
+        1.047763039
+      ],
+      "reorderedMapFields": 0,
+      "rows": 5500,
+      "wallSeconds": [
+        2.6,
+        2.6
+      ],
+      "zeros": 3628
+    },
+    "slotted-egraph": {
+      "changedValues": 0,
+      "distanceSum": 0,
+      "engineCpuSeconds": [
+        1.594357376,
+        1.470227456
+      ],
+      "reorderedMapFields": 0,
+      "rows": 5500,
+      "wallSeconds": [
+        2.67,
+        2.65
+      ],
+      "zeros": 5500
+    },
+    "typed-slotted-port-egraph": {
+      "changedValues": 0,
+      "distanceSum": 0,
+      "engineCpuSeconds": [
+        334.856602827,
+        256.897929021
+      ],
+      "reorderedMapFields": 0,
+      "rows": 5500,
+      "wallSeconds": [
+        24.13,
+        18.94
+      ],
+      "zeros": 5500
+    }
+  },
+  "datasetSha256": "12443944f3545e4dc1fa49d5ad27017541a40a13a713d7a21b32088a72446af3",
+  "egraph_ablation": {
+    "canonical": {
+      "changedValues": 0,
+      "distanceSum": 664083,
+      "engineCpuSeconds": [
+        353.211464532,
+        241.70086587
+      ],
+      "reorderedMapFields": 0,
+      "rows": 61598,
+      "wallSeconds": [
+        44.25,
+        38.64
+      ],
+      "zeros": 18778
+    },
+    "java-egglog": {
+      "changedValues": 0,
+      "distanceSum": 1014962,
+      "engineCpuSeconds": [
+        3.604438443,
+        3.481055068
+      ],
+      "reorderedMapFields": 0,
+      "rows": 61598,
+      "wallSeconds": [
+        18.74,
+        18.69
+      ],
+      "zeros": 820
+    },
+    "java-egglog-debruijn": {
+      "changedValues": 0,
+      "distanceSum": 986687,
+      "engineCpuSeconds": [
+        4.239175026,
+        4.248720956
+      ],
+      "reorderedMapFields": 0,
+      "rows": 61598,
+      "wallSeconds": [
+        19.16,
+        18.27
+      ],
+      "zeros": 2160
+    },
+    "raw-egraph": {
+      "changedValues": 0,
+      "distanceSum": 1022926,
+      "engineCpuSeconds": [
+        3.611934222,
+        3.53370158
+      ],
+      "reorderedMapFields": 0,
+      "rows": 61598,
+      "wallSeconds": [
+        18.9,
+        19.02
+      ],
+      "zeros": 820
+    },
+    "raw-egraph-debruijn": {
+      "changedValues": 0,
+      "distanceSum": 994542,
+      "engineCpuSeconds": [
+        4.392570755,
+        4.370515789
+      ],
+      "reorderedMapFields": 0,
+      "rows": 61598,
+      "wallSeconds": [
+        19.13,
+        18.76
+      ],
+      "zeros": 2160
+    },
+    "slotted-egraph": {
+      "changedValues": 0,
+      "distanceSum": 1005568,
+      "engineCpuSeconds": [
+        12.720921924,
+        12.903784559
+      ],
+      "reorderedMapFields": 0,
+      "rows": 61598,
+      "wallSeconds": [
+        19.37,
+        20.04
+      ],
+      "zeros": 2228
+    },
+    "typed-slotted-port-egraph": {
+      "changedValues": 0,
+      "distanceSum": 664083,
+      "engineCpuSeconds": [
+        3551.053460992,
+        2504.76719676
+      ],
+      "reorderedMapFields": 0,
+      "rows": 61598,
+      "wallSeconds": [
+        253.12,
+        180.62
+      ],
+      "zeros": 18778
+    }
+  },
+  "paired": {
+    "changedValues": 0,
+    "commandOnlyZeros": 303,
+    "distanceSum": 664083,
+    "native": {
+      "MATCHED": 61598
+    },
+    "reorderedMapFields": 0,
+    "rows": 61598,
+    "zeros": 18778
+  },
+  "ranking": {
+    "changedValues": 0,
+    "nearestDistanceSum": 607091,
+    "orderedScores": 1849678,
+    "reorderedMapFields": 0,
+    "rows": 42820
+  },
+  "referenceLedgers": {
+    "alloy4fun-augmented/ast_identical_cross_file_comparisons.csv": 21,
+    "alloy4fun-augmented/ast_identical_predicate_pairs.csv": 4482,
+    "alloy4fun-augmented/canonical_reward_points.csv": 42820,
+    "alloy4fun-augmented/default_correct_pool_counts.json": 1,
+    "alloy4fun-augmented/default_correct_pool_equivalences.jsonl": 124207,
+    "alloy4fun-augmented/default_correct_pool_forms.jsonl": 181,
+    "ranking-score-parity/ranking-scores.jsonl.gz": 42820,
+    "ranking-score-parity/references.jsonl.gz": 4323
+  },
+  "runs": [
+    {
+      "commit": "ab4f342b4cdfb487e0c514adb47ce28f8f07c87b",
+      "jar": "a7cb0b8d67cc860b8c7863dfeea8677bbf946df9355bedbc7dd1a0bb292dbc4d",
+      "runId": "a6cf4981-ede2-4730-8f65-c6450ee810f3"
+    },
+    {
+      "commit": "0b6e624fe70fe6300d2d6dec65a414403db85073",
+      "jar": "a2a50755c49c503a80dfc9f06ef81c576fd8a922090533440abf8dfd11c0baaa",
+      "runId": "39442537-ba6a-4d8b-b959-59d38dee3c42"
+    }
+  ],
+  "slot-typing-natural": {
+    "slotted-egraph": {
+      "changedValues": 0,
+      "distanceSum": 1005568,
+      "engineCpuSeconds": [
+        12.827084852,
+        13.070711604
+      ],
+      "reorderedMapFields": 0,
+      "rows": 61598,
+      "wallSeconds": [
+        19.55,
+        19.69
+      ],
+      "zeros": 2228
+    },
+    "slotted-egraph-typed": {
+      "changedValues": 0,
+      "distanceSum": 1011552,
+      "engineCpuSeconds": [
+        10.535010326,
+        10.853382193
+      ],
+      "reorderedMapFields": 6415,
+      "rows": 61598,
+      "wallSeconds": [
+        19.09,
+        19.15
+      ],
+      "zeros": 2228
+    }
+  },
+  "synthetic": {
+    "companionPairs": 540,
+    "retained": 1080,
+    "typed": 540,
+    "untyped": 540
+  }
+}
