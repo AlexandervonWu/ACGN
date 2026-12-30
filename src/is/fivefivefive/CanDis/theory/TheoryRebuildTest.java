@@ -26,6 +26,10 @@ public final class TheoryRebuildTest {
         testIncomparableCollisionBucket();
         testSameRevisionWitnessChangeInvalidatesCollisionMemo();
         testUnexpectedCollisionErrorDoesNotPoisonMemo();
+        testLiveShapeEquations();
+        try (var scope = CertificateVerificationScope.open()) {
+            testLiveShapeEquations();
+        }
         testCertifiedInterfaceRestriction();
         testRestrictionObligationIsNotInferred();
         testSymmetryStabilizerTransport();
@@ -55,6 +59,45 @@ public final class TheoryRebuildTest {
                 () -> TypedSlottedPortEGraph.rebuildProcessingBudget(2, 1, 1));
         expectThrows(IllegalArgumentException.class,
                 () -> TypedSlottedPortEGraph.rebuildProcessingBudget(-1, 0, 0));
+    }
+
+    /** A shared witness is insufficient to identify the shape or the live proof. */
+    private static void testLiveShapeEquations() {
+        TypedSlotContext empty = TypedSlotContext.empty();
+        TypedEClassInterface child = emptyClass(11, GraphType.BOOL);
+        TypedEClassInterface owner = emptyClass(12, GraphType.BOOL);
+        var graph = new TypedSlottedPortEGraph();
+        graph.registerEmptyClassForPhaseF(child);
+        var port = new OnePortSchema(GraphType.BOOL);
+        var a = invocationShape(fixedOperator("wrap-a", port, GraphType.BOOL), child);
+        var b = invocationShape(fixedOperator("wrap-b", port, GraphType.BOOL), child);
+        var shared = new ShapeWitness(empty, empty, empty, TypedRenaming.identity(empty));
+        var record = TypedEClassRecord.of(owner, Map.of(a, shared, b, shared),
+                TypedSymmetryGroup.identity(empty));
+        graph.admitFixedBatchRecordCertified(record, Map.of(
+                a, shapeEquation(owner, a, shared, "first", 0),
+                b, shapeEquation(owner, b, shared, "second", 1)));
+        StructuralKey initial = graph.stateStructuralKey();
+        graph.checkInvariants();
+        NavigableMap<ParentRecordKey, TypedEqualityCertificate> live =
+                privateMap(graph, "shapeCertificates");
+        var key = live.lastKey();
+        var original = live.get(key);
+        var reverse = EqualityCertificates.symmetric(original);
+        live.put(key, reverse);
+        graph.checkInvariants();
+        var scope = CertificateVerificationScope.current();
+        if (scope != null) {
+            check(scope.verified().contains(reverse), "The live replacement must be verified");
+        }
+        live.put(key, live.firstEntry().getValue());
+        expectThrows(IllegalArgumentException.class, graph::checkInvariants);
+        live.remove(key);
+        expectThrows(IllegalStateException.class, graph::checkInvariants);
+        live.put(key, original);
+        graph.checkInvariants();
+        check(initial.equals(graph.stateStructuralKey()),
+                "Restoring the equation after failures restores the original graph");
     }
 
     /** A changed occurrence witness invalidates a negative pair in the same rebuild. */

@@ -4,6 +4,7 @@ import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -26,6 +27,8 @@ public final class TypedSlottedPortEGraph {
             new TreeMap<>();
     private final NavigableMap<ParentRecordKey, TypedEqualityCertificate>
             shapeCertificates = new TreeMap<>();
+    // Only immutable expectations from the previous successful scan. No proof verdicts.
+    private Map<ShapeWitness, ShapeExpectation> previousShapes = Map.of();
     private final NavigableMap<ParentRecordKey, RetiredShapeRecordCertificate>
             retiredShapeRecords = new TreeMap<>();
     private final NavigableMap<EClassId, NavigableSet<ParentRecordKey>>
@@ -2096,6 +2099,21 @@ public final class TypedSlottedPortEGraph {
                 traceSequence++, kind, before, after, payload));
     }
 
+    private record ShapeExpectation(
+            TypedEClassInterface owner,
+            ParentRecordKey key,
+            TypedCertificateEndpoint node,
+            TypedCertificateEndpoint invocation) {
+        boolean matches(TypedEClassRecord record, CanonicalShape shape) {
+            return owner == record.interfaceView() && key.shape() == shape;
+        }
+
+        void check(TypedEqualityCertificate equation) {
+            CertificateVerifier.verify(equation);
+            EqualityCertificates.orient(equation, node, invocation);
+        }
+    }
+
     public synchronized void checkInvariants() {
         unionFind.checkInvariants();
         // One snapshot covers this entire read-only pass under the graph lock.
@@ -2104,6 +2122,8 @@ public final class TypedSlottedPortEGraph {
             throw new IllegalStateException("U and M have different e-class domains");
         }
         NavigableSet<ParentRecordKey> expectedShapeKeys = new TreeSet<>();
+        Map<ShapeWitness, ShapeExpectation> nextShapes = requiresCertificates()
+                ? new IdentityHashMap<>(shapeCertificates.size()) : Map.of();
         NavigableMap<EClassId, NavigableSet<ParentRecordKey>> expectedUses =
                 new TreeMap<>();
         for (Map.Entry<EClassId, TypedEClassRecord> entry : classes.entrySet()) {
@@ -2127,7 +2147,14 @@ public final class TypedSlottedPortEGraph {
             for (Map.Entry<CanonicalShape, ShapeWitness> stored
                     : entry.getValue().shapeWitnesses().entrySet()) {
                 CanonicalShape shape = stored.getKey();
-                ParentRecordKey key = new ParentRecordKey(entry.getKey(), shape);
+                ShapeWitness witness = stored.getValue();
+                ShapeExpectation prior = previousShapes.get(witness);
+                // One witness may be shared by different shapes or different owners.
+                if (prior != null && !prior.matches(entry.getValue(), shape)) {
+                    prior = null;
+                }
+                ParentRecordKey key = prior == null
+                        ? new ParentRecordKey(entry.getKey(), shape) : prior.key();
                 expectedShapeKeys.add(key);
                 validateStoredInvocationsState(key, shape.node());
                 for (EClassId child : invocationIds(shape.node())) {
@@ -2137,8 +2164,15 @@ public final class TypedSlottedPortEGraph {
                 if (requiresCertificates()) {
                     requireCertifiedNodeTheory(shape.node());
                     TypedEqualityCertificate equation = requireShapeCertificate(key);
-                    EffectiveShapeCollisionCertificate.orientShapeEquation(
-                            shape, entry.getValue(), stored.getValue(), equation);
+                    if (prior == null) {
+                        var oriented = EffectiveShapeCollisionCertificate.orientShapeEquation(
+                                shape, entry.getValue(), witness, equation);
+                        prior = new ShapeExpectation(entry.getValue().interfaceView(), key,
+                                oriented.leftEndpoint(), oriented.rightEndpoint());
+                    } else {
+                        prior.check(equation);
+                    }
+                    nextShapes.put(witness, prior);
                 }
             }
         }
@@ -2221,6 +2255,7 @@ public final class TypedSlottedPortEGraph {
                         "Quiescent hash buckets do not exactly match leader-owned shapes");
             }
         }
+        previousShapes = nextShapes;
     }
 
     private void validateRestrictionHistory() {
