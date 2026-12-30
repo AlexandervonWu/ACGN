@@ -9,6 +9,36 @@ public record FormulaShape(String tag, List<FormulaShape> children) {
         this(tag, List.of(children));
     }
 
+    // Only expand known immutable lists. Public callers may supply lists with
+    // their own rendering, so other implementations keep their own toString.
+    private static final Class<?> EMPTY_LIST_CLASS = List.of().getClass();
+    private static final Class<?> SINGLE_LIST_CLASS = List.of(0).getClass();
+
+    /** This exact record spelling is the lexical key for predicate extraction. */
+    @Override public String toString() {
+        var out = new StringBuilder();
+        appendTo(out);
+        return out.toString();
+    }
+
+    private void appendTo(StringBuilder out) {
+        out.append("FormulaShape[tag=").append(tag).append(", children=");
+        if (children != null && (children.getClass() == EMPTY_LIST_CLASS
+                || children.getClass() == SINGLE_LIST_CLASS)) {
+            out.append('[');
+            for (int i = 0; i < children.size(); i++) {
+                if (i != 0) out.append(", ");
+                Object child = children.get(i);
+                if (child instanceof FormulaShape shape) shape.appendTo(out);
+                else out.append(child);
+            }
+            out.append(']');
+        } else {
+            out.append(children);
+        }
+        out.append(']');
+    }
+
     public static FormulaShape of(Expr expression) {
         return read(expression, new ArrayList<>());
     }
