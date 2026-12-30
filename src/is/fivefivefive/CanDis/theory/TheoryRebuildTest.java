@@ -245,6 +245,16 @@ public final class TheoryRebuildTest {
         graph.restrictInterfaceCertified(restriction);
         check(graph.dirtyParentCount() == 1,
                 "Restricting a child recursively dirties its stored parent");
+        graph.checkInvariants();
+        NavigableMap<EClassId, java.util.List<InterfaceRestrictionCertificate>> history =
+                privateMap(graph, "restrictionHistory");
+        var chain = history.remove(child.id());
+        try {
+            expectThrows(IllegalStateException.class, graph::checkInvariants);
+        } finally {
+            history.put(child.id(), chain);
+        }
+        graph.checkInvariants();
         TypedFindResult normalized = graph.findWithProvenance(historical);
         check(normalized.normalizedInvocation().eclass().equals(
                         restriction.restrictedInterface())
@@ -615,6 +625,7 @@ public final class TheoryRebuildTest {
         graph.unionCertified(edge);
         check(graph.status() == GraphStatus.DIRTY && graph.dirtyParentCount() == 1,
                 "A child union enqueues exactly its affected parent record");
+        graph.checkInvariants();
         expectThrows(IllegalStateException.class, () -> graph.hashOwner(rightShape));
 
         long orientationAttempts = graph.collisionOrientationAttemptsForTesting();

@@ -2368,6 +2368,10 @@ public final class TypedSlottedPortEGraph {
                     throw new IllegalStateException(
                             "Every stale stored invocation must have a dirty parent record");
                 }
+                // Current metadata would only produce an unused reflexivity proof.
+                if (current) {
+                    return;
+                }
                 try {
                     normalizeInvocation(invocation);
                 } catch (IllegalArgumentException exception) {
