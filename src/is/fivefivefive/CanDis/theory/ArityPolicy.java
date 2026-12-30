@@ -15,6 +15,10 @@ public final class ArityPolicy {
         AT_LEAST
     }
 
+    // Leaves and fixed operators through ternary share immutable policies.
+    private static final List<ArityPolicy> COMMON_EXACT = List.of(
+            finite(0), finite(1), finite(2), finite(3));
+
     private final Kind kind;
     private final NavigableSet<Integer> finite;
     private final int minimum;
@@ -28,6 +32,9 @@ public final class ArityPolicy {
     }
 
     public static ArityPolicy exact(int arity) {
+        if (arity >= 0 && arity < COMMON_EXACT.size()) {
+            return COMMON_EXACT.get(arity);
+        }
         return finite(Collections.singletonList(arity));
     }
 

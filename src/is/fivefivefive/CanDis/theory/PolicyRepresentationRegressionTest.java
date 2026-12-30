@@ -8,6 +8,7 @@ public final class PolicyRepresentationRegressionTest {
     private static int checks;
 
     public static void main(String[] args) {
+        checkExactPolicies();
         for (SemanticProfile profile : new SemanticProfile[] {
                 SemanticProfile.alloyOverflowForbidding(), SemanticProfile.alloyModular()}) {
             for (Opcode opcode : Opcode.values()) {
@@ -30,6 +31,30 @@ public final class PolicyRepresentationRegressionTest {
         reject(() -> AlloyOperatorPolicy.forShape(Opcode.CALL, 2, false, null));
         reject(() -> AlloyOperatorPolicy.forShape(Opcode.CALL, -1, false, SemanticProfile.alloyOverflowForbidding()));
         System.out.println("PolicyRepresentationRegressionTest passed: " + checks + " checks");
+    }
+
+    private static void checkExactPolicies() {
+        for (int n : new int[] {0, 1, 2, 3, 4, 32, Integer.MAX_VALUE}) {
+            ArityPolicy policy = ArityPolicy.exact(n);
+            ArityPolicy expected = ArityPolicy.finite(n);
+            check(policy.equals(expected) && expected.equals(policy));
+            check(policy.hashCode() == expected.hashCode());
+            check(policy.structuralKey().equals(expected.structuralKey()));
+            check(policy.toString().equals(expected.toString()));
+            check(policy.minimum() == n && policy.finiteArities().size() == 1);
+            for (int m : new int[] {-1, 0, 1, 2, 3, 4, n, Integer.MAX_VALUE}) {
+                check(policy.admits(m) == (m == n));
+                check(policy.canExtend(m) == (m >= 0 && m <= n));
+            }
+            try {
+                policy.finiteArities().clear();
+                throw new AssertionError("Mutable arity policy");
+            } catch (UnsupportedOperationException expectedFailure) {
+                check(ArityPolicy.exact(n).equals(expected));
+            }
+        }
+        reject(() -> ArityPolicy.exact(-1));
+        reject(() -> ArityPolicy.exact(Integer.MIN_VALUE));
     }
 
     private static void check(boolean value) {
