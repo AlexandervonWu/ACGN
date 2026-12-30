@@ -48,3 +48,22 @@ The matched runs used OpenJDK 17.0.21.1 on an AMD Ryzen 9 9950X3D and the physic
 The ranking regression did not reproduce. The earlier 0.83% increase is outside this paired interval. The 90.01 to 180.02 seconds of idle and memory admission per JVM, corpus hashing and all output checks were outside the timer. Every JVM retained the same 1,849,678 ordered scores, 42,820 reward rows and 607,091 nearest-distance sum. The mean background estimate was 0.043 and 0.019 CPUs during ranking, and 0.128 and 0.140 CPUs during Fast. This supports run-to-run variation as an explanation, without attributing the difference exclusively to CPU contention.
 
 Fast gave the same 61,598 distances on each run, summing to 664,083. The initial estimate leaves a small slowdown possible. Nine of the twelve blocks favored A and the log change was +0.46% in AB and +0.49% in BA. To check that direction independently, schedule [another sixteen pairs](matched-releases/replicate.json) after the candidate study. Report these as a separate replication whatever the outcome. Keep the first interval and avoid selecting the best repeats.
+
+[All sixteen membership audits](matched-releases/rank-membership.json) matched the ordered contents of the 181 questions and 4,323 reference entries. Every parse retry ledger was empty.
+
+## Natural Slotted results
+
+Both Slotted arms reduced engine CPU in every block. The [JVM records](matched-releases/slots-results.json) show why the benefit is hard to see in elapsed time. The parse workers alone accumulated about 149 s of CPU per run, whereas the engine used about 11 to 13 s. The untyped JVM took 19.375 and 19.395 s on average (+0.10%, interval −1.90% to +2.14%). The typed JVM took 19.259 and 19.242 s (−0.10%, interval −1.26% to +1.08%). The corresponding engine CPU changes were −4.68% (−6.75% to −2.55%) and −2.88% (−4.56% to −1.17%). All 32 runs had unchanged outputs across 61,598 pairs.
+
+The [CPU breakdown](matched-releases/strata.json) measures comparison work alone. The labels refer to opportunities in the earlier typed census. The untyped column measures the same inputs regardless of which search decisions were made there.
+
+| Earlier typed decision | Rows | Untyped change | Typed change |
+| --- | ---: | ---: | ---: |
+| Unchanged skip count | 56,302 | −3.03% | −0.82% |
+| New uniform pruning | 3,594 | −17.87% | −16.84% |
+| Nested mixed | 1,386 | −13.40% | −11.39% |
+| Other mixed | 316 | −7.73% | −7.78% |
+| All three groups with new skips | 5,296 | −15.53% | −14.34% |
+| Whole population | 61,598 | −4.77% | −3.13% |
+
+The 5,296 inputs with additional typed skips saved about 0.24 s of the 0.30 s typed comparison CPU reduction. In the remaining 56,302, the typed interval spans −2.60% to +0.99%. The measurements support concentrated gains with no clear slowdown in the unchanged group.

@@ -1,0 +1,1587 @@
+{
+  "counts": {
+    "nestedMixed": 1386,
+    "newUniform": 3594,
+    "otherMixed": 316,
+    "sameSkips": 56302
+  },
+  "groupsSha": "f0fddde02399754c98ec6229e1979e98995998fe9b19dccb0febed1976f84995",
+  "jars": {
+    "A": "0797d2d9f9aa96e017f48ae0119fccc5932b64095a02b2d55ddbf568c8106094",
+    "B": "a7cb0b8d67cc860b8c7863dfeea8677bbf946df9355bedbc7dd1a0bb292dbc4d"
+  },
+  "ledgerSha": "ae9bff371e2e22be3529e60de7ef2817a24ca65748252ffabec45a7debdddf3d",
+  "orderedPathsSha": "def74fa11c594e35c45830f83388bfffac6135e96a0ed22a5df02cbf38b215ab",
+  "rows": [
+    {
+      "arm": "slotted-egraph-typed",
+      "block": 0,
+      "outputSha": "b4894976fdf997c831993181eb10f0c980f93d82a85da0c8c51ef59bdc744187",
+      "position": 0,
+      "side": "B",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 44353195,
+          "comparisonCpuNanos": 594477472,
+          "engineCpuNanos": 639870311
+        },
+        "newUniform": {
+          "adapterCpuNanos": 75565512,
+          "comparisonCpuNanos": 756630162,
+          "engineCpuNanos": 834501945
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 6827528,
+          "comparisonCpuNanos": 63041961,
+          "engineCpuNanos": 70072939
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 1036099386,
+          "comparisonCpuNanos": 7841947005,
+          "engineCpuNanos": 8912132735
+        }
+      }
+    },
+    {
+      "arm": "slotted-egraph-typed",
+      "block": 0,
+      "outputSha": "f5960dce089522094a2c4448292e0859f3da3718fc7f6728abaf1345198daafa",
+      "position": 1,
+      "side": "A",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 42637465,
+          "comparisonCpuNanos": 634802758,
+          "engineCpuNanos": 678443228
+        },
+        "newUniform": {
+          "adapterCpuNanos": 74352789,
+          "comparisonCpuNanos": 939121490,
+          "engineCpuNanos": 1015744190
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 6494134,
+          "comparisonCpuNanos": 67236672,
+          "engineCpuNanos": 73923316
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 1028462950,
+          "comparisonCpuNanos": 7973614751,
+          "engineCpuNanos": 9035206712
+        }
+      }
+    },
+    {
+      "arm": "slotted-egraph",
+      "block": 1,
+      "outputSha": "114eef1bb4a1d13c83788b6e8a55a1ec96dbf7f84a40ed8381f5cc43a9569132",
+      "position": 0,
+      "side": "B",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 15098553,
+          "comparisonCpuNanos": 672492601,
+          "engineCpuNanos": 688547517
+        },
+        "newUniform": {
+          "adapterCpuNanos": 28590764,
+          "comparisonCpuNanos": 772839867,
+          "engineCpuNanos": 803548451
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 2710877,
+          "comparisonCpuNanos": 63994810,
+          "engineCpuNanos": 66895175
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 443011777,
+          "comparisonCpuNanos": 10666976777,
+          "engineCpuNanos": 11141826113
+        }
+      }
+    },
+    {
+      "arm": "slotted-egraph",
+      "block": 1,
+      "outputSha": "60322ee0b18ad61d17d1aedcf1930da0959b1b2bc1c36179b275f796ee3f6852",
+      "position": 1,
+      "side": "A",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 15267247,
+          "comparisonCpuNanos": 777206899,
+          "engineCpuNanos": 793478583
+        },
+        "newUniform": {
+          "adapterCpuNanos": 28124005,
+          "comparisonCpuNanos": 961409369,
+          "engineCpuNanos": 991817475
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 2742068,
+          "comparisonCpuNanos": 69600833,
+          "engineCpuNanos": 72538399
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 434524611,
+          "comparisonCpuNanos": 11060500364,
+          "engineCpuNanos": 11527406279
+        }
+      }
+    },
+    {
+      "arm": "slotted-egraph",
+      "block": 2,
+      "outputSha": "2a57e7fed751bb644a530b42ada75770bba90ce088a8df569e72bede2856c970",
+      "position": 0,
+      "side": "A",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 15598709,
+          "comparisonCpuNanos": 785703494,
+          "engineCpuNanos": 802327607
+        },
+        "newUniform": {
+          "adapterCpuNanos": 27919189,
+          "comparisonCpuNanos": 976260555,
+          "engineCpuNanos": 1006470498
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 2706561,
+          "comparisonCpuNanos": 70248956,
+          "engineCpuNanos": 73158595
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 438744611,
+          "comparisonCpuNanos": 11186588515,
+          "engineCpuNanos": 11658183833
+        }
+      }
+    },
+    {
+      "arm": "slotted-egraph",
+      "block": 2,
+      "outputSha": "8e007d29015297d8e1bec0dbb7aeb1875d373c84efea3889320dddcc918ee71a",
+      "position": 1,
+      "side": "B",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 15661858,
+          "comparisonCpuNanos": 680956751,
+          "engineCpuNanos": 697628372
+        },
+        "newUniform": {
+          "adapterCpuNanos": 29041034,
+          "comparisonCpuNanos": 762662222,
+          "engineCpuNanos": 793952906
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 2720687,
+          "comparisonCpuNanos": 65244405,
+          "engineCpuNanos": 68169301
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 451114615,
+          "comparisonCpuNanos": 10648218325,
+          "engineCpuNanos": 11132211058
+        }
+      }
+    },
+    {
+      "arm": "slotted-egraph-typed",
+      "block": 3,
+      "outputSha": "eadf3e365bab4a6ba6cffa68f1ff8807f3e0f616f39b60d75fc53ceab5398af7",
+      "position": 0,
+      "side": "A",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 43217057,
+          "comparisonCpuNanos": 643828601,
+          "engineCpuNanos": 688081954
+        },
+        "newUniform": {
+          "adapterCpuNanos": 78322060,
+          "comparisonCpuNanos": 965923199,
+          "engineCpuNanos": 1046598498
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 6585993,
+          "comparisonCpuNanos": 68018583,
+          "engineCpuNanos": 74811505
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 1039394276,
+          "comparisonCpuNanos": 8077606557,
+          "engineCpuNanos": 9150253701
+        }
+      }
+    },
+    {
+      "arm": "slotted-egraph-typed",
+      "block": 3,
+      "outputSha": "d8001afe5e99f4bc2647887e3f37ff23e692ed6451a89e693bce34551d9e562b",
+      "position": 1,
+      "side": "B",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 41805400,
+          "comparisonCpuNanos": 584391214,
+          "engineCpuNanos": 627221084
+        },
+        "newUniform": {
+          "adapterCpuNanos": 75744064,
+          "comparisonCpuNanos": 823308730,
+          "engineCpuNanos": 901316648
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 6604454,
+          "comparisonCpuNanos": 65953713,
+          "engineCpuNanos": 72763877
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 1018036404,
+          "comparisonCpuNanos": 8164719329,
+          "engineCpuNanos": 9215562527
+        }
+      }
+    },
+    {
+      "arm": "slotted-egraph-typed",
+      "block": 4,
+      "outputSha": "f4b75e7b96aff1d0290dd82a7073cd75f9cf5e77d023578fdea2c32a924f5e64",
+      "position": 0,
+      "side": "A",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 45061179,
+          "comparisonCpuNanos": 666438321,
+          "engineCpuNanos": 712548317
+        },
+        "newUniform": {
+          "adapterCpuNanos": 76934669,
+          "comparisonCpuNanos": 969421258,
+          "engineCpuNanos": 1048643579
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 6742865,
+          "comparisonCpuNanos": 70117085,
+          "engineCpuNanos": 77069140
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 1045390862,
+          "comparisonCpuNanos": 8212850081,
+          "engineCpuNanos": 9291504746
+        }
+      }
+    },
+    {
+      "arm": "slotted-egraph-typed",
+      "block": 4,
+      "outputSha": "a21f0de0615f754df121ecf97fd8e4a3a6b315f367429129d3375c48950b1396",
+      "position": 1,
+      "side": "B",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 43115393,
+          "comparisonCpuNanos": 561395959,
+          "engineCpuNanos": 605523627
+        },
+        "newUniform": {
+          "adapterCpuNanos": 74287263,
+          "comparisonCpuNanos": 771812755,
+          "engineCpuNanos": 848303919
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 6436032,
+          "comparisonCpuNanos": 60779207,
+          "engineCpuNanos": 67406878
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 1018814531,
+          "comparisonCpuNanos": 7834049873,
+          "engineCpuNanos": 8886038683
+        }
+      }
+    },
+    {
+      "arm": "slotted-egraph",
+      "block": 5,
+      "outputSha": "1811a0c6028d19c468d525cd117a7fb969b2a3bf1b8d636663bdd79a7d310d58",
+      "position": 0,
+      "side": "A",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 15121169,
+          "comparisonCpuNanos": 776637213,
+          "engineCpuNanos": 792759387
+        },
+        "newUniform": {
+          "adapterCpuNanos": 29307778,
+          "comparisonCpuNanos": 938038494,
+          "engineCpuNanos": 969591735
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 2786237,
+          "comparisonCpuNanos": 71766281,
+          "engineCpuNanos": 74768928
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 456192150,
+          "comparisonCpuNanos": 11010671952,
+          "engineCpuNanos": 11500019964
+        }
+      }
+    },
+    {
+      "arm": "slotted-egraph",
+      "block": 5,
+      "outputSha": "a4e3bb5b79a931c04cb816203249e058dfebc989e7193eb67bad2e71ba22c3a6",
+      "position": 1,
+      "side": "B",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 14548953,
+          "comparisonCpuNanos": 660501070,
+          "engineCpuNanos": 676138388
+        },
+        "newUniform": {
+          "adapterCpuNanos": 27170798,
+          "comparisonCpuNanos": 757862556,
+          "engineCpuNanos": 787316227
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 2533025,
+          "comparisonCpuNanos": 63400557,
+          "engineCpuNanos": 66137792
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 424204140,
+          "comparisonCpuNanos": 10589952426,
+          "engineCpuNanos": 11047567461
+        }
+      }
+    },
+    {
+      "arm": "slotted-egraph",
+      "block": 6,
+      "outputSha": "15891746c6023eff05cbb32914827fef4895ab2708c8b773164f4f1d75136159",
+      "position": 0,
+      "side": "B",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 14993818,
+          "comparisonCpuNanos": 680852901,
+          "engineCpuNanos": 696810432
+        },
+        "newUniform": {
+          "adapterCpuNanos": 25651318,
+          "comparisonCpuNanos": 782109932,
+          "engineCpuNanos": 809919487
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 2676939,
+          "comparisonCpuNanos": 63355901,
+          "engineCpuNanos": 66219597
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 421181382,
+          "comparisonCpuNanos": 10710490456,
+          "engineCpuNanos": 11163341229
+        }
+      }
+    },
+    {
+      "arm": "slotted-egraph",
+      "block": 6,
+      "outputSha": "b3f2335ec4c5b4fd21da69ab273b2b728bfb1f67c20ec261ec0029f4b5be9e9b",
+      "position": 1,
+      "side": "A",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 15536509,
+          "comparisonCpuNanos": 801148271,
+          "engineCpuNanos": 817657298
+        },
+        "newUniform": {
+          "adapterCpuNanos": 26325121,
+          "comparisonCpuNanos": 961063051,
+          "engineCpuNanos": 989570544
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 2786068,
+          "comparisonCpuNanos": 72388839,
+          "engineCpuNanos": 75371706
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 431182667,
+          "comparisonCpuNanos": 11033029044,
+          "engineCpuNanos": 11496124979
+        }
+      }
+    },
+    {
+      "arm": "slotted-egraph-typed",
+      "block": 7,
+      "outputSha": "b6defbb71bdb4c042c425ee253ced75be5925f3ece47f95f92fe1c2673d4ebcf",
+      "position": 0,
+      "side": "B",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 42227322,
+          "comparisonCpuNanos": 544153992,
+          "engineCpuNanos": 587309089
+        },
+        "newUniform": {
+          "adapterCpuNanos": 75461015,
+          "comparisonCpuNanos": 798312348,
+          "engineCpuNanos": 876001969
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 6488263,
+          "comparisonCpuNanos": 63404880,
+          "engineCpuNanos": 70084201
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 1025238641,
+          "comparisonCpuNanos": 7912817238,
+          "engineCpuNanos": 8970439072
+        }
+      }
+    },
+    {
+      "arm": "slotted-egraph-typed",
+      "block": 7,
+      "outputSha": "16e2b7f31f57747b2cd18e0b2fb5fe29b34157de93fcf489936c4372a13e6c14",
+      "position": 1,
+      "side": "A",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 42068460,
+          "comparisonCpuNanos": 631099399,
+          "engineCpuNanos": 674195654
+        },
+        "newUniform": {
+          "adapterCpuNanos": 74950687,
+          "comparisonCpuNanos": 942883257,
+          "engineCpuNanos": 1020166980
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 6571232,
+          "comparisonCpuNanos": 68884247,
+          "engineCpuNanos": 75664798
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 1004975329,
+          "comparisonCpuNanos": 7885905458,
+          "engineCpuNanos": 8923762997
+        }
+      }
+    },
+    {
+      "arm": "slotted-egraph-typed",
+      "block": 8,
+      "outputSha": "1ae1b5a07854e5edba8a02aab45b831fe8ea82f110b69fe544f0f7e7e96806cc",
+      "position": 0,
+      "side": "A",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 43040143,
+          "comparisonCpuNanos": 632783663,
+          "engineCpuNanos": 676804033
+        },
+        "newUniform": {
+          "adapterCpuNanos": 74062268,
+          "comparisonCpuNanos": 928190254,
+          "engineCpuNanos": 1004490426
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 6520183,
+          "comparisonCpuNanos": 67572612,
+          "engineCpuNanos": 74289824
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 1038812553,
+          "comparisonCpuNanos": 8052305464,
+          "engineCpuNanos": 9123952142
+        }
+      }
+    },
+    {
+      "arm": "slotted-egraph-typed",
+      "block": 8,
+      "outputSha": "fdfa4a71844d7680527b711cabce887f238d6bec78b6f4dce882b801eb67b592",
+      "position": 1,
+      "side": "B",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 43267726,
+          "comparisonCpuNanos": 581895388,
+          "engineCpuNanos": 626158279
+        },
+        "newUniform": {
+          "adapterCpuNanos": 77442315,
+          "comparisonCpuNanos": 812547714,
+          "engineCpuNanos": 892192523
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 6881537,
+          "comparisonCpuNanos": 65804013,
+          "engineCpuNanos": 72889860
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 1033942431,
+          "comparisonCpuNanos": 8212837346,
+          "engineCpuNanos": 9279910354
+        }
+      }
+    },
+    {
+      "arm": "slotted-egraph",
+      "block": 9,
+      "outputSha": "3083f97f796bf16e5497091011e96a2323ec0b005f8f082d7daad8515c33d9ca",
+      "position": 0,
+      "side": "A",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 15859828,
+          "comparisonCpuNanos": 779888146,
+          "engineCpuNanos": 796728542
+        },
+        "newUniform": {
+          "adapterCpuNanos": 28780668,
+          "comparisonCpuNanos": 904845216,
+          "engineCpuNanos": 935789686
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 2776418,
+          "comparisonCpuNanos": 70233620,
+          "engineCpuNanos": 73206847
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 449665762,
+          "comparisonCpuNanos": 11264875412,
+          "engineCpuNanos": 11745989276
+        }
+      }
+    },
+    {
+      "arm": "slotted-egraph",
+      "block": 9,
+      "outputSha": "87185ff2407b181ecdf6ad27efeb3b9f02fecfe419951fad5f38faed72d65677",
+      "position": 1,
+      "side": "B",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 14252079,
+          "comparisonCpuNanos": 664867184,
+          "engineCpuNanos": 680129493
+        },
+        "newUniform": {
+          "adapterCpuNanos": 26607930,
+          "comparisonCpuNanos": 764291650,
+          "engineCpuNanos": 793139872
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 2635558,
+          "comparisonCpuNanos": 63571808,
+          "engineCpuNanos": 66406894
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 412269337,
+          "comparisonCpuNanos": 10709383704,
+          "engineCpuNanos": 11154414914
+        }
+      }
+    },
+    {
+      "arm": "slotted-egraph",
+      "block": 10,
+      "outputSha": "f534b0c4593cc98323d826656a638f85a4c5878324bedbe85e0d1dacb801b942",
+      "position": 0,
+      "side": "B",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 14628703,
+          "comparisonCpuNanos": 682968088,
+          "engineCpuNanos": 698561989
+        },
+        "newUniform": {
+          "adapterCpuNanos": 27864092,
+          "comparisonCpuNanos": 781079128,
+          "engineCpuNanos": 811075519
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 2567933,
+          "comparisonCpuNanos": 64057325,
+          "engineCpuNanos": 66813288
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 429271927,
+          "comparisonCpuNanos": 10801954389,
+          "engineCpuNanos": 11262975523
+        }
+      }
+    },
+    {
+      "arm": "slotted-egraph",
+      "block": 10,
+      "outputSha": "0342bc60e1a59cdbf4b8a80767bc592d0659fdc3924e12ebc081bd71cd0050b1",
+      "position": 1,
+      "side": "A",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 14815695,
+          "comparisonCpuNanos": 746900272,
+          "engineCpuNanos": 762685425
+        },
+        "newUniform": {
+          "adapterCpuNanos": 26876774,
+          "comparisonCpuNanos": 897456912,
+          "engineCpuNanos": 926488373
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 2627242,
+          "comparisonCpuNanos": 66838444,
+          "engineCpuNanos": 69662974
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 429067983,
+          "comparisonCpuNanos": 10636044516,
+          "engineCpuNanos": 11096881747
+        }
+      }
+    },
+    {
+      "arm": "slotted-egraph-typed",
+      "block": 11,
+      "outputSha": "2ea7ecd369566a20f0f830d2f2c54a689c5163520f03a7aa409ba8395fb82430",
+      "position": 0,
+      "side": "B",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 42853514,
+          "comparisonCpuNanos": 576142072,
+          "engineCpuNanos": 620009733
+        },
+        "newUniform": {
+          "adapterCpuNanos": 75140572,
+          "comparisonCpuNanos": 778928832,
+          "engineCpuNanos": 856319562
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 6730183,
+          "comparisonCpuNanos": 64494837,
+          "engineCpuNanos": 71425740
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 1024870907,
+          "comparisonCpuNanos": 7946069440,
+          "engineCpuNanos": 9004314486
+        }
+      }
+    },
+    {
+      "arm": "slotted-egraph-typed",
+      "block": 11,
+      "outputSha": "51b172db31a3ec00e4ce26981be8552b29709974c7c4427cb34d7d56d14ec689",
+      "position": 1,
+      "side": "A",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 43097670,
+          "comparisonCpuNanos": 642224457,
+          "engineCpuNanos": 686341823
+        },
+        "newUniform": {
+          "adapterCpuNanos": 75124435,
+          "comparisonCpuNanos": 931275490,
+          "engineCpuNanos": 1008687325
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 6419084,
+          "comparisonCpuNanos": 67970196,
+          "engineCpuNanos": 74591630
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 1040102112,
+          "comparisonCpuNanos": 7946232070,
+          "engineCpuNanos": 9019547764
+        }
+      }
+    },
+    {
+      "arm": "slotted-egraph-typed",
+      "block": 12,
+      "outputSha": "9dd61405a211a95b10584db8da7b459d5429c21f1d6fd0daff20ec87c0d60194",
+      "position": 0,
+      "side": "B",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 42481656,
+          "comparisonCpuNanos": 556068864,
+          "engineCpuNanos": 599492277
+        },
+        "newUniform": {
+          "adapterCpuNanos": 74037066,
+          "comparisonCpuNanos": 771667456,
+          "engineCpuNanos": 847809416
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 6314004,
+          "comparisonCpuNanos": 60011894,
+          "engineCpuNanos": 66508177
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 1004276284,
+          "comparisonCpuNanos": 7849412288,
+          "engineCpuNanos": 8885197056
+        }
+      }
+    },
+    {
+      "arm": "slotted-egraph-typed",
+      "block": 12,
+      "outputSha": "ba49ac50429d3c30d95b7cfa86749c778f133b5a1f94dcc681d749048d5fc692",
+      "position": 1,
+      "side": "A",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 43254865,
+          "comparisonCpuNanos": 634298518,
+          "engineCpuNanos": 678556647
+        },
+        "newUniform": {
+          "adapterCpuNanos": 74631148,
+          "comparisonCpuNanos": 938409808,
+          "engineCpuNanos": 1015329409
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 6568290,
+          "comparisonCpuNanos": 68091874,
+          "engineCpuNanos": 74862444
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 1014323504,
+          "comparisonCpuNanos": 7918848110,
+          "engineCpuNanos": 8966039899
+        }
+      }
+    },
+    {
+      "arm": "slotted-egraph",
+      "block": 13,
+      "outputSha": "72c9670d1f09bfa9fadba192bbde39c97f53b7f06643c9142442f72a03333d5a",
+      "position": 0,
+      "side": "B",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 15634420,
+          "comparisonCpuNanos": 680400728,
+          "engineCpuNanos": 697070547
+        },
+        "newUniform": {
+          "adapterCpuNanos": 28162291,
+          "comparisonCpuNanos": 766175615,
+          "engineCpuNanos": 796621208
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 2788962,
+          "comparisonCpuNanos": 64800174,
+          "engineCpuNanos": 67801936
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 442589440,
+          "comparisonCpuNanos": 10663438108,
+          "engineCpuNanos": 11139615760
+        }
+      }
+    },
+    {
+      "arm": "slotted-egraph",
+      "block": 13,
+      "outputSha": "4505f9971901ad5ce7b4858b015b200ed5eb2ca9b9a96f8bec479300d6cff35f",
+      "position": 1,
+      "side": "A",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 15196331,
+          "comparisonCpuNanos": 746689360,
+          "engineCpuNanos": 762894235
+        },
+        "newUniform": {
+          "adapterCpuNanos": 30293666,
+          "comparisonCpuNanos": 906494961,
+          "engineCpuNanos": 939070517
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 2642352,
+          "comparisonCpuNanos": 67420108,
+          "engineCpuNanos": 70260728
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 442768369,
+          "comparisonCpuNanos": 10639575586,
+          "engineCpuNanos": 11115128137
+        }
+      }
+    },
+    {
+      "arm": "slotted-egraph",
+      "block": 14,
+      "outputSha": "6e36aecf39dd442bf93c85124e406f7b73445fb25512d179719b7c22b76dc388",
+      "position": 0,
+      "side": "A",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 14987876,
+          "comparisonCpuNanos": 793197002,
+          "engineCpuNanos": 809202243
+        },
+        "newUniform": {
+          "adapterCpuNanos": 28341548,
+          "comparisonCpuNanos": 926466267,
+          "engineCpuNanos": 957062769
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 2685179,
+          "comparisonCpuNanos": 67900354,
+          "engineCpuNanos": 70797651
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 443782460,
+          "comparisonCpuNanos": 11150003706,
+          "engineCpuNanos": 11626093795
+        }
+      }
+    },
+    {
+      "arm": "slotted-egraph",
+      "block": 14,
+      "outputSha": "417f8d4113424e5954af92b42b67a35c3e824bfdd67d9013b999dfc5b563f00c",
+      "position": 1,
+      "side": "B",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 14532807,
+          "comparisonCpuNanos": 651778084,
+          "engineCpuNanos": 667268297
+        },
+        "newUniform": {
+          "adapterCpuNanos": 26588348,
+          "comparisonCpuNanos": 747326203,
+          "engineCpuNanos": 776026459
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 2587663,
+          "comparisonCpuNanos": 64782956,
+          "engineCpuNanos": 67560799
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 418204297,
+          "comparisonCpuNanos": 10507357256,
+          "engineCpuNanos": 10957116825
+        }
+      }
+    },
+    {
+      "arm": "slotted-egraph-typed",
+      "block": 15,
+      "outputSha": "500a94f6cf7d8c5f7a6b4796d85eb4ce25ceff74255769d5becb0e7a35df01be",
+      "position": 0,
+      "side": "A",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 42642534,
+          "comparisonCpuNanos": 634281084,
+          "engineCpuNanos": 677915674
+        },
+        "newUniform": {
+          "adapterCpuNanos": 74395972,
+          "comparisonCpuNanos": 924344429,
+          "engineCpuNanos": 1000967222
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 6605914,
+          "comparisonCpuNanos": 68956355,
+          "engineCpuNanos": 75763748
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 1007937132,
+          "comparisonCpuNanos": 7883793802,
+          "engineCpuNanos": 8924228685
+        }
+      }
+    },
+    {
+      "arm": "slotted-egraph-typed",
+      "block": 15,
+      "outputSha": "eb10a8d509650e241432611483e55a71f2bd5ee2f02124cebfec6530b227eb26",
+      "position": 1,
+      "side": "B",
+      "totals": {
+        "nestedMixed": {
+          "adapterCpuNanos": 41279470,
+          "comparisonCpuNanos": 540096986,
+          "engineCpuNanos": 582349492
+        },
+        "newUniform": {
+          "adapterCpuNanos": 71256462,
+          "comparisonCpuNanos": 758628727,
+          "engineCpuNanos": 832083944
+        },
+        "otherMixed": {
+          "adapterCpuNanos": 6441048,
+          "comparisonCpuNanos": 61079338,
+          "engineCpuNanos": 67714405
+        },
+        "sameSkips": {
+          "adapterCpuNanos": 990136610,
+          "comparisonCpuNanos": 7674450027,
+          "engineCpuNanos": 8697282657
+        }
+      }
+    }
+  ],
+  "summary": {
+    "slotted-egraph": {
+      "all": {
+        "adapterCpu": {
+          "faster": 5,
+          "first": {
+            "A": -4.633088083144033,
+            "B": -0.1890923493904584
+          },
+          "lower95": -5.8837273605962075,
+          "maxPercent": 2.797935959091169,
+          "means": {
+            "A": 0.487004106375,
+            "B": 0.475262040625
+          },
+          "minPercent": -8.312052299324147,
+          "pairs": 8,
+          "percent": -2.43638978462756,
+          "upper95": 1.1372185841530615
+        },
+        "comparisonCpu": {
+          "faster": 8,
+          "first": {
+            "A": -6.511575406669682,
+            "B": -3.0058208805853424
+          },
+          "lower95": -6.87779670887453,
+          "maxPercent": -0.13915023762091083,
+          "means": {
+            "A": 12.7771365015,
+            "B": 12.165017994625
+          },
+          "minPercent": -7.4691231003989,
+          "pairs": 8,
+          "percent": -4.7748300048911885,
+          "upper95": -2.62437227511847
+        },
+        "engineCpu": {
+          "faster": 8,
+          "first": {
+            "A": -6.422714995847567,
+            "B": -2.895305129728225
+          },
+          "lower95": -6.749522292754897,
+          "maxPercent": -0.12673115062313833,
+          "means": {
+            "A": 13.299898594375,
+            "B": 12.676103603625
+          },
+          "minPercent": -7.391907544895582,
+          "pairs": 8,
+          "percent": -4.675324773085743,
+          "upper95": -2.5549902742140973
+        }
+      },
+      "gained": {
+        "adapterCpu": {
+          "faster": 5,
+          "first": {
+            "A": -4.326512754619271,
+            "B": -1.0062066454274277
+          },
+          "lower95": -5.898795667457113,
+          "maxPercent": 2.5941244655778295,
+          "means": {
+            "A": 0.04626302975,
+            "B": 0.04503117625
+          },
+          "minPercent": -8.269932961052673,
+          "pairs": 8,
+          "percent": -2.6805187751159734,
+          "upper95": 0.6478237240284067
+        },
+        "comparisonCpu": {
+          "faster": 8,
+          "first": {
+            "A": -16.94693069733199,
+            "B": -14.089662815237347
+          },
+          "lower95": -17.731175185198925,
+          "maxPercent": -10.699599975836305,
+          "means": {
+            "A": 1.7794753646250001,
+            "B": 1.5027965645
+          },
+          "minPercent": -18.107125018397173,
+          "pairs": 8,
+          "percent": -15.530377128688036,
+          "upper95": -13.270704861971211
+        },
+        "engineCpu": {
+          "faster": 8,
+          "first": {
+            "A": -16.595378170916977,
+            "B": -13.738421240588359
+          },
+          "lower95": -17.34340078763367,
+          "maxPercent": -10.369693134889724,
+          "means": {
+            "A": 1.829170093125,
+            "B": 1.55121999325
+          },
+          "minPercent": -17.756994062863928,
+          "pairs": 8,
+          "percent": -15.178927413004327,
+          "upper95": -12.957774414072487
+        }
+      },
+      "nestedMixed": {
+        "adapterCpu": {
+          "faster": 6,
+          "first": {
+            "A": -4.214991851423679,
+            "B": -0.7706712722694754
+          },
+          "lower95": -5.696721281504014,
+          "maxPercent": 2.8828603430657074,
+          "means": {
+            "A": 0.0152979205,
+            "B": 0.014918898875
+          },
+          "minPercent": -10.137241084833947,
+          "pairs": 8,
+          "percent": -2.5080410456153226,
+          "upper95": 0.7884581525079558
+        },
+        "comparisonCpu": {
+          "faster": 8,
+          "first": {
+            "A": -15.23152686572688,
+            "B": -11.52644786633688
+          },
+          "lower95": -15.98898630504402,
+          "maxPercent": -8.559668056995973,
+          "means": {
+            "A": 0.775921332125,
+            "B": 0.671852175875
+          },
+          "minPercent": -17.82897787604093,
+          "pairs": 8,
+          "percent": -13.398799505225478,
+          "upper95": -10.728753323132196
+        },
+        "engineCpu": {
+          "faster": 8,
+          "first": {
+            "A": -14.999239513253299,
+            "B": -11.304112357146943
+          },
+          "lower95": -15.746725215771237,
+          "maxPercent": -8.40758639120448,
+          "means": {
+            "A": 0.792216665,
+            "B": 0.687769379375
+          },
+          "minPercent": -17.539984253355556,
+          "pairs": 8,
+          "percent": -13.171330185879567,
+          "upper95": -10.517212286437998
+        }
+      },
+      "newUniform": {
+        "adapterCpu": {
+          "faster": 5,
+          "first": {
+            "A": -4.368339676997456,
+            "B": -1.1519851382070387
+          },
+          "lower95": -6.891785028684866,
+          "maxPercent": 4.018186201612095,
+          "means": {
+            "A": 0.028246093625,
+            "B": 0.027459571874999998
+          },
+          "minPercent": -7.549296632030922,
+          "pairs": 8,
+          "percent": -2.77346154024565,
+          "upper95": 1.5270219043333695
+        },
+        "comparisonCpu": {
+          "faster": 8,
+          "first": {
+            "A": -19.02043767918252,
+            "B": -16.7114385295526
+          },
+          "lower95": -20.24777156435664,
+          "maxPercent": -12.967506567045085,
+          "means": {
+            "A": 0.934004353125,
+            "B": 0.766793396625
+          },
+          "minPercent": -21.87923417637211,
+          "pairs": 8,
+          "percent": -17.874052491265992,
+          "upper95": -15.429682825101313
+        },
+        "engineCpu": {
+          "faster": 8,
+          "first": {
+            "A": -18.545439124964123,
+            "B": -16.230177567997504
+          },
+          "lower95": -19.692630409448608,
+          "maxPercent": -12.457021303601401,
+          "means": {
+            "A": 0.964482699625,
+            "B": 0.796450016125
+          },
+          "minPercent": -21.11513376917682,
+          "pairs": 8,
+          "percent": -17.3959195875985,
+          "upper95": -15.033525122689259
+        }
+      },
+      "otherMixed": {
+        "adapterCpu": {
+          "faster": 6,
+          "first": {
+            "A": -4.379481152562395,
+            "B": -0.504492250166884
+          },
+          "lower95": -5.962102703590298,
+          "maxPercent": 5.548465912187317,
+          "means": {
+            "A": 0.002719015625,
+            "B": 0.0026527055
+          },
+          "minPercent": -9.087956265026985,
+          "pairs": 8,
+          "percent": -2.461227842317536,
+          "upper95": 1.1699787803690298
+        },
+        "comparisonCpu": {
+          "faster": 8,
+          "first": {
+            "A": -8.252114041109053,
+            "B": -7.211587782442718
+          },
+          "lower95": -10.507235781047541,
+          "maxPercent": -3.885983095725687,
+          "means": {
+            "A": 0.069549679375,
+            "B": 0.064150992
+          },
+          "minPercent": -12.478357333511028,
+          "pairs": 8,
+          "percent": -7.733317701117002,
+          "upper95": -4.87341924521618
+        },
+        "engineCpu": {
+          "faster": 8,
+          "first": {
+            "A": -8.093261584923434,
+            "B": -6.943047721709846
+          },
+          "lower95": -10.275980248054708,
+          "maxPercent": -3.4995253678555716,
+          "means": {
+            "A": 0.0724707285,
+            "B": 0.06700059775
+          },
+          "minPercent": -12.142632143685319,
+          "pairs": 8,
+          "percent": -7.519942848498,
+          "upper95": -4.67924871857238
+        }
+      },
+      "sameSkips": {
+        "adapterCpu": {
+          "faster": 5,
+          "first": {
+            "A": -4.664874616440554,
+            "B": -0.10128531568801254
+          },
+          "lower95": -5.900342870015986,
+          "maxPercent": 2.819408760783615,
+          "means": {
+            "A": 0.440741076625,
+            "B": 0.430230864375
+          },
+          "minPercent": -8.316493751641252,
+          "pairs": 8,
+          "percent": -2.4097520748855024,
+          "upper95": 1.210320850899496
+        },
+        "comparisonCpu": {
+          "faster": 6,
+          "first": {
+            "A": -4.834614628883895,
+            "B": -1.1972395830119074
+          },
+          "lower95": -5.150071562327605,
+          "maxPercent": 1.5598832136366036,
+          "means": {
+            "A": 10.997661136875,
+            "B": 10.662221430125001
+          },
+          "minPercent": -5.763643375779148,
+          "pairs": 8,
+          "percent": -3.0329810151269627,
+          "upper95": -0.8686361108712009
+        },
+        "engineCpu": {
+          "faster": 6,
+          "first": {
+            "A": -4.811481784571419,
+            "B": -1.1517796331644883
+          },
+          "lower95": -5.089454780127769,
+          "maxPercent": 1.4967607998968013,
+          "means": {
+            "A": 11.470728501249999,
+            "B": 11.124883610375
+          },
+          "minPercent": -5.754099199575569,
+          "pairs": 8,
+          "percent": -2.9988885375470526,
+          "upper95": -0.8622740165111504
+        }
+      }
+    },
+    "slotted-egraph-typed": {
+      "all": {
+        "adapterCpu": {
+          "faster": 6,
+          "first": {
+            "A": -1.7332618823921022,
+            "B": 0.10834784696683242
+          },
+          "lower95": -2.1322350169993136,
+          "maxPercent": 1.84743633908111,
+          "means": {
+            "A": 1.15246247675,
+            "B": 1.1430570235
+          },
+          "minPercent": -2.680824729246767,
+          "pairs": 8,
+          "percent": -0.8167312432974604,
+          "upper95": 0.5164550653935635
+        },
+        "comparisonCpu": {
+          "faster": 8,
+          "first": {
+            "A": -3.355468155132072,
+            "B": -2.9084443866252325
+          },
+          "lower95": -4.944808602630769,
+          "maxPercent": -0.08023603713408489,
+          "means": {
+            "A": 9.644666237875,
+            "B": 9.3439163825
+          },
+          "minPercent": -6.96442199021392,
+          "pairs": 8,
+          "percent": -3.132214135221594,
+          "upper95": -1.285055551376656
+        },
+        "engineCpu": {
+          "faster": 8,
+          "first": {
+            "A": -3.171382250179077,
+            "B": -2.5797655797308847
+          },
+          "lower95": -4.555773578445754,
+          "maxPercent": -0.07707505791083591,
+          "means": {
+            "A": 10.833623501249999,
+            "B": 10.523275933125
+          },
+          "minPercent": -6.491535304080487,
+          "pairs": 8,
+          "percent": -2.876024382348386,
+          "upper95": -1.1667128180745743
+        }
+      },
+      "gained": {
+        "adapterCpu": {
+          "faster": 4,
+          "first": {
+            "A": -1.9107343373517554,
+            "B": 0.4599407966580524
+          },
+          "lower95": -3.0148194705765388,
+          "maxPercent": 3.2105652143167296,
+          "means": {
+            "A": 0.125037637,
+            "B": 0.12413012425
+          },
+          "minPercent": -3.806178332697796,
+          "pairs": 8,
+          "percent": -0.7324734807132093,
+          "upper95": 1.6035828099301948
+        },
+        "comparisonCpu": {
+          "faster": 8,
+          "first": {
+            "A": -14.369751393041119,
+            "B": -14.302883071142446
+          },
+          "lower95": -16.382791490390225,
+          "maxPercent": -10.33433254764562,
+          "means": {
+            "A": 1.65077170125,
+            "B": 1.41437856425
+          },
+          "minPercent": -18.28798421359884,
+          "pairs": 8,
+          "percent": -14.33632375669547,
+          "upper95": -12.239770277976445
+        },
+        "engineCpu": {
+          "faster": 8,
+          "first": {
+            "A": -13.467276795383459,
+            "B": -13.245680772703047
+          },
+          "lower95": -15.370436463593032,
+          "maxPercent": -9.36119231593736,
+          "means": {
+            "A": 1.7793114205,
+            "B": 1.541916236875
+          },
+          "minPercent": -17.246006186903696,
+          "pairs": 8,
+          "percent": -13.356549627218616,
+          "upper95": -11.294739346361622
+        }
+      },
+      "nestedMixed": {
+        "adapterCpu": {
+          "faster": 5,
+          "first": {
+            "A": -2.580226268464832,
+            "B": 0.4887389738146959
+          },
+          "lower95": -3.2778119413692437,
+          "maxPercent": 4.023996267132679,
+          "means": {
+            "A": 0.043127421625,
+            "B": 0.042672959499999996
+          },
+          "minPercent": -4.318098290326578,
+          "pairs": 8,
+          "percent": -1.0576419656559473,
+          "upper95": 1.2134899953059755
+        },
+        "comparisonCpu": {
+          "faster": 8,
+          "first": {
+            "A": -12.035873188304052,
+            "B": -10.73122600863423
+          },
+          "lower95": -14.16518794016831,
+          "maxPercent": -6.352411909338295,
+          "means": {
+            "A": 0.639969600125,
+            "B": 0.567327743375
+          },
+          "minPercent": -15.761752991992184,
+          "pairs": 8,
+          "percent": -11.385950573844536,
+          "upper95": -8.51672454030045
+        },
+        "engineCpu": {
+          "faster": 8,
+          "first": {
+            "A": -11.420827740121975,
+            "B": -10.013225109743559
+          },
+          "lower95": -13.425516036577925,
+          "maxPercent": -5.68550401979987,
+          "means": {
+            "A": 0.68411091625,
+            "B": 0.6109917364999999
+          },
+          "minPercent": -15.019990567180031,
+          "pairs": 8,
+          "percent": -10.719800436407558,
+          "upper95": -7.929523004923264
+        }
+      },
+      "newUniform": {
+        "adapterCpu": {
+          "faster": 4,
+          "first": {
+            "A": -1.6604468493185267,
+            "B": 0.3804033531919396
+          },
+          "lower95": -3.0932811588436153,
+          "maxPercent": 4.563790836111048,
+          "means": {
+            "A": 0.0753467535,
+            "B": 0.074866783625
+          },
+          "minPercent": -4.219999975267474,
+          "pairs": 8,
+          "percent": -0.6452617595010545,
+          "upper95": 1.8645985426315441
+        },
+        "comparisonCpu": {
+          "faster": 8,
+          "first": {
+            "A": -16.438406120531365,
+            "B": -17.237516978126468
+          },
+          "lower95": -18.977648309843993,
+          "maxPercent": -12.458926335591535,
+          "means": {
+            "A": 0.9424461481249999,
+            "B": 0.7839795905
+          },
+          "minPercent": -20.38417265654804,
+          "pairs": 8,
+          "percent": -16.838921395100854,
+          "upper95": -14.643739036638447
+        },
+        "engineCpu": {
+          "faster": 8,
+          "first": {
+            "A": -15.3123210751219,
+            "B": -15.90661208939994
+          },
+          "lower95": -17.686026819997064,
+          "maxPercent": -11.179589182067529,
+          "means": {
+            "A": 1.020078453625,
+            "B": 0.86106624075
+          },
+          "minPercent": -19.104647566816404,
+          "pairs": 8,
+          "percent": -15.60998971988377,
+          "upper95": -13.481592979304304
+        }
+      },
+      "otherMixed": {
+        "adapterCpu": {
+          "faster": 4,
+          "first": {
+            "A": -0.3769881664956336,
+            "B": 1.1364159871011474
+          },
+          "lower95": -3.0491509094724454,
+          "maxPercent": 5.542083711454127,
+          "means": {
+            "A": 0.006563461875,
+            "B": 0.006590381125
+          },
+          "minPercent": -4.550484104308772,
+          "pairs": 8,
+          "percent": 0.37686170966493104,
+          "upper95": 3.9239414734080094
+        },
+        "comparisonCpu": {
+          "faster": 8,
+          "first": {
+            "A": -7.724557616522063,
+            "B": -7.829129941480558
+          },
+          "lower95": -11.171687460626622,
+          "maxPercent": -2.61733111634046,
+          "means": {
+            "A": 0.068355953,
+            "B": 0.063071230375
+          },
+          "minPercent": -13.317550209053886,
+          "pairs": 8,
+          "percent": -7.776858600891595,
+          "upper95": -4.252286614698085
+        },
+        "engineCpu": {
+          "faster": 8,
+          "first": {
+            "A": -7.06439392840668,
+            "B": -7.035377720408043
+          },
+          "lower95": -10.406509619147386,
+          "maxPercent": -1.8844626688037436,
+          "means": {
+            "A": 0.075122050625,
+            "B": 0.069858259625
+          },
+          "minPercent": -12.537134837627606,
+          "pairs": 8,
+          "percent": -7.0498869566549365,
+          "upper95": -3.567508330749705
+        }
+      },
+      "sameSkips": {
+        "adapterCpu": {
+          "faster": 6,
+          "first": {
+            "A": -1.710966304346873,
+            "B": 0.06635002208305378
+          },
+          "lower95": -2.0922199553981105,
+          "maxPercent": 2.0162994468892137,
+          "means": {
+            "A": 1.02742483975,
+            "B": 1.01892689925
+          },
+          "minPercent": -2.542238694257881,
+          "pairs": 8,
+          "percent": -0.8262895262986476,
+          "upper95": 0.4560091612843588
+        },
+        "comparisonCpu": {
+          "faster": 5,
+          "first": {
+            "A": -1.085719403987923,
+            "B": -0.5502683315531429
+          },
+          "lower95": -2.5984454184516994,
+          "maxPercent": 1.993613912409331,
+          "means": {
+            "A": 7.993894536625,
+            "B": 7.92953781825
+          },
+          "minPercent": -4.612286895097895,
+          "pairs": 8,
+          "percent": -0.8183552089860695,
+          "upper95": 0.9942675526287401
+        },
+        "engineCpu": {
+          "faster": 5,
+          "first": {
+            "A": -1.15126080104698,
+            "B": -0.47999736606298044
+          },
+          "lower95": -2.447687610148715,
+          "maxPercent": 1.7093273788897134,
+          "means": {
+            "A": 9.05431208075,
+            "B": 8.98135969625
+          },
+          "minPercent": -4.363836365412743,
+          "pairs": 8,
+          "percent": -0.8161969601832719,
+          "upper95": 0.8425791705228778
+        }
+      }
+    }
+  }
+}
