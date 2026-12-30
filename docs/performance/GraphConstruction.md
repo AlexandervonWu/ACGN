@@ -97,3 +97,18 @@ The [four balanced ranking pairs](matched-releases/ranking-results.json) retaine
 | Computing rewards | 273.063 | 274.071 | +0.37% | −1.21% to +1.97% |
 
 The JVM saved 46.34 s on average. The incorrect-predicate phase accounted for 30.43 s and parsing for 14.90 s. Computing rewards still occupied about 58% of the candidate process. Its small difference varied in sign.
+
+## Where the work went
+
+The [recorded samples](matched-releases/profile-results.json) come from diagnostic JVMs held out of the timing comparisons. Each row counts a method or adjacent project frames at most once per sample, including descendants. Rows overlap. Execution shares use Java Flight Recorder execution sample counts. Allocation shares use sampled allocation weights, rounded by the JDK text exporter. Zero means no weight observed in the sample.
+
+| Site | Execution share, release → candidate | Allocation share, release → candidate |
+| --- | ---: | ---: |
+| Fast, formula rendering | 11.26% → 1.81% | 22.16% → 3.55% |
+| Fast, ranked unification | 9.66% → 6.79% | 13.53% → 5.02% |
+| Fast, exact arity in operator selection | 4.54% → 0.01% | 14.46% → 0.00% |
+| Certified, invariant scan | 34.14% → 13.12% | 30.54% → 9.15% |
+| Certified, full shape orientation under the scan | 19.77% → 0.52% | 17.96% → 0.62% |
+| Certified, checking port invocations | 5.04% → 0.12% | 5.60% → 0.08% |
+
+The replacement shape check itself occupied 0.32% of Certified execution samples. A graph retains at most one table from a successful scan. While checking, the old and new tables can both be live. Neither table is copied into certificates or traces. The drop in the total invariant scan, which includes the new checks, supports a real reduction in work. Overall allocation weights fell from about 833 to 459 GB in Fast and 6.82 to 4.78 TB in Certified. These are cumulative allocation estimates over a whole run. They do not measure the live heap.

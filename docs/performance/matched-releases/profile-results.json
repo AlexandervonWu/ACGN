@@ -1,0 +1,206 @@
+{
+  "percent": {
+    "Certified": {
+      "B": {
+        "jdk.ExecutionSample": {
+          "AlloyOperatorPolicy.forShape -> ArityPolicy.exact": 0.605,
+          "FormulaShape.toString": 1.433,
+          "RankedRules.unify": 1.335,
+          "TypedSlottedPortEGraph$ShapeExpectation.check": 0.0,
+          "TypedSlottedPortEGraph.checkInvariants": 34.142,
+          "TypedSlottedPortEGraph.checkInvariants -> EffectiveShapeCollisionCertificate.orientShapeEquation": 19.771,
+          "TypedSlottedPortEGraph.validatePortInvocationsState": 5.037
+        },
+        "jdk.ObjectAllocationSample": {
+          "AlloyOperatorPolicy.forShape -> ArityPolicy.exact": 2.13,
+          "FormulaShape.toString": 2.662,
+          "RankedRules.unify": 1.788,
+          "TypedSlottedPortEGraph$ShapeExpectation.check": 0.0,
+          "TypedSlottedPortEGraph.checkInvariants": 30.538,
+          "TypedSlottedPortEGraph.checkInvariants -> EffectiveShapeCollisionCertificate.orientShapeEquation": 17.961,
+          "TypedSlottedPortEGraph.validatePortInvocationsState": 5.604
+        }
+      },
+      "C": {
+        "jdk.ExecutionSample": {
+          "AlloyOperatorPolicy.forShape -> ArityPolicy.exact": 0.097,
+          "FormulaShape.toString": 0.259,
+          "RankedRules.unify": 0.797,
+          "TypedSlottedPortEGraph$ShapeExpectation.check": 0.321,
+          "TypedSlottedPortEGraph.checkInvariants": 13.122,
+          "TypedSlottedPortEGraph.checkInvariants -> EffectiveShapeCollisionCertificate.orientShapeEquation": 0.518,
+          "TypedSlottedPortEGraph.validatePortInvocationsState": 0.119
+        },
+        "jdk.ObjectAllocationSample": {
+          "AlloyOperatorPolicy.forShape -> ArityPolicy.exact": 0.0,
+          "FormulaShape.toString": 0.36,
+          "RankedRules.unify": 0.556,
+          "TypedSlottedPortEGraph$ShapeExpectation.check": 0.142,
+          "TypedSlottedPortEGraph.checkInvariants": 9.149,
+          "TypedSlottedPortEGraph.checkInvariants -> EffectiveShapeCollisionCertificate.orientShapeEquation": 0.616,
+          "TypedSlottedPortEGraph.validatePortInvocationsState": 0.083
+        }
+      }
+    },
+    "Fast": {
+      "B": {
+        "jdk.ExecutionSample": {
+          "AlloyOperatorPolicy.forShape -> ArityPolicy.exact": 4.544,
+          "FormulaShape.toString": 11.258,
+          "RankedRules.unify": 9.66,
+          "TypedSlottedPortEGraph$ShapeExpectation.check": 0.0,
+          "TypedSlottedPortEGraph.checkInvariants": 0.0,
+          "TypedSlottedPortEGraph.checkInvariants -> EffectiveShapeCollisionCertificate.orientShapeEquation": 0.0,
+          "TypedSlottedPortEGraph.validatePortInvocationsState": 0.0
+        },
+        "jdk.ObjectAllocationSample": {
+          "AlloyOperatorPolicy.forShape -> ArityPolicy.exact": 14.457,
+          "FormulaShape.toString": 22.164,
+          "RankedRules.unify": 13.528,
+          "TypedSlottedPortEGraph$ShapeExpectation.check": 0.0,
+          "TypedSlottedPortEGraph.checkInvariants": 0.0,
+          "TypedSlottedPortEGraph.checkInvariants -> EffectiveShapeCollisionCertificate.orientShapeEquation": 0.0,
+          "TypedSlottedPortEGraph.validatePortInvocationsState": 0.0
+        }
+      },
+      "C": {
+        "jdk.ExecutionSample": {
+          "AlloyOperatorPolicy.forShape -> ArityPolicy.exact": 0.009,
+          "FormulaShape.toString": 1.814,
+          "RankedRules.unify": 6.794,
+          "TypedSlottedPortEGraph$ShapeExpectation.check": 0.0,
+          "TypedSlottedPortEGraph.checkInvariants": 0.0,
+          "TypedSlottedPortEGraph.checkInvariants -> EffectiveShapeCollisionCertificate.orientShapeEquation": 0.0,
+          "TypedSlottedPortEGraph.validatePortInvocationsState": 0.0
+        },
+        "jdk.ObjectAllocationSample": {
+          "AlloyOperatorPolicy.forShape -> ArityPolicy.exact": 0.0,
+          "FormulaShape.toString": 3.553,
+          "RankedRules.unify": 5.016,
+          "TypedSlottedPortEGraph$ShapeExpectation.check": 0.0,
+          "TypedSlottedPortEGraph.checkInvariants": 0.0,
+          "TypedSlottedPortEGraph.checkInvariants -> EffectiveShapeCollisionCertificate.orientShapeEquation": 0.0,
+          "TypedSlottedPortEGraph.validatePortInvocationsState": 0.0
+        }
+      }
+    }
+  },
+  "raw": {
+    "Certified": {
+      "B": {
+        "jdk.ExecutionSample": {
+          "included": {
+            "AlloyOperatorPolicy.forShape -> ArityPolicy.exact": 673,
+            "FormulaShape.toString": 1593,
+            "RankedRules.unify": 1485,
+            "TypedSlottedPortEGraph$ShapeExpectation.check": 0,
+            "TypedSlottedPortEGraph.checkInvariants": 37967,
+            "TypedSlottedPortEGraph.checkInvariants -> EffectiveShapeCollisionCertificate.orientShapeEquation": 21986,
+            "TypedSlottedPortEGraph.validatePortInvocationsState": 5601
+          },
+          "samples": 111204,
+          "weight": 111204
+        },
+        "jdk.ObjectAllocationSample": {
+          "included": {
+            "AlloyOperatorPolicy.forShape -> ArityPolicy.exact": 145329896791,
+            "FormulaShape.toString": 181607176658,
+            "RankedRules.unify": 121979692654,
+            "TypedSlottedPortEGraph$ShapeExpectation.check": 0,
+            "TypedSlottedPortEGraph.checkInvariants": 2083310873427,
+            "TypedSlottedPortEGraph.checkInvariants -> EffectiveShapeCollisionCertificate.orientShapeEquation": 1225319450718,
+            "TypedSlottedPortEGraph.validatePortInvocationsState": 382315426559
+          },
+          "samples": 75876,
+          "weight": 6822126206525
+        }
+      },
+      "C": {
+        "jdk.ExecutionSample": {
+          "included": {
+            "AlloyOperatorPolicy.forShape -> ArityPolicy.exact": 77,
+            "FormulaShape.toString": 205,
+            "RankedRules.unify": 631,
+            "TypedSlottedPortEGraph$ShapeExpectation.check": 254,
+            "TypedSlottedPortEGraph.checkInvariants": 10395,
+            "TypedSlottedPortEGraph.checkInvariants -> EffectiveShapeCollisionCertificate.orientShapeEquation": 410,
+            "TypedSlottedPortEGraph.validatePortInvocationsState": 94
+          },
+          "samples": 79216,
+          "weight": 79216
+        },
+        "jdk.ObjectAllocationSample": {
+          "included": {
+            "AlloyOperatorPolicy.forShape -> ArityPolicy.exact": 0,
+            "FormulaShape.toString": 17196541542,
+            "RankedRules.unify": 26584861976,
+            "TypedSlottedPortEGraph$ShapeExpectation.check": 6796659947,
+            "TypedSlottedPortEGraph.checkInvariants": 437543440012,
+            "TypedSlottedPortEGraph.checkInvariants -> EffectiveShapeCollisionCertificate.orientShapeEquation": 29436801536,
+            "TypedSlottedPortEGraph.validatePortInvocationsState": 3949566360
+          },
+          "samples": 53491,
+          "weight": 4782475508113
+        }
+      }
+    },
+    "Fast": {
+      "B": {
+        "jdk.ExecutionSample": {
+          "included": {
+            "AlloyOperatorPolicy.forShape -> ArityPolicy.exact": 691,
+            "FormulaShape.toString": 1712,
+            "RankedRules.unify": 1469,
+            "TypedSlottedPortEGraph$ShapeExpectation.check": 0,
+            "TypedSlottedPortEGraph.checkInvariants": 0,
+            "TypedSlottedPortEGraph.checkInvariants -> EffectiveShapeCollisionCertificate.orientShapeEquation": 0,
+            "TypedSlottedPortEGraph.validatePortInvocationsState": 0
+          },
+          "samples": 15207,
+          "weight": 15207
+        },
+        "jdk.ObjectAllocationSample": {
+          "included": {
+            "AlloyOperatorPolicy.forShape -> ArityPolicy.exact": 120444854071,
+            "FormulaShape.toString": 184650948836,
+            "RankedRules.unify": 112704268604,
+            "TypedSlottedPortEGraph$ShapeExpectation.check": 0,
+            "TypedSlottedPortEGraph.checkInvariants": 0,
+            "TypedSlottedPortEGraph.checkInvariants -> EffectiveShapeCollisionCertificate.orientShapeEquation": 0,
+            "TypedSlottedPortEGraph.validatePortInvocationsState": 0
+          },
+          "samples": 13229,
+          "weight": 833101863228
+        }
+      },
+      "C": {
+        "jdk.ExecutionSample": {
+          "included": {
+            "AlloyOperatorPolicy.forShape -> ArityPolicy.exact": 1,
+            "FormulaShape.toString": 205,
+            "RankedRules.unify": 768,
+            "TypedSlottedPortEGraph$ShapeExpectation.check": 0,
+            "TypedSlottedPortEGraph.checkInvariants": 0,
+            "TypedSlottedPortEGraph.checkInvariants -> EffectiveShapeCollisionCertificate.orientShapeEquation": 0,
+            "TypedSlottedPortEGraph.validatePortInvocationsState": 0
+          },
+          "samples": 11304,
+          "weight": 11304
+        },
+        "jdk.ObjectAllocationSample": {
+          "included": {
+            "AlloyOperatorPolicy.forShape -> ArityPolicy.exact": 0,
+            "FormulaShape.toString": 16305438927,
+            "RankedRules.unify": 23020817101,
+            "TypedSlottedPortEGraph$ShapeExpectation.check": 0,
+            "TypedSlottedPortEGraph.checkInvariants": 0,
+            "TypedSlottedPortEGraph.checkInvariants -> EffectiveShapeCollisionCertificate.orientShapeEquation": 0,
+            "TypedSlottedPortEGraph.validatePortInvocationsState": 0
+          },
+          "samples": 12360,
+          "weight": 458946663535
+        }
+      }
+    }
+  }
+}
