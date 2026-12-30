@@ -117,3 +117,15 @@ incumbent, checking unique positions and supplying domains in its actual
 sorted order for observers. No change to the body comparison, rejection
 test, tie policy, public API or traversal. Recheck all natural decisions
 and synthetic traces because this optimization bypasses repeated work.
+
+## Static coupling review before extending the natural observer for fixed domains
+
+The domain optimization also changes the source digest. Use an isolated
+copy of the pinned nested instrumentation with the new digest, plus the
+unchanged prior private checker from e955c9d24. Require the same skip bit
+at every visit. For every domain shortcut require the unoptimized scan to
+return zero and reproduce every domain in incumbent order. The diagnostic
+scan reuses the private scratch array after the production decision. It
+must restore the cached entries before continuing. There is no switch in
+the production code. The full-scoring and historical row checks remain
+independent of these assertions.
