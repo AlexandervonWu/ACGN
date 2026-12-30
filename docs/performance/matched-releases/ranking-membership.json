@@ -1,0 +1,58 @@
+{
+  "reference": {
+    "digest": "709ecbca0c94c0e66b84135facc0ecccd4cda7ed71a35726df24be147053b3f6",
+    "questions": 181,
+    "references": 4323,
+    "retries": 0
+  },
+  "results": {
+    "ranking/00-0-rank-C": {
+      "digest": "709ecbca0c94c0e66b84135facc0ecccd4cda7ed71a35726df24be147053b3f6",
+      "questions": 181,
+      "references": 4323,
+      "retries": 0
+    },
+    "ranking/00-1-rank-B": {
+      "digest": "709ecbca0c94c0e66b84135facc0ecccd4cda7ed71a35726df24be147053b3f6",
+      "questions": 181,
+      "references": 4323,
+      "retries": 0
+    },
+    "ranking/01-0-rank-B": {
+      "digest": "709ecbca0c94c0e66b84135facc0ecccd4cda7ed71a35726df24be147053b3f6",
+      "questions": 181,
+      "references": 4323,
+      "retries": 0
+    },
+    "ranking/01-1-rank-C": {
+      "digest": "709ecbca0c94c0e66b84135facc0ecccd4cda7ed71a35726df24be147053b3f6",
+      "questions": 181,
+      "references": 4323,
+      "retries": 0
+    },
+    "ranking/02-0-rank-B": {
+      "digest": "709ecbca0c94c0e66b84135facc0ecccd4cda7ed71a35726df24be147053b3f6",
+      "questions": 181,
+      "references": 4323,
+      "retries": 0
+    },
+    "ranking/02-1-rank-C": {
+      "digest": "709ecbca0c94c0e66b84135facc0ecccd4cda7ed71a35726df24be147053b3f6",
+      "questions": 181,
+      "references": 4323,
+      "retries": 0
+    },
+    "ranking/03-0-rank-C": {
+      "digest": "709ecbca0c94c0e66b84135facc0ecccd4cda7ed71a35726df24be147053b3f6",
+      "questions": 181,
+      "references": 4323,
+      "retries": 0
+    },
+    "ranking/03-1-rank-B": {
+      "digest": "709ecbca0c94c0e66b84135facc0ecccd4cda7ed71a35726df24be147053b3f6",
+      "questions": 181,
+      "references": 4323,
+      "retries": 0
+    }
+  }
+}

@@ -82,3 +82,18 @@ The [raw comparison](matched-releases/study/regression.json) and [independent au
 ### Secondary performance checks
 
 The repeated study raised two questions. Raw constructed engine CPU rose from 0.957 to 1.093 s even as its JVM elapsed time fell. Both slot arms rose slightly in the natural slot stage. EGraphAblationStudy dispatches them through RawEGraph or SlottedEGraph and the AlloyTerm adapter. The candidate leaves all three unchanged. The source scan found no direct references to the changed classes from the term adapter or these independent e-graph implementations. The two-second difference in the slot stage is also about one supervisor polling interval. Test both observations directly with the same [eight pairs for each slot arm](matched-releases/controlslots.json) and [eight constructed raw pairs](matched-releases/raw.json). The offline driver uses the matching arm's existing output ledger and supplies the pinned candidate digest. No production change is involved.
+
+## Matched ranking result
+
+The [four balanced ranking pairs](matched-releases/ranking-results.json) retained all 1,849,678 ordered scores and every reward. [All eight trials](matched-releases/ranking-membership.json) had the same 181 reference pools and no parse retries. Every start observed at least 90 s of admission time outside the JVM timer.
+
+| Observation | v3.8.4 mean, s | Candidate mean, s | Change | Paired 95% interval |
+| --- | ---: | ---: | ---: | ---: |
+| Ranking JVM | 519.935 | 473.591 | −8.91% | −9.78% to −8.04% |
+| Process CPU | 5,371.456 | 4,616.660 | −14.05% | −14.62% to −13.48% |
+| Parsing and preparation | 72.346 | 57.444 | −20.60% | −21.37% to −19.82% |
+| Comparing correct pairs | 54.350 | 52.587 | −3.24% | −5.62% to −0.81% |
+| Ranking incorrect predicates | 116.090 | 85.657 | −26.22% | −27.10% to −25.32% |
+| Computing rewards | 273.063 | 274.071 | +0.37% | −1.21% to +1.97% |
+
+The JVM saved 46.34 s on average. The incorrect-predicate phase accounted for 30.43 s and parsing for 14.90 s. Computing rewards still occupied about 58% of the candidate process. Its small difference varied in sign.

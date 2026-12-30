@@ -1,0 +1,449 @@
+{
+  "rows": [
+    {
+      "arm": "rank",
+      "block": 0,
+      "changedValues": 0,
+      "cpu": 4630.578552999999,
+      "elapsed": 472.81969990802463,
+      "errors": [],
+      "ioWait": 0.0034474028901808804,
+      "minFreeGiB": 11.08477783203125,
+      "nearestDistanceSum": 607091,
+      "orderedScores": 1849678,
+      "otherCpu": 0.010620215275727502,
+      "outputSha": "904bebcc4109584f3b5eda5e253f954348eeaa23598438ebd7a8a03ea559ad5f",
+      "phases": {
+        "Building correct-reference pools": 0.327,
+        "Comparing canonically equivalent correct pairs": 53.169,
+        "Computing rewards": 272.549,
+        "Parsing Alloy models": 57.825,
+        "Ranking incorrect predicates": 85.535,
+        "Writing augmented correct pools": 0.03,
+        "Writing reports and plots": 2.867
+      },
+      "plan": "ranking",
+      "position": 0,
+      "referenceZeros": 96273,
+      "reorderedMapFields": 0,
+      "rewardRows": 42820,
+      "rows": 42820,
+      "side": "C",
+      "start": "2026-12-30T11:37:39.122+00:00",
+      "status": 0,
+      "stop": "2026-12-30T11:45:31.942+00:00",
+      "system": 327.29174,
+      "wait": 90.01118043099996
+    },
+    {
+      "arm": "rank",
+      "block": 0,
+      "changedValues": 0,
+      "cpu": 5378.565622000001,
+      "elapsed": 521.4859326690203,
+      "errors": [],
+      "ioWait": 0.004391297744659018,
+      "minFreeGiB": 10.459785461425781,
+      "nearestDistanceSum": 607091,
+      "orderedScores": 1849678,
+      "otherCpu": 0.0637685044160206,
+      "outputSha": "1b5b898b5426308016fdb000dee8f29f1b7b6752a1c3a30fa16f068f3809431f",
+      "phases": {
+        "Building correct-reference pools": 0.454,
+        "Comparing canonically equivalent correct pairs": 53.691,
+        "Computing rewards": 274.368,
+        "Parsing Alloy models": 72.449,
+        "Ranking incorrect predicates": 116.937,
+        "Writing augmented correct pools": 0.032,
+        "Writing reports and plots": 3.001
+      },
+      "plan": "ranking",
+      "position": 1,
+      "referenceZeros": 96273,
+      "reorderedMapFields": 0,
+      "rewardRows": 42820,
+      "rows": 42820,
+      "side": "B",
+      "start": "2026-12-30T11:47:12.086+00:00",
+      "status": 0,
+      "stop": "2026-12-30T11:55:53.572+00:00",
+      "system": 327.106104,
+      "wait": 90.01099882298149
+    },
+    {
+      "arm": "rank",
+      "block": 1,
+      "changedValues": 0,
+      "cpu": 5360.607603,
+      "elapsed": 519.7767404200276,
+      "errors": [],
+      "ioWait": 0.0037708497660269786,
+      "minFreeGiB": 10.29361343383789,
+      "nearestDistanceSum": 607091,
+      "orderedScores": 1849678,
+      "otherCpu": 0.03494268901851146,
+      "outputSha": "1d9f9482708fbfacf796df7421096ea79adeb7767b2df3533322d53860a79e74",
+      "phases": {
+        "Building correct-reference pools": 0.496,
+        "Comparing canonically equivalent correct pairs": 54.618,
+        "Computing rewards": 273.15,
+        "Parsing Alloy models": 72.622,
+        "Ranking incorrect predicates": 115.288,
+        "Writing augmented correct pools": 0.041,
+        "Writing reports and plots": 3.02
+      },
+      "plan": "ranking",
+      "position": 0,
+      "referenceZeros": 96273,
+      "reorderedMapFields": 0,
+      "rewardRows": 42820,
+      "rows": 42820,
+      "side": "B",
+      "start": "2026-12-30T11:57:34.030+00:00",
+      "status": 0,
+      "stop": "2026-12-30T12:06:13.808+00:00",
+      "system": 331.374867,
+      "wait": 90.0112928119488
+    },
+    {
+      "arm": "rank",
+      "block": 1,
+      "changedValues": 0,
+      "cpu": 4590.023467000001,
+      "elapsed": 475.111681053997,
+      "errors": [],
+      "ioWait": 0.0036412491399034005,
+      "minFreeGiB": 11.095283508300781,
+      "nearestDistanceSum": 607091,
+      "orderedScores": 1849678,
+      "otherCpu": -0.00676360343814434,
+      "outputSha": "6c3fe9f23da6b47ec4c62e5c9e9cd3823e97d98ea6267cb1a3467e29eabd462d",
+      "phases": {
+        "Building correct-reference pools": 0.293,
+        "Comparing canonically equivalent correct pairs": 52.545,
+        "Computing rewards": 276.256,
+        "Parsing Alloy models": 57.203,
+        "Ranking incorrect predicates": 85.285,
+        "Writing augmented correct pools": 0.03,
+        "Writing reports and plots": 3.002
+      },
+      "plan": "ranking",
+      "position": 1,
+      "referenceZeros": 96273,
+      "reorderedMapFields": 0,
+      "rewardRows": 42820,
+      "rows": 42820,
+      "side": "C",
+      "start": "2026-12-30T12:07:54.157+00:00",
+      "status": 0,
+      "stop": "2026-12-30T12:15:49.270+00:00",
+      "system": 338.8474019999999,
+      "wait": 90.01209792599548
+    },
+    {
+      "arm": "rank",
+      "block": 2,
+      "changedValues": 0,
+      "cpu": 5370.483890000002,
+      "elapsed": 519.9118316050153,
+      "errors": [],
+      "ioWait": 0.0045199971555636275,
+      "minFreeGiB": 10.26285171508789,
+      "nearestDistanceSum": 607091,
+      "orderedScores": 1849678,
+      "otherCpu": 0.032459561359285884,
+      "outputSha": "cd5986dea861a1299868d23fd7bbd7a8fe53a70a586e42b9db1474b3bdbe7ef4",
+      "phases": {
+        "Building correct-reference pools": 0.492,
+        "Comparing canonically equivalent correct pairs": 54.403,
+        "Computing rewards": 273.008,
+        "Parsing Alloy models": 72.142,
+        "Ranking incorrect predicates": 116.254,
+        "Writing augmented correct pools": 0.03,
+        "Writing reports and plots": 3.041
+      },
+      "plan": "ranking",
+      "position": 0,
+      "referenceZeros": 96273,
+      "reorderedMapFields": 0,
+      "rewardRows": 42820,
+      "rows": 42820,
+      "side": "B",
+      "start": "2026-12-30T12:17:28.391+00:00",
+      "status": 0,
+      "stop": "2026-12-30T12:26:08.304+00:00",
+      "system": 326.40263200000004,
+      "wait": 90.01168627908919
+    },
+    {
+      "arm": "rank",
+      "block": 2,
+      "changedValues": 0,
+      "cpu": 4601.817083,
+      "elapsed": 470.956325215986,
+      "errors": [],
+      "ioWait": 0.003737076891779468,
+      "minFreeGiB": 10.841835021972656,
+      "nearestDistanceSum": 607091,
+      "orderedScores": 1849678,
+      "otherCpu": 0.012894862379884218,
+      "outputSha": "2ff1f9a17956f4aed9ec8acdb8ccb0d9d3c784cd506f8ec4e8e13d9ddd68e350",
+      "phases": {
+        "Building correct-reference pools": 0.339,
+        "Comparing canonically equivalent correct pairs": 52.084,
+        "Computing rewards": 272.202,
+        "Parsing Alloy models": 57.185,
+        "Ranking incorrect predicates": 85.531,
+        "Writing augmented correct pools": 0.03,
+        "Writing reports and plots": 3.051
+      },
+      "plan": "ranking",
+      "position": 1,
+      "referenceZeros": 96273,
+      "reorderedMapFields": 0,
+      "rewardRows": 42820,
+      "rows": 42820,
+      "side": "C",
+      "start": "2026-12-30T12:27:48.981+00:00",
+      "status": 0,
+      "stop": "2026-12-30T12:35:39.938+00:00",
+      "system": 329.3166860000001,
+      "wait": 90.01077752001584
+    },
+    {
+      "arm": "rank",
+      "block": 3,
+      "changedValues": 0,
+      "cpu": 4644.222625999999,
+      "elapsed": 475.4774778850842,
+      "errors": [],
+      "ioWait": 0.0033860699504881593,
+      "minFreeGiB": 10.997161865234375,
+      "nearestDistanceSum": 607091,
+      "orderedScores": 1849678,
+      "otherCpu": 0.06409845979614062,
+      "outputSha": "7507f09886f67887f9945c08807682fe54080aaccb79901777e9cf4a5567273a",
+      "phases": {
+        "Building correct-reference pools": 0.319,
+        "Comparing canonically equivalent correct pairs": 52.549,
+        "Computing rewards": 275.277,
+        "Parsing Alloy models": 57.562,
+        "Ranking incorrect predicates": 86.277,
+        "Writing augmented correct pools": 0.031,
+        "Writing reports and plots": 2.932
+      },
+      "plan": "ranking",
+      "position": 0,
+      "referenceZeros": 96273,
+      "reorderedMapFields": 0,
+      "rewardRows": 42820,
+      "rows": 42820,
+      "side": "C",
+      "start": "2026-12-30T12:37:20.853+00:00",
+      "status": 0,
+      "stop": "2026-12-30T12:45:16.331+00:00",
+      "system": 330.833079,
+      "wait": 90.01112214103341
+    },
+    {
+      "arm": "rank",
+      "block": 3,
+      "changedValues": 0,
+      "cpu": 5376.166545000003,
+      "elapsed": 518.5638749080244,
+      "errors": [],
+      "ioWait": 0.013421683107473681,
+      "minFreeGiB": 9.607246398925781,
+      "nearestDistanceSum": 607091,
+      "orderedScores": 1849678,
+      "otherCpu": 0.11654004053086717,
+      "outputSha": "bb03084e30a111960f648c500355f5afc009d16ebf031bc71c10db75ce723dec",
+      "phases": {
+        "Building correct-reference pools": 0.498,
+        "Comparing canonically equivalent correct pairs": 54.688,
+        "Computing rewards": 271.727,
+        "Parsing Alloy models": 72.171,
+        "Ranking incorrect predicates": 115.881,
+        "Writing augmented correct pools": 0.031,
+        "Writing reports and plots": 3.033
+      },
+      "plan": "ranking",
+      "position": 1,
+      "referenceZeros": 96273,
+      "reorderedMapFields": 0,
+      "rewardRows": 42820,
+      "rows": 42820,
+      "side": "B",
+      "start": "2026-12-30T12:46:57.242+00:00",
+      "status": 0,
+      "stop": "2026-12-30T12:55:35.806+00:00",
+      "system": 328.672501,
+      "wait": 90.01131908898242
+    }
+  ],
+  "sides": [
+    "B",
+    "C"
+  ],
+  "summary": {
+    "rank": {
+      "Building correct-reference pools": {
+        "faster": 4,
+        "first": {
+          "B": -36.20152912556131,
+          "C": -32.075473436705316
+        },
+        "lower95": -42.67134750314884,
+        "maxPercent": -27.97356828193832,
+        "means": {
+          "B": 0.485,
+          "C": 0.3195
+        },
+        "minPercent": -40.92741935483871,
+        "pairs": 4,
+        "percent": -34.17082007492124,
+        "upper95": -24.409858929678936
+      },
+      "Comparing canonically equivalent correct pairs": {
+        "faster": 4,
+        "first": {
+          "B": -4.029326588154768,
+          "C": -2.4528226372498416
+        },
+        "lower95": -5.618268121559425,
+        "maxPercent": -0.972229982678674,
+        "means": {
+          "B": 54.35,
+          "C": 52.58675
+        },
+        "minPercent": -4.26263257540943,
+        "pairs": 4,
+        "percent": -3.2442854352889516,
+        "upper95": -0.8105899880578014
+      },
+      "Computing rewards": {
+        "faster": 2,
+        "first": {
+          "B": 0.41838359838652706,
+          "C": 0.3169071476486695
+        },
+        "lower95": -1.2048373445572695,
+        "maxPercent": 1.3064583202994307,
+        "means": {
+          "B": 273.06325,
+          "C": 274.07099999999997
+        },
+        "minPercent": -0.6629781898763731,
+        "pairs": 4,
+        "percent": 0.3676325483285837,
+        "upper95": 1.9651306055250328
+      },
+      "Parsing Alloy models": {
+        "faster": 4,
+        "first": {
+          "B": -20.982683962947863,
+          "C": -20.21372323327319
+        },
+        "lower95": -21.37415125055202,
+        "maxPercent": -20.185233750638375,
+        "means": {
+          "B": 72.346,
+          "C": 57.44375
+        },
+        "minPercent": -21.231858114620906,
+        "pairs": 4,
+        "percent": -20.599134471366355,
+        "upper95": -19.816478334163286
+      },
+      "Ranking incorrect predicates": {
+        "faster": 4,
+        "first": {
+          "B": -26.226209725762928,
+          "C": -26.20322951505231
+        },
+        "lower95": -27.09794910178436,
+        "maxPercent": -25.546897248038935,
+        "means": {
+          "B": 116.09,
+          "C": 85.657
+        },
+        "minPercent": -26.85377596483577,
+        "pairs": 4,
+        "percent": -26.214720515047585,
+        "upper95": -25.320791368768013
+      },
+      "Writing augmented correct pools": {
+        "faster": 2,
+        "first": {
+          "B": -14.460107723169843,
+          "C": -3.175416344814578
+        },
+        "lower95": -28.15440277461342,
+        "maxPercent": 0.0,
+        "means": {
+          "B": 0.0335,
+          "C": 0.03025
+        },
+        "minPercent": -26.82926829268293,
+        "pairs": 4,
+        "percent": -8.992503299928687,
+        "upper95": 15.280055778935386
+      },
+      "Writing reports and plots": {
+        "faster": 3,
+        "first": {
+          "B": -0.13466430295319398,
+          "C": -3.899283293874875
+        },
+        "lower95": -5.557960335009597,
+        "maxPercent": 0.3288391976323579,
+        "means": {
+          "B": 3.0237499999999997,
+          "C": 2.963
+        },
+        "minPercent": -4.465178273908698,
+        "pairs": 4,
+        "percent": -2.0350555832139525,
+        "upper95": 1.6192615981972402
+      },
+      "cpu": {
+        "faster": 4,
+        "first": {
+          "B": -14.343877480066073,
+          "C": -13.760833557705066
+        },
+        "lower95": -14.62047266968876,
+        "maxPercent": -13.61460648351257,
+        "means": {
+          "B": 5371.455915000001,
+          "C": 4616.66043225
+        },
+        "minPercent": -14.37494017597466,
+        "pairs": 4,
+        "percent": -14.052849920441284,
+        "upper95": -13.481453484508748
+      },
+      "elapsed": {
+        "faster": 4,
+        "first": {
+          "B": -9.005550891694043,
+          "C": -8.821943995646448
+        },
+        "lower95": -9.779119800046598,
+        "maxPercent": -8.30879263052836,
+        "means": {
+          "B": 519.9345949005219,
+          "C": 473.59129601577297
+        },
+        "minPercent": -9.416117005435176,
+        "pairs": 4,
+        "percent": -8.913793706827269,
+        "upper95": -8.040168101943381
+      },
+      "otherCpu": {
+        "B": 0.061927698831171274,
+        "C": 0.020212483503402
+      }
+    }
+  }
+}
