@@ -48,10 +48,12 @@ def warm(folder, jar, block):
     pin = "json.loads((study/'run-receipt.json').read_text())['experimentJar']['sha256']"
     bench.require(source.count(pin)==1,'observer pin')
     (folder/'run.py').write_text(source.replace(pin,repr(bench.digest(jar))))
+    # The frozen probe creates its work directory exclusively.
+    work = folder/'measure'
     with (folder/'run.log').open('xb') as log:
-        subprocess.run([sys.executable,'-B',folder/'run.py',bench.repo,jar,folder,'warm',
+        subprocess.run([sys.executable,'-B',folder/'run.py',bench.repo,jar,work,'warm',
                         '--workers','5','--replicate',str(block)], stdout=log,stderr=subprocess.STDOUT, check=True)
-    return dict(outputSha=bench.digest(folder/'warm.csv'), observer=bench.digest(folder/'SlotAudit.java'),
+    return dict(outputSha=bench.digest(work/'warm.csv'), observer=bench.digest(folder/'SlotAudit.java'),
                 status=0, errors=[], changedValues=0)
 
 if __name__=='__main__':

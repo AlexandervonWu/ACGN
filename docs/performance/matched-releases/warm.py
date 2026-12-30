@@ -33,10 +33,11 @@ def trials(root):
     schedules = {}
     for r in collect([root]):
         trial = root/'{block:02d}-{position}-warm-{side}'.format(**r)
-        if digest(trial/'warm.csv')!=r['outputSha'] or digest(trial/'SlotAudit.java')!=r['observer']:
+        work = trial/'measure'
+        if digest(work/'warm.csv')!=r['outputSha'] or digest(trial/'SlotAudit.java')!=r['observer']:
             raise ValueError('Observer or data changed')
         observed=defaultdict(list)
-        with (trial/'warm.csv').open() as file:
+        with (work/'warm.csv').open() as file:
             for w in csv.DictReader(file):
                 key=w['source'],w['predicate'],w['arm']
                 observed[key].append(tuple(int(w[x]) for x in ('round','order','reprCpuNs','reprBytes')))
@@ -45,7 +46,7 @@ def trials(root):
                     raise ValueError('Different representations')
         if fixed.keys()!=observed.keys() or len(observed)!=520 or sum(map(len,observed.values()))!=5120:
             raise ValueError('Missing measurements')
-        schedule=[r['observer'],*[digest(trial/f'inputs-{i}.tsv') for i in range(5)]]
+        schedule=[r['observer'],*[digest(work/f'inputs-{i}.tsv') for i in range(5)]]
         groups=defaultdict(list)
         for key,values in sorted(observed.items()):
             arm=key[-1]
