@@ -158,4 +158,29 @@ theorem validate_only {I T P : Type} [DecidableEq I] [DecidableEq T]
     · simp [Bind.bind, Except.bind, eq, normalize, discard, pure, Except.pure]
     · simp [Bind.bind, Except.bind, eq]
 
+/-- A bounded table of immutable values produced by a signed factory.
+    The table covers an arbitrary initial segment. Out-of-range arguments
+    still invoke the original factory, including its error behavior. -/
+def bounded (build : Int → V) (n : Nat) (i : Int) : V :=
+  if 0 ≤ i ∧ i.toNat < n then
+    (((List.range n).map (fun j : Nat => build j))[i.toNat]?).getD (build i)
+  else build i
+
+theorem bounded_eq (build : Int → V) (n : Nat) : bounded build n = build := by
+  funext i
+  unfold bounded
+  split
+  · next h =>
+    rw [List.getElem?_map, List.getElem?_range h.2]
+    simp [Int.toNat_of_nonneg h.1]
+  · rfl
+
+/-- Any ordered use of factory results, even with dependent state
+    updates, observes the same values. V may itself be an Except type. -/
+theorem bounded_fold (build : Int → V) (n : Nat)
+    (step : S → Int → V → S) (s : S) (counts : List Int) :
+    counts.foldl (fun state i => step state i (bounded build n i)) s =
+    counts.foldl (fun state i => step state i (build i)) s := by
+  rw [bounded_eq]
+
 end ConstructionReuse
