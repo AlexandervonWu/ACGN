@@ -1,0 +1,3534 @@
+{
+  "rows": [
+    {
+      "adapter": 0.0053122,
+      "block": 0,
+      "bytes": 61156560.0,
+      "count": 70,
+      "group": "distinct",
+      "position": 0,
+      "seconds": 0.018433757,
+      "side": "A"
+    },
+    {
+      "adapter": 0.013243476,
+      "block": 0,
+      "bytes": 3098737536.0,
+      "count": 190,
+      "group": "mixed",
+      "position": 0,
+      "seconds": 0.609849326,
+      "side": "A"
+    },
+    {
+      "adapter": 0.008950157,
+      "block": 0,
+      "bytes": 2986119104.0,
+      "count": 90,
+      "group": "mixedLarge",
+      "position": 0,
+      "seconds": 0.584344522,
+      "side": "A"
+    },
+    {
+      "adapter": 0.004293319,
+      "block": 0,
+      "bytes": 112618432.0,
+      "count": 100,
+      "group": "mixedSmall",
+      "position": 0,
+      "seconds": 0.025504804,
+      "side": "A"
+    },
+    {
+      "adapter": 0.000599793,
+      "block": 0,
+      "bytes": 42049272.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "position": 0,
+      "seconds": 0.011164978,
+      "side": "A"
+    },
+    {
+      "adapter": 0.018305033,
+      "block": 0,
+      "bytes": 4274688868.0,
+      "count": 260,
+      "group": "typed",
+      "position": 0,
+      "seconds": 1.84080028,
+      "side": "A"
+    },
+    {
+      "adapter": 0.005061557,
+      "block": 0,
+      "bytes": 1175951332.0,
+      "count": 70,
+      "group": "uniform",
+      "position": 0,
+      "seconds": 1.230950954,
+      "side": "A"
+    },
+    {
+      "adapter": 0.003239516,
+      "block": 0,
+      "bytes": 1131838436.0,
+      "count": 30,
+      "group": "uniformLarge",
+      "position": 0,
+      "seconds": 1.2174983085,
+      "side": "A"
+    },
+    {
+      "adapter": 0.001822041,
+      "block": 0,
+      "bytes": 44112896.0,
+      "count": 40,
+      "group": "uniformSmall",
+      "position": 0,
+      "seconds": 0.0134526455,
+      "side": "A"
+    },
+    {
+      "adapter": 0.00511553,
+      "block": 0,
+      "bytes": 4751409108.0,
+      "count": 260,
+      "group": "untyped",
+      "position": 0,
+      "seconds": 2.5226030035,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0038039135,
+      "block": 0,
+      "bytes": 4608811868.0,
+      "count": 120,
+      "group": "untypedLarge",
+      "position": 0,
+      "seconds": 2.484674493,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0013116165,
+      "block": 0,
+      "bytes": 142597240.0,
+      "count": 140,
+      "group": "untypedSmall",
+      "position": 0,
+      "seconds": 0.0379285105,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0060121115,
+      "block": 0,
+      "bytes": 61108164.0,
+      "count": 70,
+      "group": "distinct",
+      "position": 1,
+      "seconds": 0.01919951,
+      "side": "B"
+    },
+    {
+      "adapter": 0.015260186,
+      "block": 0,
+      "bytes": 371533380.0,
+      "count": 190,
+      "group": "mixed",
+      "position": 1,
+      "seconds": 0.099210058,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0102606285,
+      "block": 0,
+      "bytes": 295742536.0,
+      "count": 90,
+      "group": "mixedLarge",
+      "position": 1,
+      "seconds": 0.0791955465,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0049995575,
+      "block": 0,
+      "bytes": 75790844.0,
+      "count": 100,
+      "group": "mixedSmall",
+      "position": 1,
+      "seconds": 0.0200145115,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0006160235,
+      "block": 0,
+      "bytes": 41188712.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "position": 1,
+      "seconds": 0.012303402,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0210416945,
+      "block": 0,
+      "bytes": 466011448.0,
+      "count": 260,
+      "group": "typed",
+      "position": 1,
+      "seconds": 0.755703195,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0057815085,
+      "block": 0,
+      "bytes": 94478068.0,
+      "count": 70,
+      "group": "uniform",
+      "position": 1,
+      "seconds": 0.656493137,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0036598445,
+      "block": 0,
+      "bytes": 66891732.0,
+      "count": 30,
+      "group": "uniformLarge",
+      "position": 1,
+      "seconds": 0.6455993725,
+      "side": "B"
+    },
+    {
+      "adapter": 0.002121664,
+      "block": 0,
+      "bytes": 27586336.0,
+      "count": 40,
+      "group": "uniformSmall",
+      "position": 1,
+      "seconds": 0.0108937645,
+      "side": "B"
+    },
+    {
+      "adapter": 0.004794908,
+      "block": 0,
+      "bytes": 590726656.0,
+      "count": 260,
+      "group": "untyped",
+      "position": 1,
+      "seconds": 1.6793737785,
+      "side": "B"
+    },
+    {
+      "adapter": 0.003418425,
+      "block": 0,
+      "bytes": 473448112.0,
+      "count": 120,
+      "group": "untypedLarge",
+      "position": 1,
+      "seconds": 1.643206837,
+      "side": "B"
+    },
+    {
+      "adapter": 0.001376483,
+      "block": 0,
+      "bytes": 117278544.0,
+      "count": 140,
+      "group": "untypedSmall",
+      "position": 1,
+      "seconds": 0.0361669415,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0053563925,
+      "block": 1,
+      "bytes": 60259872.0,
+      "count": 70,
+      "group": "distinct",
+      "position": 0,
+      "seconds": 0.018453776,
+      "side": "B"
+    },
+    {
+      "adapter": 0.015698261,
+      "block": 1,
+      "bytes": 369854384.0,
+      "count": 190,
+      "group": "mixed",
+      "position": 0,
+      "seconds": 0.104186136,
+      "side": "B"
+    },
+    {
+      "adapter": 0.009497221,
+      "block": 1,
+      "bytes": 294028864.0,
+      "count": 90,
+      "group": "mixedLarge",
+      "position": 0,
+      "seconds": 0.0808020525,
+      "side": "B"
+    },
+    {
+      "adapter": 0.00620104,
+      "block": 1,
+      "bytes": 75825520.0,
+      "count": 100,
+      "group": "mixedSmall",
+      "position": 0,
+      "seconds": 0.0233840835,
+      "side": "B"
+    },
+    {
+      "adapter": 0.000538233,
+      "block": 1,
+      "bytes": 41027024.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "position": 0,
+      "seconds": 0.0124878075,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0219483885,
+      "block": 1,
+      "bytes": 463777508.0,
+      "count": 260,
+      "group": "typed",
+      "position": 0,
+      "seconds": 0.758430606,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0062501275,
+      "block": 1,
+      "bytes": 93923124.0,
+      "count": 70,
+      "group": "uniform",
+      "position": 0,
+      "seconds": 0.65424447,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0042389685,
+      "block": 1,
+      "bytes": 66674812.0,
+      "count": 30,
+      "group": "uniformLarge",
+      "position": 0,
+      "seconds": 0.645061452,
+      "side": "B"
+    },
+    {
+      "adapter": 0.002011159,
+      "block": 1,
+      "bytes": 27248312.0,
+      "count": 40,
+      "group": "uniformSmall",
+      "position": 0,
+      "seconds": 0.009183018,
+      "side": "B"
+    },
+    {
+      "adapter": 0.00459931,
+      "block": 1,
+      "bytes": 588531572.0,
+      "count": 260,
+      "group": "untyped",
+      "position": 0,
+      "seconds": 1.6797432185,
+      "side": "B"
+    },
+    {
+      "adapter": 0.003214184,
+      "block": 1,
+      "bytes": 471586956.0,
+      "count": 120,
+      "group": "untypedLarge",
+      "position": 0,
+      "seconds": 1.6413172265,
+      "side": "B"
+    },
+    {
+      "adapter": 0.001385126,
+      "block": 1,
+      "bytes": 116944616.0,
+      "count": 140,
+      "group": "untypedSmall",
+      "position": 0,
+      "seconds": 0.038425992,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0047103255,
+      "block": 1,
+      "bytes": 60712976.0,
+      "count": 70,
+      "group": "distinct",
+      "position": 1,
+      "seconds": 0.0180907945,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0140589505,
+      "block": 1,
+      "bytes": 3105623992.0,
+      "count": 190,
+      "group": "mixed",
+      "position": 1,
+      "seconds": 0.597945066,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0087278855,
+      "block": 1,
+      "bytes": 2992445472.0,
+      "count": 90,
+      "group": "mixedLarge",
+      "position": 1,
+      "seconds": 0.566804879,
+      "side": "A"
+    },
+    {
+      "adapter": 0.005331065,
+      "block": 1,
+      "bytes": 113178520.0,
+      "count": 100,
+      "group": "mixedSmall",
+      "position": 1,
+      "seconds": 0.031140187,
+      "side": "A"
+    },
+    {
+      "adapter": 0.000531058,
+      "block": 1,
+      "bytes": 42065112.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "position": 1,
+      "seconds": 0.012731856,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0194894095,
+      "block": 1,
+      "bytes": 4281874880.0,
+      "count": 260,
+      "group": "typed",
+      "position": 1,
+      "seconds": 1.8155453105,
+      "side": "A"
+    },
+    {
+      "adapter": 0.005430459,
+      "block": 1,
+      "bytes": 1176250888.0,
+      "count": 70,
+      "group": "uniform",
+      "position": 1,
+      "seconds": 1.2176002445,
+      "side": "A"
+    },
+    {
+      "adapter": 0.003806565,
+      "block": 1,
+      "bytes": 1132258032.0,
+      "count": 30,
+      "group": "uniformLarge",
+      "position": 1,
+      "seconds": 1.2042073975,
+      "side": "A"
+    },
+    {
+      "adapter": 0.001623894,
+      "block": 1,
+      "bytes": 43992856.0,
+      "count": 40,
+      "group": "uniformSmall",
+      "position": 1,
+      "seconds": 0.013392847,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0047409935,
+      "block": 1,
+      "bytes": 4751242552.0,
+      "count": 260,
+      "group": "untyped",
+      "position": 1,
+      "seconds": 2.443536149,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0034024855,
+      "block": 1,
+      "bytes": 4608432632.0,
+      "count": 120,
+      "group": "untypedLarge",
+      "position": 1,
+      "seconds": 2.4008735825,
+      "side": "A"
+    },
+    {
+      "adapter": 0.001338508,
+      "block": 1,
+      "bytes": 142809920.0,
+      "count": 140,
+      "group": "untypedSmall",
+      "position": 1,
+      "seconds": 0.0426625665,
+      "side": "A"
+    },
+    {
+      "adapter": 0.005215571,
+      "block": 2,
+      "bytes": 60759984.0,
+      "count": 70,
+      "group": "distinct",
+      "position": 0,
+      "seconds": 0.017693514,
+      "side": "B"
+    },
+    {
+      "adapter": 0.015238376,
+      "block": 2,
+      "bytes": 369935532.0,
+      "count": 190,
+      "group": "mixed",
+      "position": 0,
+      "seconds": 0.096998401,
+      "side": "B"
+    },
+    {
+      "adapter": 0.009684077,
+      "block": 2,
+      "bytes": 294612388.0,
+      "count": 90,
+      "group": "mixedLarge",
+      "position": 0,
+      "seconds": 0.076588125,
+      "side": "B"
+    },
+    {
+      "adapter": 0.005554299,
+      "block": 2,
+      "bytes": 75323144.0,
+      "count": 100,
+      "group": "mixedSmall",
+      "position": 0,
+      "seconds": 0.020410276,
+      "side": "B"
+    },
+    {
+      "adapter": 0.000557819,
+      "block": 2,
+      "bytes": 40846140.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "position": 0,
+      "seconds": 0.0115972925,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0216742435,
+      "block": 2,
+      "bytes": 463958612.0,
+      "count": 260,
+      "group": "typed",
+      "position": 0,
+      "seconds": 0.7613755465,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0064358675,
+      "block": 2,
+      "bytes": 94023080.0,
+      "count": 70,
+      "group": "uniform",
+      "position": 0,
+      "seconds": 0.6643771455,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0038133015,
+      "block": 2,
+      "bytes": 66612872.0,
+      "count": 30,
+      "group": "uniformLarge",
+      "position": 0,
+      "seconds": 0.65300424,
+      "side": "B"
+    },
+    {
+      "adapter": 0.002622566,
+      "block": 2,
+      "bytes": 27410208.0,
+      "count": 40,
+      "group": "uniformSmall",
+      "position": 0,
+      "seconds": 0.0113729055,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0049980205,
+      "block": 2,
+      "bytes": 588756444.0,
+      "count": 260,
+      "group": "untyped",
+      "position": 0,
+      "seconds": 1.6798988475,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0035307365,
+      "block": 2,
+      "bytes": 472196660.0,
+      "count": 120,
+      "group": "untypedLarge",
+      "position": 0,
+      "seconds": 1.643073586,
+      "side": "B"
+    },
+    {
+      "adapter": 0.001467284,
+      "block": 2,
+      "bytes": 116559784.0,
+      "count": 140,
+      "group": "untypedSmall",
+      "position": 0,
+      "seconds": 0.0368252615,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0047377895,
+      "block": 2,
+      "bytes": 61398712.0,
+      "count": 70,
+      "group": "distinct",
+      "position": 1,
+      "seconds": 0.016722139,
+      "side": "A"
+    },
+    {
+      "adapter": 0.013739674,
+      "block": 2,
+      "bytes": 3109882084.0,
+      "count": 190,
+      "group": "mixed",
+      "position": 1,
+      "seconds": 0.591492555,
+      "side": "A"
+    },
+    {
+      "adapter": 0.008962662,
+      "block": 2,
+      "bytes": 2996388844.0,
+      "count": 90,
+      "group": "mixedLarge",
+      "position": 1,
+      "seconds": 0.5635667505,
+      "side": "A"
+    },
+    {
+      "adapter": 0.004777012,
+      "block": 2,
+      "bytes": 113493240.0,
+      "count": 100,
+      "group": "mixedSmall",
+      "position": 1,
+      "seconds": 0.0279258045,
+      "side": "A"
+    },
+    {
+      "adapter": 0.000546033,
+      "block": 2,
+      "bytes": 42180192.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "position": 1,
+      "seconds": 0.0113049305,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0196258235,
+      "block": 2,
+      "bytes": 4286627216.0,
+      "count": 260,
+      "group": "typed",
+      "position": 1,
+      "seconds": 1.817843454,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0058861495,
+      "block": 2,
+      "bytes": 1176745132.0,
+      "count": 70,
+      "group": "uniform",
+      "position": 1,
+      "seconds": 1.226350899,
+      "side": "A"
+    },
+    {
+      "adapter": 0.003532283,
+      "block": 2,
+      "bytes": 1132325036.0,
+      "count": 30,
+      "group": "uniformLarge",
+      "position": 1,
+      "seconds": 1.2107226545,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0023538665,
+      "block": 2,
+      "bytes": 44420096.0,
+      "count": 40,
+      "group": "uniformSmall",
+      "position": 1,
+      "seconds": 0.0156282445,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0051950165,
+      "block": 2,
+      "bytes": 4753160060.0,
+      "count": 260,
+      "group": "untyped",
+      "position": 1,
+      "seconds": 2.471526628,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0037845265,
+      "block": 2,
+      "bytes": 4609855316.0,
+      "count": 120,
+      "group": "untypedLarge",
+      "position": 1,
+      "seconds": 2.4310680695,
+      "side": "A"
+    },
+    {
+      "adapter": 0.00141049,
+      "block": 2,
+      "bytes": 143304744.0,
+      "count": 140,
+      "group": "untypedSmall",
+      "position": 1,
+      "seconds": 0.0404585585,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0044823145,
+      "block": 3,
+      "bytes": 60876116.0,
+      "count": 70,
+      "group": "distinct",
+      "position": 0,
+      "seconds": 0.0168146535,
+      "side": "A"
+    },
+    {
+      "adapter": 0.013023859,
+      "block": 3,
+      "bytes": 3123456696.0,
+      "count": 190,
+      "group": "mixed",
+      "position": 0,
+      "seconds": 0.6036221745,
+      "side": "A"
+    },
+    {
+      "adapter": 0.009047931,
+      "block": 3,
+      "bytes": 3010314856.0,
+      "count": 90,
+      "group": "mixedLarge",
+      "position": 0,
+      "seconds": 0.5771071665,
+      "side": "A"
+    },
+    {
+      "adapter": 0.003975928,
+      "block": 3,
+      "bytes": 113141840.0,
+      "count": 100,
+      "group": "mixedSmall",
+      "position": 0,
+      "seconds": 0.026515008,
+      "side": "A"
+    },
+    {
+      "adapter": 0.000448523,
+      "block": 3,
+      "bytes": 41866368.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "position": 0,
+      "seconds": 0.009682619,
+      "side": "A"
+    },
+    {
+      "adapter": 0.018428808,
+      "block": 3,
+      "bytes": 4300301444.0,
+      "count": 260,
+      "group": "typed",
+      "position": 0,
+      "seconds": 1.8204704435,
+      "side": "A"
+    },
+    {
+      "adapter": 0.005404949,
+      "block": 3,
+      "bytes": 1176844748.0,
+      "count": 70,
+      "group": "uniform",
+      "position": 0,
+      "seconds": 1.216848269,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0032099365,
+      "block": 3,
+      "bytes": 1132754196.0,
+      "count": 30,
+      "group": "uniformLarge",
+      "position": 0,
+      "seconds": 1.2012720465,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0021950125,
+      "block": 3,
+      "bytes": 44090552.0,
+      "count": 40,
+      "group": "uniformSmall",
+      "position": 0,
+      "seconds": 0.0155762225,
+      "side": "A"
+    },
+    {
+      "adapter": 0.004920004,
+      "block": 3,
+      "bytes": 4754623876.0,
+      "count": 260,
+      "group": "untyped",
+      "position": 0,
+      "seconds": 2.461966096,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0035950395,
+      "block": 3,
+      "bytes": 4612165268.0,
+      "count": 120,
+      "group": "untypedLarge",
+      "position": 0,
+      "seconds": 2.422526613,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0013249645,
+      "block": 3,
+      "bytes": 142458608.0,
+      "count": 140,
+      "group": "untypedSmall",
+      "position": 0,
+      "seconds": 0.039439483,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0054004065,
+      "block": 3,
+      "bytes": 61320668.0,
+      "count": 70,
+      "group": "distinct",
+      "position": 1,
+      "seconds": 0.017560411,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0154075205,
+      "block": 3,
+      "bytes": 375110132.0,
+      "count": 190,
+      "group": "mixed",
+      "position": 1,
+      "seconds": 0.1173584035,
+      "side": "B"
+    },
+    {
+      "adapter": 0.010312955,
+      "block": 3,
+      "bytes": 299060900.0,
+      "count": 90,
+      "group": "mixedLarge",
+      "position": 1,
+      "seconds": 0.0983179615,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0050945655,
+      "block": 3,
+      "bytes": 76049232.0,
+      "count": 100,
+      "group": "mixedSmall",
+      "position": 1,
+      "seconds": 0.019040442,
+      "side": "B"
+    },
+    {
+      "adapter": 0.000484885,
+      "block": 3,
+      "bytes": 41134080.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "position": 1,
+      "seconds": 0.0102141035,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0217866905,
+      "block": 3,
+      "bytes": 470296752.0,
+      "count": 260,
+      "group": "typed",
+      "position": 1,
+      "seconds": 0.7824734505,
+      "side": "B"
+    },
+    {
+      "adapter": 0.00637917,
+      "block": 3,
+      "bytes": 95186620.0,
+      "count": 70,
+      "group": "uniform",
+      "position": 1,
+      "seconds": 0.665115047,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0036911875,
+      "block": 3,
+      "bytes": 67465868.0,
+      "count": 30,
+      "group": "uniformLarge",
+      "position": 1,
+      "seconds": 0.653534543,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0026879825,
+      "block": 3,
+      "bytes": 27720752.0,
+      "count": 40,
+      "group": "uniformSmall",
+      "position": 1,
+      "seconds": 0.011580504,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0047092095,
+      "block": 3,
+      "bytes": 594747436.0,
+      "count": 260,
+      "group": "untyped",
+      "position": 1,
+      "seconds": 1.703956982,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0033208475,
+      "block": 3,
+      "bytes": 477030564.0,
+      "count": 120,
+      "group": "untypedLarge",
+      "position": 1,
+      "seconds": 1.6683231705,
+      "side": "B"
+    },
+    {
+      "adapter": 0.001388362,
+      "block": 3,
+      "bytes": 117716872.0,
+      "count": 140,
+      "group": "untypedSmall",
+      "position": 1,
+      "seconds": 0.0356338115,
+      "side": "B"
+    },
+    {
+      "adapter": 0.005837847,
+      "block": 4,
+      "bytes": 61373268.0,
+      "count": 70,
+      "group": "distinct",
+      "position": 0,
+      "seconds": 0.019619646,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0161473085,
+      "block": 4,
+      "bytes": 372844212.0,
+      "count": 190,
+      "group": "mixed",
+      "position": 0,
+      "seconds": 0.108341427,
+      "side": "B"
+    },
+    {
+      "adapter": 0.010168006,
+      "block": 4,
+      "bytes": 296613868.0,
+      "count": 90,
+      "group": "mixedLarge",
+      "position": 0,
+      "seconds": 0.085661984,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0059793025,
+      "block": 4,
+      "bytes": 76230344.0,
+      "count": 100,
+      "group": "mixedSmall",
+      "position": 0,
+      "seconds": 0.022679443,
+      "side": "B"
+    },
+    {
+      "adapter": 0.000595988,
+      "block": 4,
+      "bytes": 41292040.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "position": 0,
+      "seconds": 0.0126444515,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0223353645,
+      "block": 4,
+      "bytes": 467539344.0,
+      "count": 260,
+      "group": "typed",
+      "position": 0,
+      "seconds": 0.776282474,
+      "side": "B"
+    },
+    {
+      "adapter": 0.006188056,
+      "block": 4,
+      "bytes": 94695132.0,
+      "count": 70,
+      "group": "uniform",
+      "position": 0,
+      "seconds": 0.667941047,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0038935055,
+      "block": 4,
+      "bytes": 67110708.0,
+      "count": 30,
+      "group": "uniformLarge",
+      "position": 0,
+      "seconds": 0.6579774165,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0022945505,
+      "block": 4,
+      "bytes": 27584424.0,
+      "count": 40,
+      "group": "uniformSmall",
+      "position": 0,
+      "seconds": 0.0099636305,
+      "side": "B"
+    },
+    {
+      "adapter": 0.004783897,
+      "block": 4,
+      "bytes": 592043784.0,
+      "count": 260,
+      "group": "untyped",
+      "position": 0,
+      "seconds": 1.6916143195,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0033006415,
+      "block": 4,
+      "bytes": 474327728.0,
+      "count": 120,
+      "group": "untypedLarge",
+      "position": 0,
+      "seconds": 1.653828225,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0014832555,
+      "block": 4,
+      "bytes": 117716056.0,
+      "count": 140,
+      "group": "untypedSmall",
+      "position": 0,
+      "seconds": 0.0377860945,
+      "side": "B"
+    },
+    {
+      "adapter": 0.004749196,
+      "block": 4,
+      "bytes": 61593824.0,
+      "count": 70,
+      "group": "distinct",
+      "position": 1,
+      "seconds": 0.018289575,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0135735205,
+      "block": 4,
+      "bytes": 3134343396.0,
+      "count": 190,
+      "group": "mixed",
+      "position": 1,
+      "seconds": 0.6149213965,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0086810755,
+      "block": 4,
+      "bytes": 3020757316.0,
+      "count": 90,
+      "group": "mixedLarge",
+      "position": 1,
+      "seconds": 0.586606017,
+      "side": "A"
+    },
+    {
+      "adapter": 0.004892445,
+      "block": 4,
+      "bytes": 113586080.0,
+      "count": 100,
+      "group": "mixedSmall",
+      "position": 1,
+      "seconds": 0.0283153795,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0005326075,
+      "block": 4,
+      "bytes": 42302200.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "position": 1,
+      "seconds": 0.011740011,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0185992175,
+      "block": 4,
+      "bytes": 4311622480.0,
+      "count": 260,
+      "group": "typed",
+      "position": 1,
+      "seconds": 1.8750368435,
+      "side": "A"
+    },
+    {
+      "adapter": 0.005025697,
+      "block": 4,
+      "bytes": 1177279084.0,
+      "count": 70,
+      "group": "uniform",
+      "position": 1,
+      "seconds": 1.260115447,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0030646085,
+      "block": 4,
+      "bytes": 1132990408.0,
+      "count": 30,
+      "group": "uniformLarge",
+      "position": 1,
+      "seconds": 1.245579522,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0019610885,
+      "block": 4,
+      "bytes": 44288676.0,
+      "count": 40,
+      "group": "uniformSmall",
+      "position": 1,
+      "seconds": 0.014535925,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0048049265,
+      "block": 4,
+      "bytes": 4756737200.0,
+      "count": 260,
+      "group": "untyped",
+      "position": 1,
+      "seconds": 2.5761223325,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0034424515,
+      "block": 4,
+      "bytes": 4613247336.0,
+      "count": 120,
+      "group": "untypedLarge",
+      "position": 1,
+      "seconds": 2.5351611275,
+      "side": "A"
+    },
+    {
+      "adapter": 0.001362475,
+      "block": 4,
+      "bytes": 143489864.0,
+      "count": 140,
+      "group": "untypedSmall",
+      "position": 1,
+      "seconds": 0.040961205,
+      "side": "A"
+    },
+    {
+      "adapter": 0.004384564,
+      "block": 5,
+      "bytes": 61332676.0,
+      "count": 70,
+      "group": "distinct",
+      "position": 0,
+      "seconds": 0.0179343155,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0129001745,
+      "block": 5,
+      "bytes": 3098277852.0,
+      "count": 190,
+      "group": "mixed",
+      "position": 0,
+      "seconds": 0.6078337975,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0079836505,
+      "block": 5,
+      "bytes": 2984890680.0,
+      "count": 90,
+      "group": "mixedLarge",
+      "position": 0,
+      "seconds": 0.5791886005,
+      "side": "A"
+    },
+    {
+      "adapter": 0.004916524,
+      "block": 5,
+      "bytes": 113387172.0,
+      "count": 100,
+      "group": "mixedSmall",
+      "position": 0,
+      "seconds": 0.028645197,
+      "side": "A"
+    },
+    {
+      "adapter": 0.000549112,
+      "block": 5,
+      "bytes": 42402192.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "position": 0,
+      "seconds": 0.012985555,
+      "side": "A"
+    },
+    {
+      "adapter": 0.017743775,
+      "block": 5,
+      "bytes": 4274307124.0,
+      "count": 260,
+      "group": "typed",
+      "position": 0,
+      "seconds": 1.840294391,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0048436005,
+      "block": 5,
+      "bytes": 1176029272.0,
+      "count": 70,
+      "group": "uniform",
+      "position": 0,
+      "seconds": 1.2324605935,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0031711415,
+      "block": 5,
+      "bytes": 1132096552.0,
+      "count": 30,
+      "group": "uniformLarge",
+      "position": 0,
+      "seconds": 1.2195319555,
+      "side": "A"
+    },
+    {
+      "adapter": 0.001672459,
+      "block": 5,
+      "bytes": 43932720.0,
+      "count": 40,
+      "group": "uniformSmall",
+      "position": 0,
+      "seconds": 0.012928638,
+      "side": "A"
+    },
+    {
+      "adapter": 0.004628355,
+      "block": 5,
+      "bytes": 4750833668.0,
+      "count": 260,
+      "group": "untyped",
+      "position": 0,
+      "seconds": 2.509230493,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0033019765,
+      "block": 5,
+      "bytes": 4607791184.0,
+      "count": 120,
+      "group": "untypedLarge",
+      "position": 0,
+      "seconds": 2.4694842685,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0013263785,
+      "block": 5,
+      "bytes": 143042484.0,
+      "count": 140,
+      "group": "untypedSmall",
+      "position": 0,
+      "seconds": 0.0397462245,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0050987405,
+      "block": 5,
+      "bytes": 60997784.0,
+      "count": 70,
+      "group": "distinct",
+      "position": 1,
+      "seconds": 0.018273638,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0142380765,
+      "block": 5,
+      "bytes": 371768384.0,
+      "count": 190,
+      "group": "mixed",
+      "position": 1,
+      "seconds": 0.1004828255,
+      "side": "B"
+    },
+    {
+      "adapter": 0.008801254,
+      "block": 5,
+      "bytes": 295674240.0,
+      "count": 90,
+      "group": "mixedLarge",
+      "position": 1,
+      "seconds": 0.0781200835,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0054368225,
+      "block": 5,
+      "bytes": 76094144.0,
+      "count": 100,
+      "group": "mixedSmall",
+      "position": 1,
+      "seconds": 0.022362742,
+      "side": "B"
+    },
+    {
+      "adapter": 0.000581348,
+      "block": 5,
+      "bytes": 41318824.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "position": 1,
+      "seconds": 0.01290661,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0198532385,
+      "block": 5,
+      "bytes": 465963640.0,
+      "count": 260,
+      "group": "typed",
+      "position": 1,
+      "seconds": 0.7430556805,
+      "side": "B"
+    },
+    {
+      "adapter": 0.005615162,
+      "block": 5,
+      "bytes": 94195256.0,
+      "count": 70,
+      "group": "uniform",
+      "position": 1,
+      "seconds": 0.642572855,
+      "side": "B"
+    },
+    {
+      "adapter": 0.003665326,
+      "block": 5,
+      "bytes": 66798136.0,
+      "count": 30,
+      "group": "uniformLarge",
+      "position": 1,
+      "seconds": 0.633492654,
+      "side": "B"
+    },
+    {
+      "adapter": 0.001949836,
+      "block": 5,
+      "bytes": 27397120.0,
+      "count": 40,
+      "group": "uniformSmall",
+      "position": 1,
+      "seconds": 0.009080201,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0043043095,
+      "block": 5,
+      "bytes": 589947784.0,
+      "count": 260,
+      "group": "untyped",
+      "position": 1,
+      "seconds": 1.7465126915,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0029205855,
+      "block": 5,
+      "bytes": 472575832.0,
+      "count": 120,
+      "group": "untypedLarge",
+      "position": 1,
+      "seconds": 1.709583569,
+      "side": "B"
+    },
+    {
+      "adapter": 0.001383724,
+      "block": 5,
+      "bytes": 117371952.0,
+      "count": 140,
+      "group": "untypedSmall",
+      "position": 1,
+      "seconds": 0.0369291225,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0038853195,
+      "block": 6,
+      "bytes": 60877504.0,
+      "count": 70,
+      "group": "distinct",
+      "position": 0,
+      "seconds": 0.0145764595,
+      "side": "A"
+    },
+    {
+      "adapter": 0.013620729,
+      "block": 6,
+      "bytes": 3103350796.0,
+      "count": 190,
+      "group": "mixed",
+      "position": 0,
+      "seconds": 0.591209091,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0088753925,
+      "block": 6,
+      "bytes": 2990484244.0,
+      "count": 90,
+      "group": "mixedLarge",
+      "position": 0,
+      "seconds": 0.5639144445,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0047453365,
+      "block": 6,
+      "bytes": 112866552.0,
+      "count": 100,
+      "group": "mixedSmall",
+      "position": 0,
+      "seconds": 0.0272946465,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0005509775,
+      "block": 6,
+      "bytes": 42043416.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "position": 0,
+      "seconds": 0.011038103,
+      "side": "A"
+    },
+    {
+      "adapter": 0.018646842,
+      "block": 6,
+      "bytes": 4279574624.0,
+      "count": 260,
+      "group": "typed",
+      "position": 0,
+      "seconds": 1.824287564,
+      "side": "A"
+    },
+    {
+      "adapter": 0.005026113,
+      "block": 6,
+      "bytes": 1176223828.0,
+      "count": 70,
+      "group": "uniform",
+      "position": 0,
+      "seconds": 1.233078473,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0033829875,
+      "block": 6,
+      "bytes": 1132271084.0,
+      "count": 30,
+      "group": "uniformLarge",
+      "position": 0,
+      "seconds": 1.219936793,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0016431255,
+      "block": 6,
+      "bytes": 43952744.0,
+      "count": 40,
+      "group": "uniformSmall",
+      "position": 0,
+      "seconds": 0.01314168,
+      "side": "A"
+    },
+    {
+      "adapter": 0.00481368,
+      "block": 6,
+      "bytes": 4751160896.0,
+      "count": 260,
+      "group": "untyped",
+      "position": 0,
+      "seconds": 2.5133175305,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0035216445,
+      "block": 6,
+      "bytes": 4608626408.0,
+      "count": 120,
+      "group": "untypedLarge",
+      "position": 0,
+      "seconds": 2.474396525,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0012920355,
+      "block": 6,
+      "bytes": 142534488.0,
+      "count": 140,
+      "group": "untypedSmall",
+      "position": 0,
+      "seconds": 0.0389210055,
+      "side": "A"
+    },
+    {
+      "adapter": 0.005137815,
+      "block": 6,
+      "bytes": 61132804.0,
+      "count": 70,
+      "group": "distinct",
+      "position": 1,
+      "seconds": 0.015630391,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0173352375,
+      "block": 6,
+      "bytes": 374063468.0,
+      "count": 190,
+      "group": "mixed",
+      "position": 1,
+      "seconds": 0.107086164,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0110429075,
+      "block": 6,
+      "bytes": 297756012.0,
+      "count": 90,
+      "group": "mixedLarge",
+      "position": 1,
+      "seconds": 0.084462993,
+      "side": "B"
+    },
+    {
+      "adapter": 0.00629233,
+      "block": 6,
+      "bytes": 76307456.0,
+      "count": 100,
+      "group": "mixedSmall",
+      "position": 1,
+      "seconds": 0.022623171,
+      "side": "B"
+    },
+    {
+      "adapter": 0.000653329,
+      "block": 6,
+      "bytes": 41385576.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "position": 1,
+      "seconds": 0.012493179,
+      "side": "B"
+    },
+    {
+      "adapter": 0.023605115,
+      "block": 6,
+      "bytes": 469354392.0,
+      "count": 260,
+      "group": "typed",
+      "position": 1,
+      "seconds": 0.7721521625,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0062698775,
+      "block": 6,
+      "bytes": 95290924.0,
+      "count": 70,
+      "group": "uniform",
+      "position": 1,
+      "seconds": 0.6650659985,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0041111495,
+      "block": 6,
+      "bytes": 67540964.0,
+      "count": 30,
+      "group": "uniformLarge",
+      "position": 1,
+      "seconds": 0.654671502,
+      "side": "B"
+    },
+    {
+      "adapter": 0.002158728,
+      "block": 6,
+      "bytes": 27749960.0,
+      "count": 40,
+      "group": "uniformSmall",
+      "position": 1,
+      "seconds": 0.0103944965,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0052602745,
+      "block": 6,
+      "bytes": 594524420.0,
+      "count": 260,
+      "group": "untyped",
+      "position": 1,
+      "seconds": 1.690265372,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0037117025,
+      "block": 6,
+      "bytes": 476460724.0,
+      "count": 120,
+      "group": "untypedLarge",
+      "position": 1,
+      "seconds": 1.6519819125,
+      "side": "B"
+    },
+    {
+      "adapter": 0.001548572,
+      "block": 6,
+      "bytes": 118063696.0,
+      "count": 140,
+      "group": "untypedSmall",
+      "position": 1,
+      "seconds": 0.0382834595,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0044977245,
+      "block": 7,
+      "bytes": 60669140.0,
+      "count": 70,
+      "group": "distinct",
+      "position": 0,
+      "seconds": 0.0153886985,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0149124065,
+      "block": 7,
+      "bytes": 371935424.0,
+      "count": 190,
+      "group": "mixed",
+      "position": 0,
+      "seconds": 0.1065929045,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0095707105,
+      "block": 7,
+      "bytes": 295740752.0,
+      "count": 90,
+      "group": "mixedLarge",
+      "position": 0,
+      "seconds": 0.0841466195,
+      "side": "B"
+    },
+    {
+      "adapter": 0.005341696,
+      "block": 7,
+      "bytes": 76194672.0,
+      "count": 100,
+      "group": "mixedSmall",
+      "position": 0,
+      "seconds": 0.022446285,
+      "side": "B"
+    },
+    {
+      "adapter": 0.000569474,
+      "block": 7,
+      "bytes": 41156152.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "position": 0,
+      "seconds": 0.0119623415,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0205344015,
+      "block": 7,
+      "bytes": 466132728.0,
+      "count": 260,
+      "group": "typed",
+      "position": 0,
+      "seconds": 0.770706255,
+      "side": "B"
+    },
+    {
+      "adapter": 0.005621995,
+      "block": 7,
+      "bytes": 94197304.0,
+      "count": 70,
+      "group": "uniform",
+      "position": 0,
+      "seconds": 0.6641133505,
+      "side": "B"
+    },
+    {
+      "adapter": 0.003713717,
+      "block": 7,
+      "bytes": 66776496.0,
+      "count": 30,
+      "group": "uniformLarge",
+      "position": 0,
+      "seconds": 0.6546623965,
+      "side": "B"
+    },
+    {
+      "adapter": 0.001908278,
+      "block": 7,
+      "bytes": 27420808.0,
+      "count": 40,
+      "group": "uniformSmall",
+      "position": 0,
+      "seconds": 0.009450954,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0047670615,
+      "block": 7,
+      "bytes": 590467728.0,
+      "count": 260,
+      "group": "untyped",
+      "position": 0,
+      "seconds": 1.6821470025,
+      "side": "B"
+    },
+    {
+      "adapter": 0.00339672,
+      "block": 7,
+      "bytes": 473123792.0,
+      "count": 120,
+      "group": "untypedLarge",
+      "position": 0,
+      "seconds": 1.645479384,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0013703415,
+      "block": 7,
+      "bytes": 117343936.0,
+      "count": 140,
+      "group": "untypedSmall",
+      "position": 0,
+      "seconds": 0.0366676185,
+      "side": "B"
+    },
+    {
+      "adapter": 0.003684983,
+      "block": 7,
+      "bytes": 60999888.0,
+      "count": 70,
+      "group": "distinct",
+      "position": 1,
+      "seconds": 0.0159922415,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0138440135,
+      "block": 7,
+      "bytes": 3111219240.0,
+      "count": 190,
+      "group": "mixed",
+      "position": 1,
+      "seconds": 0.605475415,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0087520155,
+      "block": 7,
+      "bytes": 2997634928.0,
+      "count": 90,
+      "group": "mixedLarge",
+      "position": 1,
+      "seconds": 0.571935171,
+      "side": "A"
+    },
+    {
+      "adapter": 0.005091998,
+      "block": 7,
+      "bytes": 113584312.0,
+      "count": 100,
+      "group": "mixedSmall",
+      "position": 1,
+      "seconds": 0.033540244,
+      "side": "A"
+    },
+    {
+      "adapter": 0.000604711,
+      "block": 7,
+      "bytes": 42188088.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "position": 1,
+      "seconds": 0.0121533825,
+      "side": "A"
+    },
+    {
+      "adapter": 0.018705856,
+      "block": 7,
+      "bytes": 4287584064.0,
+      "count": 260,
+      "group": "typed",
+      "position": 1,
+      "seconds": 1.830612018,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0048618425,
+      "block": 7,
+      "bytes": 1176364824.0,
+      "count": 70,
+      "group": "uniform",
+      "position": 1,
+      "seconds": 1.225136603,
+      "side": "A"
+    },
+    {
+      "adapter": 0.003250427,
+      "block": 7,
+      "bytes": 1132396672.0,
+      "count": 30,
+      "group": "uniformLarge",
+      "position": 1,
+      "seconds": 1.211532354,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0016114155,
+      "block": 7,
+      "bytes": 43968152.0,
+      "count": 40,
+      "group": "uniformSmall",
+      "position": 1,
+      "seconds": 0.013604249,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0052459495,
+      "block": 7,
+      "bytes": 4752380924.0,
+      "count": 260,
+      "group": "untyped",
+      "position": 1,
+      "seconds": 2.569192905,
+      "side": "A"
+    },
+    {
+      "adapter": 0.00375668,
+      "block": 7,
+      "bytes": 4609466604.0,
+      "count": 120,
+      "group": "untypedLarge",
+      "position": 1,
+      "seconds": 2.526440452,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0014892695,
+      "block": 7,
+      "bytes": 142914320.0,
+      "count": 140,
+      "group": "untypedSmall",
+      "position": 1,
+      "seconds": 0.042752453,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0062948915,
+      "block": 8,
+      "bytes": 61305256.0,
+      "count": 70,
+      "group": "distinct",
+      "position": 0,
+      "seconds": 0.019067651,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0174892355,
+      "block": 8,
+      "bytes": 372885936.0,
+      "count": 190,
+      "group": "mixed",
+      "position": 0,
+      "seconds": 0.1115401445,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0109211775,
+      "block": 8,
+      "bytes": 296880512.0,
+      "count": 90,
+      "group": "mixedLarge",
+      "position": 0,
+      "seconds": 0.0889224075,
+      "side": "B"
+    },
+    {
+      "adapter": 0.006568058,
+      "block": 8,
+      "bytes": 76005424.0,
+      "count": 100,
+      "group": "mixedSmall",
+      "position": 0,
+      "seconds": 0.022617737,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0005145235,
+      "block": 8,
+      "bytes": 41139792.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "position": 0,
+      "seconds": 0.011573972,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0231572035,
+      "block": 8,
+      "bytes": 467123780.0,
+      "count": 260,
+      "group": "typed",
+      "position": 0,
+      "seconds": 0.7531769445,
+      "side": "B"
+    },
+    {
+      "adapter": 0.005667968,
+      "block": 8,
+      "bytes": 94237844.0,
+      "count": 70,
+      "group": "uniform",
+      "position": 0,
+      "seconds": 0.6416368,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0040236495,
+      "block": 8,
+      "bytes": 66808108.0,
+      "count": 30,
+      "group": "uniformLarge",
+      "position": 0,
+      "seconds": 0.6321010195,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0016443185,
+      "block": 8,
+      "bytes": 27429736.0,
+      "count": 40,
+      "group": "uniformSmall",
+      "position": 0,
+      "seconds": 0.0095357805,
+      "side": "B"
+    },
+    {
+      "adapter": 0.005518445,
+      "block": 8,
+      "bytes": 590941344.0,
+      "count": 260,
+      "group": "untyped",
+      "position": 0,
+      "seconds": 1.627566464,
+      "side": "B"
+    },
+    {
+      "adapter": 0.003975381,
+      "block": 8,
+      "bytes": 473568640.0,
+      "count": 120,
+      "group": "untypedLarge",
+      "position": 0,
+      "seconds": 1.5888042425,
+      "side": "B"
+    },
+    {
+      "adapter": 0.001543064,
+      "block": 8,
+      "bytes": 117372704.0,
+      "count": 140,
+      "group": "untypedSmall",
+      "position": 0,
+      "seconds": 0.0387622215,
+      "side": "B"
+    },
+    {
+      "adapter": 0.004844515,
+      "block": 8,
+      "bytes": 61241176.0,
+      "count": 70,
+      "group": "distinct",
+      "position": 1,
+      "seconds": 0.016481056,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0146565445,
+      "block": 8,
+      "bytes": 3101751604.0,
+      "count": 190,
+      "group": "mixed",
+      "position": 1,
+      "seconds": 0.6142474855,
+      "side": "A"
+    },
+    {
+      "adapter": 0.009743751,
+      "block": 8,
+      "bytes": 2988884304.0,
+      "count": 90,
+      "group": "mixedLarge",
+      "position": 1,
+      "seconds": 0.5878484655,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0049127935,
+      "block": 8,
+      "bytes": 112867300.0,
+      "count": 100,
+      "group": "mixedSmall",
+      "position": 1,
+      "seconds": 0.02639902,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0004195785,
+      "block": 8,
+      "bytes": 41999480.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "position": 1,
+      "seconds": 0.0097244795,
+      "side": "A"
+    },
+    {
+      "adapter": 0.019504763,
+      "block": 8,
+      "bytes": 4277618580.0,
+      "count": 260,
+      "group": "typed",
+      "position": 1,
+      "seconds": 1.863660503,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0048482185,
+      "block": 8,
+      "bytes": 1175866976.0,
+      "count": 70,
+      "group": "uniform",
+      "position": 1,
+      "seconds": 1.2494130175,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0035678595,
+      "block": 8,
+      "bytes": 1131993952.0,
+      "count": 30,
+      "group": "uniformLarge",
+      "position": 1,
+      "seconds": 1.2370199225,
+      "side": "A"
+    },
+    {
+      "adapter": 0.001280359,
+      "block": 8,
+      "bytes": 43873024.0,
+      "count": 40,
+      "group": "uniformSmall",
+      "position": 1,
+      "seconds": 0.012393095,
+      "side": "A"
+    },
+    {
+      "adapter": 0.005199861,
+      "block": 8,
+      "bytes": 4751150964.0,
+      "count": 260,
+      "group": "untyped",
+      "position": 1,
+      "seconds": 2.4655310625,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0039808565,
+      "block": 8,
+      "bytes": 4608656700.0,
+      "count": 120,
+      "group": "untypedLarge",
+      "position": 1,
+      "seconds": 2.4286259685,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0012190045,
+      "block": 8,
+      "bytes": 142494264.0,
+      "count": 140,
+      "group": "untypedSmall",
+      "position": 1,
+      "seconds": 0.036905094,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0058274155,
+      "block": 9,
+      "bytes": 61367056.0,
+      "count": 70,
+      "group": "distinct",
+      "position": 0,
+      "seconds": 0.0185544205,
+      "side": "A"
+    },
+    {
+      "adapter": 0.016583733,
+      "block": 9,
+      "bytes": 3101164640.0,
+      "count": 190,
+      "group": "mixed",
+      "position": 0,
+      "seconds": 0.614418426,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0114991295,
+      "block": 9,
+      "bytes": 2988566432.0,
+      "count": 90,
+      "group": "mixedLarge",
+      "position": 0,
+      "seconds": 0.5874089725,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0050846035,
+      "block": 9,
+      "bytes": 112598208.0,
+      "count": 100,
+      "group": "mixedSmall",
+      "position": 0,
+      "seconds": 0.0270094535,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0005281855,
+      "block": 9,
+      "bytes": 42189544.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "position": 0,
+      "seconds": 0.012094758,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0213235025,
+      "block": 9,
+      "bytes": 4276549204.0,
+      "count": 260,
+      "group": "typed",
+      "position": 0,
+      "seconds": 1.880066715,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0047397695,
+      "block": 9,
+      "bytes": 1175384564.0,
+      "count": 70,
+      "group": "uniform",
+      "position": 0,
+      "seconds": 1.265648289,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0025659125,
+      "block": 9,
+      "bytes": 1131436220.0,
+      "count": 30,
+      "group": "uniformLarge",
+      "position": 0,
+      "seconds": 1.251100961,
+      "side": "A"
+    },
+    {
+      "adapter": 0.002173857,
+      "block": 9,
+      "bytes": 43948344.0,
+      "count": 40,
+      "group": "uniformSmall",
+      "position": 0,
+      "seconds": 0.014547328,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0054010795,
+      "block": 9,
+      "bytes": 4751365912.0,
+      "count": 260,
+      "group": "untyped",
+      "position": 0,
+      "seconds": 2.5348449105,
+      "side": "A"
+    },
+    {
+      "adapter": 0.004084212,
+      "block": 9,
+      "bytes": 4608921008.0,
+      "count": 120,
+      "group": "untypedLarge",
+      "position": 0,
+      "seconds": 2.494403326,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0013168675,
+      "block": 9,
+      "bytes": 142444904.0,
+      "count": 140,
+      "group": "untypedSmall",
+      "position": 0,
+      "seconds": 0.0404415845,
+      "side": "A"
+    },
+    {
+      "adapter": 0.006312711,
+      "block": 9,
+      "bytes": 61717252.0,
+      "count": 70,
+      "group": "distinct",
+      "position": 1,
+      "seconds": 0.020452492,
+      "side": "B"
+    },
+    {
+      "adapter": 0.01795894,
+      "block": 9,
+      "bytes": 375562852.0,
+      "count": 190,
+      "group": "mixed",
+      "position": 1,
+      "seconds": 0.113046501,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0118341995,
+      "block": 9,
+      "bytes": 298992444.0,
+      "count": 90,
+      "group": "mixedLarge",
+      "position": 1,
+      "seconds": 0.090185218,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0061247405,
+      "block": 9,
+      "bytes": 76570408.0,
+      "count": 100,
+      "group": "mixedSmall",
+      "position": 1,
+      "seconds": 0.022861283,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0005914325,
+      "block": 9,
+      "bytes": 41560548.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "position": 1,
+      "seconds": 0.013130307,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0232918505,
+      "block": 9,
+      "bytes": 470343988.0,
+      "count": 260,
+      "group": "typed",
+      "position": 1,
+      "seconds": 0.754069796,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0053329105,
+      "block": 9,
+      "bytes": 94781136.0,
+      "count": 70,
+      "group": "uniform",
+      "position": 1,
+      "seconds": 0.641023295,
+      "side": "B"
+    },
+    {
+      "adapter": 0.002886875,
+      "block": 9,
+      "bytes": 66893688.0,
+      "count": 30,
+      "group": "uniformLarge",
+      "position": 1,
+      "seconds": 0.629928293,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0024460355,
+      "block": 9,
+      "bytes": 27887448.0,
+      "count": 40,
+      "group": "uniformSmall",
+      "position": 1,
+      "seconds": 0.011095002,
+      "side": "B"
+    },
+    {
+      "adapter": 0.004829673,
+      "block": 9,
+      "bytes": 595179612.0,
+      "count": 260,
+      "group": "untyped",
+      "position": 1,
+      "seconds": 1.6848194745,
+      "side": "B"
+    },
+    {
+      "adapter": 0.003356493,
+      "block": 9,
+      "bytes": 476680052.0,
+      "count": 120,
+      "group": "untypedLarge",
+      "position": 1,
+      "seconds": 1.6449852145,
+      "side": "B"
+    },
+    {
+      "adapter": 0.00147318,
+      "block": 9,
+      "bytes": 118499560.0,
+      "count": 140,
+      "group": "untypedSmall",
+      "position": 1,
+      "seconds": 0.03983426,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0059006095,
+      "block": 10,
+      "bytes": 61747060.0,
+      "count": 70,
+      "group": "distinct",
+      "position": 0,
+      "seconds": 0.020231546,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0151051315,
+      "block": 10,
+      "bytes": 3117414044.0,
+      "count": 190,
+      "group": "mixed",
+      "position": 0,
+      "seconds": 0.6025149725,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0100112385,
+      "block": 10,
+      "bytes": 3003716844.0,
+      "count": 90,
+      "group": "mixedLarge",
+      "position": 0,
+      "seconds": 0.5739329005,
+      "side": "A"
+    },
+    {
+      "adapter": 0.005093893,
+      "block": 10,
+      "bytes": 113697200.0,
+      "count": 100,
+      "group": "mixedSmall",
+      "position": 0,
+      "seconds": 0.028582072,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0006619825,
+      "block": 10,
+      "bytes": 42423480.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "position": 0,
+      "seconds": 0.01286427,
+      "side": "A"
+    },
+    {
+      "adapter": 0.01980942,
+      "block": 10,
+      "bytes": 4294498224.0,
+      "count": 260,
+      "group": "typed",
+      "position": 0,
+      "seconds": 1.8469236875,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0047042885,
+      "block": 10,
+      "bytes": 1177084180.0,
+      "count": 70,
+      "group": "uniform",
+      "position": 0,
+      "seconds": 1.244408715,
+      "side": "A"
+    },
+    {
+      "adapter": 0.002868484,
+      "block": 10,
+      "bytes": 1132768284.0,
+      "count": 30,
+      "group": "uniformLarge",
+      "position": 0,
+      "seconds": 1.229236755,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0018358045,
+      "block": 10,
+      "bytes": 44315896.0,
+      "count": 40,
+      "group": "uniformSmall",
+      "position": 0,
+      "seconds": 0.01517196,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0050362165,
+      "block": 10,
+      "bytes": 4755050968.0,
+      "count": 260,
+      "group": "untyped",
+      "position": 0,
+      "seconds": 2.568749115,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0036218515,
+      "block": 10,
+      "bytes": 4611371976.0,
+      "count": 120,
+      "group": "untypedLarge",
+      "position": 0,
+      "seconds": 2.5269101295,
+      "side": "A"
+    },
+    {
+      "adapter": 0.001414365,
+      "block": 10,
+      "bytes": 143678992.0,
+      "count": 140,
+      "group": "untypedSmall",
+      "position": 0,
+      "seconds": 0.0418389855,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0067528005,
+      "block": 10,
+      "bytes": 61956056.0,
+      "count": 70,
+      "group": "distinct",
+      "position": 1,
+      "seconds": 0.022199692,
+      "side": "B"
+    },
+    {
+      "adapter": 0.017449221,
+      "block": 10,
+      "bytes": 375272072.0,
+      "count": 190,
+      "group": "mixed",
+      "position": 1,
+      "seconds": 0.110961099,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0112507465,
+      "block": 10,
+      "bytes": 298569656.0,
+      "count": 90,
+      "group": "mixedLarge",
+      "position": 1,
+      "seconds": 0.0882857055,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0061984745,
+      "block": 10,
+      "bytes": 76702416.0,
+      "count": 100,
+      "group": "mixedSmall",
+      "position": 1,
+      "seconds": 0.0226753935,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0006805955,
+      "block": 10,
+      "bytes": 41750356.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "position": 1,
+      "seconds": 0.0141462795,
+      "side": "B"
+    },
+    {
+      "adapter": 0.023080347,
+      "block": 10,
+      "bytes": 470641728.0,
+      "count": 260,
+      "group": "typed",
+      "position": 1,
+      "seconds": 0.7594158385,
+      "side": "B"
+    },
+    {
+      "adapter": 0.005631126,
+      "block": 10,
+      "bytes": 95369656.0,
+      "count": 70,
+      "group": "uniform",
+      "position": 1,
+      "seconds": 0.6484547395,
+      "side": "B"
+    },
+    {
+      "adapter": 0.003534251,
+      "block": 10,
+      "bytes": 67519296.0,
+      "count": 30,
+      "group": "uniformLarge",
+      "position": 1,
+      "seconds": 0.6370568415,
+      "side": "B"
+    },
+    {
+      "adapter": 0.002096875,
+      "block": 10,
+      "bytes": 27850360.0,
+      "count": 40,
+      "group": "uniformSmall",
+      "position": 1,
+      "seconds": 0.011397898,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0048675265,
+      "block": 10,
+      "bytes": 596115532.0,
+      "count": 260,
+      "group": "untyped",
+      "position": 1,
+      "seconds": 1.6883777315,
+      "side": "B"
+    },
+    {
+      "adapter": 0.003388658,
+      "block": 10,
+      "bytes": 477543456.0,
+      "count": 120,
+      "group": "untypedLarge",
+      "position": 1,
+      "seconds": 1.648859949,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0014788685,
+      "block": 10,
+      "bytes": 118572076.0,
+      "count": 140,
+      "group": "untypedSmall",
+      "position": 1,
+      "seconds": 0.0395177825,
+      "side": "B"
+    },
+    {
+      "adapter": 0.006228463,
+      "block": 11,
+      "bytes": 61523136.0,
+      "count": 70,
+      "group": "distinct",
+      "position": 0,
+      "seconds": 0.019415447,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0169360605,
+      "block": 11,
+      "bytes": 373123352.0,
+      "count": 190,
+      "group": "mixed",
+      "position": 0,
+      "seconds": 0.1089721285,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0107528595,
+      "block": 11,
+      "bytes": 296610688.0,
+      "count": 90,
+      "group": "mixedLarge",
+      "position": 0,
+      "seconds": 0.086600858,
+      "side": "B"
+    },
+    {
+      "adapter": 0.006183201,
+      "block": 11,
+      "bytes": 76512664.0,
+      "count": 100,
+      "group": "mixedSmall",
+      "position": 0,
+      "seconds": 0.0223712705,
+      "side": "B"
+    },
+    {
+      "adapter": 0.000601836,
+      "block": 11,
+      "bytes": 41644624.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "position": 0,
+      "seconds": 0.0135739385,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0234347125,
+      "block": 11,
+      "bytes": 467900944.0,
+      "count": 260,
+      "group": "typed",
+      "position": 0,
+      "seconds": 0.7547799155,
+      "side": "B"
+    },
+    {
+      "adapter": 0.006498652,
+      "block": 11,
+      "bytes": 94777592.0,
+      "count": 70,
+      "group": "uniform",
+      "position": 0,
+      "seconds": 0.645807787,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0042039985,
+      "block": 11,
+      "bytes": 67090712.0,
+      "count": 30,
+      "group": "uniformLarge",
+      "position": 0,
+      "seconds": 0.635203181,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0022946535,
+      "block": 11,
+      "bytes": 27686880.0,
+      "count": 40,
+      "group": "uniformSmall",
+      "position": 0,
+      "seconds": 0.010604606,
+      "side": "B"
+    },
+    {
+      "adapter": 0.00491993,
+      "block": 11,
+      "bytes": 592434268.0,
+      "count": 260,
+      "group": "untyped",
+      "position": 0,
+      "seconds": 1.680286588,
+      "side": "B"
+    },
+    {
+      "adapter": 0.003431399,
+      "block": 11,
+      "bytes": 474366252.0,
+      "count": 120,
+      "group": "untypedLarge",
+      "position": 0,
+      "seconds": 1.6418699615,
+      "side": "B"
+    },
+    {
+      "adapter": 0.001488531,
+      "block": 11,
+      "bytes": 118068016.0,
+      "count": 140,
+      "group": "untypedSmall",
+      "position": 0,
+      "seconds": 0.0384166265,
+      "side": "B"
+    },
+    {
+      "adapter": 0.004861743,
+      "block": 11,
+      "bytes": 61444496.0,
+      "count": 70,
+      "group": "distinct",
+      "position": 1,
+      "seconds": 0.0163495785,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0136803595,
+      "block": 11,
+      "bytes": 3098290404.0,
+      "count": 190,
+      "group": "mixed",
+      "position": 1,
+      "seconds": 0.582604322,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0088151065,
+      "block": 11,
+      "bytes": 2985223124.0,
+      "count": 90,
+      "group": "mixedLarge",
+      "position": 1,
+      "seconds": 0.556597532,
+      "side": "A"
+    },
+    {
+      "adapter": 0.004865253,
+      "block": 11,
+      "bytes": 113067280.0,
+      "count": 100,
+      "group": "mixedSmall",
+      "position": 1,
+      "seconds": 0.02600679,
+      "side": "A"
+    },
+    {
+      "adapter": 0.000544508,
+      "block": 11,
+      "bytes": 42331560.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "position": 1,
+      "seconds": 0.011467338,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0191821495,
+      "block": 11,
+      "bytes": 4274489956.0,
+      "count": 260,
+      "group": "typed",
+      "position": 1,
+      "seconds": 1.8268261965,
+      "side": "A"
+    },
+    {
+      "adapter": 0.00550179,
+      "block": 11,
+      "bytes": 1176199552.0,
+      "count": 70,
+      "group": "uniform",
+      "position": 1,
+      "seconds": 1.2442218745,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0035764325,
+      "block": 11,
+      "bytes": 1132064568.0,
+      "count": 30,
+      "group": "uniformLarge",
+      "position": 1,
+      "seconds": 1.229993388,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0019253575,
+      "block": 11,
+      "bytes": 44134984.0,
+      "count": 40,
+      "group": "uniformSmall",
+      "position": 1,
+      "seconds": 0.0142284865,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0047075685,
+      "block": 11,
+      "bytes": 4751603536.0,
+      "count": 260,
+      "group": "untyped",
+      "position": 1,
+      "seconds": 2.6177047885,
+      "side": "A"
+    },
+    {
+      "adapter": 0.003370457,
+      "block": 11,
+      "bytes": 4608644304.0,
+      "count": 120,
+      "group": "untypedLarge",
+      "position": 1,
+      "seconds": 2.579877783,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0013371115,
+      "block": 11,
+      "bytes": 142959232.0,
+      "count": 140,
+      "group": "untypedSmall",
+      "position": 1,
+      "seconds": 0.0378270055,
+      "side": "A"
+    }
+  ],
+  "summary": {
+    "distinct": {
+      "adapter": {
+        "faster": 0,
+        "first": {
+          "A": 17.259666265084892,
+          "B": 20.923506186513478
+        },
+        "lower95": 14.199402569806713,
+        "maxPercent": 32.236615289939465,
+        "means": {
+          "A": 0.0047817479166666664,
+          "B": 0.0056787895416666664
+        },
+        "minPercent": 8.327799862563445,
+        "pairs": 12,
+        "percent": 19.07749568677744,
+        "upper95": 24.163959354927638
+      },
+      "bytes": {
+        "faster": 6,
+        "first": {
+          "A": 0.23800632720683873,
+          "B": -0.4099530426704782
+        },
+        "lower95": -0.44215679962597815,
+        "maxPercent": 0.7302568383304786,
+        "means": {
+          "A": 61229003.666666664,
+          "B": 61176948.666666664
+        },
+        "minPercent": -1.0402954381192875,
+        "pairs": 12,
+        "percent": -0.08649862488241883,
+        "upper95": 0.270430095035641
+      },
+      "count": 70,
+      "seconds": {
+        "faster": 1,
+        "first": {
+          "A": 6.23467490939036,
+          "B": 7.352911582000946
+        },
+        "lower95": 2.9893151236935216,
+        "maxPercent": 18.751972719052045,
+        "means": {
+          "A": 0.017372544708333333,
+          "B": 0.018579572208333332
+        },
+        "minPercent": -3.773973773470085,
+        "pairs": 12,
+        "percent": 6.792329605128465,
+        "upper95": 10.735775345171483
+      }
+    },
+    "mixed": {
+      "adapter": {
+        "faster": 0,
+        "first": {
+          "A": 15.672734869896743,
+          "B": 15.257199631912124
+        },
+        "lower95": 11.658498573214269,
+        "maxPercent": 27.270996288084138,
+        "means": {
+          "A": 0.014002513791666667,
+          "B": 0.016172569125
+        },
+        "minPercent": 7.717364621177225,
+        "pairs": 12,
+        "percent": 15.464780322265073,
+        "upper95": 19.400812882389673
+      },
+      "bytes": {
+        "faster": 12,
+        "first": {
+          "A": -87.96668168513214,
+          "B": -88.04691027864067
+        },
+        "lower95": -88.04990298547779,
+        "maxPercent": -87.88961904325079,
+        "means": {
+          "A": 3108626023.6666665,
+          "B": 372824094.0
+        },
+        "minPercent": -88.10455126021553,
+        "pairs": 12,
+        "percent": -88.00686306826726,
+        "upper95": -87.96366813687807
+      },
+      "count": 190,
+      "seconds": {
+        "faster": 12,
+        "first": {
+          "A": -82.1736319452247,
+          "B": -82.36264854827782
+        },
+        "lower95": -82.88375805098768,
+        "maxPercent": -80.5576387916478,
+        "means": {
+          "A": 0.6030111689583333,
+          "B": 0.10706468270833333
+        },
+        "minPercent": -83.73203777222835,
+        "pairs": 12,
+        "percent": -82.26839210647199,
+        "upper95": -81.63090242435094
+      }
+    },
+    "mixedLarge": {
+      "adapter": {
+        "faster": 0,
+        "first": {
+          "A": 12.918192667221879,
+          "B": 12.791004105042909
+        },
+        "lower95": 9.13366199875548,
+        "maxPercent": 24.421624170424018,
+        "means": {
+          "A": 0.009170832916666666,
+          "B": 0.010341395208333333
+        },
+        "minPercent": 2.9138727414105503,
+        "pairs": 12,
+        "percent": 12.854580468240847,
+        "upper95": 16.702363866502413
+      },
+      "bytes": {
+        "faster": 12,
+        "first": {
+          "A": -90.05914498951422,
+          "B": -90.13149880883648
+        },
+        "lower95": -90.13213629671549,
+        "maxPercent": -89.99545598857881,
+        "means": {
+          "A": 2995452179.0,
+          "B": 296690238.3333333
+        },
+        "minPercent": -90.18081106916699,
+        "pairs": 12,
+        "percent": -90.0953879676101,
+        "upper95": -90.05850278622009
+      },
+      "count": 90,
+      "seconds": {
+        "faster": 12,
+        "first": {
+          "A": -85.08334783584127,
+          "B": -85.37226157264128
+        },
+        "lower95": -85.85380957134545,
+        "maxPercent": -82.9636561097877,
+        "means": {
+          "A": 0.5749379517916666,
+          "B": 0.085107462875
+        },
+        "minPercent": -86.5121510622687,
+        "pairs": 12,
+        "percent": -85.22851104088662,
+        "upper95": -84.57557268370795
+      }
+    },
+    "mixedSmall": {
+      "adapter": {
+        "faster": 0,
+        "first": {
+          "A": 21.436903927363037,
+          "B": 19.731723294053577
+        },
+        "lower95": 15.184485975480918,
+        "maxPercent": 33.692938650891804,
+        "means": {
+          "A": 0.004831680875,
+          "B": 0.0058311739166666664
+        },
+        "minPercent": 4.9037332693374855,
+        "pairs": 12,
+        "percent": 20.58129945691247,
+        "upper95": 26.230973343169385
+      },
+      "bytes": {
+        "faster": 12,
+        "first": {
+          "A": -32.55090792468707,
+          "B": -32.90626844520541
+        },
+        "lower95": -32.98792554125003,
+        "maxPercent": -31.99677920273829,
+        "means": {
+          "A": 113173844.66666667,
+          "B": 76133855.66666667
+        },
+        "minPercent": -33.63204363537423,
+        "pairs": 12,
+        "percent": -32.72882283387878,
+        "upper95": -32.46871830387319
+      },
+      "count": 100,
+      "seconds": {
+        "faster": 12,
+        "first": {
+          "A": -20.904719052700244,
+          "B": -22.491505246674286
+        },
+        "lower95": -25.450700894209767,
+        "maxPercent": -13.979116607624398,
+        "means": {
+          "A": 0.028073217166666668,
+          "B": 0.021957219833333333
+        },
+        "minPercent": -33.07656020630022,
+        "pairs": 12,
+        "percent": -21.70213177667858,
+        "upper95": -17.765073020781138
+      }
+    },
+    "shortUntyped": {
+      "adapter": {
+        "faster": 1,
+        "first": {
+          "A": 8.200869887222591,
+          "B": 6.738432927580728
+        },
+        "lower95": 2.5843789942234388,
+        "maxPercent": 22.62866185946133,
+        "means": {
+          "A": 0.000543089125,
+          "B": 0.0005821239166666667
+        },
+        "minPercent": -5.827081035403681,
+        "pairs": 12,
+        "percent": 7.467163790449025,
+        "upper95": 12.582358117248404
+      },
+      "bytes": {
+        "faster": 12,
+        "first": {
+          "A": -1.832845657779803,
+          "B": -2.356816236899737
+        },
+        "lower95": -2.4242088480273423,
+        "maxPercent": -1.490881247732856,
+        "means": {
+          "A": 42170075.333333336,
+          "B": 41286989.0
+        },
+        "minPercent": -3.1627452051427363,
+        "pairs": 12,
+        "percent": -2.095181472319593,
+        "upper95": -1.7650446102045385
+      },
+      "count": 60,
+      "seconds": {
+        "faster": 3,
+        "first": {
+          "A": 7.706014323346089,
+          "B": 7.02424506727877
+        },
+        "lower95": 2.9347629500642536,
+        "maxPercent": 19.018935666428227,
+        "means": {
+          "A": 0.011579356708333334,
+          "B": 0.012419473708333333
+        },
+        "minPercent": -1.9168336493909477,
+        "pairs": 12,
+        "percent": 7.364588539059884,
+        "upper95": 11.985052880081788
+      }
+    },
+    "typed": {
+      "adapter": {
+        "faster": 0,
+        "first": {
+          "A": 16.10503878855523,
+          "B": 15.532749062493867
+        },
+        "lower95": 12.449923031663847,
+        "maxPercent": 26.59041675796898,
+        "means": {
+          "A": 0.019113716625,
+          "B": 0.022145270833333335
+        },
+        "minPercent": 9.230885029323854,
+        "pairs": 12,
+        "percent": 15.818540446895929,
+        "upper95": 19.28807018811519
+      },
+      "bytes": {
+        "faster": 12,
+        "first": {
+          "A": -89.0560194782421,
+          "B": -89.12734703962127
+        },
+        "lower95": -89.12768418211064,
+        "maxPercent": -89.00178705859221,
+        "means": {
+          "A": 4284978055.3333335,
+          "B": 467420405.3333333
+        },
+        "minPercent": -89.17660462126828,
+        "pairs": 12,
+        "percent": -89.09174155888218,
+        "upper95": -89.05568011348313
+      },
+      "count": 260,
+      "seconds": {
+        "faster": 12,
+        "first": {
+          "A": -58.68505299676268,
+          "B": -58.52199635619921
+        },
+        "lower95": -59.14523610942828,
+        "maxPercent": -57.01806347398686,
+        "means": {
+          "A": 1.840197283875,
+          "B": 0.7618018220416667
+        },
+        "minPercent": -59.89132779258847,
+        "pairs": 12,
+        "percent": -58.60360495956546,
+        "upper95": -58.05479314643194
+      }
+    },
+    "uniform": {
+      "adapter": {
+        "faster": 0,
+        "first": {
+          "A": 17.456339164525087,
+          "B": 16.298296664008692
+        },
+        "lower95": 14.203917730656451,
+        "maxPercent": 24.746051272623593,
+        "means": {
+          "A": 0.005111202833333333,
+          "B": 0.005972701708333333
+        },
+        "minPercent": 9.339178354202527,
+        "pairs": 12,
+        "percent": 16.875883642539197,
+        "upper95": 19.61036406334712
+      },
+      "bytes": {
+        "faster": 12,
+        "first": {
+          "A": -91.93348562778444,
+          "B": -91.9836466685686
+        },
+        "lower95": -91.98498596459241,
+        "maxPercent": -91.89780496412754,
+        "means": {
+          "A": 1176352031.6666667,
+          "B": 94596311.33333333
+        },
+        "minPercent": -92.01504330766551,
+        "pairs": 12,
+        "percent": -91.95860526023317,
+        "upper95": -91.93213772613672
+      },
+      "count": 70,
+      "seconds": {
+        "faster": 12,
+        "first": {
+          "A": -47.21322964940433,
+          "B": -46.948022914085605
+        },
+        "lower95": -47.89128908352426,
+        "maxPercent": -45.341168332631284,
+        "means": {
+          "A": 1.2371861149166667,
+          "B": 0.6547371393333333
+        },
+        "minPercent": -49.35217780711589,
+        "pairs": 12,
+        "percent": -47.08079241826058,
+        "upper95": -46.25768932246254
+      }
+    },
+    "uniformLarge": {
+      "adapter": {
+        "faster": 0,
+        "first": {
+          "A": 16.727680198583638,
+          "B": 15.001970457019764
+        },
+        "lower95": 12.486640844410621,
+        "maxPercent": 27.0474026290797,
+        "means": {
+          "A": 0.0032696794583333333,
+          "B": 0.0037863145
+        },
+        "minPercent": 7.955718723556404,
+        "pairs": 12,
+        "percent": 15.861612407708042,
+        "upper95": 19.3378442892758
+      },
+      "bytes": {
+        "faster": 12,
+        "first": {
+          "A": -94.06602098313707,
+          "B": -94.09669725452211
+        },
+        "lower95": -94.09926939295795,
+        "maxPercent": -94.03491222601954,
+        "means": {
+          "A": 1132266120.0,
+          "B": 67015282.666666664
+        },
+        "minPercent": -94.11715983642704,
+        "pairs": 12,
+        "percent": -94.08137899322358,
+        "upper95": -94.06343435166325
+      },
+      "count": 30,
+      "seconds": {
+        "faster": 12,
+        "first": {
+          "A": -47.48101755289734,
+          "B": -47.16130042679983
+        },
+        "lower95": -48.143687035992194,
+        "maxPercent": -45.59645794604778,
+        "means": {
+          "A": 1.2231360048333333,
+          "B": 0.644357742625
+        },
+        "minPercent": -49.65008319580373,
+        "pairs": 12,
+        "percent": -47.321401542821675,
+        "upper95": -46.48607706956116
+      }
+    },
+    "uniformSmall": {
+      "adapter": {
+        "faster": 0,
+        "first": {
+          "A": 18.770686045515795,
+          "B": 19.597278387942584
+        },
+        "lower95": 15.40037307597833,
+        "maxPercent": 31.37937424743271,
+        "means": {
+          "A": 0.001841523375,
+          "B": 0.0021863872083333334
+        },
+        "minPercent": 11.415239564350799,
+        "pairs": 12,
+        "percent": 19.183265617755584,
+        "upper95": 23.090163616371463
+      },
+      "bytes": {
+        "faster": 12,
+        "first": {
+          "A": -37.133428744500286,
+          "B": -37.743250642939955
+        },
+        "lower95": -37.74789963096455,
+        "maxPercent": -36.54494012334116,
+        "means": {
+          "A": 44085911.666666664,
+          "B": 27581028.666666668
+        },
+        "minPercent": -38.293226561239315,
+        "pairs": 12,
+        "percent": -37.4390827305785,
+        "upper95": -37.12873386777835
+      },
+      "count": 40,
+      "seconds": {
+        "faster": 12,
+        "first": {
+          "A": -24.0706500618921,
+          "B": -28.265675540348035
+        },
+        "lower95": -28.755105926088078,
+        "maxPercent": -19.021396200472253,
+        "means": {
+          "A": 0.014050110083333333,
+          "B": 0.010379396708333334
+        },
+        "minPercent": -31.455132714292343,
+        "pairs": 12,
+        "percent": -26.1979632769482,
+        "upper95": -23.54903891330024
+      }
+    },
+    "untyped": {
+      "adapter": {
+        "faster": 9,
+        "first": {
+          "A": -3.8933251405620037,
+          "B": -1.0861208329975574
+        },
+        "lower95": -6.2667263969471625,
+        "maxPercent": 9.277610892290312,
+        "means": {
+          "A": 0.004984098375,
+          "B": 0.00486271375
+        },
+        "minPercent": -10.579486934047178,
+        "pairs": 12,
+        "percent": -2.4998255171364248,
+        "upper95": 1.4184574887100438
+      },
+      "bytes": {
+        "faster": 12,
+        "first": {
+          "A": -87.51084136209946,
+          "B": -87.57494028341677
+        },
+        "lower95": -87.5764041189365,
+        "maxPercent": -87.4635301280329,
+        "means": {
+          "A": 4752559972.0,
+          "B": 592034715.0
+        },
+        "minPercent": -87.61336802110552,
+        "pairs": 12,
+        "percent": -87.54293205100832,
+        "upper95": -87.5093698015142
+      },
+      "count": 260,
+      "seconds": {
+        "faster": 12,
+        "first": {
+          "A": -32.54296091852839,
+          "B": -33.67572631702578
+        },
+        "lower95": -34.1615836718336,
+        "maxPercent": -30.39648225333439,
+        "means": {
+          "A": 2.521193751166667,
+          "B": 1.6862135391666666
+        },
+        "minPercent": -35.81069204664444,
+        "pairs": 12,
+        "percent": -33.111741524520085,
+        "upper95": -32.045158869221346
+      }
+    },
+    "untypedLarge": {
+      "adapter": {
+        "faster": 10,
+        "first": {
+          "A": -8.288638279291673,
+          "B": -4.122546491550951
+        },
+        "lower95": -10.127525415918779,
+        "maxPercent": 5.3968536574319215,
+        "means": {
+          "A": 0.0036388412083333335,
+          "B": 0.0034138144583333334
+        },
+        "minPercent": -17.817855684278882,
+        "pairs": 12,
+        "percent": -6.228726042706626,
+        "upper95": -2.1607910512431
+      },
+      "bytes": {
+        "faster": 12,
+        "first": {
+          "A": -89.6820143033588,
+          "B": -89.73486017653141
+        },
+        "lower95": -89.73553144257569,
+        "maxPercent": -89.64422175254161,
+        "means": {
+          "A": 4609665883.666667,
+          "B": 474409064.0
+        },
+        "minPercent": -89.76686883246599,
+        "pairs": 12,
+        "percent": -89.7084711596104,
+        "upper95": -89.68133953745107
+      },
+      "count": 120,
+      "seconds": {
+        "faster": 12,
+        "first": {
+          "A": -32.98470214773836,
+          "B": -34.123054565990415
+        },
+        "lower95": -34.63740677737097,
+        "maxPercent": -30.771635567517684,
+        "means": {
+          "A": 2.4812035281666667,
+          "B": 1.6484427731666667
+        },
+        "minPercent": -36.358614647599374,
+        "pairs": 12,
+        "percent": -33.556316177853745,
+        "upper95": -32.45734445051187
+      }
+    },
+    "untypedSmall": {
+      "adapter": {
+        "faster": 1,
+        "first": {
+          "A": 8.242347113491231,
+          "B": 7.2228594961553965
+        },
+        "lower95": 2.367263462183232,
+        "maxPercent": 26.583946162626958,
+        "means": {
+          "A": 0.0013452571666666667,
+          "B": 0.0014488992916666665
+        },
+        "minPercent": -7.985660083685331,
+        "pairs": 12,
+        "percent": 7.731397355106983,
+        "upper95": 13.376616542763099
+      },
+      "bytes": {
+        "faster": 12,
+        "first": {
+          "A": -17.4211769229136,
+          "B": -17.94597953760606
+        },
+        "lower95": -17.991669950792275,
+        "maxPercent": -16.81024966677642,
+        "means": {
+          "A": 142894088.33333334,
+          "B": 117625651.0
+        },
+        "minPercent": -18.662996948656495,
+        "pairs": 12,
+        "percent": -17.683996461637815,
+        "upper95": -17.375168663209262
+      },
+      "count": 140,
+      "seconds": {
+        "faster": 10,
+        "first": {
+          "A": -5.055557054801766,
+          "B": -5.9542841963393025
+        },
+        "lower95": -8.867840526761544,
+        "maxPercent": 5.0321711685655135,
+        "means": {
+          "A": 0.039990223,
+          "B": 0.037770766
+        },
+        "minPercent": -14.232714319339767,
+        "pairs": 12,
+        "percent": -5.505989087344848,
+        "upper95": -2.020119461965741
+      }
+    }
+  }
+}
