@@ -7,6 +7,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Consumer;
 
 /** Canonicalizes slot names modulo alpha-renaming and declaration-group permutations. */
 final class SlotCanonicalizer {
@@ -112,19 +113,33 @@ final class SlotCanonicalizer {
     }
 
     private static AlloyTerm canonicalizeOnce(AlloyTerm term, boolean uncapped) {
-        AlloyTerm[] best = { null };
-        PrefixBound bound = PrefixBound.prepare(term);
-        SlotPermutationSearch.forEach(term, uncapped, names -> {
-            if (bound != null && bound.loses(names)) return;
-            AlloyTerm candidate = sortCommutative(rename(term, names));
-            if (best[0] == null || candidate.compareTo(best[0]) < 0) {
-                best[0] = candidate;
-                if (bound != null) bound.record(candidate);
+        class Selection implements Consumer<Map<String, String>> {
+            AlloyTerm best;
+            private PrefixBound bound;
+            private boolean prepared;
+
+            @Override
+            public void accept(Map<String, String> names) {
+                // A singleton stream needs no bound. Seed it with the exact
+                // first winner only when a competing assignment arrives.
+                if (!prepared && best != null) {
+                    prepared = true;
+                    bound = PrefixBound.prepare(term);
+                    if (bound != null) bound.record(best);
+                }
+                if (bound != null && bound.loses(names)) return;
+                AlloyTerm candidate = sortCommutative(rename(term, names));
+                if (best == null || candidate.compareTo(best) < 0) {
+                    best = candidate;
+                    if (bound != null) bound.record(candidate);
+                }
             }
-        });
-        return best[0] == null
+        }
+        Selection selection = new Selection();
+        SlotPermutationSearch.forEach(term, uncapped, selection);
+        return selection.best == null
                 ? sortCommutative(rename(term, Collections.emptyMap()))
-                : best[0];
+                : selection.best;
     }
 
     private static AlloyTerm rename(AlloyTerm term, Map<String, String> boundNames) {
