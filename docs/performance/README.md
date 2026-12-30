@@ -1,5 +1,7 @@
 # Avoiding repeated work in CanDis
 
+The [matched v3.8.3 and v3.8.4 comparisons](MatchedReleases.md) separate JVM work from resource admission. The [graph construction follow-up](GraphConstruction.md) measures a local candidate against the unchanged release with independent replay and a full five-stage rerun.
+
 The [v3.8.4 study](../experimental-results/v3.8.4/README.md) compares the combined changes with v3.8.3 on the full headline experiment.
 
 The [assignment reuse study](SlotReuse.md) addresses the synthetic slowdown
