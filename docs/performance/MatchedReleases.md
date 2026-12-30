@@ -77,3 +77,28 @@ The [assignment law](SlotReuse.lean) requires all first assignments to be writte
 The external SlotAudit warm loop at v3.8.3 acts directly on the measured JAR. For a row with zero measured rounds, the unchanged observer still verifies both untimed rounds for both arms. Use this to prime the same JVM before measurement. The observer checks the source digest and the representation from each actual call. Its thread CPU timers separate the unchanged adapter from representation. The driver changes only the input order, warmup and launch schedule. No changes to the observer, producer or release cohort.
 
 Use twelve independent balanced pairs, serial fresh one-processor JVMs with the same affinity, flags, corpus, order and initial arm parity within each pair. Alternate parity independently of release order. Prime the 60 small cases (two to four bindings with at least two types) for 16 untimed passes and the 40 remaining all-distinct cases for two untimed passes. Retain the two untimed rounds of the measured visit itself. Check the original 70 typed all-distinct and 60 small untyped populations separately. Measure the adapter alongside them to diagnose timing shifts outside search. Use medians within each predicate followed by sums across the specified population. Compare log ratios across JVM pairs. This is a check of the workload sensitivity of those two subgroups. The original mixed workload remains a valid observation in its own right.
+
+## Reproduction
+
+From a full checkout, `python3 -B docs/performance/matched-releases/verify.py` verifies the retained summaries without launching any JVM. Raw reruns use the two [released](../experimental-results/v3.8.4/regression.json) experiment JARs and the candidate in [GraphConstruction.md](GraphConstruction.md). Build the candidate from its clean checkout, with Java 17.0.21.1, in the order below. Set `OUT` to a new external work area and copy the A and B JARs to `bin` there. The dated archive makes the build deterministic on this JDK.
+
+```bash
+mkdir -p "$OUT"/{bin,classes,tmp}
+cp=$(python3 -c 'import json,os; print(os.pathsep.join(d["path"] for d in json.load(open("docs/experimental-results/v3.8.4/headline/reproduction/dependencies.json"))))')
+mapfile -t sources < <(find src -type f -name '*.java' | LC_ALL=C sort)
+javac -J-XX:ActiveProcessorCount=4 --release 17 -encoding UTF-8 -cp "$cp" -d "$OUT/classes" "${sources[@]}"
+jar --create --file "$OUT/bin/C.jar" --date=2026-12-29T00:00:00Z -C "$OUT/classes" .
+```
+
+Copy the plans and drivers from `docs/performance/matched-releases` beside `bin`, set the three BENCH variables described above, and use a clean JDK environment. Run the following commands serially from the work area. The measurements on this host ran inside memory-limited services. The full five-stage study ran separately after `graphs` and before the constructed controls.
+
+```bash
+for id in fast profile fast2 rank slots graphs; do python3 -B bench.py "$id.json" "$id"; done
+for id in capability warm; do python3 -B screen.py "$id.json" "$id"; done
+for id in ranking sampling replicate; do python3 -B bench.py "$id.json" "$id"; done
+python3 -B screen.py raw.json raw
+python3 -B bench.py controlslots.json controlslots
+python3 -B primed.py primed "$CPU"
+```
+
+Set CPU to a single available logical processor for the primed trials (6 on the measured machine). For each series run `paired.py OUT.json A B DIRECTORY` or `paired.py OUT.json B C DIRECTORY` as appropriate. Supply both `fast fast2` after the side letters for the first Fast series. Run `questions.py REFERENCE/alloy4fun-augmented DIRECTORY` for each ranking directory and `warm.py OUT.json warm` for the mixed grid. Run `strata.py OUT.json PATH_TO_SLOTS` from its source location for access to the original census. For each profiling JVM use `profile.py RECORDING.jfr` and redirect its output to a file. The input order for `profile_summary.py OUT.json` is Fast B, Fast C, Certified B, Certified C. The early warm launcher attempted to pre-create the observer's work directory. It stopped before starting Java. The corrected driver used a fresh child directory and all planned blocks were rerun.

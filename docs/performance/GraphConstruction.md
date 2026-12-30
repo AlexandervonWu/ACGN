@@ -112,3 +112,20 @@ The [recorded samples](matched-releases/profile-results.json) come from diagnost
 | Certified, checking port invocations | 5.04% → 0.12% | 5.60% → 0.08% |
 
 The replacement shape check itself occupied 0.32% of Certified execution samples. A graph retains at most one table from a successful scan. While checking, the old and new tables can both be live. Neither table is copied into certificates or traces. The drop in the total invariant scan, which includes the new checks, supports a real reduction in work. Overall allocation weights fell from about 833 to 459 GB in Fast and 6.82 to 4.78 TB in Certified. These are cumulative allocation estimates over a whole run. They do not measure the live heap.
+
+## Local regression gates
+
+A separate, clean checkout of the pinned candidate passed the following tests. The Lean proof files use Lean 4.35.0. The predicate development suite also uses the project's pinned proof toolchain.
+
+```bash
+for proof in docs/performance/*.lean; do lean "$proof"; done
+bash scripts/run_bounded_ci_java_tests.sh
+bash scripts/predicate_rules/check.sh --development
+bash scripts/run_slot_typing_ablation_tests.sh
+bash scripts/run_slot_typing_synthetic_tests.sh
+bash scripts/verify_v384_release.sh
+```
+
+The predicate check retained 501 ranked stable-form equalities, 622 descending alternatives and equal forms for 1,331 structural and 23 command-scoped indexed proofs. Verification of v3.8.4 used its original producer and reproduced the six historical paper tables. The candidate has no release tag. The published runner and headline tables still describe v3.8.4.
+
+The [verification script](matched-releases/verify.py) checks the stored block totals, independent evidence hashes and counters, membership ledgers and stage samples. The full raw checks use [compare_runs.py](../experimental-results/v3.8.4/compare_runs.py) against the two sealed artifact directories and [replay_controls.py](../experimental-results/v3.8.4/replay_controls.py) on the fresh study and candidate JAR. Comparing the three controls checks the TSV content, including decompression for the reference scores.
