@@ -1,0 +1,41 @@
+--- a/instrument.py
++++ b/instrument.py
+@@ -5 +5 @@
+-here = Path(__file__).resolve().parent
++here = Path.cwd()/'docs/performance/nested-prefix'
+@@ -15 +15,3 @@
+-assert digest(current) == '01ac19e7c78c39a54c5582fe955cca4ab80edd4c03ebda51b25dc9509cdfdc40'
++nested = subprocess.check_output(['git', 'show', 'e955c9d24b54953f77f56102daec690b0aaf29c7:'+str(source)], cwd=repo, text=True)
++assert digest(current) == '97d47547974ee1db2985b9ef63f5f3a64c27e57525d82a992eb32a5071c8924b'
++assert digest(nested) == '01ac19e7c78c39a54c5582fe955cca4ab80edd4c03ebda51b25dc9509cdfdc40'
+@@ -24,2 +26,2 @@
+-flat = once(current, 'return nestedOrder(term.children(), best.children(), names);', 'return -1;')
+-for name, code in [('Previous', previous), ('Flat', flat)]:
++flat = once(nested, 'return nestedOrder(term.children(), best.children(), names);', 'return -1;')
++for name, code in [('Previous', previous), ('Flat', flat), ('Nested', nested)]:
+@@ -35,0 +38 @@
++        var reference = Nested.PrefixBound.prepare(term);
+@@ -44 +47 @@
+-text = once(text, '                    if (bound != null) bound.record(best);', '''                    if ((bound == null) != (previous == null) || (bound == null) != (flat == null))
++text = once(text, '                    if (bound != null) bound.record(best);', '''                    if ((bound == null) != (reference == null) || (bound == null) != (previous == null) || (bound == null) != (flat == null))
+@@ -48,0 +52 @@
++                        reference.record(best);
+@@ -56,0 +61,8 @@
++                    if (reference.loses(names) != skip)
++                        throw new AssertionError("changed skip");
++                    if (bound.fixedDomains) {
++                        var cached = bound.domains.clone();
++                        if (bound.domainOrder(names) != 0 || !java.util.Arrays.equals(cached, bound.domains))
++                            throw new AssertionError("incorrect cached declaration");
++                        System.arraycopy(cached, 0, bound.domains, 0, cached.length);
++                    }
+@@ -89,0 +102 @@
++                        reference.record(candidate);
+--- a/census.sh
++++ b/census.sh
+@@ -11 +11 @@
+-assert sha(sys.argv[1]) == '6097b660b3da9516722b5d565313e2748a07b423d19e6d9f7f5c6cbe962cebb3'
++assert sha(sys.argv[1]) == 'a7cb0b8d67cc860b8c7863dfeea8677bbf946df9355bedbc7dd1a0bb292dbc4d'
+@@ -19 +19 @@
+-    python3 -B "$here/instrument.py" "$WORK/build"
++    python3 -B "$(dirname "$0")/instrument.py" "$WORK/build"

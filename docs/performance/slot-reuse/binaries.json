@@ -1,0 +1,17 @@
+[
+  {
+    "id": "a",
+    "commit": "c62b1dfb6ee7b3dcba7e9fc02cbf0cb7aec6c1bd",
+    "jar": "8075e99a4983fabb81e4a5bf5357db07993a31c71dc51faa0a800fdcaa14bcbe"
+  },
+  {
+    "id": "b",
+    "commit": "e955c9d24b54953f77f56102daec690b0aaf29c7",
+    "jar": "6097b660b3da9516722b5d565313e2748a07b423d19e6d9f7f5c6cbe962cebb3"
+  },
+  {
+    "id": "c",
+    "commit": "ab4f342b4cdfb487e0c514adb47ce28f8f07c87b",
+    "jar": "a7cb0b8d67cc860b8c7863dfeea8677bbf946df9355bedbc7dd1a0bb292dbc4d"
+  }
+]
