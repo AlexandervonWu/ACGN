@@ -49,6 +49,8 @@ The ranking regression did not reproduce. The earlier 0.83% increase is outside 
 
 Fast gave the same 61,598 distances on each run, summing to 664,083. The initial estimate leaves a small slowdown possible. Nine of the twelve blocks favored A and the log change was +0.46% in AB and +0.49% in BA. To check that direction independently, schedule [another sixteen pairs](matched-releases/replicate.json) after the candidate study. Report these as a separate replication whatever the outcome. Keep the first interval and avoid selecting the best repeats.
 
+The [independent replication](matched-releases/replicate-results.json) split evenly, eight wins per release. Mean elapsed times were 43.730 s and 43.722 s (−0.02%, interval −0.74% to +0.70%). Engine CPU changed by −0.49% (−1.50% to +0.53%). Elapsed time was +0.65% when A ran first and −0.68% when B ran first. The direction followed order this time. Across both experiments there is no repeatable Fast regression at this resolution. This does not establish an exactly zero effect.
+
 [All sixteen membership audits](matched-releases/rank-membership.json) matched the ordered contents of the 181 questions and 4,323 reference entries. Every parse retry ledger was empty.
 
 ## Natural Slotted results
