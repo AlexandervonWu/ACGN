@@ -1,5 +1,103 @@
 # Prefix pruning through nested commutative operators
 
+For example, exchanging two bound names can turn an equality over
+`x, y` into an equality over `y, x`. Comparing the first operand would
+decide too early. Once both equalities have the same sorted children, the
+next ordered sibling can decide the result. The visitor can now prove
+that tie without building the two reordered trees.
+
+The [production change](../../src/is/fivefivefive/CanDis/core/egraph/SlotCanonicalizer.java)
+is confined to the private Slotted prefix checker. It avoids building
+losing candidates. Enumeration, rewrites, sort order and the main
+Fast and Certified comparison engines are unchanged. The measured
+revision is `e955c9d24` against `c62b1dfb6`. The subsequent commits
+add diagnostics and results outside the measured path.
+
+## How often the rule applies
+
+The [census](nested-prefix/counts.json) counts a hit once per row when
+any eligible mixed-type pass skips at least one construction. The last
+two rows overlap the others. The datasets also overlap each other.
+
+| Population | Rows | Mixed competition | Previous hits | New hits |
+|---|---:|---:|---:|---:|
+| Original scored pairs | 61,598 | 3,431 | 2,043 | 2,477 |
+| Additional declarations in representative files | 510,792 | 110,488 | 3,331 | 108,932 |
+| Additional declarations weighted by path | 911,713 | 217,683 | 4,625 | 215,384 |
+| Of which seven generated modules | 503,810 | 197,718 | 0 | 197,718 |
+| Remaining additional occurrences | 407,903 | 19,965 | 4,625 | 17,666 |
+| Additional native pair inventory | 94,385 | 4,899 | 3,000 | 3,416 |
+| Additional raw-distinct pair inventory | 59,883 | 3,370 | 1,890 | 2,300 |
+
+We verified all 74,319 additional paths, their lengths and hashes. The
+48,762 import-safe representatives include the same 581 load failures
+covering 599 paths. Every local predicate on loaded files except generated
+dollar names is included. The last two rows join those predicate results
+to the existing pair inventory. This is a fresh bounded typed Slotted
+search audit, independent of Alloy satisfiability. It does not rerun the
+historical additional solver or native proof pipeline.
+
+The [decision counts](nested-prefix/decisions.json) include every visit
+after the first mapping per mixed traversal. Full scoring supplies the
+number of actual strict losses. The middle column disables only recursion
+into commutative children and keeps the new immutable header comparisons
+and ordered body projection.
+
+| Population | Competitors | Previous skips | Without recursion | Full new rule | Strict losses |
+|---|---:|---:|---:|---:|---:|
+| Original | 35,025 | 10,657 | 12,205 | 20,990 | 22,568 |
+| Additional, path weighted | 6,357,658 | 23,853 | 453,901 | 6,289,524 | 6,331,571 |
+| Generated subset | 5,831,880 | 0 | 411,840 | 5,831,880 | 5,831,880 |
+| Remaining additional | 525,778 | 23,853 | 42,061 | 457,644 | 499,691 |
+
+Recursion accounts for 8,785 extra original skips and 5,835,623 extra
+additional skips. On the generated subset it catches all 5,420,040 cases
+that previously stopped at nested inequality or conjunction. See the
+[earlier breakdown](mixed-prefix/natural/README.md). The visitor still
+scores 1,578 original and 42,047 additional mixed strict losses in full.
+It also preserves every tie and improvement. Uniform-type blocks share
+the same checker. Their skip counts rose from 35,108 to 61,246 and from
+43,747 to 348,234 respectively.
+
+Every new rejection was a strict loss. No earlier rejection disappeared.
+Across 687,482 original side visits and 8,339,798 additional representative
+visits (15,566,570 weighted), the selected object agreed by identity with
+full scoring after every visit. The [prior census comparison](nested-prefix/history.json)
+also checked each module, declaration identity, old decision counts,
+visits, pass and cap counts, original distance and graph statistics.
+Three additional declarations hit the 40,320 cap, covering five occurrences.
+These checks establish parity for the specified traversal, including its cap.
+
+## Paired performance controls
+
+[Four order-balanced blocks](nested-prefix/timings.json) compare the
+production JARs with separate JVMs in AB, BA, BA, AB order. Each original
+pair uses two warmups and the median of three timed comparisons after
+parsing and adaptation. Each generated module uses two warmups and the
+median of three passes over all its typed inputs. Figures are sums of
+thread CPU or allocated bytes across the four blocks, expressed as
+percentage changes. Negative values indicate a saving. The CPU range
+gives the smallest and largest paired changes across blocks.
+
+| Workload | Size | CPU | Block range | Allocated bytes |
+|---|---:|---:|---:|---:|
+| All original pairs | 61,598 | −2.00% | −3.85 to −0.57% | −3.16% |
+| Any extra skip | 5,296 | −14.28% | −15.89 to −12.98% | −16.80% |
+| Of which recursive mixed gains | 1,386 | −9.91% | −12.10 to −8.77% | −12.54% |
+| Checked, unchanged skip count | 3,865 | +1.86% | −0.44 to +3.52% | +0.03% |
+| No active check | 52,437 | +0.94% | −0.87 to +2.32% | +0.04% |
+| Crowdfunding, module 527 | 4,177 predicates | −15.16% | −18.81 to −9.49% | −24.07% |
+| EPXCrowdsale, module 532 | 5,202 predicates | −39.75% | −40.70 to −39.12% | −42.97% |
+
+The control group that never called the checker also slowed slightly.
+The extra scan can cost time when it proves no loss, but these four
+blocks do not isolate the small difference from JVM variation. Large
+repeated bags can require quadratic sibling scans at a level. The two
+generated controls are the smallest by predicate count and their output
+digests matched across all trials. Their times do not estimate the whole
+additional corpus. These are isolated CPU measurements, excluding file
+loading, parsing and the other stages of the full study.
+
 ## Proof before integration
 
 [PrefixOrder.Nested](PrefixOrder.lean) models structural values separately

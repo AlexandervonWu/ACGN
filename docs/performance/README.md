@@ -1,5 +1,8 @@
 # Avoiding repeated work in CanDis
 
+The [nested prefix study](NestedPrefix.md) checks recursive commutative
+comparisons against full scoring on the original and additional datasets.
+
 The [mixed-type prefix study](MixedPrefix.md) extends pruning to independent
 declarations of different types. It compares the new visitor with v3.8.3
 and includes a full scoring check of every skipped mixed-type grid candidate.

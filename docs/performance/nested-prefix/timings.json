@@ -1,0 +1,337 @@
+{
+  "formDigests": {
+    "527": "109ca36c995c2f2dbe6855c4b978e19c890c74d4e5c16d710b3cf7997162565b",
+    "532": "8e5e4ec7036e997c8bcbbe18a57f805a9b6a1486b0a9ac92b2feefb8feebe809"
+  },
+  "generated": [
+    {
+      "block": 0,
+      "bytes": 1135968144,
+      "cpuNs": 247807127,
+      "module": 527,
+      "version": 0
+    },
+    {
+      "block": 0,
+      "bytes": 3341322736,
+      "cpuNs": 684807937,
+      "module": 532,
+      "version": 0
+    },
+    {
+      "block": 0,
+      "bytes": 863904304,
+      "cpuNs": 201182751,
+      "module": 527,
+      "version": 1
+    },
+    {
+      "block": 0,
+      "bytes": 1913217160,
+      "cpuNs": 413793657,
+      "module": 532,
+      "version": 1
+    },
+    {
+      "block": 1,
+      "bytes": 1153749032,
+      "cpuNs": 253521638,
+      "module": 527,
+      "version": 0
+    },
+    {
+      "block": 1,
+      "bytes": 3342566680,
+      "cpuNs": 703078443,
+      "module": 532,
+      "version": 0
+    },
+    {
+      "block": 1,
+      "bytes": 872267368,
+      "cpuNs": 214662551,
+      "module": 527,
+      "version": 1
+    },
+    {
+      "block": 1,
+      "bytes": 1913464456,
+      "cpuNs": 416940406,
+      "module": 532,
+      "version": 1
+    },
+    {
+      "block": 2,
+      "bytes": 1136048520,
+      "cpuNs": 249397153,
+      "module": 527,
+      "version": 0
+    },
+    {
+      "block": 2,
+      "bytes": 3341322736,
+      "cpuNs": 686204146,
+      "module": 532,
+      "version": 0
+    },
+    {
+      "block": 2,
+      "bytes": 862290856,
+      "cpuNs": 207140799,
+      "module": 527,
+      "version": 1
+    },
+    {
+      "block": 2,
+      "bytes": 1881802888,
+      "cpuNs": 414418668,
+      "module": 532,
+      "version": 1
+    },
+    {
+      "block": 3,
+      "bytes": 1135950816,
+      "cpuNs": 244934729,
+      "module": 527,
+      "version": 0
+    },
+    {
+      "block": 3,
+      "bytes": 3341322736,
+      "cpuNs": 699856375,
+      "module": 532,
+      "version": 0
+    },
+    {
+      "block": 3,
+      "bytes": 865364128,
+      "cpuNs": 221695476,
+      "module": 527,
+      "version": 1
+    },
+    {
+      "block": 3,
+      "bytes": 1913917104,
+      "cpuNs": 426107144,
+      "module": 532,
+      "version": 1
+    }
+  ],
+  "original": [
+    {
+      "block": 0,
+      "groups": {
+        "nestedMixed": {
+          "bytes": 1742949760,
+          "cpuNs": 452283670
+        },
+        "newUniform": {
+          "bytes": 2871431208,
+          "cpuNs": 633874644
+        },
+        "noChecks": {
+          "bytes": 17959036944,
+          "cpuNs": 3905551010
+        },
+        "otherMixed": {
+          "bytes": 176501080,
+          "cpuNs": 40769332
+        },
+        "sameSkipsChecked": {
+          "bytes": 2461570232,
+          "cpuNs": 575757398
+        }
+      },
+      "version": 0
+    },
+    {
+      "block": 0,
+      "groups": {
+        "nestedMixed": {
+          "bytes": 1522033576,
+          "cpuNs": 397569500
+        },
+        "newUniform": {
+          "bytes": 2289209808,
+          "cpuNs": 512304058
+        },
+        "noChecks": {
+          "bytes": 17932889072,
+          "cpuNs": 3871407224
+        },
+        "otherMixed": {
+          "bytes": 167786968,
+          "cpuNs": 38025431
+        },
+        "sameSkipsChecked": {
+          "bytes": 2458160792,
+          "cpuNs": 573211330
+        }
+      },
+      "version": 1
+    },
+    {
+      "block": 1,
+      "groups": {
+        "nestedMixed": {
+          "bytes": 1737793272,
+          "cpuNs": 437912863
+        },
+        "newUniform": {
+          "bytes": 2862038144,
+          "cpuNs": 637516935
+        },
+        "noChecks": {
+          "bytes": 17899291048,
+          "cpuNs": 3895142441
+        },
+        "otherMixed": {
+          "bytes": 175881936,
+          "cpuNs": 41833078
+        },
+        "sameSkipsChecked": {
+          "bytes": 2453720472,
+          "cpuNs": 574185382
+        }
+      },
+      "version": 0
+    },
+    {
+      "block": 1,
+      "groups": {
+        "nestedMixed": {
+          "bytes": 1518957408,
+          "cpuNs": 398520829
+        },
+        "newUniform": {
+          "bytes": 2285278072,
+          "cpuNs": 522594182
+        },
+        "noChecks": {
+          "bytes": 17907578792,
+          "cpuNs": 3936980298
+        },
+        "otherMixed": {
+          "bytes": 167575168,
+          "cpuNs": 39776667
+        },
+        "sameSkipsChecked": {
+          "bytes": 2454158352,
+          "cpuNs": 583187941
+        }
+      },
+      "version": 1
+    },
+    {
+      "block": 2,
+      "groups": {
+        "nestedMixed": {
+          "bytes": 1732623264,
+          "cpuNs": 430505574
+        },
+        "newUniform": {
+          "bytes": 2853979496,
+          "cpuNs": 612821233
+        },
+        "noChecks": {
+          "bytes": 17856868056,
+          "cpuNs": 3855653855
+        },
+        "otherMixed": {
+          "bytes": 175557320,
+          "cpuNs": 40446444
+        },
+        "sameSkipsChecked": {
+          "bytes": 2446582120,
+          "cpuNs": 568479173
+        }
+      },
+      "version": 0
+    },
+    {
+      "block": 2,
+      "groups": {
+        "nestedMixed": {
+          "bytes": 1519168656,
+          "cpuNs": 392730190
+        },
+        "newUniform": {
+          "bytes": 2285572520,
+          "cpuNs": 510373947
+        },
+        "noChecks": {
+          "bytes": 17907569696,
+          "cpuNs": 3945211441
+        },
+        "otherMixed": {
+          "bytes": 167709816,
+          "cpuNs": 39944848
+        },
+        "sameSkipsChecked": {
+          "bytes": 2453832968,
+          "cpuNs": 588478340
+        }
+      },
+      "version": 1
+    },
+    {
+      "block": 3,
+      "groups": {
+        "nestedMixed": {
+          "bytes": 1740500616,
+          "cpuNs": 433001079
+        },
+        "newUniform": {
+          "bytes": 2866891216,
+          "cpuNs": 624487105
+        },
+        "noChecks": {
+          "bytes": 17935735992,
+          "cpuNs": 3858674093
+        },
+        "otherMixed": {
+          "bytes": 176534744,
+          "cpuNs": 42985646
+        },
+        "sameSkipsChecked": {
+          "bytes": 2459355064,
+          "cpuNs": 566144484
+        }
+      },
+      "version": 0
+    },
+    {
+      "block": 3,
+      "groups": {
+        "nestedMixed": {
+          "bytes": 1521409584,
+          "cpuNs": 391145479
+        },
+        "newUniform": {
+          "bytes": 2288247264,
+          "cpuNs": 510824660
+        },
+        "noChecks": {
+          "bytes": 17929911536,
+          "cpuNs": 3906680283
+        },
+        "otherMixed": {
+          "bytes": 168030144,
+          "cpuNs": 42229082
+        },
+        "sameSkipsChecked": {
+          "bytes": 2458079448,
+          "cpuNs": 582283544
+        }
+      },
+      "version": 1
+    }
+  ],
+  "pairs": {
+    "nestedMixed": 1386,
+    "newUniform": 3594,
+    "noChecks": 52437,
+    "otherMixed": 316,
+    "sameSkipsChecked": 3865
+  }
+}

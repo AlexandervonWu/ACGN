@@ -12,7 +12,17 @@ with (work/'original.tsv').open() as f:
     paths = [line.split('\t')[1] for line in f]
 assert len(groups)==len(paths)==len(set(paths))==61598
 assert all(int(r['id'])==i for i,r in enumerate(groups))
-data = {'pairs':Counter(r['class'] for r in groups), 'original':[], 'generated':[], 'formDigests':{}}
+data = {'original':[], 'generated':[], 'formDigests':{}}
+# A same-skips comparison may never call PrefixBound.loses.
+entered = set()
+with (work/'final-original/declarations.tsv').open() as f:
+    for r in csv.DictReader(f, delimiter='\t'):
+        if int(r['prepared']) or int(r['uniformPrepared']): entered.add(int(r['id']))
+for i,g in enumerate(groups):
+    if g['class']=='sameSkips':
+        g['class']='sameSkipsChecked' if i in entered else 'noChecks'
+    else: assert i in entered
+data['pairs']=Counter(r['class'] for r in groups)
 assert (work/'control.log').read_text().endswith('Finished\n')
 for block in range(4):
     for version in (0,1):

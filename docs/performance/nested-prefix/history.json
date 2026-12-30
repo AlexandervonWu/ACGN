@@ -1,0 +1,22 @@
+{
+  "final-ordinary": {
+    "declarations": 258887,
+    "modules": 48755,
+    "pairs": 0
+  },
+  "final-original": {
+    "declarations": 123196,
+    "modules": 61598,
+    "pairs": 61598
+  },
+  "giant": {
+    "declarations": 133291,
+    "modules": 1,
+    "pairs": 0
+  },
+  "large": {
+    "declarations": 118614,
+    "modules": 6,
+    "pairs": 0
+  }
+}
