@@ -5,13 +5,13 @@
       "distanceSum": 0,
       "engineCpuSeconds": [
         65.364103453,
-        66.44356984
+        63.064538026
       ],
       "reorderedMapFields": 0,
       "rows": 5500,
       "wallSeconds": [
         6.83,
-        6.97
+        6.86
       ],
       "zeros": 5500
     },
@@ -20,13 +20,13 @@
       "distanceSum": 11631,
       "engineCpuSeconds": [
         0.713859544,
-        0.723612623
+        0.698185009
       ],
       "reorderedMapFields": 0,
       "rows": 5500,
       "wallSeconds": [
         2.53,
-        2.54
+        2.59
       ],
       "zeros": 2585
     },
@@ -35,13 +35,13 @@
       "distanceSum": 3744,
       "engineCpuSeconds": [
         0.75529259,
-        0.761181778
+        0.750109219
       ],
       "reorderedMapFields": 0,
       "rows": 5500,
       "wallSeconds": [
         2.54,
-        2.57
+        2.56
       ],
       "zeros": 3628
     },
@@ -50,13 +50,13 @@
       "distanceSum": 11631,
       "engineCpuSeconds": [
         1.032373364,
-        0.994978473
+        1.009748535
       ],
       "reorderedMapFields": 0,
       "rows": 5500,
       "wallSeconds": [
         2.57,
-        2.64
+        2.56
       ],
       "zeros": 2585
     },
@@ -65,13 +65,13 @@
       "distanceSum": 3744,
       "engineCpuSeconds": [
         1.081374281,
-        1.112518736
+        0.990089248
       ],
       "reorderedMapFields": 0,
       "rows": 5500,
       "wallSeconds": [
         2.67,
-        2.69
+        2.6
       ],
       "zeros": 3628
     },
@@ -80,13 +80,13 @@
       "distanceSum": 0,
       "engineCpuSeconds": [
         1.494241792,
-        1.539334914
+        1.580073764
       ],
       "reorderedMapFields": 0,
       "rows": 5500,
       "wallSeconds": [
         2.65,
-        2.69
+        2.61
       ],
       "zeros": 5500
     },
@@ -95,13 +95,13 @@
       "distanceSum": 0,
       "engineCpuSeconds": [
         337.768657717,
-        339.888753623
+        340.972394113
       ],
       "reorderedMapFields": 0,
       "rows": 5500,
       "wallSeconds": [
         24.44,
-        24.52
+        24.6
       ],
       "zeros": 5500
     }
@@ -113,13 +113,13 @@
       "distanceSum": 664083,
       "engineCpuSeconds": [
         359.690875,
-        354.867336849
+        369.797902282
       ],
       "reorderedMapFields": 0,
       "rows": 61598,
       "wallSeconds": [
         44.11,
-        44.3
+        44.22
       ],
       "zeros": 18778
     },
@@ -128,13 +128,13 @@
       "distanceSum": 1014962,
       "engineCpuSeconds": [
         3.477831409,
-        3.490323767
+        3.481154636
       ],
       "reorderedMapFields": 0,
       "rows": 61598,
       "wallSeconds": [
         18.56,
-        18.63
+        18.77
       ],
       "zeros": 820
     },
@@ -143,13 +143,13 @@
       "distanceSum": 986687,
       "engineCpuSeconds": [
         4.442414629,
-        4.39048943
+        4.433761154
       ],
       "reorderedMapFields": 0,
       "rows": 61598,
       "wallSeconds": [
         18.66,
-        19.07
+        18.88
       ],
       "zeros": 2160
     },
@@ -158,13 +158,13 @@
       "distanceSum": 1022926,
       "engineCpuSeconds": [
         3.582763076,
-        3.660440941
+        3.679597347
       ],
       "reorderedMapFields": 0,
       "rows": 61598,
       "wallSeconds": [
         18.7,
-        18.88
+        19.02
       ],
       "zeros": 820
     },
@@ -173,13 +173,13 @@
       "distanceSum": 994542,
       "engineCpuSeconds": [
         4.69818237,
-        4.493258285
+        4.470394187
       ],
       "reorderedMapFields": 0,
       "rows": 61598,
       "wallSeconds": [
         18.96,
-        19.06
+        18.93
       ],
       "zeros": 2160
     },
@@ -188,13 +188,13 @@
       "distanceSum": 1005568,
       "engineCpuSeconds": [
         12.787991707,
-        12.89695557
+        13.735092132
       ],
       "reorderedMapFields": 0,
       "rows": 61598,
       "wallSeconds": [
         19.34,
-        19.31
+        19.92
       ],
       "zeros": 2228
     },
@@ -203,13 +203,13 @@
       "distanceSum": 664083,
       "engineCpuSeconds": [
         3583.102724715,
-        3589.126446409
+        3587.997519564
       ],
       "reorderedMapFields": 0,
       "rows": 61598,
       "wallSeconds": [
         256.26,
-        255.39
+        256.33
       ],
       "zeros": 18778
     }
@@ -249,9 +249,9 @@
       "runId": "c418e744-d8b1-44fe-8b4f-dbfa1bc4e703"
     },
     {
-      "commit": "475e580363b428df2e7de01c2da145ab49e6a5bd",
-      "jar": "d479f579db96d60f8402e0cc8db9f01ade07b9c1d1b8309e2791c68d9829f42f",
-      "runId": "0a9dfc37-a006-43b0-af1a-be4814783553"
+      "commit": "c62b1dfb6ee7b3dcba7e9fc02cbf0cb7aec6c1bd",
+      "jar": "8075e99a4983fabb81e4a5bf5357db07993a31c71dc51faa0a800fdcaa14bcbe",
+      "runId": "3d22dd49-dd76-4e26-b869-e860b839b22a"
     }
   ],
   "slot-typing-natural": {
@@ -260,13 +260,13 @@
       "distanceSum": 1005568,
       "engineCpuSeconds": [
         13.32028127,
-        13.531545867
+        13.262520817
       ],
       "reorderedMapFields": 0,
       "rows": 61598,
       "wallSeconds": [
         19.04,
-        19.51
+        19.75
       ],
       "zeros": 2228
     },
@@ -275,13 +275,13 @@
       "distanceSum": 1011552,
       "engineCpuSeconds": [
         10.961050444,
-        10.773319446
+        10.67843844
       ],
-      "reorderedMapFields": 4597,
+      "reorderedMapFields": 3322,
       "rows": 61598,
       "wallSeconds": [
         19.59,
-        19.77
+        19.35
       ],
       "zeros": 2228
     }

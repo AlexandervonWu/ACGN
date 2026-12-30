@@ -21,7 +21,7 @@
 +++ b/run.py
 @@ -18 +18 @@
 -assert sha(jar)==json.loads((study/'run-receipt.json').read_text())['experimentJar']['sha256']
-+assert sha(jar)=='d479f579db96d60f8402e0cc8db9f01ade07b9c1d1b8309e2791c68d9829f42f'
++assert sha(jar)=='8075e99a4983fabb81e4a5bf5357db07993a31c71dc51faa0a800fdcaa14bcbe'
 @@ -42 +42 @@
 -    row=[u['path'],u['predicate'],u['sourceSha256'],u['representationSha256'],t['representationSha256'],u['iterations'],u['rewriteApplications'],rounds]
 +    row=[u['path'],u['predicate'],u['sourceSha256'],u['representationSha256'],t['representationSha256'],u['iterations'],u['rewriteApplications'],rounds,m]
@@ -43,7 +43,7 @@
 +cli.add_argument('baseline',type=Path)
 @@ -22 +23 @@
 -receipt=json.loads((study/'headline/run-receipt.json').read_bytes())
-+expected_jar='d479f579db96d60f8402e0cc8db9f01ade07b9c1d1b8309e2791c68d9829f42f'
++expected_jar='8075e99a4983fabb81e4a5bf5357db07993a31c71dc51faa0a800fdcaa14bcbe'
 @@ -24 +25,2 @@
 -assert sha(args.jar)==receipt['experimentJar']['sha256']
 +assert sha(args.jar)==expected_jar

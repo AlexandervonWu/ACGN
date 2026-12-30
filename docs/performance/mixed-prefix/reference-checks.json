@@ -6,12 +6,12 @@
   "oracleLinks": 4142,
   "oracleSha256": "41a47ded6d8227b5978fc32e73bd5745e867055a4f4e51cbb003ecb70b66197a",
   "producer": {
-    "commit": "475e580363b428df2e7de01c2da145ab49e6a5bd",
-    "decisions": "73dcf7f244a6d9cffd8628fc3675856074eb7d87b2a723481a8e18baf4c09dc9",
-    "jarSha256": "d479f579db96d60f8402e0cc8db9f01ade07b9c1d1b8309e2791c68d9829f42f",
-    "parity": "0eb492f15e94044a9e4ae84762572ba0d22af0a6ebd489db071f7c7996d85ad3",
+    "commit": "c62b1dfb6ee7b3dcba7e9fc02cbf0cb7aec6c1bd",
+    "decisions": "d6660f27b5a6e358c980945ab9f4c6cada4cbaae5fca3227cea3c7eaebad75e4",
+    "jarSha256": "8075e99a4983fabb81e4a5bf5357db07993a31c71dc51faa0a800fdcaa14bcbe",
+    "parity": "53443b9f3caf6c80112b6edb6ae99045cfa8b0a69faf79089520b77c22be154a",
     "references": "b3582937fad909d73116cb1b85b01e4309abab238b97e86bab777f05708f0a9d",
-    "runId": "0a9dfc37-a006-43b0-af1a-be4814783553"
+    "runId": "3d22dd49-dd76-4e26-b869-e860b839b22a"
   },
   "readers": {
     "docs/experimental-results/v3.8/comparison-reduction/OracleFirst.java": "c26b0378635fb4cd56b9c8fcbe55239dc4e10e74a1fe5b431412eada4b0ee62e",
