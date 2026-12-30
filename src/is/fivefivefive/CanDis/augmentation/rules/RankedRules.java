@@ -127,16 +127,30 @@ final class RankedRules {
         if (!p.tag().equals(v.tag()) || size!=v.children().size()) return List.of();
         if (size==0) return List.of(bound);
         boolean swap = size==2 && SWAPPABLE.contains(p.tag());
-        var answers = new ArrayList<Map<String,String>>();
+        List<Map<String,String>> answers = List.of();
         for (int flip=0;flip<=(swap?1:0);flip++) {
-            List<Map<String,String>> envs = List.of(bound);
-            for (int i=0;i<size && !envs.isEmpty();i++) {
-                var next = new ArrayList<Map<String,String>>();
-                for (var env : envs)
-                    next.addAll(unify(p.children().get(i),v.children().get(flip==0?i:1-i),env));
-                envs = next;
+            // Each order starts with one substitution. Forward the whole child
+            // result while there is only one input, even when the child branches.
+            var envs = unify(p.children().get(0), v.children().get(flip), bound);
+            for (int i=1;i<size && !envs.isEmpty();i++) {
+                int j = flip == 0 ? i : 1-i;
+                if (envs.size() == 1) {
+                    envs = unify(p.children().get(i), v.children().get(j), envs.get(0));
+                } else {
+                    var next = new ArrayList<Map<String,String>>();
+                    for (var env : envs)
+                        next.addAll(unify(p.children().get(i), v.children().get(j), env));
+                    envs = next;
+                }
             }
-            answers.addAll(envs);
+            // Child results are read-only. Keep direct matches before swapped ones.
+            if (answers.isEmpty()) {
+                answers = envs;
+            } else if (!envs.isEmpty()) {
+                var both = new ArrayList<>(answers);
+                both.addAll(envs);
+                answers = both;
+            }
         }
         return answers;
     }
