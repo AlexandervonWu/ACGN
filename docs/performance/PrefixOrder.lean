@@ -258,3 +258,59 @@ theorem mixed_winner {C : Type}
     exact loss.sound opr _ (sorted x)
 
 end PrefixOrder
+
+namespace PrefixOrder
+
+/-- The first visit has no incumbent. A singleton stream needs no pruning
+    state. Otherwise initialize the bound from the exact first object before
+    inspecting the next visit, even if later values can tie the first. -/
+def delayed {C State : Type} (start : C → State) (step : State → C → State)
+    (winner : State → C) : List C → Option C
+  | [] => none
+  | [a] => some a
+  | a :: b :: rest => some (winner ((b :: rest).foldl step (start a)))
+
+/-- The state is arbitrary. Its invariant need only hold for states reachable
+    by an initialized scan. This includes a permanently disabled bound. -/
+theorem delayed_refines {C State : Type}
+    (cmp : C → C → Ordering) (start : C → State)
+    (step : State → C → State) (winner : State → C)
+    (valid : State → Prop)
+    (init : ∀ a, valid (start a) ∧ winner (start a) = a)
+    (preserve : ∀ s x, valid s →
+      valid (step s x) ∧ winner (step s x) = choose cmp (winner s) x)
+    (visits : List C) :
+    delayed start step winner visits =
+      match visits with
+      | [] => none
+      | a :: rest => some (rest.foldl (choose cmp) a) := by
+  have scan (xs : List C) (s : State) (hs : valid s) :
+      winner (xs.foldl step s) = xs.foldl (choose cmp) (winner s) := by
+    induction xs generalizing s with
+    | nil => rfl
+    | cons x xs ih =>
+      obtain ⟨next, view⟩ := preserve s x hs
+      rw [List.foldl_cons, ih _ next, view, List.foldl_cons]
+  match visits with
+  | [] => rfl
+  | [_] => rfl
+  | a :: b :: rest =>
+    rw [delayed, scan _ _ (init a).1, (init a).2]
+
+/-- A sound rejection is an identity step. Building or declining the
+    bound just before the second visit therefore gives the same complete
+    object on every finite stream, including the empty and singleton cases. -/
+theorem delayed_strict {C : Type}
+    (cmp : C → C → Ordering) (reject : C → C → Bool)
+    (sound : ∀ x a, reject x a = true → cmp x a = .gt) (xs : List C) :
+    delayed id (fun a x => if reject x a then a else choose cmp a x) id xs =
+      match xs with
+      | [] => none
+      | a :: rest => some (rest.foldl (choose cmp) a) := by
+  apply delayed_refines cmp _ _ _ (fun _ => True) (by intro; exact ⟨trivial, rfl⟩)
+  intro a x _
+  cases h : reject x a with
+  | false => exact ⟨trivial, rfl⟩
+  | true => simp [choose, sound x a h]
+
+end PrefixOrder
