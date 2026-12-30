@@ -100,9 +100,20 @@ def main():
     s=load(ROOT/'strata.json')
     require(s['groupsSha']==strata.census()[1] and s['counts']==strata.COUNTS
             and s['jars']==strata.PLAN['jars'] and strata.summarize(s['rows'])==s['summary'],'Slotted groups')
+    schedule=load(ROOT/'warm.json')
     for f in ['warm','primed']:
         data=load(ROOT/f'{f}-results.json')
         require(warm.summarize(data['rows'])==data['summary'],f)
+        require(data['summary']['distinct']['count']==70 and
+                data['summary']['shortUntyped']['count']==60, 'Synthetic subgroups')
+        if f=='primed':
+            require(data['jars']==schedule['jars'],'Observer pins')
+        else:
+            require(all(data['summary'][a]['count']==260 for a in ('typed','untyped')),f)
+        expected={(i,j,s) for i,(_,order) in enumerate(schedule['blocks']) for j,s in enumerate(order)}
+        for group in data['summary']:
+            trials={(r['block'],r['position'],r['side']) for r in data['rows'] if r['group']==group}
+            require(trials==expected, (f,group))
     profiles=load(ROOT/'profile-results.json')
     require(profile_summary.shares(profiles['raw'])==profiles['percent'],'Sampling')
     print('Matched summaries and independent checks verified')

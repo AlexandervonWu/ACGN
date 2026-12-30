@@ -76,9 +76,24 @@ For the [constructed Slotted runs](matched-releases/capability-results.json) the
 
 The [assignment law](SlotReuse.lean) requires all first assignments to be written, and [delayed selection](PrefixOrder.lean) returns the sole candidate without needing a bound. In the released trace, each of the 70 selected typed cases with as many distinct types as bindings has exactly one visit per pass. In `SlotCanonicalizer.canonicalizeOnce`, preparation is guarded by an existing best object, so these cases never prepare or evaluate a prefix bound in v3.8.4. The old implementation prepared and declined a mixed block. Both implementations still rename, sort, add nodes and run the same rules. Untyped passes on these inputs can visit many candidates. A difference in typed times under the mixed schedule cannot by itself be attributed to pruning.
 
-The external SlotAudit warm loop at v3.8.3 acts directly on the measured JAR. For a row with zero measured rounds, the unchanged observer still verifies both untimed rounds for both arms. Use this to prime the same JVM before measurement. The observer checks the source digest and the representation from each actual call. Its thread CPU timers separate the unchanged adapter from representation. The driver changes only the input order, warmup and launch schedule. No changes to the observer, producer or release cohort.
+The external SlotAudit warm loop at v3.8.3 acts directly on the measured JAR. For a row with zero measured rounds, the unchanged observer still verifies both untimed rounds for both arms. Use this to prime the same JVM before measurement. The observer checks the source digest and the representation from each actual call. Its thread CPU timers separate the unchanged adapter from representation. The driver selects the two subgroups and changes input order, warmup, repetition counts and launch schedule. No changes to the observer, producer or release cohort.
 
 Use twelve independent balanced pairs, serial fresh one-processor JVMs with the same affinity, flags, corpus, order and initial arm parity within each pair. Alternate parity independently of release order. Prime the 60 small cases (two to four bindings with at least two types) for 16 untimed passes and the 40 remaining all-distinct cases for two untimed passes. Retain the two untimed rounds of the measured visit itself. Check the original 70 typed all-distinct and 60 small untyped populations separately. Measure the adapter alongside them to diagnose timing shifts outside search. Use medians within each predicate followed by sums across the specified population. Compare log ratios across JVM pairs. This is a check of the workload sensitivity of those two subgroups. The original mixed workload remains a valid observation in its own right.
+
+### Mixed and isolated measurements
+
+Across the 260 selected predicates the [five-shard comparison](matched-releases/warm-results.json) reduced total representation CPU by 58.60% typed (interval −59.15% to −58.06%) and 33.11% untyped (−34.16% to −32.05%). Summed median allocated bytes fell by 89.09% and 87.54% respectively. These are observer measurements per representation on a subset. The published grid covers all 540 predicates per arm and includes more work.
+
+The following entries give means across blocks of summed medians in **milliseconds of CPU**. The [serial control](matched-releases/primed-results.json) measured exactly the two subgroups selected from the initial screen.
+
+| Cases and schedule | v3.8.3 | v3.8.4 | Change | 95% interval |
+| --- | ---: | ---: | ---: | ---: |
+| 70 typed, all distinct, mixed schedule | 17.373 | 18.580 | +6.79% | +2.99% to +10.74% |
+| Same typed inputs, primed serial | 9.432 | 9.244 | −1.99% | −3.39% to −0.57% |
+| 60 small untyped, mixed schedule | 11.579 | 12.419 | +7.36% | +2.93% to +11.99% |
+| Same untyped inputs, primed serial | 6.606 | 6.561 | −0.67% | −2.13% to +0.81% |
+
+The slowdowns in the mixed schedule matter for that schedule. The unchanged adapter also slowed there, by 19.08% and 7.47%. In the serial control its intervals both included zero. Each of the 24 serial processes validated all 2,040 measured representations as well as the warmups. The typed comparison used 0.64% fewer allocated bytes and the untyped one 2.63% fewer. A persistent per-representation penalty did not reproduce. Different compilation histories and scheduling are plausible, but the control changed warmup, concurrency, affinity and workload mix together. It cannot single out a cause. There is no new special case for singleton permutations in the graph candidate.
 
 ## Reproduction
 

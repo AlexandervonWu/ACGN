@@ -1,0 +1,696 @@
+{
+  "cpu": 6,
+  "jars": {
+    "A": "0797d2d9f9aa96e017f48ae0119fccc5932b64095a02b2d55ddbf568c8106094",
+    "B": "a7cb0b8d67cc860b8c7863dfeea8677bbf946df9355bedbc7dd1a0bb292dbc4d"
+  },
+  "observer": "57ca84a995ab2a2765cfead3caa07358887a2ac6b0484d3215471bcb8bd1eb09",
+  "rows": [
+    {
+      "adapter": 0.001306552,
+      "block": 0,
+      "bytes": 60308472.0,
+      "count": 70,
+      "group": "distinct",
+      "outputSha": "f34b217bd6b23854007b3f87f8799e2abd33a1e6435adfe728f2324d0500b445",
+      "parity": 0,
+      "position": 0,
+      "seconds": 0.0092631315,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0001860795,
+      "block": 0,
+      "bytes": 41407512.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "outputSha": "f34b217bd6b23854007b3f87f8799e2abd33a1e6435adfe728f2324d0500b445",
+      "parity": 0,
+      "position": 0,
+      "seconds": 0.00646053,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0014002625,
+      "block": 0,
+      "bytes": 60231816.0,
+      "count": 70,
+      "group": "distinct",
+      "outputSha": "12794bf957baaf24c7a9a2e666dbad0b126ea2f3693345b1bd48628a41c0b168",
+      "parity": 0,
+      "position": 1,
+      "seconds": 0.0092398065,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0002052685,
+      "block": 0,
+      "bytes": 40523608.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "outputSha": "12794bf957baaf24c7a9a2e666dbad0b126ea2f3693345b1bd48628a41c0b168",
+      "parity": 0,
+      "position": 1,
+      "seconds": 0.0065407545,
+      "side": "B"
+    },
+    {
+      "adapter": 0.001287232,
+      "block": 1,
+      "bytes": 59772480.0,
+      "count": 70,
+      "group": "distinct",
+      "outputSha": "873b166f6a003c6cf1dde288c3a9a9a68322b941b948d789bd643bc527f72c33",
+      "parity": 1,
+      "position": 0,
+      "seconds": 0.0090482915,
+      "side": "B"
+    },
+    {
+      "adapter": 0.000192055,
+      "block": 1,
+      "bytes": 40184736.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "outputSha": "873b166f6a003c6cf1dde288c3a9a9a68322b941b948d789bd643bc527f72c33",
+      "parity": 1,
+      "position": 0,
+      "seconds": 0.0065698345,
+      "side": "B"
+    },
+    {
+      "adapter": 0.001298674,
+      "block": 1,
+      "bytes": 60314464.0,
+      "count": 70,
+      "group": "distinct",
+      "outputSha": "47d51daaafde3ca7a4b04e04bf2cf69dd631eb1aad6b150c2c66e95fe13797d4",
+      "parity": 1,
+      "position": 1,
+      "seconds": 0.0092336255,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0002002095,
+      "block": 1,
+      "bytes": 41411056.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "outputSha": "47d51daaafde3ca7a4b04e04bf2cf69dd631eb1aad6b150c2c66e95fe13797d4",
+      "parity": 1,
+      "position": 1,
+      "seconds": 0.0065431645,
+      "side": "A"
+    },
+    {
+      "adapter": 0.001317318,
+      "block": 2,
+      "bytes": 60078272.0,
+      "count": 70,
+      "group": "distinct",
+      "outputSha": "4c359062f65a6382e86563335ed1f2ce8e11879164574bb46b4021ec6c9ece20",
+      "parity": 0,
+      "position": 0,
+      "seconds": 0.00928844,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0001911695,
+      "block": 2,
+      "bytes": 40507800.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "outputSha": "4c359062f65a6382e86563335ed1f2ce8e11879164574bb46b4021ec6c9ece20",
+      "parity": 0,
+      "position": 0,
+      "seconds": 0.006495095,
+      "side": "B"
+    },
+    {
+      "adapter": 0.001538552,
+      "block": 2,
+      "bytes": 60312648.0,
+      "count": 70,
+      "group": "distinct",
+      "outputSha": "f82866c58db274d03e7b9f47e9bffcb15a387d3632a14f29cfa96231c2d0018b",
+      "parity": 0,
+      "position": 1,
+      "seconds": 0.0094779925,
+      "side": "A"
+    },
+    {
+      "adapter": 0.000195258,
+      "block": 2,
+      "bytes": 41408904.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "outputSha": "f82866c58db274d03e7b9f47e9bffcb15a387d3632a14f29cfa96231c2d0018b",
+      "parity": 0,
+      "position": 1,
+      "seconds": 0.006504644,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0013320205,
+      "block": 3,
+      "bytes": 60254880.0,
+      "count": 70,
+      "group": "distinct",
+      "outputSha": "75270d8837d0a0e2afeab0f945ba40e4bf1842609758fd86064f3d1f15c9e754",
+      "parity": 1,
+      "position": 0,
+      "seconds": 0.0096428335,
+      "side": "A"
+    },
+    {
+      "adapter": 0.000191604,
+      "block": 3,
+      "bytes": 41401344.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "outputSha": "75270d8837d0a0e2afeab0f945ba40e4bf1842609758fd86064f3d1f15c9e754",
+      "parity": 1,
+      "position": 0,
+      "seconds": 0.0067306515,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0014379015,
+      "block": 3,
+      "bytes": 59723376.0,
+      "count": 70,
+      "group": "distinct",
+      "outputSha": "0f8ae29aaf3927fd64f5da85c9da9678b8b79b6c1257018ada1b1f5c549cec76",
+      "parity": 1,
+      "position": 1,
+      "seconds": 0.0093840195,
+      "side": "B"
+    },
+    {
+      "adapter": 0.000213745,
+      "block": 3,
+      "bytes": 40181376.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "outputSha": "0f8ae29aaf3927fd64f5da85c9da9678b8b79b6c1257018ada1b1f5c549cec76",
+      "parity": 1,
+      "position": 1,
+      "seconds": 0.006674523,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0012869805,
+      "block": 4,
+      "bytes": 59785304.0,
+      "count": 70,
+      "group": "distinct",
+      "outputSha": "d25bd3e3d3d481cacec77dd4764393e695c2b97fd5c5afb368857a3fb66076a7",
+      "parity": 0,
+      "position": 0,
+      "seconds": 0.009225034,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0001933395,
+      "block": 4,
+      "bytes": 40207256.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "outputSha": "d25bd3e3d3d481cacec77dd4764393e695c2b97fd5c5afb368857a3fb66076a7",
+      "parity": 0,
+      "position": 0,
+      "seconds": 0.00644823,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0013295135,
+      "block": 4,
+      "bytes": 60258144.0,
+      "count": 70,
+      "group": "distinct",
+      "outputSha": "9f96428d25abc2a604eb0c2723cccefe14edd8ef60859efadbf6e14a137c60ad",
+      "parity": 0,
+      "position": 1,
+      "seconds": 0.0092061435,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0001915935,
+      "block": 4,
+      "bytes": 41387760.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "outputSha": "9f96428d25abc2a604eb0c2723cccefe14edd8ef60859efadbf6e14a137c60ad",
+      "parity": 0,
+      "position": 1,
+      "seconds": 0.006380773,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0013035325,
+      "block": 5,
+      "bytes": 60607224.0,
+      "count": 70,
+      "group": "distinct",
+      "outputSha": "52b961063d6da5c0a0fb16c6770d33496aff7d93b1d690639ee75c697cc93b20",
+      "parity": 1,
+      "position": 0,
+      "seconds": 0.009528,
+      "side": "A"
+    },
+    {
+      "adapter": 0.000204324,
+      "block": 5,
+      "bytes": 41694192.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "outputSha": "52b961063d6da5c0a0fb16c6770d33496aff7d93b1d690639ee75c697cc93b20",
+      "parity": 1,
+      "position": 0,
+      "seconds": 0.0067498735,
+      "side": "A"
+    },
+    {
+      "adapter": 0.00126508,
+      "block": 5,
+      "bytes": 60217608.0,
+      "count": 70,
+      "group": "distinct",
+      "outputSha": "379f41c4c499abfbfa8946bfa7afc18e69c8402cc48e48577e6d4262d5a23cdd",
+      "parity": 1,
+      "position": 1,
+      "seconds": 0.0090717625,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0001947435,
+      "block": 5,
+      "bytes": 40581984.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "outputSha": "379f41c4c499abfbfa8946bfa7afc18e69c8402cc48e48577e6d4262d5a23cdd",
+      "parity": 1,
+      "position": 1,
+      "seconds": 0.0064944485,
+      "side": "B"
+    },
+    {
+      "adapter": 0.001330141,
+      "block": 6,
+      "bytes": 60303936.0,
+      "count": 70,
+      "group": "distinct",
+      "outputSha": "1d6f29729fab8b6e9aa9fe656d52744183509dc7c182b7ddf6a6309fe22329ab",
+      "parity": 0,
+      "position": 0,
+      "seconds": 0.0095542975,
+      "side": "A"
+    },
+    {
+      "adapter": 0.000197809,
+      "block": 6,
+      "bytes": 41395200.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "outputSha": "1d6f29729fab8b6e9aa9fe656d52744183509dc7c182b7ddf6a6309fe22329ab",
+      "parity": 0,
+      "position": 0,
+      "seconds": 0.006655956,
+      "side": "A"
+    },
+    {
+      "adapter": 0.001303,
+      "block": 6,
+      "bytes": 59783160.0,
+      "count": 70,
+      "group": "distinct",
+      "outputSha": "c13e1293ef7d62036c13b62912fb9d655cb32212d11042f2aff7369026c290ab",
+      "parity": 0,
+      "position": 1,
+      "seconds": 0.009246065,
+      "side": "B"
+    },
+    {
+      "adapter": 0.000192555,
+      "block": 6,
+      "bytes": 40193040.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "outputSha": "c13e1293ef7d62036c13b62912fb9d655cb32212d11042f2aff7369026c290ab",
+      "parity": 0,
+      "position": 1,
+      "seconds": 0.006475734,
+      "side": "B"
+    },
+    {
+      "adapter": 0.001311032,
+      "block": 7,
+      "bytes": 59794680.0,
+      "count": 70,
+      "group": "distinct",
+      "outputSha": "b0a3cd0b8b68315154071fe515d4e06ccf038a408b91e6204dfe34af2b167842",
+      "parity": 1,
+      "position": 0,
+      "seconds": 0.009338083,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0002008845,
+      "block": 7,
+      "bytes": 40211880.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "outputSha": "b0a3cd0b8b68315154071fe515d4e06ccf038a408b91e6204dfe34af2b167842",
+      "parity": 1,
+      "position": 0,
+      "seconds": 0.006681841,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0013616335,
+      "block": 7,
+      "bytes": 60253920.0,
+      "count": 70,
+      "group": "distinct",
+      "outputSha": "f16242e3393c2dd7528a5702885cf5de4c0d272b7d0e040baffa2eb8238f399c",
+      "parity": 1,
+      "position": 1,
+      "seconds": 0.0091449615,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0001871585,
+      "block": 7,
+      "bytes": 41388072.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "outputSha": "f16242e3393c2dd7528a5702885cf5de4c0d272b7d0e040baffa2eb8238f399c",
+      "parity": 1,
+      "position": 1,
+      "seconds": 0.006449488,
+      "side": "A"
+    },
+    {
+      "adapter": 0.00132613,
+      "block": 8,
+      "bytes": 60215616.0,
+      "count": 70,
+      "group": "distinct",
+      "outputSha": "1240f76a56b7337a62668aaadc1db44e2698cf4b560d28c082aa8548454f5ba9",
+      "parity": 0,
+      "position": 0,
+      "seconds": 0.009172913,
+      "side": "B"
+    },
+    {
+      "adapter": 0.000205218,
+      "block": 8,
+      "bytes": 40588600.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "outputSha": "1240f76a56b7337a62668aaadc1db44e2698cf4b560d28c082aa8548454f5ba9",
+      "parity": 0,
+      "position": 0,
+      "seconds": 0.006460039,
+      "side": "B"
+    },
+    {
+      "adapter": 0.001319236,
+      "block": 8,
+      "bytes": 60304512.0,
+      "count": 70,
+      "group": "distinct",
+      "outputSha": "5053c4a9652454a897ba436562baf577d55c02319f1d2f8e1ce6deb5e8eb9d11",
+      "parity": 0,
+      "position": 1,
+      "seconds": 0.0096584365,
+      "side": "A"
+    },
+    {
+      "adapter": 0.000193374,
+      "block": 8,
+      "bytes": 41395896.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "outputSha": "5053c4a9652454a897ba436562baf577d55c02319f1d2f8e1ce6deb5e8eb9d11",
+      "parity": 0,
+      "position": 1,
+      "seconds": 0.0067758135,
+      "side": "A"
+    },
+    {
+      "adapter": 0.00138643,
+      "block": 9,
+      "bytes": 60330832.0,
+      "count": 70,
+      "group": "distinct",
+      "outputSha": "1170d7a24e87e026a340af18ddf04af31652d75c1f4c0de4c680e2babef8c889",
+      "parity": 1,
+      "position": 0,
+      "seconds": 0.009526218,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0002058545,
+      "block": 9,
+      "bytes": 41423440.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "outputSha": "1170d7a24e87e026a340af18ddf04af31652d75c1f4c0de4c680e2babef8c889",
+      "parity": 1,
+      "position": 0,
+      "seconds": 0.006643992,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0013093105,
+      "block": 9,
+      "bytes": 60267160.0,
+      "count": 70,
+      "group": "distinct",
+      "outputSha": "28049b897fcbb5d52ce9bd420f19c7957019ed4b8daedd17045caeb0dd3de512",
+      "parity": 1,
+      "position": 1,
+      "seconds": 0.0090941935,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0001979095,
+      "block": 9,
+      "bytes": 40635952.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "outputSha": "28049b897fcbb5d52ce9bd420f19c7957019ed4b8daedd17045caeb0dd3de512",
+      "parity": 1,
+      "position": 1,
+      "seconds": 0.0065182615,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0013321455,
+      "block": 10,
+      "bytes": 60303312.0,
+      "count": 70,
+      "group": "distinct",
+      "outputSha": "27d10d78b5855be357fd7f88937d41be1ddf5a9a9b58fa8f87e85caf4e588be0",
+      "parity": 0,
+      "position": 0,
+      "seconds": 0.0096042385,
+      "side": "A"
+    },
+    {
+      "adapter": 0.000208274,
+      "block": 10,
+      "bytes": 41395680.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "outputSha": "27d10d78b5855be357fd7f88937d41be1ddf5a9a9b58fa8f87e85caf4e588be0",
+      "parity": 0,
+      "position": 0,
+      "seconds": 0.00677664,
+      "side": "A"
+    },
+    {
+      "adapter": 0.00128588,
+      "block": 10,
+      "bytes": 59719944.0,
+      "count": 70,
+      "group": "distinct",
+      "outputSha": "12c2acadada36d58ef9f2ec13a59bf9c7d4650b61ef8d7bebd6fa667886a3887",
+      "parity": 0,
+      "position": 1,
+      "seconds": 0.009473879,
+      "side": "B"
+    },
+    {
+      "adapter": 0.000198709,
+      "block": 10,
+      "bytes": 40183560.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "outputSha": "12c2acadada36d58ef9f2ec13a59bf9c7d4650b61ef8d7bebd6fa667886a3887",
+      "parity": 0,
+      "position": 1,
+      "seconds": 0.0067716825,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0012853305,
+      "block": 11,
+      "bytes": 59782088.0,
+      "count": 70,
+      "group": "distinct",
+      "outputSha": "4e04c2b1679b08243dfe8e7db9e39af821d1b395d84d861c2b82ba59c9fb861a",
+      "parity": 1,
+      "position": 0,
+      "seconds": 0.009347141,
+      "side": "B"
+    },
+    {
+      "adapter": 0.000202543,
+      "block": 11,
+      "bytes": 40196120.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "outputSha": "4e04c2b1679b08243dfe8e7db9e39af821d1b395d84d861c2b82ba59c9fb861a",
+      "parity": 1,
+      "position": 0,
+      "seconds": 0.006601222,
+      "side": "B"
+    },
+    {
+      "adapter": 0.0013659685,
+      "block": 11,
+      "bytes": 60456120.0,
+      "count": 70,
+      "group": "distinct",
+      "outputSha": "f5004d7ef11a44e9e110fda0d6fa7418d423d274e903a2977f553da8eb6b6a12",
+      "parity": 1,
+      "position": 1,
+      "seconds": 0.0093482465,
+      "side": "A"
+    },
+    {
+      "adapter": 0.0001876335,
+      "block": 11,
+      "bytes": 41535720.0,
+      "count": 60,
+      "group": "shortUntyped",
+      "outputSha": "f5004d7ef11a44e9e110fda0d6fa7418d423d274e903a2977f553da8eb6b6a12",
+      "parity": 1,
+      "position": 1,
+      "seconds": 0.00660052,
+      "side": "A"
+    }
+  ],
+  "summary": {
+    "distinct": {
+      "adapter": {
+        "faster": 9,
+        "first": {
+          "A": 0.04365625363210913,
+          "B": -4.720195549190129
+        },
+        "lower95": -6.037605071338422,
+        "maxPercent": 7.948901687323895,
+        "means": {
+          "A": 0.0013503665833333334,
+          "B": 0.0013179547916666668
+        },
+        "minPercent": -14.379364493367797,
+        "pairs": 12,
+        "percent": -2.3673210221592385,
+        "upper95": 1.4463287321181038
+      },
+      "bytes": {
+        "faster": 12,
+        "first": {
+          "A": -0.5987257795687955,
+          "B": -0.6832535326980022
+        },
+        "lower95": -0.8671079584731632,
+        "maxPercent": -0.10553807711453089,
+        "means": {
+          "A": 60334038.666666664,
+          "B": 59947625.333333336
+        },
+        "minPercent": -1.114911112390271,
+        "pairs": 12,
+        "percent": -0.6409986449273536,
+        "upper95": -0.41437360526260114
+      },
+      "count": 70,
+      "seconds": {
+        "faster": 10,
+        "first": {
+          "A": -2.820574710803607,
+          "B": -1.147121740115862
+        },
+        "lower95": -3.389280953027682,
+        "maxPercent": 2.111780350305481,
+        "means": {
+          "A": 0.00943234375,
+          "B": 0.009244135708333334
+        },
+        "minPercent": -5.026936813220228,
+        "pairs": 12,
+        "percent": -1.9874196978855327,
+        "upper95": -0.5652168595520476
+      }
+    },
+    "shortUntyped": {
+      "adapter": {
+        "faster": 6,
+        "first": {
+          "A": 0.7726574917209652,
+          "B": 2.582970545418971
+        },
+        "lower95": -2.2279434731680388,
+        "maxPercent": 11.555604267134289,
+        "means": {
+          "A": 0.00019576433333333334,
+          "B": 0.00019901166666666666
+        },
+        "minPercent": -4.688876490280148,
+        "pairs": 12,
+        "percent": 1.6737849952327004,
+        "upper95": 5.731217307675535
+      },
+      "bytes": {
+        "faster": 12,
+        "first": {
+          "A": -2.5812400269639135,
+          "B": -2.668869521098336
+        },
+        "lower95": -2.912829055023535,
+        "maxPercent": -1.9010685737350652,
+        "means": {
+          "A": 41437064.666666664,
+          "B": 40349659.333333336
+        },
+        "minPercent": -3.2251758245673834,
+        "pairs": 12,
+        "percent": -2.625064631454681,
+        "upper95": -2.3364472799174267
+      },
+      "count": 60,
+      "seconds": {
+        "faster": 7,
+        "first": {
+          "A": -1.3556654558541679,
+          "B": 0.014836345230983492
+        },
+        "lower95": -2.128818840604605,
+        "maxPercent": 3.602658071462428,
+        "means": {
+          "A": 0.006606003833333334,
+          "B": 0.006560972125
+        },
+        "minPercent": -4.66031864660974,
+        "pairs": 12,
+        "percent": -0.6727782739446558,
+        "upper95": 0.8049239719414449
+      }
+    }
+  }
+}
