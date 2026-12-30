@@ -17,16 +17,19 @@ def prepare(folder, plan):
     for path, record in zip(libs, dependencies, strict=True):
         bench.require(bench.digest(path)==record['sha256'], path.name)
     releases = bench.load(bench.study/'regression.json')['runs']
-    for side, record in zip('AB', releases, strict=True):
+    approved = {side:r['jar'] for side,r in zip('AB', releases, strict=True)}
+    if 'C' in plan['jars']:
+        approved['C'] = bench.load(bench.base/'graphs.json')['jars']['C']
+    for side, expected in plan['jars'].items():
         jar = bench.base/'bin'/(side+'.jar')
-        bench.require(bench.digest(jar)==plan['jars'][side]==record['jar'], side)
+        bench.require(bench.digest(jar)==expected==approved[side], side)
     bench.save(folder/'manifest.json', dict(plan, harness=bench.digest(Path(__file__)),
                driver=bench.digest(Path(bench.__file__)), dependencies=dependencies))
     return libs
 
-def capability(folder, jar, libs):
+def capability(folder, jar, libs, engine):
     reference = bench.ref/'capability_benchmark'
-    engine = 'slotted-egraph'
+    bench.require(engine in ('slotted-egraph','raw-egraph'), engine)
     result = bench.execute(['java','-Xms32m','-Xmx6g','-cp',os.pathsep.join(map(str,[jar,*libs])),
                             'is.fivefivefive.CanDis.EGraphAblationStudy','--input',reference/'models',
                             '--output',folder,'--engine',engine,'--threads','16'],folder)
@@ -65,7 +68,10 @@ if __name__=='__main__':
             jar = bench.base/'bin'/(side+'.jar')
             bench.require(bench.digest(jar)==plan['jars'][side], side)
             print(bench.now(),trial.name,'starting',flush=True)
-            result = capability(trial,jar,libs) if arm=='capability' else warm(trial,jar,i)
+            if arm=='capability':
+                result = capability(trial,jar,libs,plan.get('engine','slotted-egraph'))
+            else:
+                result = warm(trial,jar,i)
             result.update(block=i,position=j,arm=arm,side=side,wait=wait)
             bench.save(trial/'verified.json',result)
             with (root/'rows.jsonl').open('a') as f:
