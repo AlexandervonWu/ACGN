@@ -183,4 +183,30 @@ theorem bounded_fold (build : Int → V) (n : Nat)
     counts.foldl (fun state i => step state i (build i)) s := by
   rw [bounded_eq]
 
+/-- The only observations used to orient a checked equation are its two
+    endpoints. The choice of direction is observable, even when both
+    endpoint comparisons are true. -/
+def orient {A : Type} [DecidableEq A] (expected actual : A × A) : Option Bool :=
+  if actual = expected then some false
+  else if actual.swap = expected then some true
+  else none
+
+/-- The endpoints retained from a successful orientation can stand for
+    the independently computed expectation when checking any future
+    proof. This includes rejection and reversing the *new* proof. -/
+theorem previous_orientation {A : Type} [DecidableEq A]
+    (expected previous : A × A) (reverse : Bool)
+    (ok : orient expected previous = some reverse) :
+    (if reverse then previous.swap else previous) = expected ∧
+    ∀ next, orient (if reverse then previous.swap else previous) next =
+      orient expected next := by
+  have endpoints : (if reverse then previous.swap else previous) = expected := by
+    unfold orient at ok
+    split at ok
+    · next h => cases ok; exact h
+    · split at ok
+      · next h => cases ok; exact h
+      · contradiction
+  exact ⟨endpoints, fun _ => by rw [endpoints]⟩
+
 end ConstructionReuse
