@@ -89,6 +89,7 @@ public final class SlotBindingBlocksTest {
             System.out.println("source 2A+2B typed=" + typed + " candidates=" + candidates);
         }
         mixedBlocks();
+        nestedOperators();
         A4Options options = new A4Options();
         options.solver = kodkod.engine.satlab.SATFactory.DEFAULT;
         for (var command : module.getAllCommands()) {
@@ -153,6 +154,44 @@ public final class SlotBindingBlocksTest {
     private static AlloyTerm declaration(AlloyTerm variable, String domain) {
         return AlloyTerm.node("DECL/VarDecl/disj=false/var=false", variable,
                 AlloyTerm.node("UE/ONE", AlloyTerm.atom("SIG", domain)));
+    }
+
+    private static void nestedOperators() {
+        var a = AlloyTerm.typedVariable("a", "A");
+        var b = AlloyTerm.typedVariable("b", "A");
+        var c = AlloyTerm.typedVariable("c", "B");
+        var d = AlloyTerm.typedVariable("d", "B");
+        var free = AlloyTerm.typedVariable("outer", "A");
+        var eq = AlloyTerm.node("BF/EQUALS", a, b);
+        // Swapping a and b ties on the sorted equality. The later occurrence
+        // of b can still make that assignment the winner.
+        var later = AlloyTerm.node("BF/IMPLIES", eq, AlloyTerm.node("UF/SOME", b));
+        List<AlloyTerm> bodies = new ArrayList<>();
+        bodies.add(later);
+        bodies.add(AlloyTerm.node("LF/AND", later, eq, eq));
+        bodies.add(AlloyTerm.node("LF/OR", AlloyTerm.node("BF/NOT_EQUALS", free, a), later));
+        for (int width : new int[]{1, 2, 3, 8, 63, 64, 65, 70}) {
+            List<AlloyTerm> terms = new ArrayList<>();
+            for (int i = 0; i < width; i++) {
+                var left = AlloyTerm.node("BE/PLUS", i % 2 == 0 ? a : b, i % 3 == 0 ? c : d);
+                var right = AlloyTerm.node("BE/PLUS", d, i % 2 == 0 ? b : a);
+                terms.add(AlloyTerm.node("BF/EQUALS", left, right));
+            }
+            var forward = AlloyTerm.node("LF/AND", List.copyOf(terms));
+            java.util.Collections.reverse(terms);
+            var reverse = AlloyTerm.node("LF/AND", terms);
+            bodies.add(AlloyTerm.node("BF/IMPLIES", forward, later));
+            bodies.add(AlloyTerm.node("LF/OR", forward, reverse, eq));
+            bodies.add(AlloyTerm.node("BF/IFF", reverse, AlloyTerm.node("LF/AND", later, eq)));
+        }
+        for (var body : bodies) {
+            var block = AlloyTerm.node("QF/SOME", declaration(a,"A"), declaration(b,"A"),
+                    declaration(c,"B"), declaration(d,"B"), body);
+            for (boolean uncapped : List.of(false,true)) {
+                checkAgainstFullScoring(block, uncapped);
+                checkAgainstFullScoring(block.eraseSlotTypes(), uncapped);
+            }
+        }
     }
 
     private static int quantifiers(AlloyTerm term) {
