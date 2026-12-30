@@ -183,18 +183,31 @@ eligible reference within radius $r$ in that score's own units. All
 
 \input{tables/tab_slot_typing}
 
-\paragraph{Why fewer permutations can cost more.}
-An independent traversal reproduced all 1,080 final representation
-digests. Consider the ten predicates with eight bindings and two
-balanced types. In each of 54 canonicalization passes the untyped
-arm visited $8!=40{,}320$ mappings, the typed arm only
-$4!\,4!=576$. The early rejection test requires a common slot type.
-The untyped arm erases the slot types but retains the declaration
-domains. It can often reject a mapping by domain order alone.
-Over all passes it constructed only 1,028 renamed candidate trees.
-The typed arm constructed all 31,104. With three types it constructed
-3,888 and was faster on all ten predicates.
+\paragraph{What the search saves.}
+An independent traversal reproduced all 1,080 representation digests.
+Consider the ten predicates with eight bindings split evenly between
+two types. In each of 54 passes, the untyped arm visited
+$8!=40{,}320$ mappings and the typed arm visited $4!\,4!=576$.
+Erasing slot types preserves declaration domains, so the untyped arm
+could reject most mappings by domain order alone. Across all passes
+it built 1,028 candidate trees. In the typed arm the domains always
+tied. Comparing bodies eliminated 29,460 of 31,104 mappings, leaving
+1,644 trees. Despite building more trees, the typed arm ran faster
+on all ten predicates, by a geometric mean factor of
+\StudyTwoBalanced{}.
 
+\paragraph{Cost per visit.}
+With eight bindings of one type, each arm visited 2,177,280 mappings
+and built only 279 trees across the ten predicates. To measure the
+cost of the remaining visits, we ran a separate control with warm
+JVMs on 260 grid predicates. We balanced the order of the binaries
+across twelve blocks. Relative to the same pruning algorithm with
+fresh assignments and repeated domain comparisons, the two shortcuts
+reduced typed representation CPU time by 43.89\%. We summed
+per-predicate medians within each block and compared the means of
+those sums. A separate six-block control timed the full typed slotted
+comparison on all \StudyPaired{} natural pairs after parsing and
+adaptation. Mean CPU time rose by 0.45\%, with three wins each.
 
 \begin{figure}[H]
 \centering
@@ -206,6 +219,17 @@ of untyped to typed time, including startup, parsing and output.}
 \end{figure}
 
 \subsection{Checks and Reproduction}
+
+\paragraph{Elapsed times.}
+From v3.8.3 to \StudyEdition{}, the synthetic stage fell from
+\StudyPriorSynthetic{} to \StudyCurrentSynthetic{}\,s, while the
+five-stage interval from manifest creation to the start of finalization
+rose from \StudyPriorFull{} to \StudyCurrentFull{}\,s. The ranking
+stage grew from \StudyPriorRanking{} to \StudyCurrentRanking{}\,s.
+The new scheduler required 15\,GiB of available memory for 90\,s
+before launching the JVM. The ranking JVM itself took
+\StudyPriorJvm{} and \StudyCurrentJvm{}\,s, respectively. These
+single runs include scheduling variation.
 
 \paragraph{Bounded validation.}
 Alloy tested \StudyClaims{} distinct natural equality claims across
@@ -240,7 +264,7 @@ each counterexample, including the failing step for temporal cases.
 The \StudyEdition{} run used Git revision \texttt{\StudyProducer{}}
 and a fresh manifest for all five stages. We assigned the ranking JVM
 a 12\,GiB heap and limited the service to 16\,GiB. We compared the
-results with a separate v3.8.2 run on the same inputs and budgets.
+results with a separate v3.8.3 run on the same inputs and budgets.
 All paired scores and ordered witness records, reference forms, ranking
 orders and ties agreed. The release includes the measured Java archive,
 the corpus fingerprint, the per-pair records and a verifier for the

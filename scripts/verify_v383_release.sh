@@ -11,10 +11,17 @@ export PYTHONDONTWRITEBYTECODE=1
 producer=$(python3 -c 'import json,sys; print(json.load(sys.stdin)["git"]["commit"])' \
     < "$study/headline/run-receipt.json")
 repo=.
+tables=paper/tables
+release=0c0347d5884d7441ea826b8cc4c85345d6b01478
 if git cat-file -e "$producer:src" 2>/dev/null; then
     repo=$(mktemp -d)
     trap 'rm -rf -- "$repo"' EXIT
     git archive "$producer" src | tar -x -C "$repo"
+    # Use both the archived readers and the LaTeX tables they generated.
+    if git cat-file -e "$release:paper/tables" 2>/dev/null; then
+        git archive "$release" paper/tables | tar -x -C "$repo"
+        tables="$repo/paper/tables"
+    fi
     for input in classified-data synthetic-data docs; do
         ln -s "$PWD/$input" "$repo/$input"
     done
@@ -24,5 +31,5 @@ python3 "$study/verify.py"
 python3 "$study/load_report.py"
 python3 "$study/slot-analysis/probe/summarize.py" --check "$study/headline"
 for table in study_reuse render_study render_evaluation; do
-    python3 "paper/tables/$table.py" "$study/headline" --check
+    python3 "$tables/$table.py" "$study/headline" --check
 done

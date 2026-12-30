@@ -3,11 +3,11 @@
 **CanDis** (developed in the ACGN repository) canonicalizes Alloy 6 specifications into temporal trees of prenex normal forms backed by **typed flexible-arity slotted e-graphs** (`Seq`, `Bag`, and `Set` ports combined with typed open-term slot maps). It computes both structural equivalence under the resolved model and structural repair distance, while keeping the original **Alloy Code Generation Network (ACGN)** graph, generation, learning, and reward codebase intact.
 
 > **Start here:**
-> [CanDis v3.8.3](https://github.com/AlexandervonWu/ACGN/releases/tag/v3.8.3) ·
-> [Quick Start](#run-candis) ·
+> [CanDis v3.8.4](https://github.com/AlexandervonWu/ACGN/releases/tag/v3.8.4) ·
+> [Quick Start](#quick-start) ·
 > [Replay repairs in v3.8.1](#replay-repairs-in-v381) ·
-> [Whole-predicate rules in v3.8](#whats-new-in-v38) ·
-> [Measured results](#measured-results) ·
+> [Whole-predicate rules in v3.8](#predicate-normalization-in-v38) ·
+> [Measured results](#v384-study) ·
 > [Implementation Guide](documentation/README.md) ·
 > [v3.8 review](docs/predicate-rules/residual-review.md)
 
@@ -15,7 +15,7 @@
 
 ## Replay repairs in v3.8.1
 
-The [repair guide](docs/replay-safety/README.md) separates changes to canonical forms from changes to printed Alloy and replay. Rebuild prepared forms from source when comparing versions. The serial runner now defaults to [v3.8.3](https://github.com/AlexandervonWu/ACGN/releases/tag/v3.8.3). Use `ACGN_PIPELINE=workspace` with that runner to evaluate this checkout.
+The [repair guide](docs/replay-safety/README.md) separates changes to canonical forms from changes to printed Alloy and replay. Rebuild prepared forms from source when comparing versions. The serial runner now defaults to [v3.8.4](https://github.com/AlexandervonWu/ACGN/releases/tag/v3.8.4). Use `ACGN_PIPELINE=workspace` with that runner to evaluate this checkout.
 
 The [additional-data audit](docs/replay-safety/Additional.md) retained all prior passes and recovered all three failed native replays. It reports the solver bounds, assisted verdicts and exclusions separately.
 
@@ -55,31 +55,31 @@ The [corrected classification](docs/predicate-rules/reclassification.md) moves 4
 **Requirements (Linux):** Bash, JDK 17, Git, `curl`, Python 3, `flock`, and GNU `time`. Works on the first run even from a fresh blob-filtered clone (`git clone --filter=blob:none`).
 
 ```bash
-# 1. Run the pinned v3.8.3 four-stage experiment suite (downloads & verifies measured JAR)
+# 1. Run the pinned v3.8.4 four-stage experiment suite (downloads & verifies measured JAR)
 ./scripts/run_experiments_serial.sh
 
 # 2. Fast bounded smoke run (100 natural files, 2 pairs per capability family)
-ACGN_PIPELINE=v3.8.3 LIMIT=100 CAPABILITY_TARGET=2 ./scripts/run_experiments_serial.sh
+ACGN_PIPELINE=v3.8.4 LIMIT=100 CAPABILITY_TARGET=2 ./scripts/run_experiments_serial.sh
 
-# 3. Compile and test local workspace edits instead of the published v3.8.3 JAR
+# 3. Compile and test local workspace edits instead of the published v3.8.4 JAR
 ACGN_PIPELINE=workspace LIMIT=100 CAPABILITY_TARGET=2 ./scripts/run_experiments_serial.sh
 ```
 
-The default launcher verifies the measured **v3.8.3** JAR (SHA-256 `0797d2d9f9aa96e017f48ae0119fccc5932b64095a02b2d55ddbf568c8106094`, source `4806008e`, canonical pipeline v46, Fast v54, Certified v37, ablation rules v5, fixed-command comparison v2), caches the runtime under `${XDG_CACHE_HOME:-$HOME/.cache}/acgn`, and writes outputs to a fresh directory under `${XDG_STATE_HOME:-$HOME/.local/state}/acgn-experiments`. Set `ACGN_PIPELINE` to `v3.8.2`, `v3.8`, `v3.7`, `v3.6`, `v3.6-preview`, `v3.5`, `v3.4`, or `workspace` to switch pipelines.
+The default launcher verifies the measured **v3.8.4** JAR (SHA-256 `a7cb0b8d67cc860b8c7863dfeea8677bbf946df9355bedbc7dd1a0bb292dbc4d`, source `ab4f342b`, canonical pipeline v46, Fast v54, Certified v37, ablation rules v5, fixed-command comparison v2), caches the runtime under `${XDG_CACHE_HOME:-$HOME/.cache}/acgn`, and writes outputs to a fresh directory under `${XDG_STATE_HOME:-$HOME/.local/state}/acgn-experiments`. Set `ACGN_PIPELINE` to `v3.8.3`, `v3.8.2`, `v3.8`, `v3.7`, `v3.6`, `v3.6-preview`, `v3.5`, `v3.4`, or `workspace` to switch pipelines.
 
-[Runner options and Java APIs](documentation/README.md) · [v3.8.3 runtime pin](scripts/pipelines/v3.8.3.env) · [Libraries and checksums](lib/README.md)
+[Runner options and Java APIs](documentation/README.md) · [v3.8.4 runtime pin](scripts/pipelines/v3.8.4.env) · [Libraries and checksums](lib/README.md)
 
 ---
 
 <a id="measured-results"></a>
 
-## v3.8.3 study
+## v3.8.4 study
 
-The [five-stage experiment](docs/experimental-results/v3.8.3/README.md) used the same 66,080 files, worker counts and time limits as the idle v3.8.2 run. The [performance changes](docs/performance/README.md) preserve all paired scores and replay records, reference forms, rankings and ties. Certified took 256.26 s, down from 459.55 s. All 1,080 synthetic trials finished, including 108 that previously timed out.
+The [five-stage experiment](docs/experimental-results/v3.8.4/README.md) used the same 66,080 files and trial budgets as v3.8.3. The [slot optimizations](docs/performance/SlotReuse.md) preserved all paired scores and native replay records, reference forms, rankings and ties. All 1,080 synthetic trials finished. The synthetic stage took 86.18 s, down from 120.25 s. The full run took 2,261.18 s, up from 2,179.29 s, including a new 90 s wait for stable memory before ranking. Both runs used a single 12 GiB ranking JVM.
 
 Both engines matched **all 18,778 correct pairs** and **none of the 42,820 incorrect pairs** after excluding 4,482 identical ASTs. Of the reclassified submissions, 303 receive a command-scoped zero despite a counterexample at another scope, integer width or trace state. The rules were developed on these models.
 
-The [reference audit](docs/experimental-results/v3.8.3/comparison-reduction/summary.json) compares grouping by proof with grouping by independently prepared digest. All 4,323 references can be grouped within 181 pools using 4,142 oracle links. Grouping by digest preserves all 1,849,678 measured ranking scores with 94.19% fewer scalar evaluations. Keeping one representative per proof-connected pool raises 12,695 nearest scores.
+The [reference audit](docs/experimental-results/v3.8.4/comparison-reduction/summary.json) compares grouping by proof with grouping by independently prepared digest. All 4,323 references can be grouped within 181 pools using 4,142 oracle links. Grouping by digest preserves all 1,849,678 measured ranking scores with 94.19% fewer scalar evaluations. Keeping one representative per proof-connected pool raises 12,695 nearest scores.
 
 The [paper](paper/README.md) uses the new measured timings and scores. The [four-tier and transfer experiments](docs/experimental-results/v3.8-discovery/README.md) and [ordered witness replay for every ranked pair](docs/experimental-results/v3.8/README.md) use v3.8. The new run verified ordered witnesses for all 61,598 student–oracle pairs. The public end-to-end certificate gate remains blocked. Native diagnostic agreement and Lean proofs of individual laws have separate scopes.
 
@@ -91,7 +91,7 @@ The v3.8 source digest includes test fixtures under `src/`. Use a full Git check
 
 ```bash
 # Recount the current study and verify its paper tables with Python 3.12
-bash scripts/verify_v383_release.sh
+bash scripts/verify_v384_release.sh
 
 # Check the archived v3.8 study separately
 bash scripts/verify_v38_release.sh
@@ -102,7 +102,7 @@ bash scripts/predicate_rules/check.sh --development
 # Run the Lean 4.35.0 rewrite-catalog checks and the bounded Java tests
 bash scripts/run_rewrite_rule_lean_checks.sh && bash scripts/run_bounded_ci_java_tests.sh
 
-# Exercise the pinned v3.8.3 serial runner regression
+# Exercise the pinned v3.8.4 serial runner regression
 python3 -B scripts/test_serial_runner.py "$(mktemp -d)/run"
 
 # Build the manuscript PDFs (requires Tectonic or TeX Live)
@@ -120,9 +120,9 @@ sh paper/build.sh
 | [`paper-claims/formal/`](paper-claims/formal/) | Core Lean formalization of typed flexible-arity slotted e-graphs (146 audited units in `TypedSlottedEGraphsPaper/`, standard foundational axioms only) |
 | [`docs/section3-repair-audit/formal/`](docs/section3-repair-audit/formal/) | Lean 4.35.0 modules for RexGen relational algebra (`RelationalAlgebra.lean`, `RelativeRelation.lean`, `RexGenClosure.lean`, `RexGenJoins.lean`, `RexGenSets.lean`), source rewrites, command-scoped rules, and binder/replay models |
 | [`certificate-verifier/`](certificate-verifier/README.md) | Standalone certificate verifier for support contraction, collisions, symmetries, rebuilding, and container laws |
-| [`paper/`](paper/README.md) | Editable v3.8.3 LaTeX manuscript, supplement, tables, figures, build script, and [provenance note](paper/PROVENANCE_NOTE.md) |
+| [`paper/`](paper/README.md) | Editable v3.8.4 LaTeX manuscript, supplement, tables, figures, build script, and [provenance note](paper/PROVENANCE_NOTE.md) |
 | [`documentation/`](documentation/README.md) | [Implementation & runner guide](documentation/README.md) and [rewrite-system specification](documentation/REWRITE_SYSTEM.md) |
-| [`docs/`](docs/README.md) | [Documentation index](docs/README.md), [v3.8.3 results](docs/experimental-results/v3.8.3/README.md), [RexGen rewrites](docs/rexgen-relational-rewrites.md), [proven command-scoped rules](docs/proven-rewrite-rules.md), and [experiment diary](docs/experiment-diary.md) |
+| [`docs/`](docs/README.md) | [Documentation index](docs/README.md), [v3.8.4 results](docs/experimental-results/v3.8.4/README.md), [RexGen rewrites](docs/rexgen-relational-rewrites.md), [proven command-scoped rules](docs/proven-rewrite-rules.md), and [experiment diary](docs/experiment-diary.md) |
 | [`classified-data/`](classified-data/) | 66,080 classified Alloy4Fun student–oracle files across 17 exercises and 181 invariant pools |
 | [`lib/`](lib/README.md) | Eight pinned runtime and compilation dependency JARs with SHA-256 digests |
 | [`scripts/`](scripts/) | Pinned serial runner, measured runtime preparation, Lean/Java CI suites, and command-scoped rule CLI |
@@ -131,7 +131,7 @@ sh paper/build.sh
 
 ## Paper, Datasets & Citations
 
-- [v3.8.3 paper PDF](https://github.com/AlexandervonWu/ACGN/releases/download/v3.8.3/paper-v3.8.3.pdf) · [Revised manuscript and build guide](paper/README.md) · [Paper provenance note](paper/PROVENANCE_NOTE.md) · [Original v3.8 release PDF](https://github.com/AlexandervonWu/ACGN/releases/download/v3.8/paper-v3.8.pdf)
+- [v3.8.4 paper PDF](https://github.com/AlexandervonWu/ACGN/releases/download/v3.8.4/paper-v3.8.4.pdf) · [Revised manuscript and build guide](paper/README.md) · [Paper provenance note](paper/PROVENANCE_NOTE.md) · [Original v3.8 release PDF](https://github.com/AlexandervonWu/ACGN/releases/download/v3.8/paper-v3.8.pdf)
 - **Relational-algebra theory:** Kaiyuan Wang, Allison Sullivan, Manos Koukoutos, Darko Marinov, and Sarfraz Khurshid, *Systematic Generation of Non-Equivalent Expressions for Relational Algebra* (ABZ 2018, LNCS 10817, pp. 105–120). [Published chapter](https://doi.org/10.1007/978-3-319-91271-4_8) · [Rule-by-rule CanDis mapping](docs/rexgen-relational-rewrites.md)
 - **Alloy4Fun corpus & novice classifications:** 66,080 submissions across 17 exercises from Ana Jovanovic and Allison Sullivan (*Right or Wrong – Understanding How Users Write Software Models in Alloy*, SEFM 2024), built on Nuno Macedo, Alcino Cunha, and Ana C. R. Paiva's *Alloy4Fun Dataset for 2022/23*. [Original dataset](https://doi.org/10.5281/zenodo.8123547) · [Classification paper](https://doi.org/10.1007/978-3-031-77382-2_18) · [Classified submissions](https://github.com/NoviceAlloyModels/NoviceAlloyStudy/tree/7ee0846bffdce3e46baf5ed79a4d964071805890/SubmissionsByClassification) · [Dataset provenance](docs/experimental-results/v3.5/inputs/corpus-provenance.json) · [v3.7 corpus receipt](docs/experimental-results/v3.7/headline/run-receipt.json)
 - **Navigation:** [Documentation index](docs/README.md) · [v3.8 release results](docs/experimental-results/v3.8/README.md) · [Binder regression cases](docs/distance-parity-20261107/BINDER_MULTIPLICITY.md) · [Experiment diary](docs/experiment-diary.md)

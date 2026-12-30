@@ -25,6 +25,17 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def release_label(h):
+    """Use the release label for the measured slot-reuse run without editing its ledger."""
+    if h["edition"] == "slot-reuse":
+        require(h["source"]["commit"] == "ab4f342b4cdfb487e0c514adb47ce28f8f07c87b"
+                and h["runId"] == "a6cf4981-ede2-4730-8f65-c6450ee810f3",
+                "Unrecognized slot-reuse run")
+        return "v3.8.4"
+    require(h["edition"] in ("v3.8", "v3.8.2", "v3.8.3"), "Unrecognized study edition")
+    return h["edition"]
+
+
 def study_inputs(root):
     """Share the verified cohort and per-invariant counts with the figures."""
     pins = {name: digest for digest, name in
@@ -45,8 +56,8 @@ def study_inputs(root):
 
     h = load("five-stage-headlines.json")
     receipt = load("run-receipt.json")
-    require(h["edition"] in ("v3.8", "v3.8.2", "v3.8.3")
-            and h["schema"] == "acgn-five-stage-edition-v1" and h["publicationStatus"] == "FIVE_STAGE_VERIFIED"
+    release_label(h)
+    require(h["schema"] == "acgn-five-stage-edition-v1" and h["publicationStatus"] == "FIVE_STAGE_VERIFIED"
             and receipt["git"]["dirty"] is False and h["dataset"] == receipt["dataset"]
             and h["protocol"] == receipt["configuration"]
             and receipt["status"] == "complete" and receipt["fullManifestVerified"]

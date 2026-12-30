@@ -1,0 +1,104 @@
+{
+  "cells": 54,
+  "current": {
+    "typed": {
+      "engineSecondsSuccessful": {
+        "median": 0.0238964695,
+        "p95": 0.262322826
+      },
+      "failures": 0,
+      "notCompleted": 0,
+      "predicates": 540,
+      "runtimeSecondsSuccessful": {
+        "median": 0.20025747001636773,
+        "p95": 0.4157194420695305
+      },
+      "statuses": {
+        "SUCCESS": 540
+      },
+      "successRate": 1.0,
+      "successes": 540
+    },
+    "untyped": {
+      "engineSecondsSuccessful": {
+        "median": 0.06320104400000001,
+        "p95": 3.91509254
+      },
+      "failures": 0,
+      "notCompleted": 0,
+      "predicates": 540,
+      "runtimeSecondsSuccessful": {
+        "median": 0.2054485814878717,
+        "p95": 4.064874827046879
+      },
+      "statuses": {
+        "SUCCESS": 540
+      },
+      "successRate": 1.0,
+      "successes": 540
+    }
+  },
+  "currentMatchedArmStatistics": {
+    "typed": {
+      "engineSecondsSuccessful": {
+        "median": 0.0238964695,
+        "p95": 0.262322826
+      },
+      "failures": 0,
+      "notCompleted": 0,
+      "predicates": 540,
+      "runtimeSecondsSuccessful": {
+        "median": 0.20025747001636773,
+        "p95": 0.4157194420695305
+      },
+      "statuses": {
+        "SUCCESS": 540
+      },
+      "successRate": 1.0,
+      "successes": 540
+    },
+    "untyped": {
+      "engineSecondsSuccessful": {
+        "median": 0.06320104400000001,
+        "p95": 3.91509254
+      },
+      "failures": 0,
+      "notCompleted": 0,
+      "predicates": 540,
+      "runtimeSecondsSuccessful": {
+        "median": 0.2054485814878717,
+        "p95": 4.064874827046879
+      },
+      "statuses": {
+        "SUCCESS": 540
+      },
+      "successRate": 1.0,
+      "successes": 540
+    }
+  },
+  "figureHashes": {
+    "README.md": "b1675b6b27493defcc15b532289b79f1835eb72f3da38f5d32f4f7dde643655e",
+    "cells.csv": "472345ebc9fc6c507b9b5b09d0b92d7bf5c34aeeced752e92afd059d8b7244ee",
+    "completion-grid.pdf": "3d448171ab8ac09a8e4b3b7e3a37abfd3094c94e4675de8f74ef56755064a0d7",
+    "completion-grid.png": "9d4fd5ec06947e9f64f6a1a2cc0a0aa9a12d533188f930f8897bb0073e75a701",
+    "engine-speedup-surface.pdf": "79ae869d2bfed1ee9f909ad950da78cc9713417e88fda89bf82265f5b9b66c08",
+    "engine-speedup-surface.png": "6dcf931e69dd65cd72d4f40b11a0c3abb7a3205f0ce310a31ec2cc45f5363b28",
+    "surface-data.json": "94412c64cc33d153d5ce96ff6d5dd4d62cc160efe23cfd1292cf3f7257895e86",
+    "wall-speedup-surface.pdf": "4feac2efb2114015a6727895c8214c650d07210153db20e7213b9131e33e29e1",
+    "wall-speedup-surface.png": "1ad18a44a04e510ae37470731e68a2f3f620ce8eaebcfa91e27a5f523f1d003e"
+  },
+  "freshTrialsSha256": "787e1af002952aa488d3b605cb2aff920cf8035e4a3d82ca061f65ce01834c88",
+  "gridRunId": "6b400154-13b1-4b76-9786-b541d8cdd3d5",
+  "heap": "768m",
+  "matchedSuccessfulPredicates": 540,
+  "observations": 1080,
+  "observationsPerCellPerArm": 10,
+  "predicates": 540,
+  "seed": 20261107,
+  "sourceCommit": "ab4f342b4cdfb487e0c514adb47ce28f8f07c87b",
+  "sourcePairs": 270,
+  "status": "VERIFIED",
+  "timeoutSeconds": 300,
+  "validationSha256": "cc2005c359d2cbd7d661980d2f940852d04c823923f8f139c51a88aa35d1f5c6",
+  "workers": 8
+}

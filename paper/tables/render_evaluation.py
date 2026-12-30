@@ -1,19 +1,40 @@
 """Render text quantities, timing and command-distance tables from one verified study."""
 import argparse
 from collections import Counter
+from datetime import datetime
 import csv
 import gzip
 import hashlib
 import json
 from pathlib import Path
 
-from render_study import ARMS, CANDIS, CERTIFIED, load_study, panel, require, row, table, study_inputs
-from study_reuse import HISTORICAL, DISCOVERY, reference_reuse, rule_reuse
+from render_study import ARMS, CANDIS, CERTIFIED, load_study, panel, release_label, require, row, table, study_inputs
+from study_reuse import DISCOVERY, HISTORICAL, RESULTS, reference_reuse, rule_reuse
+
+
+def release_timings(study, h):
+    """Distinguish each whole ranking stage from the single JVM it launched."""
+    previous, current = json.loads((study.parent / "load.json").read_bytes())
+    require(current["runId"] == h["runId"], "Load report covers a different study")
+    numbers = {}
+    for label, root, report in (("Prior", RESULTS / "v3.8.3/headline", previous),
+                                ("Current", study, current)):
+        schedule = json.loads((root / "ranking-schedule.json").read_bytes())
+        stage, = schedule["stages"]
+        require(not schedule["split"] and report["runId"] == schedule["runId"]
+                and schedule["sourceSha256"] == h["dataset"]["sha256"],
+                "Expected a single ranking JVM on the same files")
+        duration = datetime.fromisoformat(stage["end"]) - datetime.fromisoformat(stage["start"])
+        numbers["Study" + label + "Jvm"] = f"{duration.total_seconds():.3f}"
+        for key in ("ranking", "full", "synthetic"):
+            numbers["Study" + label + key.title()] = f"{report[key]['elapsedSeconds']:,.3f}"
+    return numbers
 
 
 def render(study):
     h, natural, cap, pools = load_study(study)
-    archived = h["edition"] == "v3.8"
+    edition = release_label(h)
+    archived = edition == "v3.8"
     # Only the rule-tier and exclusion experiments retain the original producer.
     original = h if archived else study_inputs(HISTORICAL)[0]
     require(original["edition"] == "v3.8" and original["dataset"]["sha256"] == h["dataset"]["sha256"]
@@ -163,7 +184,7 @@ def render(study):
                     panel(row("Withheld", "Folds", "Matches", "Recall", "Gain", "Loss", "Folds gaining"), folds))
 
     nearest, grid, pool = h["nearest"], h["synthetic"], h["correctPools"]
-    run_ids = (("Five-stage " + h["edition"] + " run", h["runId"]),)
+    run_ids = (("Five-stage " + edition + " run", h["runId"]),)
     if archived:
         run_ids = (("Paired run", json.loads(bound("reproduction/stage1-manifest.json").read_bytes())["runId"]),
                    ("Continuation", h["runId"]))
@@ -276,17 +297,19 @@ def render(study):
     if archived:
         out = [r"% Generated from the v3.8 study and discovery replay by render_evaluation.py."]
     else:
-        numbers.update(StudyEdition=h["edition"], StudyProducer=h["source"]["commit"][:8],
+        numbers.update(StudyEdition=edition, StudyProducer=h["source"]["commit"][:8],
                        StudyFastWall=f"{arms['canonical']['processElapsedSeconds']:.2f}",
                        StudyCertifiedWall=f"{arms[CERTIFIED]['processElapsedSeconds']:.2f}",
                        StudyEngineMedianTyped=f"{1000 * grid['matched']['typed']['medianEngineSeconds']:,.2f}",
                        StudyEngineMedianUntyped=f"{1000 * grid['matched']['untyped']['medianEngineSeconds']:,.2f}")
-        if h["edition"] == "v3.8.3":
+        if edition in ("v3.8.3", "v3.8.4"):
             cells = json.loads(bound("synthetic/plots/surface-data.json").read_bytes())["cells"]
             ratios = {(c["variables"], c["types"]): 10 ** c["matchedLog10EngineSpeedup"] for c in cells}
             require(len(ratios) == 54 and all(ratios[n, 1] < 1 for n in range(2, 11)),
                     "Check the one-type comparison in the manuscript")
             numbers.update(StudyOneType=f"{ratios[10, 1]:.2f}", StudyTenTypes=f"{ratios[10, 10]:.1f}")
+            if edition == "v3.8.4":
+                numbers.update(StudyTwoBalanced=f"{ratios[8, 2]:.2f}", **release_timings(study, h))
         out = [f"% Generated from {h['edition']} by render_evaluation.py. Rule tiers and transfer use v3.8."]
     for name, value in numbers.items():
         text = f"{value:,}" if isinstance(value, int) else str(value)

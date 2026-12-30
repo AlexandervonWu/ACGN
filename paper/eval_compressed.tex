@@ -254,15 +254,16 @@ search still contains $10!=3{,}628{,}800$ permutations. Two equally
 sized types leave $5!\,5!=14{,}400$. Giving every binding a distinct
 type leaves one permutation.
 
-Both arms visit candidates in the same order as in v3.8.2. For
-independent declarations, the implementation can compare the domains
-before constructing the whole renamed term. If the first difference
-already favors the current minimum, the candidate cannot win. A
-similar test applies when every ordering of the remaining operands
-loses. Each rejected candidate still counts toward the search limit,
-and ties retain the first winner.
+Both arms reuse the current assignment, updating only the suffix
+that changes between permutations. For independent declarations
+we compare the domains before building a renamed term. If each slot
+type fixes its domain, this comparison always ties and we skip it.
+We can also reject a candidate by inspecting its body, even under
+nested commutative operators, if every admissible ordering loses to
+the current minimum. Rejections count toward the search limit and
+ties retain the first winner.
 
-We isolate this effect by running two slotted representations with
+To isolate slot typing, we run two slotted representations with
 the same laws and no certificate construction. On the natural pairs
 the untyped and typed arms find \StudyNaturalUntyped{} and
 \StudyNaturalTyped{} structural zeros, respectively. They consume
@@ -283,14 +284,14 @@ the number of types from one to $N$. Its \StudyCells{} cells contain
 270 seeded source pairs, or \StudyCommon{} predicates. We ran 1,080
 trials with eight isolated JVM workers, 768\,MiB per worker, and seed
 \texttt{20261107}. Both arms finished every predicate within 300 seconds.
-With the same budget, v3.8.2 had timed out on ten typed and 98 untyped
-trials. All 972 previously completed trials retained their representation
-digests and graph counts.
+All 1,080 trials matched v3.8.3 in representation digest and graph
+counts.
 
-Type restrictions can save little work. With one type, the ratio
-of untyped to typed engine time stays below one at every binding
-count. With ten bindings it rises from \StudyOneType{} for one type to
-\StudyTenTypes{} for ten types (Figure~\ref{fig:synthetic-grid}).
+With one type, both arms visit the same permutations and the untyped
+arm is faster on average at every binding count. With ten bindings,
+the geometric mean of the paired engine time ratios is
+\StudyOneType{} for one type and \StudyTenTypes{} for ten types
+(Figure~\ref{fig:synthetic-grid}).
 
 Across all \StudyCommon{} predicates, median engine time fell from
 \StudyEngineMedianUntyped{}\,ms without types to
