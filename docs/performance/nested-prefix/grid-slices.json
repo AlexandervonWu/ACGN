@@ -1,0 +1,2618 @@
+[
+  {
+    "mixedTypedMoreSkips": {
+      "currentBytes": 2616160.0,
+      "currentCpuNs": 1540054.0,
+      "predicates": 2,
+      "previousBytes": 3312728.0,
+      "previousCpuNs": 2083407.5,
+      "rounds": 24
+    },
+    "mixedTypedN2": {
+      "currentBytes": 4403456.0,
+      "currentCpuNs": 880717.5,
+      "predicates": 10,
+      "previousBytes": 4407080.0,
+      "previousCpuNs": 910355.0,
+      "rounds": 120
+    },
+    "mixedTypedN3": {
+      "currentBytes": 11790800.0,
+      "currentCpuNs": 5001372.0,
+      "predicates": 20,
+      "previousBytes": 11761096.0,
+      "previousCpuNs": 4855827.0,
+      "rounds": 240
+    },
+    "mixedTypedN4": {
+      "currentBytes": 21909568.0,
+      "currentCpuNs": 4529166.0,
+      "predicates": 30,
+      "previousBytes": 21850664.0,
+      "previousCpuNs": 4518028.5,
+      "rounds": 360
+    },
+    "mixedTypedN5": {
+      "currentBytes": 37812408.0,
+      "currentCpuNs": 8278669.0,
+      "predicates": 40,
+      "previousBytes": 37615656.0,
+      "previousCpuNs": 8473701.5,
+      "rounds": 480
+    },
+    "mixedTypedN6": {
+      "currentBytes": 38056096.0,
+      "currentCpuNs": 10066573.5,
+      "predicates": 30,
+      "previousBytes": 38762792.0,
+      "previousCpuNs": 10840780.5,
+      "rounds": 360
+    },
+    "mixedTypedN7": {
+      "currentBytes": 88652992.0,
+      "currentCpuNs": 24933804.0,
+      "predicates": 30,
+      "previousBytes": 88591512.0,
+      "previousCpuNs": 24655341.5,
+      "rounds": 180
+    },
+    "mixedTypedN8": {
+      "currentBytes": 192193344.0,
+      "currentCpuNs": 57997394.5,
+      "predicates": 30,
+      "previousBytes": 191926228.0,
+      "previousCpuNs": 58964746.0,
+      "rounds": 120
+    },
+    "mixedTypedSameSkips": {
+      "currentBytes": 392202504.0,
+      "currentCpuNs": 110147642.5,
+      "predicates": 188,
+      "previousBytes": 391602300.0,
+      "previousCpuNs": 111135372.5,
+      "rounds": 1836
+    },
+    "typedMoreSkips": {
+      "currentBytes": 1119801188.0,
+      "currentCpuNs": 1240294649.0,
+      "predicates": 69,
+      "previousBytes": 1175776832.0,
+      "previousCpuNs": 1207696171.0,
+      "rounds": 688
+    },
+    "typedN2": {
+      "currentBytes": 4349280.0,
+      "currentCpuNs": 1134547.0,
+      "predicates": 10,
+      "previousBytes": 5159376.0,
+      "previousCpuNs": 1306783.0,
+      "rounds": 120
+    },
+    "typedN3": {
+      "currentBytes": 5860176.0,
+      "currentCpuNs": 1827251.5,
+      "predicates": 10,
+      "previousBytes": 8175272.0,
+      "previousCpuNs": 2441355.0,
+      "rounds": 120
+    },
+    "typedN4": {
+      "currentBytes": 7810088.0,
+      "currentCpuNs": 2731980.0,
+      "predicates": 10,
+      "previousBytes": 11884504.0,
+      "previousCpuNs": 4394589.0,
+      "rounds": 120
+    },
+    "typedN5": {
+      "currentBytes": 11848536.0,
+      "currentCpuNs": 5026461.0,
+      "predicates": 10,
+      "previousBytes": 18806680.0,
+      "previousCpuNs": 7026764.0,
+      "rounds": 120
+    },
+    "typedN6": {
+      "currentBytes": 27097120.0,
+      "currentCpuNs": 20690873.5,
+      "predicates": 10,
+      "previousBytes": 36950232.0,
+      "previousCpuNs": 22415529.0,
+      "rounds": 120
+    },
+    "typedN7": {
+      "currentBytes": 127501328.0,
+      "currentCpuNs": 128304828.0,
+      "predicates": 10,
+      "previousBytes": 141170664.0,
+      "previousCpuNs": 126209681.5,
+      "rounds": 60
+    },
+    "typedN8": {
+      "currentBytes": 935722652.0,
+      "currentCpuNs": 1080786512.0,
+      "predicates": 10,
+      "previousBytes": 954016176.0,
+      "previousCpuNs": 1044119168.5,
+      "rounds": 40
+    },
+    "typedSameSkips": {
+      "currentBytes": 387992.0,
+      "currentCpuNs": 207804.0,
+      "predicates": 1,
+      "previousBytes": 386072.0,
+      "previousCpuNs": 217699.0,
+      "rounds": 12
+    },
+    "untypedMoreSkips": {
+      "currentBytes": 1126534264.0,
+      "currentCpuNs": 1231142649.5,
+      "predicates": 71,
+      "previousBytes": 1183223376.0,
+      "previousCpuNs": 1208537440.0,
+      "rounds": 712
+    },
+    "untypedN2": {
+      "currentBytes": 8649672.0,
+      "currentCpuNs": 1978042.0,
+      "predicates": 20,
+      "previousBytes": 9462808.0,
+      "previousCpuNs": 2225697.0,
+      "rounds": 240
+    },
+    "untypedN3": {
+      "currentBytes": 18234728.0,
+      "currentCpuNs": 6776945.5,
+      "predicates": 30,
+      "previousBytes": 20522664.0,
+      "previousCpuNs": 7466488.5,
+      "rounds": 360
+    },
+    "untypedN4": {
+      "currentBytes": 33218056.0,
+      "currentCpuNs": 7865970.5,
+      "predicates": 40,
+      "previousBytes": 37244944.0,
+      "previousCpuNs": 9539653.0,
+      "rounds": 480
+    },
+    "untypedN5": {
+      "currentBytes": 68354332.0,
+      "currentCpuNs": 18611860.5,
+      "predicates": 50,
+      "previousBytes": 75120104.0,
+      "previousCpuNs": 20873673.5,
+      "rounds": 600
+    },
+    "untypedN6": {
+      "currentBytes": 120946760.0,
+      "currentCpuNs": 48230835.0,
+      "predicates": 40,
+      "previousBytes": 131515048.0,
+      "previousCpuNs": 52040101.0,
+      "rounds": 480
+    },
+    "untypedN7": {
+      "currentBytes": 556247204.0,
+      "currentCpuNs": 291478119.5,
+      "predicates": 40,
+      "previousBytes": 569864656.0,
+      "previousCpuNs": 284626257.0,
+      "rounds": 240
+    },
+    "untypedN8": {
+      "currentBytes": 3890394488.0,
+      "currentCpuNs": 2169391579.5,
+      "predicates": 40,
+      "previousBytes": 3908063300.0,
+      "previousCpuNs": 2154620530.5,
+      "rounds": 160
+    },
+    "untypedSameSkips": {
+      "currentBytes": 3569510976.0,
+      "currentCpuNs": 1313190703.0,
+      "predicates": 189,
+      "previousBytes": 3568570148.0,
+      "previousCpuNs": 1322854960.5,
+      "rounds": 1848
+    }
+  },
+  {
+    "mixedTypedMoreSkips": {
+      "currentBytes": 2558688.0,
+      "currentCpuNs": 1200060.5,
+      "predicates": 2,
+      "previousBytes": 3261792.0,
+      "previousCpuNs": 1225845.5,
+      "rounds": 24
+    },
+    "mixedTypedN2": {
+      "currentBytes": 4364248.0,
+      "currentCpuNs": 1351394.0,
+      "predicates": 10,
+      "previousBytes": 4369016.0,
+      "previousCpuNs": 1356244.5,
+      "rounds": 120
+    },
+    "mixedTypedN3": {
+      "currentBytes": 11574096.0,
+      "currentCpuNs": 2674648.0,
+      "predicates": 20,
+      "previousBytes": 11519872.0,
+      "previousCpuNs": 2714150.5,
+      "rounds": 240
+    },
+    "mixedTypedN4": {
+      "currentBytes": 22166320.0,
+      "currentCpuNs": 7196799.0,
+      "predicates": 30,
+      "previousBytes": 22122664.0,
+      "previousCpuNs": 7162648.5,
+      "rounds": 360
+    },
+    "mixedTypedN5": {
+      "currentBytes": 38204296.0,
+      "currentCpuNs": 12043201.5,
+      "predicates": 40,
+      "previousBytes": 38115576.0,
+      "previousCpuNs": 11878957.5,
+      "rounds": 480
+    },
+    "mixedTypedN6": {
+      "currentBytes": 37638672.0,
+      "currentCpuNs": 10812390.5,
+      "predicates": 30,
+      "previousBytes": 38263640.0,
+      "previousCpuNs": 10141772.5,
+      "rounds": 360
+    },
+    "mixedTypedN7": {
+      "currentBytes": 88564208.0,
+      "currentCpuNs": 24518378.0,
+      "predicates": 30,
+      "previousBytes": 88302440.0,
+      "previousCpuNs": 24048666.5,
+      "rounds": 180
+    },
+    "mixedTypedN8": {
+      "currentBytes": 191170276.0,
+      "currentCpuNs": 57108214.5,
+      "predicates": 30,
+      "previousBytes": 190949800.0,
+      "previousCpuNs": 56006359.0,
+      "rounds": 120
+    },
+    "mixedTypedSameSkips": {
+      "currentBytes": 391123428.0,
+      "currentCpuNs": 114504965.0,
+      "predicates": 188,
+      "previousBytes": 390381216.0,
+      "previousCpuNs": 112082953.5,
+      "rounds": 1836
+    },
+    "typedMoreSkips": {
+      "currentBytes": 1119702864.0,
+      "currentCpuNs": 1242643378.0,
+      "predicates": 69,
+      "previousBytes": 1175522728.0,
+      "previousCpuNs": 1239523612.5,
+      "rounds": 688
+    },
+    "typedN2": {
+      "currentBytes": 4294624.0,
+      "currentCpuNs": 979255.5,
+      "predicates": 10,
+      "previousBytes": 5106040.0,
+      "previousCpuNs": 1124915.0,
+      "rounds": 120
+    },
+    "typedN3": {
+      "currentBytes": 5923936.0,
+      "currentCpuNs": 2566153.5,
+      "predicates": 10,
+      "previousBytes": 8226052.0,
+      "previousCpuNs": 2550495.0,
+      "rounds": 120
+    },
+    "typedN4": {
+      "currentBytes": 7661480.0,
+      "currentCpuNs": 1874668.5,
+      "predicates": 10,
+      "previousBytes": 11765472.0,
+      "previousCpuNs": 2684679.0,
+      "rounds": 120
+    },
+    "typedN5": {
+      "currentBytes": 11788128.0,
+      "currentCpuNs": 5985478.0,
+      "predicates": 10,
+      "previousBytes": 18804008.0,
+      "previousCpuNs": 7590457.5,
+      "rounds": 120
+    },
+    "typedN6": {
+      "currentBytes": 27230840.0,
+      "currentCpuNs": 24572887.5,
+      "predicates": 10,
+      "previousBytes": 37110024.0,
+      "previousCpuNs": 25117741.5,
+      "rounds": 120
+    },
+    "typedN7": {
+      "currentBytes": 127441796.0,
+      "currentCpuNs": 134133456.0,
+      "predicates": 10,
+      "previousBytes": 141023604.0,
+      "previousCpuNs": 133231173.5,
+      "rounds": 60
+    },
+    "typedN8": {
+      "currentBytes": 935727732.0,
+      "currentCpuNs": 1072593034.0,
+      "predicates": 10,
+      "previousBytes": 953853248.0,
+      "previousCpuNs": 1067285711.0,
+      "rounds": 40
+    },
+    "typedSameSkips": {
+      "currentBytes": 365672.0,
+      "currentCpuNs": 61555.0,
+      "predicates": 1,
+      "previousBytes": 365720.0,
+      "previousCpuNs": 61560.0,
+      "rounds": 12
+    },
+    "untypedMoreSkips": {
+      "currentBytes": 1126378708.0,
+      "currentCpuNs": 1241598402.5,
+      "predicates": 71,
+      "previousBytes": 1182891996.0,
+      "previousCpuNs": 1230640181.0,
+      "rounds": 712
+    },
+    "untypedN2": {
+      "currentBytes": 8557920.0,
+      "currentCpuNs": 2305825.5,
+      "predicates": 20,
+      "previousBytes": 9373456.0,
+      "previousCpuNs": 2442013.5,
+      "rounds": 240
+    },
+    "untypedN3": {
+      "currentBytes": 18075960.0,
+      "currentCpuNs": 5226701.0,
+      "predicates": 30,
+      "previousBytes": 20310492.0,
+      "previousCpuNs": 5253228.0,
+      "rounds": 360
+    },
+    "untypedN4": {
+      "currentBytes": 33379136.0,
+      "currentCpuNs": 9845391.0,
+      "predicates": 40,
+      "previousBytes": 37419816.0,
+      "previousCpuNs": 10528034.0,
+      "rounds": 480
+    },
+    "untypedN5": {
+      "currentBytes": 68791720.0,
+      "currentCpuNs": 23801560.5,
+      "predicates": 50,
+      "previousBytes": 75509116.0,
+      "previousCpuNs": 24225706.5,
+      "rounds": 600
+    },
+    "untypedN6": {
+      "currentBytes": 120858592.0,
+      "currentCpuNs": 56742034.5,
+      "predicates": 40,
+      "previousBytes": 131226608.0,
+      "previousCpuNs": 56762052.0,
+      "rounds": 480
+    },
+    "untypedN7": {
+      "currentBytes": 556413060.0,
+      "currentCpuNs": 285852810.0,
+      "predicates": 40,
+      "previousBytes": 569231896.0,
+      "previousCpuNs": 284479148.5,
+      "rounds": 240
+    },
+    "untypedN8": {
+      "currentBytes": 3889142084.0,
+      "currentCpuNs": 2158735675.5,
+      "predicates": 40,
+      "previousBytes": 3907097924.0,
+      "previousCpuNs": 2149748673.5,
+      "rounds": 160
+    },
+    "untypedSameSkips": {
+      "currentBytes": 3568839764.0,
+      "currentCpuNs": 1300911595.5,
+      "predicates": 189,
+      "previousBytes": 3567277312.0,
+      "previousCpuNs": 1302798675.0,
+      "rounds": 1848
+    }
+  },
+  {
+    "mixedTypedMoreSkips": {
+      "currentBytes": 2544172.0,
+      "currentCpuNs": 840741.5,
+      "predicates": 2,
+      "previousBytes": 3221336.0,
+      "previousCpuNs": 923856.5,
+      "rounds": 24
+    },
+    "mixedTypedN2": {
+      "currentBytes": 4422040.0,
+      "currentCpuNs": 967577.0,
+      "predicates": 10,
+      "previousBytes": 4418088.0,
+      "previousCpuNs": 951622.5,
+      "rounds": 120
+    },
+    "mixedTypedN3": {
+      "currentBytes": 11630520.0,
+      "currentCpuNs": 3605163.0,
+      "predicates": 20,
+      "previousBytes": 11624472.0,
+      "previousCpuNs": 3058688.0,
+      "rounds": 240
+    },
+    "mixedTypedN4": {
+      "currentBytes": 22131512.0,
+      "currentCpuNs": 6402401.0,
+      "predicates": 30,
+      "previousBytes": 22112408.0,
+      "previousCpuNs": 6104803.0,
+      "rounds": 360
+    },
+    "mixedTypedN5": {
+      "currentBytes": 38075592.0,
+      "currentCpuNs": 8913414.5,
+      "predicates": 40,
+      "previousBytes": 38049020.0,
+      "previousCpuNs": 9286402.0,
+      "rounds": 480
+    },
+    "mixedTypedN6": {
+      "currentBytes": 38027948.0,
+      "currentCpuNs": 10193096.0,
+      "predicates": 30,
+      "previousBytes": 38688200.0,
+      "previousCpuNs": 9982952.0,
+      "rounds": 360
+    },
+    "mixedTypedN7": {
+      "currentBytes": 88975968.0,
+      "currentCpuNs": 23828561.0,
+      "predicates": 30,
+      "previousBytes": 88919280.0,
+      "previousCpuNs": 23237142.5,
+      "rounds": 180
+    },
+    "mixedTypedN8": {
+      "currentBytes": 192285020.0,
+      "currentCpuNs": 55782382.5,
+      "predicates": 30,
+      "previousBytes": 192175140.0,
+      "previousCpuNs": 54885040.5,
+      "rounds": 120
+    },
+    "mixedTypedSameSkips": {
+      "currentBytes": 393004428.0,
+      "currentCpuNs": 108851853.5,
+      "predicates": 188,
+      "previousBytes": 392765272.0,
+      "previousCpuNs": 106582794.0,
+      "rounds": 1836
+    },
+    "typedMoreSkips": {
+      "currentBytes": 1120260868.0,
+      "currentCpuNs": 1237646402.0,
+      "predicates": 69,
+      "previousBytes": 1176412560.0,
+      "previousCpuNs": 1228140122.5,
+      "rounds": 688
+    },
+    "typedN2": {
+      "currentBytes": 4476800.0,
+      "currentCpuNs": 2161593.5,
+      "predicates": 10,
+      "previousBytes": 5337312.0,
+      "previousCpuNs": 2278853.5,
+      "rounds": 120
+    },
+    "typedN3": {
+      "currentBytes": 5841320.0,
+      "currentCpuNs": 1969712.5,
+      "predicates": 10,
+      "previousBytes": 8166632.0,
+      "previousCpuNs": 2828038.5,
+      "rounds": 120
+    },
+    "typedN4": {
+      "currentBytes": 7961824.0,
+      "currentCpuNs": 4137680.0,
+      "predicates": 10,
+      "previousBytes": 12159544.0,
+      "previousCpuNs": 5603405.0,
+      "rounds": 120
+    },
+    "typedN5": {
+      "currentBytes": 11793824.0,
+      "currentCpuNs": 4479883.5,
+      "predicates": 10,
+      "previousBytes": 18749800.0,
+      "previousCpuNs": 5889803.5,
+      "rounds": 120
+    },
+    "typedN6": {
+      "currentBytes": 27087440.0,
+      "currentCpuNs": 19171080.0,
+      "predicates": 10,
+      "previousBytes": 36899264.0,
+      "previousCpuNs": 20382424.0,
+      "rounds": 120
+    },
+    "typedN7": {
+      "currentBytes": 127692300.0,
+      "currentCpuNs": 131860889.5,
+      "predicates": 10,
+      "previousBytes": 141446504.0,
+      "previousCpuNs": 132009380.0,
+      "rounds": 60
+    },
+    "typedN8": {
+      "currentBytes": 935777752.0,
+      "currentCpuNs": 1073930738.0,
+      "predicates": 10,
+      "previousBytes": 954023288.0,
+      "previousCpuNs": 1059211943.0,
+      "rounds": 40
+    },
+    "typedSameSkips": {
+      "currentBytes": 370392.0,
+      "currentCpuNs": 65175.0,
+      "predicates": 1,
+      "previousBytes": 369784.0,
+      "previousCpuNs": 63725.0,
+      "rounds": 12
+    },
+    "untypedMoreSkips": {
+      "currentBytes": 1126875720.0,
+      "currentCpuNs": 1226694038.0,
+      "predicates": 71,
+      "previousBytes": 1183731580.0,
+      "previousCpuNs": 1225635133.0,
+      "rounds": 712
+    },
+    "untypedN2": {
+      "currentBytes": 8797088.0,
+      "currentCpuNs": 2974218.0,
+      "predicates": 20,
+      "previousBytes": 9653264.0,
+      "previousCpuNs": 3169396.0,
+      "rounds": 240
+    },
+    "untypedN3": {
+      "currentBytes": 18051496.0,
+      "currentCpuNs": 5784974.5,
+      "predicates": 30,
+      "previousBytes": 20371120.0,
+      "previousCpuNs": 5846016.5,
+      "rounds": 360
+    },
+    "untypedN4": {
+      "currentBytes": 33594224.0,
+      "currentCpuNs": 11108418.5,
+      "predicates": 40,
+      "previousBytes": 37770336.0,
+      "previousCpuNs": 12100323.5,
+      "rounds": 480
+    },
+    "untypedN5": {
+      "currentBytes": 68531384.0,
+      "currentCpuNs": 17882116.0,
+      "predicates": 50,
+      "previousBytes": 75452968.0,
+      "previousCpuNs": 19458523.5,
+      "rounds": 600
+    },
+    "untypedN6": {
+      "currentBytes": 120993668.0,
+      "currentCpuNs": 47452619.0,
+      "predicates": 40,
+      "previousBytes": 131473584.0,
+      "previousCpuNs": 48544003.0,
+      "rounds": 480
+    },
+    "untypedN7": {
+      "currentBytes": 556558424.0,
+      "currentCpuNs": 278080611.0,
+      "predicates": 40,
+      "previousBytes": 570268584.0,
+      "previousCpuNs": 282044651.5,
+      "rounds": 240
+    },
+    "untypedN8": {
+      "currentBytes": 3889589740.0,
+      "currentCpuNs": 2119336233.5,
+      "predicates": 40,
+      "previousBytes": 3907473552.0,
+      "previousCpuNs": 2110529777.5,
+      "rounds": 160
+    },
+    "untypedSameSkips": {
+      "currentBytes": 3569240304.0,
+      "currentCpuNs": 1255925152.5,
+      "predicates": 189,
+      "previousBytes": 3568731828.0,
+      "previousCpuNs": 1256057558.5,
+      "rounds": 1848
+    }
+  },
+  {
+    "mixedTypedMoreSkips": {
+      "currentBytes": 2507240.0,
+      "currentCpuNs": 641437.5,
+      "predicates": 2,
+      "previousBytes": 3200424.0,
+      "previousCpuNs": 794322.0,
+      "rounds": 24
+    },
+    "mixedTypedN2": {
+      "currentBytes": 4449992.0,
+      "currentCpuNs": 1009796.0,
+      "predicates": 10,
+      "previousBytes": 4439224.0,
+      "previousCpuNs": 976366.0,
+      "rounds": 120
+    },
+    "mixedTypedN3": {
+      "currentBytes": 11584808.0,
+      "currentCpuNs": 2837835.0,
+      "predicates": 20,
+      "previousBytes": 11576344.0,
+      "previousCpuNs": 2352806.0,
+      "rounds": 240
+    },
+    "mixedTypedN4": {
+      "currentBytes": 22057780.0,
+      "currentCpuNs": 5643132.0,
+      "predicates": 30,
+      "previousBytes": 22012304.0,
+      "previousCpuNs": 5397991.5,
+      "rounds": 360
+    },
+    "mixedTypedN5": {
+      "currentBytes": 38081800.0,
+      "currentCpuNs": 8734464.0,
+      "predicates": 40,
+      "previousBytes": 37942520.0,
+      "previousCpuNs": 8469197.0,
+      "rounds": 480
+    },
+    "mixedTypedN6": {
+      "currentBytes": 38006552.0,
+      "currentCpuNs": 8988304.5,
+      "predicates": 30,
+      "previousBytes": 38649488.0,
+      "previousCpuNs": 8343603.0,
+      "rounds": 360
+    },
+    "mixedTypedN7": {
+      "currentBytes": 89533016.0,
+      "currentCpuNs": 25319108.5,
+      "predicates": 30,
+      "previousBytes": 89348772.0,
+      "previousCpuNs": 24173180.0,
+      "rounds": 180
+    },
+    "mixedTypedN8": {
+      "currentBytes": 193341632.0,
+      "currentCpuNs": 73080535.0,
+      "predicates": 30,
+      "previousBytes": 192914204.0,
+      "previousCpuNs": 66774847.0,
+      "rounds": 120
+    },
+    "mixedTypedSameSkips": {
+      "currentBytes": 394548340.0,
+      "currentCpuNs": 124971737.5,
+      "predicates": 188,
+      "previousBytes": 393682432.0,
+      "previousCpuNs": 115693668.5,
+      "rounds": 1836
+    },
+    "typedMoreSkips": {
+      "currentBytes": 1120429848.0,
+      "currentCpuNs": 1222773528.5,
+      "predicates": 69,
+      "previousBytes": 1176660060.0,
+      "previousCpuNs": 1228993634.5,
+      "rounds": 688
+    },
+    "typedN2": {
+      "currentBytes": 4387840.0,
+      "currentCpuNs": 1493979.5,
+      "predicates": 10,
+      "previousBytes": 5196816.0,
+      "previousCpuNs": 1717698.0,
+      "rounds": 120
+    },
+    "typedN3": {
+      "currentBytes": 5869208.0,
+      "currentCpuNs": 1963528.0,
+      "predicates": 10,
+      "previousBytes": 8222224.0,
+      "previousCpuNs": 2482292.0,
+      "rounds": 120
+    },
+    "typedN4": {
+      "currentBytes": 7827360.0,
+      "currentCpuNs": 2816129.5,
+      "predicates": 10,
+      "previousBytes": 11922560.0,
+      "previousCpuNs": 3464091.5,
+      "rounds": 120
+    },
+    "typedN5": {
+      "currentBytes": 11946704.0,
+      "currentCpuNs": 5532538.5,
+      "predicates": 10,
+      "previousBytes": 18986136.0,
+      "previousCpuNs": 7081654.5,
+      "rounds": 120
+    },
+    "typedN6": {
+      "currentBytes": 27136728.0,
+      "currentCpuNs": 22155017.0,
+      "predicates": 10,
+      "previousBytes": 37015928.0,
+      "previousCpuNs": 23206750.0,
+      "rounds": 120
+    },
+    "typedN7": {
+      "currentBytes": 127823300.0,
+      "currentCpuNs": 126825603.5,
+      "predicates": 10,
+      "previousBytes": 141535228.0,
+      "previousCpuNs": 131584105.5,
+      "rounds": 60
+    },
+    "typedN8": {
+      "currentBytes": 935846476.0,
+      "currentCpuNs": 1062574425.5,
+      "predicates": 10,
+      "previousBytes": 954188936.0,
+      "previousCpuNs": 1060152245.0,
+      "rounds": 40
+    },
+    "typedSameSkips": {
+      "currentBytes": 407768.0,
+      "currentCpuNs": 587693.0,
+      "predicates": 1,
+      "previousBytes": 407768.0,
+      "previousCpuNs": 695202.0,
+      "rounds": 12
+    },
+    "untypedMoreSkips": {
+      "currentBytes": 1127041192.0,
+      "currentCpuNs": 1217785890.0,
+      "predicates": 71,
+      "previousBytes": 1183962532.0,
+      "previousCpuNs": 1235121445.0,
+      "rounds": 712
+    },
+    "untypedN2": {
+      "currentBytes": 8738144.0,
+      "currentCpuNs": 2474205.0,
+      "predicates": 20,
+      "previousBytes": 9536352.0,
+      "previousCpuNs": 2666742.0,
+      "rounds": 240
+    },
+    "untypedN3": {
+      "currentBytes": 18026120.0,
+      "currentCpuNs": 4805415.0,
+      "predicates": 30,
+      "previousBytes": 20360456.0,
+      "previousCpuNs": 4831588.5,
+      "rounds": 360
+    },
+    "untypedN4": {
+      "currentBytes": 33400772.0,
+      "currentCpuNs": 9126055.0,
+      "predicates": 40,
+      "previousBytes": 37467920.0,
+      "previousCpuNs": 9544626.0,
+      "rounds": 480
+    },
+    "untypedN5": {
+      "currentBytes": 68743496.0,
+      "currentCpuNs": 18836091.5,
+      "predicates": 50,
+      "previousBytes": 75588880.0,
+      "previousCpuNs": 20451590.0,
+      "rounds": 600
+    },
+    "untypedN6": {
+      "currentBytes": 121070104.0,
+      "currentCpuNs": 47289455.0,
+      "predicates": 40,
+      "previousBytes": 131658864.0,
+      "previousCpuNs": 50495366.0,
+      "rounds": 480
+    },
+    "untypedN7": {
+      "currentBytes": 557738988.0,
+      "currentCpuNs": 275412459.5,
+      "predicates": 40,
+      "previousBytes": 571296520.0,
+      "previousCpuNs": 278895856.5,
+      "rounds": 240
+    },
+    "untypedN8": {
+      "currentBytes": 3891057232.0,
+      "currentCpuNs": 2083128606.0,
+      "predicates": 40,
+      "previousBytes": 3909411228.0,
+      "previousCpuNs": 2180484888.0,
+      "rounds": 160
+    },
+    "untypedSameSkips": {
+      "currentBytes": 3571733664.0,
+      "currentCpuNs": 1223286397.0,
+      "predicates": 189,
+      "previousBytes": 3571357688.0,
+      "previousCpuNs": 1312249212.0,
+      "rounds": 1848
+    }
+  },
+  {
+    "mixedTypedMoreSkips": {
+      "currentBytes": 2496568.0,
+      "currentCpuNs": 625371.5,
+      "predicates": 2,
+      "previousBytes": 3200736.0,
+      "previousCpuNs": 832262.0,
+      "rounds": 24
+    },
+    "mixedTypedN2": {
+      "currentBytes": 4555640.0,
+      "currentCpuNs": 1981773.0,
+      "predicates": 10,
+      "previousBytes": 4607168.0,
+      "previousCpuNs": 2190796.0,
+      "rounds": 120
+    },
+    "mixedTypedN3": {
+      "currentBytes": 11647712.0,
+      "currentCpuNs": 2926320.5,
+      "predicates": 20,
+      "previousBytes": 11685144.0,
+      "previousCpuNs": 3137936.0,
+      "rounds": 240
+    },
+    "mixedTypedN4": {
+      "currentBytes": 22102944.0,
+      "currentCpuNs": 6459218.0,
+      "predicates": 30,
+      "previousBytes": 22146800.0,
+      "previousCpuNs": 6554618.5,
+      "rounds": 360
+    },
+    "mixedTypedN5": {
+      "currentBytes": 38147716.0,
+      "currentCpuNs": 10769899.0,
+      "predicates": 40,
+      "previousBytes": 38220240.0,
+      "previousCpuNs": 10613714.0,
+      "rounds": 480
+    },
+    "mixedTypedN6": {
+      "currentBytes": 38084224.0,
+      "currentCpuNs": 10000448.5,
+      "predicates": 30,
+      "previousBytes": 38813376.0,
+      "previousCpuNs": 9878847.5,
+      "rounds": 360
+    },
+    "mixedTypedN7": {
+      "currentBytes": 90158160.0,
+      "currentCpuNs": 32757408.0,
+      "predicates": 30,
+      "previousBytes": 90302804.0,
+      "previousCpuNs": 32259731.0,
+      "rounds": 180
+    },
+    "mixedTypedN8": {
+      "currentBytes": 192393160.0,
+      "currentCpuNs": 61291811.5,
+      "predicates": 30,
+      "previousBytes": 193005008.0,
+      "previousCpuNs": 64713026.5,
+      "rounds": 120
+    },
+    "mixedTypedSameSkips": {
+      "currentBytes": 394592988.0,
+      "currentCpuNs": 125561507.0,
+      "predicates": 188,
+      "previousBytes": 395579804.0,
+      "previousCpuNs": 128516407.5,
+      "rounds": 1836
+    },
+    "typedMoreSkips": {
+      "currentBytes": 1120141428.0,
+      "currentCpuNs": 1254898878.0,
+      "predicates": 69,
+      "previousBytes": 1176935492.0,
+      "previousCpuNs": 1256763958.5,
+      "rounds": 688
+    },
+    "typedN2": {
+      "currentBytes": 4385288.0,
+      "currentCpuNs": 1391540.5,
+      "predicates": 10,
+      "previousBytes": 5235544.0,
+      "previousCpuNs": 1722784.0,
+      "rounds": 120
+    },
+    "typedN3": {
+      "currentBytes": 5834536.0,
+      "currentCpuNs": 1482980.0,
+      "predicates": 10,
+      "previousBytes": 8163320.0,
+      "previousCpuNs": 2016001.5,
+      "rounds": 120
+    },
+    "typedN4": {
+      "currentBytes": 7807364.0,
+      "currentCpuNs": 2840454.0,
+      "predicates": 10,
+      "previousBytes": 12024240.0,
+      "previousCpuNs": 4162825.0,
+      "rounds": 120
+    },
+    "typedN5": {
+      "currentBytes": 11891768.0,
+      "currentCpuNs": 6014568.5,
+      "predicates": 10,
+      "previousBytes": 18991440.0,
+      "previousCpuNs": 7374183.0,
+      "rounds": 120
+    },
+    "typedN6": {
+      "currentBytes": 27172528.0,
+      "currentCpuNs": 23896284.5,
+      "predicates": 10,
+      "previousBytes": 37219888.0,
+      "previousCpuNs": 25403411.5,
+      "rounds": 120
+    },
+    "typedN7": {
+      "currentBytes": 127626888.0,
+      "currentCpuNs": 134100129.5,
+      "predicates": 10,
+      "previousBytes": 141518608.0,
+      "previousCpuNs": 146704425.0,
+      "rounds": 60
+    },
+    "typedN8": {
+      "currentBytes": 935792152.0,
+      "currentCpuNs": 1085249515.5,
+      "predicates": 10,
+      "previousBytes": 954151740.0,
+      "previousCpuNs": 1069463368.5,
+      "rounds": 40
+    },
+    "typedSameSkips": {
+      "currentBytes": 369096.0,
+      "currentCpuNs": 76594.5,
+      "predicates": 1,
+      "previousBytes": 369288.0,
+      "previousCpuNs": 83040.0,
+      "rounds": 12
+    },
+    "untypedMoreSkips": {
+      "currentBytes": 1126746876.0,
+      "currentCpuNs": 1244236288.5,
+      "predicates": 71,
+      "previousBytes": 1184243928.0,
+      "previousCpuNs": 1252159534.5,
+      "rounds": 712
+    },
+    "untypedN2": {
+      "currentBytes": 8839504.0,
+      "currentCpuNs": 3348159.0,
+      "predicates": 20,
+      "previousBytes": 9742456.0,
+      "previousCpuNs": 3820243.5,
+      "rounds": 240
+    },
+    "untypedN3": {
+      "currentBytes": 18052208.0,
+      "currentCpuNs": 4456730.0,
+      "predicates": 30,
+      "previousBytes": 20426672.0,
+      "previousCpuNs": 5203426.0,
+      "rounds": 360
+    },
+    "untypedN4": {
+      "currentBytes": 33432896.0,
+      "currentCpuNs": 10148754.0,
+      "predicates": 40,
+      "previousBytes": 37712824.0,
+      "previousCpuNs": 11555220.0,
+      "rounds": 480
+    },
+    "untypedN5": {
+      "currentBytes": 68734840.0,
+      "currentCpuNs": 21991485.5,
+      "predicates": 50,
+      "previousBytes": 75977288.0,
+      "previousCpuNs": 23705125.0,
+      "rounds": 600
+    },
+    "untypedN6": {
+      "currentBytes": 121326616.0,
+      "currentCpuNs": 52759243.5,
+      "predicates": 40,
+      "previousBytes": 132117060.0,
+      "previousCpuNs": 55195040.0,
+      "rounds": 480
+    },
+    "untypedN7": {
+      "currentBytes": 557947016.0,
+      "currentCpuNs": 314243930.5,
+      "predicates": 40,
+      "previousBytes": 571967544.0,
+      "previousCpuNs": 334978065.0,
+      "rounds": 240
+    },
+    "untypedN8": {
+      "currentBytes": 3889885684.0,
+      "currentCpuNs": 2186931599.5,
+      "predicates": 40,
+      "previousBytes": 3909204000.0,
+      "previousCpuNs": 2208368288.0,
+      "rounds": 160
+    },
+    "untypedSameSkips": {
+      "currentBytes": 3571471888.0,
+      "currentCpuNs": 1349643613.5,
+      "predicates": 189,
+      "previousBytes": 3572903916.0,
+      "previousCpuNs": 1390665873.0,
+      "rounds": 1848
+    }
+  },
+  {
+    "mixedTypedMoreSkips": {
+      "currentBytes": 2556768.0,
+      "currentCpuNs": 1084331.0,
+      "predicates": 2,
+      "previousBytes": 3260176.0,
+      "previousCpuNs": 1282575.5,
+      "rounds": 24
+    },
+    "mixedTypedN2": {
+      "currentBytes": 4481312.0,
+      "currentCpuNs": 1274115.5,
+      "predicates": 10,
+      "previousBytes": 4481888.0,
+      "previousCpuNs": 1263525.5,
+      "rounds": 120
+    },
+    "mixedTypedN3": {
+      "currentBytes": 11870536.0,
+      "currentCpuNs": 4456392.5,
+      "predicates": 20,
+      "previousBytes": 11873080.0,
+      "previousCpuNs": 5545539.5,
+      "rounds": 240
+    },
+    "mixedTypedN4": {
+      "currentBytes": 22027148.0,
+      "currentCpuNs": 6341198.0,
+      "predicates": 30,
+      "previousBytes": 22038616.0,
+      "previousCpuNs": 6500356.5,
+      "rounds": 360
+    },
+    "mixedTypedN5": {
+      "currentBytes": 38192768.0,
+      "currentCpuNs": 10802755.5,
+      "predicates": 40,
+      "previousBytes": 38160112.0,
+      "previousCpuNs": 10917103.5,
+      "rounds": 480
+    },
+    "mixedTypedN6": {
+      "currentBytes": 38236536.0,
+      "currentCpuNs": 11327037.5,
+      "predicates": 30,
+      "previousBytes": 38793592.0,
+      "previousCpuNs": 11517906.5,
+      "rounds": 360
+    },
+    "mixedTypedN7": {
+      "currentBytes": 89476352.0,
+      "currentCpuNs": 27197371.0,
+      "predicates": 30,
+      "previousBytes": 89142824.0,
+      "previousCpuNs": 27097199.5,
+      "rounds": 180
+    },
+    "mixedTypedN8": {
+      "currentBytes": 192508940.0,
+      "currentCpuNs": 56242997.0,
+      "predicates": 30,
+      "previousBytes": 191867548.0,
+      "previousCpuNs": 56804616.5,
+      "rounds": 120
+    },
+    "mixedTypedSameSkips": {
+      "currentBytes": 394236824.0,
+      "currentCpuNs": 116557536.0,
+      "predicates": 188,
+      "previousBytes": 393097484.0,
+      "previousCpuNs": 118363672.0,
+      "rounds": 1836
+    },
+    "typedMoreSkips": {
+      "currentBytes": 1119851260.0,
+      "currentCpuNs": 1270873286.0,
+      "predicates": 69,
+      "previousBytes": 1175729356.0,
+      "previousCpuNs": 1256490922.0,
+      "rounds": 688
+    },
+    "typedN2": {
+      "currentBytes": 4345208.0,
+      "currentCpuNs": 994936.5,
+      "predicates": 10,
+      "previousBytes": 5164696.0,
+      "previousCpuNs": 1132876.5,
+      "rounds": 120
+    },
+    "typedN3": {
+      "currentBytes": 5741696.0,
+      "currentCpuNs": 1095895.0,
+      "predicates": 10,
+      "previousBytes": 8036520.0,
+      "previousCpuNs": 1489224.0,
+      "rounds": 120
+    },
+    "typedN4": {
+      "currentBytes": 7808432.0,
+      "currentCpuNs": 3471281.5,
+      "predicates": 10,
+      "previousBytes": 11953304.0,
+      "previousCpuNs": 4426203.0,
+      "rounds": 120
+    },
+    "typedN5": {
+      "currentBytes": 11875704.0,
+      "currentCpuNs": 5689844.0,
+      "predicates": 10,
+      "previousBytes": 18809920.0,
+      "previousCpuNs": 6619634.5,
+      "rounds": 120
+    },
+    "typedN6": {
+      "currentBytes": 27196800.0,
+      "currentCpuNs": 22271512.0,
+      "predicates": 10,
+      "previousBytes": 37073032.0,
+      "previousCpuNs": 22974679.5,
+      "rounds": 120
+    },
+    "typedN7": {
+      "currentBytes": 127555464.0,
+      "currentCpuNs": 135001128.0,
+      "predicates": 10,
+      "previousBytes": 141206280.0,
+      "previousCpuNs": 132984425.5,
+      "rounds": 60
+    },
+    "typedN8": {
+      "currentBytes": 935719596.0,
+      "currentCpuNs": 1102551673.0,
+      "predicates": 10,
+      "previousBytes": 953877244.0,
+      "previousCpuNs": 1087070593.0,
+      "rounds": 40
+    },
+    "typedSameSkips": {
+      "currentBytes": 391640.0,
+      "currentCpuNs": 202984.0,
+      "predicates": 1,
+      "previousBytes": 391640.0,
+      "previousCpuNs": 206714.0,
+      "rounds": 12
+    },
+    "untypedMoreSkips": {
+      "currentBytes": 1126497232.0,
+      "currentCpuNs": 1265990798.5,
+      "predicates": 71,
+      "previousBytes": 1183068624.0,
+      "previousCpuNs": 1246742750.5,
+      "rounds": 712
+    },
+    "untypedN2": {
+      "currentBytes": 8720984.0,
+      "currentCpuNs": 2179948.5,
+      "predicates": 20,
+      "previousBytes": 9540296.0,
+      "previousCpuNs": 2357688.5,
+      "rounds": 240
+    },
+    "untypedN3": {
+      "currentBytes": 18187024.0,
+      "currentCpuNs": 5876870.5,
+      "predicates": 30,
+      "previousBytes": 20483920.0,
+      "previousCpuNs": 6928011.0,
+      "rounds": 360
+    },
+    "untypedN4": {
+      "currentBytes": 33389944.0,
+      "currentCpuNs": 10684226.0,
+      "predicates": 40,
+      "previousBytes": 37533396.0,
+      "previousCpuNs": 12700029.5,
+      "rounds": 480
+    },
+    "untypedN5": {
+      "currentBytes": 68744448.0,
+      "currentCpuNs": 21033864.5,
+      "predicates": 50,
+      "previousBytes": 75603816.0,
+      "previousCpuNs": 22368743.5,
+      "rounds": 600
+    },
+    "untypedN6": {
+      "currentBytes": 121370424.0,
+      "currentCpuNs": 54467280.5,
+      "predicates": 40,
+      "previousBytes": 131766088.0,
+      "previousCpuNs": 55327254.0,
+      "rounds": 480
+    },
+    "untypedN7": {
+      "currentBytes": 557675820.0,
+      "currentCpuNs": 327433579.0,
+      "predicates": 40,
+      "previousBytes": 570802236.0,
+      "previousCpuNs": 318401275.5,
+      "rounds": 240
+    },
+    "untypedN8": {
+      "currentBytes": 3889489528.0,
+      "currentCpuNs": 2210268536.0,
+      "predicates": 40,
+      "previousBytes": 3906781480.0,
+      "previousCpuNs": 2215303369.0,
+      "rounds": 160
+    },
+    "untypedSameSkips": {
+      "currentBytes": 3571080940.0,
+      "currentCpuNs": 1365953506.5,
+      "predicates": 189,
+      "previousBytes": 3569442608.0,
+      "previousCpuNs": 1386643620.5,
+      "rounds": 1848
+    }
+  },
+  {
+    "mixedTypedMoreSkips": {
+      "currentBytes": 2506008.0,
+      "currentCpuNs": 704912.0,
+      "predicates": 2,
+      "previousBytes": 3168712.0,
+      "previousCpuNs": 859351.5,
+      "rounds": 24
+    },
+    "mixedTypedN2": {
+      "currentBytes": 4397472.0,
+      "currentCpuNs": 726117.5,
+      "predicates": 10,
+      "previousBytes": 4387672.0,
+      "previousCpuNs": 762246.0,
+      "rounds": 120
+    },
+    "mixedTypedN3": {
+      "currentBytes": 11599280.0,
+      "currentCpuNs": 2674144.5,
+      "predicates": 20,
+      "previousBytes": 11548888.0,
+      "previousCpuNs": 2654850.0,
+      "rounds": 240
+    },
+    "mixedTypedN4": {
+      "currentBytes": 22198072.0,
+      "currentCpuNs": 6918186.0,
+      "predicates": 30,
+      "previousBytes": 22108864.0,
+      "previousCpuNs": 6737659.5,
+      "rounds": 360
+    },
+    "mixedTypedN5": {
+      "currentBytes": 38189580.0,
+      "currentCpuNs": 10607643.0,
+      "predicates": 40,
+      "previousBytes": 37926744.0,
+      "previousCpuNs": 9493546.0,
+      "rounds": 480
+    },
+    "mixedTypedN6": {
+      "currentBytes": 38099648.0,
+      "currentCpuNs": 9739533.0,
+      "predicates": 30,
+      "previousBytes": 38594288.0,
+      "previousCpuNs": 9535294.5,
+      "rounds": 360
+    },
+    "mixedTypedN7": {
+      "currentBytes": 90306832.0,
+      "currentCpuNs": 29554280.0,
+      "predicates": 30,
+      "previousBytes": 89743840.0,
+      "previousCpuNs": 27467020.5,
+      "rounds": 180
+    },
+    "mixedTypedN8": {
+      "currentBytes": 191982108.0,
+      "currentCpuNs": 58463414.0,
+      "predicates": 30,
+      "previousBytes": 191259380.0,
+      "previousCpuNs": 55157405.0,
+      "rounds": 120
+    },
+    "mixedTypedSameSkips": {
+      "currentBytes": 394266984.0,
+      "currentCpuNs": 117978406.0,
+      "predicates": 188,
+      "previousBytes": 392400964.0,
+      "previousCpuNs": 110948670.0,
+      "rounds": 1836
+    },
+    "typedMoreSkips": {
+      "currentBytes": 1120307316.0,
+      "currentCpuNs": 1238134061.0,
+      "predicates": 69,
+      "previousBytes": 1175844284.0,
+      "previousCpuNs": 1228887637.5,
+      "rounds": 688
+    },
+    "typedN2": {
+      "currentBytes": 4316016.0,
+      "currentCpuNs": 952891.5,
+      "predicates": 10,
+      "previousBytes": 5124872.0,
+      "previousCpuNs": 954865.0,
+      "rounds": 120
+    },
+    "typedN3": {
+      "currentBytes": 5811592.0,
+      "currentCpuNs": 1503135.0,
+      "predicates": 10,
+      "previousBytes": 8066624.0,
+      "previousCpuNs": 1816937.5,
+      "rounds": 120
+    },
+    "typedN4": {
+      "currentBytes": 7828400.0,
+      "currentCpuNs": 2314266.0,
+      "predicates": 10,
+      "previousBytes": 11832048.0,
+      "previousCpuNs": 2960637.5,
+      "rounds": 120
+    },
+    "typedN5": {
+      "currentBytes": 12048072.0,
+      "currentCpuNs": 7002189.5,
+      "predicates": 10,
+      "previousBytes": 18913556.0,
+      "previousCpuNs": 8021519.5,
+      "rounds": 120
+    },
+    "typedN6": {
+      "currentBytes": 27332712.0,
+      "currentCpuNs": 25574619.0,
+      "predicates": 10,
+      "previousBytes": 37088996.0,
+      "previousCpuNs": 25945994.5,
+      "rounds": 120
+    },
+    "typedN7": {
+      "currentBytes": 127623352.0,
+      "currentCpuNs": 131760773.0,
+      "predicates": 10,
+      "previousBytes": 141370388.0,
+      "previousCpuNs": 132190312.5,
+      "rounds": 60
+    },
+    "typedN8": {
+      "currentBytes": 935731516.0,
+      "currentCpuNs": 1069191201.5,
+      "predicates": 10,
+      "previousBytes": 953832336.0,
+      "previousCpuNs": 1057133555.0,
+      "rounds": 40
+    },
+    "typedSameSkips": {
+      "currentBytes": 384344.0,
+      "currentCpuNs": 165014.5,
+      "predicates": 1,
+      "previousBytes": 384536.0,
+      "previousCpuNs": 136184.0,
+      "rounds": 12
+    },
+    "untypedMoreSkips": {
+      "currentBytes": 1126922344.0,
+      "currentCpuNs": 1228716317.5,
+      "predicates": 71,
+      "previousBytes": 1183151784.0,
+      "previousCpuNs": 1223201687.5,
+      "rounds": 712
+    },
+    "untypedN2": {
+      "currentBytes": 8609760.0,
+      "currentCpuNs": 1657406.0,
+      "predicates": 20,
+      "previousBytes": 9406816.0,
+      "previousCpuNs": 1679425.5,
+      "rounds": 240
+    },
+    "untypedN3": {
+      "currentBytes": 17984608.0,
+      "currentCpuNs": 4204080.0,
+      "predicates": 30,
+      "previousBytes": 20183912.0,
+      "previousCpuNs": 4625456.5,
+      "rounds": 360
+    },
+    "untypedN4": {
+      "currentBytes": 33548760.0,
+      "currentCpuNs": 10124239.0,
+      "predicates": 40,
+      "previousBytes": 37459528.0,
+      "previousCpuNs": 10513610.5,
+      "rounds": 480
+    },
+    "untypedN5": {
+      "currentBytes": 68912600.0,
+      "currentCpuNs": 22461692.5,
+      "predicates": 50,
+      "previousBytes": 75452404.0,
+      "previousCpuNs": 22773027.0,
+      "rounds": 600
+    },
+    "untypedN6": {
+      "currentBytes": 121495208.0,
+      "currentCpuNs": 54519859.5,
+      "predicates": 40,
+      "previousBytes": 131513984.0,
+      "previousCpuNs": 55811945.5,
+      "rounds": 480
+    },
+    "untypedN7": {
+      "currentBytes": 557894488.0,
+      "currentCpuNs": 304074262.0,
+      "predicates": 40,
+      "previousBytes": 571242168.0,
+      "previousCpuNs": 285992932.0,
+      "rounds": 240
+    },
+    "untypedN8": {
+      "currentBytes": 3889993744.0,
+      "currentCpuNs": 2128303667.0,
+      "predicates": 40,
+      "previousBytes": 3906893108.0,
+      "previousCpuNs": 2131662822.0,
+      "rounds": 160
+    },
+    "untypedSameSkips": {
+      "currentBytes": 3571516824.0,
+      "currentCpuNs": 1296628888.5,
+      "predicates": 189,
+      "previousBytes": 3569000136.0,
+      "previousCpuNs": 1289857531.5,
+      "rounds": 1848
+    }
+  },
+  {
+    "mixedTypedMoreSkips": {
+      "currentBytes": 2509184.0,
+      "currentCpuNs": 657677.5,
+      "predicates": 2,
+      "previousBytes": 3218176.0,
+      "previousCpuNs": 789776.5,
+      "rounds": 24
+    },
+    "mixedTypedN2": {
+      "currentBytes": 4412472.0,
+      "currentCpuNs": 876786.0,
+      "predicates": 10,
+      "previousBytes": 4413640.0,
+      "previousCpuNs": 875581.0,
+      "rounds": 120
+    },
+    "mixedTypedN3": {
+      "currentBytes": 11687104.0,
+      "currentCpuNs": 3168423.5,
+      "predicates": 20,
+      "previousBytes": 11720632.0,
+      "previousCpuNs": 3212564.5,
+      "rounds": 240
+    },
+    "mixedTypedN4": {
+      "currentBytes": 22168800.0,
+      "currentCpuNs": 6812167.0,
+      "predicates": 30,
+      "previousBytes": 22216656.0,
+      "previousCpuNs": 7052414.0,
+      "rounds": 360
+    },
+    "mixedTypedN5": {
+      "currentBytes": 38341240.0,
+      "currentCpuNs": 11281033.5,
+      "predicates": 40,
+      "previousBytes": 38526092.0,
+      "previousCpuNs": 11535177.0,
+      "rounds": 480
+    },
+    "mixedTypedN6": {
+      "currentBytes": 38309288.0,
+      "currentCpuNs": 11266731.0,
+      "predicates": 30,
+      "previousBytes": 39202984.0,
+      "previousCpuNs": 11979694.0,
+      "rounds": 360
+    },
+    "mixedTypedN7": {
+      "currentBytes": 89193592.0,
+      "currentCpuNs": 24143680.5,
+      "predicates": 30,
+      "previousBytes": 89257604.0,
+      "previousCpuNs": 23677705.5,
+      "rounds": 180
+    },
+    "mixedTypedN8": {
+      "currentBytes": 191861940.0,
+      "currentCpuNs": 58732502.0,
+      "predicates": 30,
+      "previousBytes": 192028372.0,
+      "previousCpuNs": 59231910.0,
+      "rounds": 120
+    },
+    "mixedTypedSameSkips": {
+      "currentBytes": 393465252.0,
+      "currentCpuNs": 115623646.0,
+      "predicates": 188,
+      "previousBytes": 394147804.0,
+      "previousCpuNs": 116775269.5,
+      "rounds": 1836
+    },
+    "typedMoreSkips": {
+      "currentBytes": 1119862908.0,
+      "currentCpuNs": 1266515130.0,
+      "predicates": 69,
+      "previousBytes": 1176227008.0,
+      "previousCpuNs": 1245739466.5,
+      "rounds": 688
+    },
+    "typedN2": {
+      "currentBytes": 4362464.0,
+      "currentCpuNs": 1254959.0,
+      "predicates": 10,
+      "previousBytes": 5187792.0,
+      "previousCpuNs": 1386439.5,
+      "rounds": 120
+    },
+    "typedN3": {
+      "currentBytes": 5755232.0,
+      "currentCpuNs": 1032076.0,
+      "predicates": 10,
+      "previousBytes": 8082952.0,
+      "previousCpuNs": 1444927.5,
+      "rounds": 120
+    },
+    "typedN4": {
+      "currentBytes": 7761312.0,
+      "currentCpuNs": 2273932.0,
+      "predicates": 10,
+      "previousBytes": 11892904.0,
+      "previousCpuNs": 3154169.5,
+      "rounds": 120
+    },
+    "typedN5": {
+      "currentBytes": 11950720.0,
+      "currentCpuNs": 6109396.5,
+      "predicates": 10,
+      "previousBytes": 18968984.0,
+      "previousCpuNs": 7784579.5,
+      "rounds": 120
+    },
+    "typedN6": {
+      "currentBytes": 27248736.0,
+      "currentCpuNs": 22717814.5,
+      "predicates": 10,
+      "previousBytes": 37255480.0,
+      "previousCpuNs": 24954714.0,
+      "rounds": 120
+    },
+    "typedN7": {
+      "currentBytes": 127391616.0,
+      "currentCpuNs": 129030501.5,
+      "predicates": 10,
+      "previousBytes": 141125160.0,
+      "previousCpuNs": 127911263.5,
+      "rounds": 60
+    },
+    "typedN8": {
+      "currentBytes": 935800596.0,
+      "currentCpuNs": 1104541669.0,
+      "predicates": 10,
+      "previousBytes": 954121504.0,
+      "previousCpuNs": 1079530611.5,
+      "rounds": 40
+    },
+    "typedSameSkips": {
+      "currentBytes": 407768.0,
+      "currentCpuNs": 445218.5,
+      "predicates": 1,
+      "previousBytes": 407768.0,
+      "previousCpuNs": 427238.5,
+      "rounds": 12
+    },
+    "untypedMoreSkips": {
+      "currentBytes": 1126470716.0,
+      "currentCpuNs": 1252816657.0,
+      "predicates": 71,
+      "previousBytes": 1183529400.0,
+      "previousCpuNs": 1234263334.0,
+      "rounds": 712
+    },
+    "untypedN2": {
+      "currentBytes": 8671936.0,
+      "currentCpuNs": 2100201.5,
+      "predicates": 20,
+      "previousBytes": 9499360.0,
+      "previousCpuNs": 2232062.5,
+      "rounds": 240
+    },
+    "untypedN3": {
+      "currentBytes": 18014184.0,
+      "currentCpuNs": 4203441.5,
+      "predicates": 30,
+      "previousBytes": 20382088.0,
+      "previousCpuNs": 4710038.5,
+      "rounds": 360
+    },
+    "untypedN4": {
+      "currentBytes": 33448968.0,
+      "currentCpuNs": 9859842.0,
+      "predicates": 40,
+      "previousBytes": 37652928.0,
+      "previousCpuNs": 10847034.0,
+      "rounds": 480
+    },
+    "untypedN5": {
+      "currentBytes": 68861080.0,
+      "currentCpuNs": 21789279.0,
+      "predicates": 50,
+      "previousBytes": 76059564.0,
+      "previousCpuNs": 23722708.5,
+      "rounds": 600
+    },
+    "untypedN6": {
+      "currentBytes": 121371896.0,
+      "currentCpuNs": 53484554.5,
+      "predicates": 40,
+      "previousBytes": 132342124.0,
+      "previousCpuNs": 55729854.5,
+      "rounds": 480
+    },
+    "untypedN7": {
+      "currentBytes": 556809896.0,
+      "currentCpuNs": 292198542.0,
+      "predicates": 40,
+      "previousBytes": 570587024.0,
+      "previousCpuNs": 302911638.0,
+      "rounds": 240
+    },
+    "untypedN8": {
+      "currentBytes": 3889782244.0,
+      "currentCpuNs": 2210074866.0,
+      "predicates": 40,
+      "previousBytes": 3908517264.0,
+      "previousCpuNs": 2197734277.0,
+      "rounds": 160
+    },
+    "untypedSameSkips": {
+      "currentBytes": 3570489488.0,
+      "currentCpuNs": 1340894069.5,
+      "predicates": 189,
+      "previousBytes": 3571510952.0,
+      "previousCpuNs": 1363624279.0,
+      "rounds": 1848
+    }
+  },
+  {
+    "mixedTypedMoreSkips": {
+      "currentBytes": 2452536.0,
+      "currentCpuNs": 630907.5,
+      "predicates": 2,
+      "previousBytes": 3141464.0,
+      "previousCpuNs": 761713.0,
+      "rounds": 24
+    },
+    "mixedTypedN2": {
+      "currentBytes": 4449840.0,
+      "currentCpuNs": 1300645.5,
+      "predicates": 10,
+      "previousBytes": 4456424.0,
+      "previousCpuNs": 1095900.5,
+      "rounds": 120
+    },
+    "mixedTypedN3": {
+      "currentBytes": 11538032.0,
+      "currentCpuNs": 2665583.5,
+      "predicates": 20,
+      "previousBytes": 11537168.0,
+      "previousCpuNs": 2403687.0,
+      "rounds": 240
+    },
+    "mixedTypedN4": {
+      "currentBytes": 21979832.0,
+      "currentCpuNs": 5751303.5,
+      "predicates": 30,
+      "previousBytes": 21926568.0,
+      "previousCpuNs": 5928208.0,
+      "rounds": 360
+    },
+    "mixedTypedN5": {
+      "currentBytes": 37893424.0,
+      "currentCpuNs": 10915414.5,
+      "predicates": 40,
+      "previousBytes": 37775056.0,
+      "previousCpuNs": 10328005.0,
+      "rounds": 480
+    },
+    "mixedTypedN6": {
+      "currentBytes": 38074720.0,
+      "currentCpuNs": 12346604.5,
+      "predicates": 30,
+      "previousBytes": 38816936.0,
+      "previousCpuNs": 12882064.0,
+      "rounds": 360
+    },
+    "mixedTypedN7": {
+      "currentBytes": 89752044.0,
+      "currentCpuNs": 30880767.5,
+      "predicates": 30,
+      "previousBytes": 89471388.0,
+      "previousCpuNs": 28690277.5,
+      "rounds": 180
+    },
+    "mixedTypedN8": {
+      "currentBytes": 191789076.0,
+      "currentCpuNs": 62234983.0,
+      "predicates": 30,
+      "previousBytes": 191345028.0,
+      "previousCpuNs": 57881434.0,
+      "rounds": 120
+    },
+    "mixedTypedSameSkips": {
+      "currentBytes": 393024432.0,
+      "currentCpuNs": 125464394.5,
+      "predicates": 188,
+      "previousBytes": 392187104.0,
+      "previousCpuNs": 118447863.0,
+      "rounds": 1836
+    },
+    "typedMoreSkips": {
+      "currentBytes": 1119594328.0,
+      "currentCpuNs": 1242078653.0,
+      "predicates": 69,
+      "previousBytes": 1175249176.0,
+      "previousCpuNs": 1223845358.5,
+      "rounds": 688
+    },
+    "typedN2": {
+      "currentBytes": 4366368.0,
+      "currentCpuNs": 1344789.5,
+      "predicates": 10,
+      "previousBytes": 5176696.0,
+      "previousCpuNs": 1445494.0,
+      "rounds": 120
+    },
+    "typedN3": {
+      "currentBytes": 5691704.0,
+      "currentCpuNs": 1396095.0,
+      "predicates": 10,
+      "previousBytes": 8005144.0,
+      "previousCpuNs": 1781504.0,
+      "rounds": 120
+    },
+    "typedN4": {
+      "currentBytes": 7592128.0,
+      "currentCpuNs": 1730558.0,
+      "predicates": 10,
+      "previousBytes": 11658984.0,
+      "previousCpuNs": 2424401.5,
+      "rounds": 120
+    },
+    "typedN5": {
+      "currentBytes": 11876672.0,
+      "currentCpuNs": 5865872.5,
+      "predicates": 10,
+      "previousBytes": 18842736.0,
+      "previousCpuNs": 7364891.5,
+      "rounds": 120
+    },
+    "typedN6": {
+      "currentBytes": 27037456.0,
+      "currentCpuNs": 22019907.5,
+      "predicates": 10,
+      "previousBytes": 36855264.0,
+      "previousCpuNs": 22400313.5,
+      "rounds": 120
+    },
+    "typedN7": {
+      "currentBytes": 127648880.0,
+      "currentCpuNs": 133276149.5,
+      "predicates": 10,
+      "previousBytes": 141158488.0,
+      "previousCpuNs": 129472837.0,
+      "rounds": 60
+    },
+    "typedN8": {
+      "currentBytes": 935754536.0,
+      "currentCpuNs": 1076551511.0,
+      "predicates": 10,
+      "previousBytes": 953919008.0,
+      "previousCpuNs": 1059030747.0,
+      "rounds": 40
+    },
+    "typedSameSkips": {
+      "currentBytes": 373416.0,
+      "currentCpuNs": 106230.0,
+      "predicates": 1,
+      "previousBytes": 367144.0,
+      "previousCpuNs": 74830.0,
+      "rounds": 12
+    },
+    "untypedMoreSkips": {
+      "currentBytes": 1126146468.0,
+      "currentCpuNs": 1234010430.0,
+      "predicates": 71,
+      "previousBytes": 1182472784.0,
+      "previousCpuNs": 1226100260.0,
+      "rounds": 712
+    },
+    "untypedN2": {
+      "currentBytes": 8716696.0,
+      "currentCpuNs": 2608336.5,
+      "predicates": 20,
+      "previousBytes": 9534536.0,
+      "previousCpuNs": 2493075.5,
+      "rounds": 240
+    },
+    "untypedN3": {
+      "currentBytes": 17803856.0,
+      "currentCpuNs": 4089045.0,
+      "predicates": 30,
+      "previousBytes": 20113680.0,
+      "previousCpuNs": 4202056.0,
+      "rounds": 360
+    },
+    "untypedN4": {
+      "currentBytes": 33117640.0,
+      "currentCpuNs": 8293666.5,
+      "predicates": 40,
+      "previousBytes": 37128400.0,
+      "previousCpuNs": 9048888.0,
+      "rounds": 480
+    },
+    "untypedN5": {
+      "currentBytes": 68581592.0,
+      "currentCpuNs": 22915204.0,
+      "predicates": 50,
+      "previousBytes": 75358768.0,
+      "previousCpuNs": 22797174.0,
+      "rounds": 600
+    },
+    "untypedN6": {
+      "currentBytes": 121205080.0,
+      "currentCpuNs": 55132755.5,
+      "predicates": 40,
+      "previousBytes": 131670520.0,
+      "previousCpuNs": 55786650.0,
+      "rounds": 480
+    },
+    "untypedN7": {
+      "currentBytes": 556841120.0,
+      "currentCpuNs": 284528527.0,
+      "predicates": 40,
+      "previousBytes": 569961072.0,
+      "previousCpuNs": 279474699.5,
+      "rounds": 240
+    },
+    "untypedN8": {
+      "currentBytes": 3889495864.0,
+      "currentCpuNs": 2156194436.0,
+      "predicates": 40,
+      "previousBytes": 3907003356.0,
+      "previousCpuNs": 2181726608.0,
+      "rounds": 160
+    },
+    "untypedSameSkips": {
+      "currentBytes": 3569615380.0,
+      "currentCpuNs": 1299751540.5,
+      "predicates": 189,
+      "previousBytes": 3568297548.0,
+      "previousCpuNs": 1329428891.0,
+      "rounds": 1848
+    }
+  },
+  {
+    "mixedTypedMoreSkips": {
+      "currentBytes": 2636032.0,
+      "currentCpuNs": 1766723.0,
+      "predicates": 2,
+      "previousBytes": 3354944.0,
+      "previousCpuNs": 2012277.5,
+      "rounds": 24
+    },
+    "mixedTypedN2": {
+      "currentBytes": 4510144.0,
+      "currentCpuNs": 1549220.5,
+      "predicates": 10,
+      "previousBytes": 4505200.0,
+      "previousCpuNs": 1567423.0,
+      "rounds": 120
+    },
+    "mixedTypedN3": {
+      "currentBytes": 11610392.0,
+      "currentCpuNs": 3283961.5,
+      "predicates": 20,
+      "previousBytes": 11704136.0,
+      "previousCpuNs": 3238117.0,
+      "rounds": 240
+    },
+    "mixedTypedN4": {
+      "currentBytes": 22059540.0,
+      "currentCpuNs": 8142928.5,
+      "predicates": 30,
+      "previousBytes": 22265920.0,
+      "previousCpuNs": 7703432.5,
+      "rounds": 360
+    },
+    "mixedTypedN5": {
+      "currentBytes": 38240384.0,
+      "currentCpuNs": 10838136.5,
+      "predicates": 40,
+      "previousBytes": 38311844.0,
+      "previousCpuNs": 10463952.0,
+      "rounds": 480
+    },
+    "mixedTypedN6": {
+      "currentBytes": 38657720.0,
+      "currentCpuNs": 15593774.0,
+      "predicates": 30,
+      "previousBytes": 39567552.0,
+      "previousCpuNs": 15861442.5,
+      "rounds": 360
+    },
+    "mixedTypedN7": {
+      "currentBytes": 89800256.0,
+      "currentCpuNs": 29770287.0,
+      "predicates": 30,
+      "previousBytes": 90062620.0,
+      "previousCpuNs": 30618179.5,
+      "rounds": 180
+    },
+    "mixedTypedN8": {
+      "currentBytes": 193440868.0,
+      "currentCpuNs": 65902989.5,
+      "predicates": 30,
+      "previousBytes": 193275072.0,
+      "previousCpuNs": 62257012.5,
+      "rounds": 120
+    },
+    "mixedTypedSameSkips": {
+      "currentBytes": 395683272.0,
+      "currentCpuNs": 133314574.5,
+      "predicates": 188,
+      "previousBytes": 396337400.0,
+      "previousCpuNs": 129697281.5,
+      "rounds": 1836
+    },
+    "typedMoreSkips": {
+      "currentBytes": 1119936724.0,
+      "currentCpuNs": 1284218727.0,
+      "predicates": 69,
+      "previousBytes": 1176692364.0,
+      "previousCpuNs": 1258432938.0,
+      "rounds": 688
+    },
+    "typedN2": {
+      "currentBytes": 4386976.0,
+      "currentCpuNs": 1619679.5,
+      "predicates": 10,
+      "previousBytes": 5250432.0,
+      "previousCpuNs": 1881018.5,
+      "rounds": 120
+    },
+    "typedN3": {
+      "currentBytes": 5859216.0,
+      "currentCpuNs": 1902512.5,
+      "predicates": 10,
+      "previousBytes": 8225592.0,
+      "previousCpuNs": 2722985.5,
+      "rounds": 120
+    },
+    "typedN4": {
+      "currentBytes": 7910672.0,
+      "currentCpuNs": 3263952.5,
+      "predicates": 10,
+      "previousBytes": 12128408.0,
+      "previousCpuNs": 4922622.0,
+      "rounds": 120
+    },
+    "typedN5": {
+      "currentBytes": 11949640.0,
+      "currentCpuNs": 5637199.5,
+      "predicates": 10,
+      "previousBytes": 18980416.0,
+      "previousCpuNs": 6979283.5,
+      "rounds": 120
+    },
+    "typedN6": {
+      "currentBytes": 26979872.0,
+      "currentCpuNs": 19542325.5,
+      "predicates": 10,
+      "previousBytes": 36941968.0,
+      "previousCpuNs": 20074586.0,
+      "rounds": 120
+    },
+    "typedN7": {
+      "currentBytes": 127537876.0,
+      "currentCpuNs": 132003192.5,
+      "predicates": 10,
+      "previousBytes": 141413444.0,
+      "previousCpuNs": 129944817.0,
+      "rounds": 60
+    },
+    "typedN8": {
+      "currentBytes": 935683104.0,
+      "currentCpuNs": 1120329970.0,
+      "predicates": 10,
+      "previousBytes": 954122800.0,
+      "previousCpuNs": 1091982815.5,
+      "rounds": 40
+    },
+    "typedSameSkips": {
+      "currentBytes": 370632.0,
+      "currentCpuNs": 80105.0,
+      "predicates": 1,
+      "previousBytes": 370696.0,
+      "previousCpuNs": 75190.0,
+      "rounds": 12
+    },
+    "untypedMoreSkips": {
+      "currentBytes": 1126704540.0,
+      "currentCpuNs": 1281305938.5,
+      "predicates": 71,
+      "previousBytes": 1184187784.0,
+      "previousCpuNs": 1242066152.5,
+      "rounds": 712
+    },
+    "untypedN2": {
+      "currentBytes": 8794296.0,
+      "currentCpuNs": 3159988.5,
+      "predicates": 20,
+      "previousBytes": 9653080.0,
+      "previousCpuNs": 3377887.0,
+      "rounds": 240
+    },
+    "untypedN3": {
+      "currentBytes": 18051176.0,
+      "currentCpuNs": 5125463.5,
+      "predicates": 30,
+      "previousBytes": 20503048.0,
+      "previousCpuNs": 5976982.0,
+      "rounds": 360
+    },
+    "untypedN4": {
+      "currentBytes": 33554768.0,
+      "currentCpuNs": 12129000.5,
+      "predicates": 40,
+      "previousBytes": 37972584.0,
+      "previousCpuNs": 13677298.5,
+      "rounds": 480
+    },
+    "untypedN5": {
+      "currentBytes": 68998216.0,
+      "currentCpuNs": 23072098.0,
+      "predicates": 50,
+      "previousBytes": 76015612.0,
+      "previousCpuNs": 23221693.0,
+      "rounds": 600
+    },
+    "untypedN6": {
+      "currentBytes": 121591664.0,
+      "currentCpuNs": 63915492.0,
+      "predicates": 40,
+      "previousBytes": 132409320.0,
+      "previousCpuNs": 64996413.0,
+      "rounds": 480
+    },
+    "untypedN7": {
+      "currentBytes": 558220296.0,
+      "currentCpuNs": 317042930.5,
+      "predicates": 40,
+      "previousBytes": 572189428.0,
+      "previousCpuNs": 311947820.5,
+      "rounds": 240
+    },
+    "untypedN8": {
+      "currentBytes": 3890092324.0,
+      "currentCpuNs": 2238488372.5,
+      "predicates": 40,
+      "previousBytes": 3908768448.0,
+      "previousCpuNs": 2192642019.5,
+      "rounds": 160
+    },
+    "untypedSameSkips": {
+      "currentBytes": 3572598200.0,
+      "currentCpuNs": 1381627407.0,
+      "predicates": 189,
+      "previousBytes": 3573323736.0,
+      "previousCpuNs": 1373773961.0,
+      "rounds": 1848
+    }
+  },
+  {
+    "mixedTypedMoreSkips": {
+      "currentBytes": 2588064.0,
+      "currentCpuNs": 1780319.0,
+      "predicates": 2,
+      "previousBytes": 3329976.0,
+      "previousCpuNs": 1550249.0,
+      "rounds": 24
+    },
+    "mixedTypedN2": {
+      "currentBytes": 4479808.0,
+      "currentCpuNs": 1590724.5,
+      "predicates": 10,
+      "previousBytes": 4493104.0,
+      "previousCpuNs": 1476862.5,
+      "rounds": 120
+    },
+    "mixedTypedN3": {
+      "currentBytes": 11595320.0,
+      "currentCpuNs": 3016457.5,
+      "predicates": 20,
+      "previousBytes": 11646772.0,
+      "previousCpuNs": 3161063.0,
+      "rounds": 240
+    },
+    "mixedTypedN4": {
+      "currentBytes": 22414072.0,
+      "currentCpuNs": 8634044.5,
+      "predicates": 30,
+      "previousBytes": 22327080.0,
+      "previousCpuNs": 7832560.5,
+      "rounds": 360
+    },
+    "mixedTypedN5": {
+      "currentBytes": 37889484.0,
+      "currentCpuNs": 9137144.0,
+      "predicates": 40,
+      "previousBytes": 38231320.0,
+      "previousCpuNs": 8994029.5,
+      "rounds": 480
+    },
+    "mixedTypedN6": {
+      "currentBytes": 37929640.0,
+      "currentCpuNs": 10734373.0,
+      "predicates": 30,
+      "previousBytes": 38875488.0,
+      "previousCpuNs": 9493710.5,
+      "rounds": 360
+    },
+    "mixedTypedN7": {
+      "currentBytes": 89458568.0,
+      "currentCpuNs": 30020616.5,
+      "predicates": 30,
+      "previousBytes": 89873184.0,
+      "previousCpuNs": 27975753.0,
+      "rounds": 180
+    },
+    "mixedTypedN8": {
+      "currentBytes": 192232112.0,
+      "currentCpuNs": 62414013.5,
+      "predicates": 30,
+      "previousBytes": 192613344.0,
+      "previousCpuNs": 59226118.5,
+      "rounds": 120
+    },
+    "mixedTypedSameSkips": {
+      "currentBytes": 393410940.0,
+      "currentCpuNs": 123767054.5,
+      "predicates": 188,
+      "previousBytes": 394730316.0,
+      "previousCpuNs": 116609848.5,
+      "rounds": 1836
+    },
+    "typedMoreSkips": {
+      "currentBytes": 1120121168.0,
+      "currentCpuNs": 1260678234.5,
+      "predicates": 69,
+      "previousBytes": 1176997900.0,
+      "previousCpuNs": 1248687900.0,
+      "rounds": 688
+    },
+    "typedN2": {
+      "currentBytes": 4454416.0,
+      "currentCpuNs": 2076921.5,
+      "predicates": 10,
+      "previousBytes": 5290464.0,
+      "previousCpuNs": 2221588.5,
+      "rounds": 120
+    },
+    "typedN3": {
+      "currentBytes": 5839944.0,
+      "currentCpuNs": 1859614.0,
+      "predicates": 10,
+      "previousBytes": 8219248.0,
+      "previousCpuNs": 2433592.5,
+      "rounds": 120
+    },
+    "typedN4": {
+      "currentBytes": 7686328.0,
+      "currentCpuNs": 2508303.0,
+      "predicates": 10,
+      "previousBytes": 11899616.0,
+      "previousCpuNs": 3185383.0,
+      "rounds": 120
+    },
+    "typedN5": {
+      "currentBytes": 11920328.0,
+      "currentCpuNs": 5985333.0,
+      "predicates": 10,
+      "previousBytes": 19039160.0,
+      "previousCpuNs": 8030719.0,
+      "rounds": 120
+    },
+    "typedN6": {
+      "currentBytes": 27178952.0,
+      "currentCpuNs": 26952779.0,
+      "predicates": 10,
+      "previousBytes": 37290024.0,
+      "previousCpuNs": 22513593.0,
+      "rounds": 120
+    },
+    "typedN7": {
+      "currentBytes": 127683640.0,
+      "currentCpuNs": 133245830.0,
+      "predicates": 10,
+      "previousBytes": 141419248.0,
+      "previousCpuNs": 133527378.0,
+      "rounds": 60
+    },
+    "typedN8": {
+      "currentBytes": 935722816.0,
+      "currentCpuNs": 1088111949.0,
+      "predicates": 10,
+      "previousBytes": 954207572.0,
+      "previousCpuNs": 1076839706.0,
+      "rounds": 40
+    },
+    "typedSameSkips": {
+      "currentBytes": 365256.0,
+      "currentCpuNs": 62495.0,
+      "predicates": 1,
+      "previousBytes": 367432.0,
+      "previousCpuNs": 64060.0,
+      "rounds": 12
+    },
+    "untypedMoreSkips": {
+      "currentBytes": 1126828220.0,
+      "currentCpuNs": 1262062776.0,
+      "predicates": 71,
+      "previousBytes": 1184465440.0,
+      "previousCpuNs": 1238565051.0,
+      "rounds": 712
+    },
+    "untypedN2": {
+      "currentBytes": 8836376.0,
+      "currentCpuNs": 3609746.0,
+      "predicates": 20,
+      "previousBytes": 9686312.0,
+      "previousCpuNs": 3638208.0,
+      "rounds": 240
+    },
+    "untypedN3": {
+      "currentBytes": 18017424.0,
+      "currentCpuNs": 4975971.5,
+      "predicates": 30,
+      "previousBytes": 20451652.0,
+      "previousCpuNs": 5806859.0,
+      "rounds": 360
+    },
+    "untypedN4": {
+      "currentBytes": 33684264.0,
+      "currentCpuNs": 12243777.0,
+      "predicates": 40,
+      "previousBytes": 37786744.0,
+      "previousCpuNs": 11945490.0,
+      "rounds": 480
+    },
+    "untypedN5": {
+      "currentBytes": 68566536.0,
+      "currentCpuNs": 20313681.5,
+      "predicates": 50,
+      "previousBytes": 76075412.0,
+      "previousCpuNs": 21899973.0,
+      "rounds": 600
+    },
+    "untypedN6": {
+      "currentBytes": 121048744.0,
+      "currentCpuNs": 61570000.5,
+      "predicates": 40,
+      "previousBytes": 132171432.0,
+      "previousCpuNs": 52264119.5,
+      "rounds": 480
+    },
+    "untypedN7": {
+      "currentBytes": 557547556.0,
+      "currentCpuNs": 326364401.5,
+      "predicates": 40,
+      "previousBytes": 571775280.0,
+      "previousCpuNs": 311187382.5,
+      "rounds": 240
+    },
+    "untypedN8": {
+      "currentBytes": 3890318928.0,
+      "currentCpuNs": 2257275321.5,
+      "predicates": 40,
+      "previousBytes": 3909201936.0,
+      "previousCpuNs": 2202726584.5,
+      "rounds": 160
+    },
+    "untypedSameSkips": {
+      "currentBytes": 3571191608.0,
+      "currentCpuNs": 1424290123.5,
+      "predicates": 189,
+      "previousBytes": 3572683328.0,
+      "previousCpuNs": 1370903565.5,
+      "rounds": 1848
+    }
+  },
+  {
+    "mixedTypedMoreSkips": {
+      "currentBytes": 2552448.0,
+      "currentCpuNs": 817592.0,
+      "predicates": 2,
+      "previousBytes": 3255744.0,
+      "previousCpuNs": 947411.5,
+      "rounds": 24
+    },
+    "mixedTypedN2": {
+      "currentBytes": 4546568.0,
+      "currentCpuNs": 1540600.0,
+      "predicates": 10,
+      "previousBytes": 4510272.0,
+      "previousCpuNs": 1263110.5,
+      "rounds": 120
+    },
+    "mixedTypedN3": {
+      "currentBytes": 11975896.0,
+      "currentCpuNs": 5447134.0,
+      "predicates": 20,
+      "previousBytes": 11901080.0,
+      "previousCpuNs": 5544271.5,
+      "rounds": 240
+    },
+    "mixedTypedN4": {
+      "currentBytes": 22072928.0,
+      "currentCpuNs": 5528390.0,
+      "predicates": 30,
+      "previousBytes": 21812344.0,
+      "previousCpuNs": 5120484.5,
+      "rounds": 360
+    },
+    "mixedTypedN5": {
+      "currentBytes": 38048116.0,
+      "currentCpuNs": 9053819.0,
+      "predicates": 40,
+      "previousBytes": 37709136.0,
+      "previousCpuNs": 8806778.5,
+      "rounds": 480
+    },
+    "mixedTypedN6": {
+      "currentBytes": 38320088.0,
+      "currentCpuNs": 12380145.0,
+      "predicates": 30,
+      "previousBytes": 38710744.0,
+      "previousCpuNs": 11825691.0,
+      "rounds": 360
+    },
+    "mixedTypedN7": {
+      "currentBytes": 89955888.0,
+      "currentCpuNs": 29680752.0,
+      "predicates": 30,
+      "previousBytes": 89236344.0,
+      "previousCpuNs": 26678209.0,
+      "rounds": 180
+    },
+    "mixedTypedN8": {
+      "currentBytes": 191806012.0,
+      "currentCpuNs": 56836914.5,
+      "predicates": 30,
+      "previousBytes": 191061148.0,
+      "previousCpuNs": 57303995.5,
+      "rounds": 120
+    },
+    "mixedTypedSameSkips": {
+      "currentBytes": 394173048.0,
+      "currentCpuNs": 119650162.5,
+      "predicates": 188,
+      "previousBytes": 391685324.0,
+      "previousCpuNs": 115595129.0,
+      "rounds": 1836
+    },
+    "typedMoreSkips": {
+      "currentBytes": 1120094580.0,
+      "currentCpuNs": 1224598350.0,
+      "predicates": 69,
+      "previousBytes": 1175641384.0,
+      "previousCpuNs": 1226758204.5,
+      "rounds": 688
+    },
+    "typedN2": {
+      "currentBytes": 4444248.0,
+      "currentCpuNs": 2599881.5,
+      "predicates": 10,
+      "previousBytes": 5214376.0,
+      "previousCpuNs": 2245020.5,
+      "rounds": 120
+    },
+    "typedN3": {
+      "currentBytes": 5821424.0,
+      "currentCpuNs": 1484497.0,
+      "predicates": 10,
+      "previousBytes": 8102504.0,
+      "previousCpuNs": 2022167.0,
+      "rounds": 120
+    },
+    "typedN4": {
+      "currentBytes": 7822720.0,
+      "currentCpuNs": 3116342.5,
+      "predicates": 10,
+      "previousBytes": 11913976.0,
+      "previousCpuNs": 3900309.0,
+      "rounds": 120
+    },
+    "typedN5": {
+      "currentBytes": 11884488.0,
+      "currentCpuNs": 4840041.5,
+      "predicates": 10,
+      "previousBytes": 18785000.0,
+      "previousCpuNs": 6168496.0,
+      "rounds": 120
+    },
+    "typedN6": {
+      "currentBytes": 27182440.0,
+      "currentCpuNs": 21813759.0,
+      "predicates": 10,
+      "previousBytes": 36952776.0,
+      "previousCpuNs": 22839513.5,
+      "rounds": 120
+    },
+    "typedN7": {
+      "currentBytes": 127548024.0,
+      "currentCpuNs": 126245520.5,
+      "predicates": 10,
+      "previousBytes": 141211496.0,
+      "previousCpuNs": 130719503.5,
+      "rounds": 60
+    },
+    "typedN8": {
+      "currentBytes": 935766188.0,
+      "currentCpuNs": 1064721387.5,
+      "predicates": 10,
+      "previousBytes": 953836208.0,
+      "previousCpuNs": 1059074799.0,
+      "rounds": 40
+    },
+    "typedSameSkips": {
+      "currentBytes": 374952.0,
+      "currentCpuNs": 223079.5,
+      "predicates": 1,
+      "previousBytes": 374952.0,
+      "previousCpuNs": 211604.0,
+      "rounds": 12
+    },
+    "untypedMoreSkips": {
+      "currentBytes": 1126743972.0,
+      "currentCpuNs": 1211755481.5,
+      "predicates": 71,
+      "previousBytes": 1182930912.0,
+      "previousCpuNs": 1219669376.5,
+      "rounds": 712
+    },
+    "untypedN2": {
+      "currentBytes": 8896216.0,
+      "currentCpuNs": 4036959.5,
+      "predicates": 20,
+      "previousBytes": 9626528.0,
+      "previousCpuNs": 3440317.0,
+      "rounds": 240
+    },
+    "untypedN3": {
+      "currentBytes": 18389816.0,
+      "currentCpuNs": 7004447.5,
+      "predicates": 30,
+      "previousBytes": 20583112.0,
+      "previousCpuNs": 7360564.5,
+      "rounds": 360
+    },
+    "untypedN4": {
+      "currentBytes": 33374960.0,
+      "currentCpuNs": 9359992.5,
+      "predicates": 40,
+      "previousBytes": 37215856.0,
+      "previousCpuNs": 9504738.5,
+      "rounds": 480
+    },
+    "untypedN5": {
+      "currentBytes": 68591936.0,
+      "currentCpuNs": 18937053.0,
+      "predicates": 50,
+      "previousBytes": 75110656.0,
+      "previousCpuNs": 19926902.0,
+      "rounds": 600
+    },
+    "untypedN6": {
+      "currentBytes": 121651640.0,
+      "currentCpuNs": 57731306.0,
+      "predicates": 40,
+      "previousBytes": 131779384.0,
+      "previousCpuNs": 56560793.5,
+      "rounds": 480
+    },
+    "untypedN7": {
+      "currentBytes": 557933812.0,
+      "currentCpuNs": 283270345.0,
+      "predicates": 40,
+      "previousBytes": 570481000.0,
+      "previousCpuNs": 288591365.0,
+      "rounds": 240
+    },
+    "untypedN8": {
+      "currentBytes": 3889377336.0,
+      "currentCpuNs": 2070984690.5,
+      "predicates": 40,
+      "previousBytes": 3906762024.0,
+      "previousCpuNs": 2077558960.0,
+      "rounds": 160
+    },
+    "untypedSameSkips": {
+      "currentBytes": 3571471744.0,
+      "currentCpuNs": 1239569312.5,
+      "predicates": 189,
+      "previousBytes": 3568627648.0,
+      "previousCpuNs": 1243274264.0,
+      "rounds": 1848
+    }
+  }
+]

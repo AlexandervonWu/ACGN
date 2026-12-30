@@ -98,6 +98,77 @@ digests matched across all trials. Their times do not estimate the whole
 additional corpus. These are isolated CPU measurements, excluding file
 loading, parsing and the other stages of the full study.
 
+## Full five-stage regression
+
+The [comparison](nested-prefix/regression.json) uses clean, pinned builds
+of both versions with the same 66,080 input files. The new run is
+`d346ad0e-8652-4bdf-9e72-2a8c709a1713`. An earlier attempt stopped when
+available host memory fell below 3 GiB during ranking. The fresh study
+restarted from the first stage. Admission to ranking required 90 seconds
+with at least 15 GiB available. One 12 GiB JVM processed the whole cohort,
+starting with 15.50 GiB available. The new producer and experiment state
+were on the same external volume as the results. The previous producer
+was on internal storage.
+
+* All 61,598 native replays matched. The exported replay CSVs matched
+  byte for byte after decompression. Pair distances, the 18,778 zero
+  verdicts and the 303 command-only zeros were unchanged.
+* All 42,820 ranking rows and their 1,849,678 ordered scores matched.
+  The 4,323 reference records, 181 pool form records, 124,207 equivalence
+  decisions and reward points agreed. [Independent replay](nested-prefix/reference-checks.json)
+  gave zero scalar disagreements. The 4,142 oracle links and 17 temporal
+  controls also matched.
+* The seven natural arms, seven capability arms and two slot typing arms
+  agreed on every non-timing value. The typed natural arm reordered 1,670
+  JSON map fields. No map entry changed. On the targeted 5,500 generated
+  equivalences, Slotted, Fast and Certified each recognized 5,500.
+* [Bounded controls and trace comparison](nested-prefix/checks.json)
+  matched 18,778 natural claims, four probes and 29 capability checks.
+  All [1,080 synthetic observations](nested-prefix/trials.jsonl.gz)
+  succeeded with identical representation hashes and graph counters.
+  The [independent trace](nested-prefix/trace.csv.gz) preserved visits
+  and winner counts. Full scoring verified all 1,003,480 skipped mixed
+  typed assignments, 16 more than before. The uniform and untyped grid
+  checks compare outputs and traversal counts without reconstructing
+  billions of skips individually.
+
+In the [host measurements](nested-prefix/load.json), the two slot arms
+together took 42.33 and 42.35 seconds. Typed engine CPU fell from 10.68
+to 10.19 seconds, while typed wall time went from 19.35 to 19.50
+seconds. Untyped engine CPU fell from 13.26 to 12.85 seconds and wall
+time from 19.75 to 19.45 seconds. The entire run increased from 2,185 to
+2,313 seconds. That interval includes roughly 105 seconds of waiting
+before ranking. The synthetic stage took 118.23 seconds versus 116.23.
+The CPU controls above exclude admission, file I/O and parsing.
+
+## Synthetic timing regression
+
+A [12-block warm control](nested-prefix/grid-warm.json) repeated the
+previous 260-predicate subset from the 540-predicate grid. It alternated
+the JAR order in AB, BA, BA, AB cycles. Within each block the two JARs
+ran the same shard schedules. Both arms used the same number of timed
+rounds per predicate. Summing per-predicate medians over blocks gives
+**1.04% more typed representation CPU** (higher in 11 of 12 blocks)
+and 3.59% fewer allocated bytes. Untyped CPU fell 0.11% and allocation
+fell 1.18%. This is a throughput tradeoff for the synthetic grid.
+The separate original-corpus controls saw lower CPU in all four blocks.
+
+The [breakdown](nested-prefix/grid-slices.json) explains why the
+synthetic result differs. The original mixed bound already skipped
+1,003,464 of 1,057,806 mixed typed visits. Only the two companion
+predicates in `grid0078` gain any new mixed skips. Their warm CPU fell
+12.61%. The 188 other warm mixed cases have the same skip counts and
+used 2.57% more CPU. Together the 190 mixed cases used 2.42% more.
+
+The largest contribution in absolute time comes from the ten uniform
+eight-binder predicates. Their aggregate median CPU per block increased
+from 1,067.6 to 1,083.4 ms (+1.48%, higher in all 12 blocks). The
+visitor still enumerates 2,177,280 assignments. Avoiding 301 more
+constructions, from 580 to 279, saves little work relative to that
+enumeration. The measurements cannot attribute every timing change
+to a particular branch of the compiled JVM code. There is no new
+special case to bypass the general rule for this grid.
+
 ## Proof before integration
 
 [PrefixOrder.Nested](PrefixOrder.lean) models structural values separately
@@ -208,3 +279,66 @@ time. Check the ordered sequence of complete structural outputs including
 slot type via a length-delimited digest. Never use AlloyTerm.toString as
 a structural encoding. The driver belongs only to this study. It neither
 imports package-private code nor changes either binary, CI or defaults.
+
+## Reproduction
+
+Use JDK 17 and the repository Lean toolchain. Run
+`lean docs/performance/PrefixOrder.lean`,
+`bash scripts/run_slot_typing_ablation_tests.sh` and
+`bash scripts/run_slot_typing_synthetic_tests.sh`. The baseline and
+current production JARs come from the two commits in
+[regression.json](nested-prefix/regression.json). Build each as in
+[the mixed study](MixedPrefix.md) using the frozen dependency order,
+sorted sources and the same fixed JAR timestamp. Keep the baseline
+Git object `8fd5391c7` for the lockstep comparator. The census checks
+the digests of both Java sources and the observer.
+
+Use a fresh directory for `WORK`. Set `JAR` and `OLD_JAR` to those
+binaries. Set `ADDITIONAL`, `PLAN`, `PRIOR` and `ORIGINAL` as in
+[the prior census](mixed-prefix/natural/README.md), using the current
+typed pairs file. The task roster and isolated controls here were
+prepared from the prior pairs and rechecked against the fresh pairs.
+The timings use independent, uninstrumented classpaths.
+
+```bash
+study=docs/experimental-results/v3.8.3
+results=docs/performance/nested-prefix
+export REGRESSION="$results/regression.json"
+bash "$results/census.sh"
+bash "$results/timings.sh"
+# If the raw previous census is present
+python3 -B "$results/history.py" "$PREVIOUS_WORK" "$WORK"
+# Supply the two completed experiment artifact directories
+python3 -B "$study/compare_runs.py" "$OLD_ARTIFACTS" "$NEW_ARTIFACTS" "$WORK/regression.json"
+python3 -B "$study/replay_controls.py" --headline "$NEW_COMPACT" --jar "$JAR" --workers 6 --output "$WORK/controls"
+```
+
+For the synthetic observer use the existing mixed study patch in both
+directories. The only new substitution is the current JAR digest. Supply
+the verified compact exports in `OLD_COMPACT` and `NEW_COMPACT`.
+
+```bash
+mixed=docs/performance/mixed-prefix
+for side in previous current; do
+    dest="$WORK/$side"
+    mkdir "$dest"
+    cp "$study"/slot-analysis/probe/{SlotAudit.java,run.py,summarize.py} \
+       "$study"/slot-analysis/repeat_natural.py "$dest/"
+    patch --batch --fuzz=0 -p1 -d "$dest" < "$mixed/observer.patch"
+done
+sed -i "s/$(sha256sum "$OLD_JAR" | cut -d' ' -f1)/$(sha256sum "$JAR" | cut -d' ' -f1)/" "$WORK/current/run.py"
+python3 -B "$WORK/current/run.py" . "$JAR" "$WORK/grid" trace --workers 6
+python3 -B "$results/checks.py" "$OLD_COMPACT" "$NEW_COMPACT" \
+    "$mixed/trace.csv.gz" "$WORK/grid/trace.csv" "$WORK/checks.json"
+mkdir "$WORK/warm"
+for i in {0..11}; do
+    order='previous current'
+    if (( i%4==1 || i%4==2 )); then order='current previous'; fi
+    for side in $order; do
+        binary=$JAR
+        if [[ $side == previous ]]; then binary=$OLD_JAR; fi
+        python3 -B "$WORK/$side/run.py" . "$binary" "$WORK/warm/$side$i" warm --workers 5 --replicate "$i"
+    done
+done
+python3 -B "$results/grid.py" "$WORK/warm"
+```
