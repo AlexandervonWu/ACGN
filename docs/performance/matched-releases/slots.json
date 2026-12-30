@@ -1,0 +1,73 @@
+{
+  "blocks": [
+    [
+      "slotted-egraph-typed",
+      "BA"
+    ],
+    [
+      "slotted-egraph",
+      "BA"
+    ],
+    [
+      "slotted-egraph",
+      "AB"
+    ],
+    [
+      "slotted-egraph-typed",
+      "AB"
+    ],
+    [
+      "slotted-egraph-typed",
+      "AB"
+    ],
+    [
+      "slotted-egraph",
+      "AB"
+    ],
+    [
+      "slotted-egraph",
+      "BA"
+    ],
+    [
+      "slotted-egraph-typed",
+      "BA"
+    ],
+    [
+      "slotted-egraph-typed",
+      "AB"
+    ],
+    [
+      "slotted-egraph",
+      "AB"
+    ],
+    [
+      "slotted-egraph",
+      "BA"
+    ],
+    [
+      "slotted-egraph-typed",
+      "BA"
+    ],
+    [
+      "slotted-egraph-typed",
+      "BA"
+    ],
+    [
+      "slotted-egraph",
+      "BA"
+    ],
+    [
+      "slotted-egraph",
+      "AB"
+    ],
+    [
+      "slotted-egraph-typed",
+      "AB"
+    ]
+  ],
+  "jars": {
+    "A": "0797d2d9f9aa96e017f48ae0119fccc5932b64095a02b2d55ddbf568c8106094",
+    "B": "a7cb0b8d67cc860b8c7863dfeea8677bbf946df9355bedbc7dd1a0bb292dbc4d"
+  },
+  "profile": false
+}

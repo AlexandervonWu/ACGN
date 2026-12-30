@@ -1,0 +1,41 @@
+{
+  "blocks": [
+    [
+      "canonical",
+      "BA"
+    ],
+    [
+      "canonical",
+      "AB"
+    ],
+    [
+      "canonical",
+      "AB"
+    ],
+    [
+      "canonical",
+      "BA"
+    ],
+    [
+      "canonical",
+      "AB"
+    ],
+    [
+      "canonical",
+      "BA"
+    ],
+    [
+      "canonical",
+      "BA"
+    ],
+    [
+      "canonical",
+      "AB"
+    ]
+  ],
+  "jars": {
+    "A": "0797d2d9f9aa96e017f48ae0119fccc5932b64095a02b2d55ddbf568c8106094",
+    "B": "a7cb0b8d67cc860b8c7863dfeea8677bbf946df9355bedbc7dd1a0bb292dbc4d"
+  },
+  "profile": false
+}
